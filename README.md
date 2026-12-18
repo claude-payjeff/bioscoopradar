@@ -11,7 +11,7 @@ It's a single static page (`index.html`) plus JSON data files, hosted on GitHub 
 | Phase | What | State |
 |---|---|---|
 | 1 | Registry of every NL cinema with coordinates; postcode / town / GPS search with radius | **Done** |
-| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas). Pathé adapter written and tested offline, but Pathé blocks GitHub's servers (403). Kinepolis open (see below) |
+| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas). Pathé adapter and [home relay](relay/README.md) built and tested offline; waiting on the device. Kinepolis open (see below) |
 | 3 | Shared film-theatre feed (`/fk-feed/agenda`), plus GraphQL / WordPress sources | |
 | 4 | Film details from TMDB (real Kijkwijzer, runtime, genres) and OMDb (IMDb / RT / Metacritic) | |
 | 5 | Long tail of independent cinemas, busiest first | |
@@ -33,7 +33,7 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | Source | How | Cinemas |
 |---|---|---|
 | `vue` | Vue's own JSON API (one token, then one request per cinema) | 20 |
-| `pathe` | Pathé's JSON API: cinemas, then a title/day matrix per cinema, then one request per title, cinema and day (a few thousand requests, rate-limited) | 31 |
+| `pathe` | Pathé's JSON API: cinemas, then a title/day matrix per cinema, then one request per title, cinema and day (a few thousand requests, rate-limited). Goes through the [home relay](relay/README.md) when the `RELAY_URL` and `RELAY_CLIENT_KEY` secrets are set | 31 |
 | `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
@@ -62,7 +62,7 @@ The app still reads the old Mijn FilmLadder format too, as a fallback if `schedu
 
 Pathé and Kinepolis refuse requests from cloud networks. The first runs confirmed that Pathé answers GitHub's runners with `403 Forbidden` (see `data/status.json`). Until that changes, the four Amsterdam Pathé cinemas still come from the interim feed, and the other 27 Pathé cinemas have no times. The options are:
 1. Ask the chain for a feed (cinemas generally *want* their showtimes listed; Filmladder works this way).
-2. Run `python -m scraper.run` on a home connection (a self-hosted runner or a scheduled task) and push the result.
+2. Fetch through a home connection. This is what [`relay/`](relay/README.md) does: an ESP32-C3 at home relays allow-listed Pathé requests through a small mailbox on a website, and the GitHub workflow does all the processing. (Ordinary web hosting is blocked too; it was tested.)
 
 The Kinepolis API is known (`kinepolisweb-programmation.kinepolis.com/api/Programmation/NL/NL/WWW/Cinema/{code}`), but only Cinerama's cinema code is known so far. The other 16 Dutch Kinepolis codes are still needed, so there's no Kinepolis adapter yet; Kinepolis Almere is covered by the interim feed meanwhile.
 

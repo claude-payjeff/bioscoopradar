@@ -15,7 +15,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v5
 
@@ -32,6 +32,10 @@ jobs:
 
       - name: Scrape
         id: scrape
+        env:
+          # Pathé goes through the home relay (relay/) when these secrets exist.
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
         # A failing source must not stop the publish: run.py keeps the previous
         # data for blocked sources and records the errors in data/status.json.
         run: |

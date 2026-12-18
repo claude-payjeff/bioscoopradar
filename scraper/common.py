@@ -33,6 +33,7 @@ class SourceResult:
     screenings: list = field(default_factory=list)  # Screening
     errors: list = field(default_factory=list)
     requests: int = 0
+    via: str = "direct"  # or "relay" (fetched through the home relay)
 
 
 @dataclass

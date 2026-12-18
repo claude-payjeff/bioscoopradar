@@ -1,0 +1,5 @@
+# Only index.php is meant to be reachable.
+<FilesMatch "^(config\.php|config\.sample\.php|.*\.sqlite.*)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

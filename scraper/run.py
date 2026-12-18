@@ -151,6 +151,7 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
             "carriedOver": carried,
             "films": len(res.films),
             "requests": res.requests,
+            "via": res.via,
             "unmappedCinemas": unmapped,
             "errors": res.errors[:15],
             "errorCount": len(res.errors),

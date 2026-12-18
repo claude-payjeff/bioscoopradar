@@ -9,16 +9,17 @@ pathe-cli project, https://github.com/o-x-e-y/pathe-cli):
 There is no bulk showtimes endpoint, so the matrix decides which (title, cinema,
 day) cells exist and only those are fetched, a few at a time.
 
-Pathé blocks requests from some cloud networks; if that happens the run records
-the error and the app keeps showing the previous source for those cinemas.
+Pathé refuses requests from cloud networks (GitHub included), so in the daily
+workflow this goes through the home relay (relay/). Without the relay it is
+tried directly; failures are recorded and the previous data is kept.
 """
 from __future__ import annotations
 
 import re
-from concurrent.futures import ThreadPoolExecutor
 
-from ..common import (PoliteSession, Screening, SourceResult, clean_title, looks_like_kids_film,
+from ..common import (Screening, SourceResult, clean_title, looks_like_kids_film,
                       normalize_genres, normalize_kijkwijzer, window)
+from ..fetchers import make_fetcher
 
 BASE = "https://www.pathe.nl/api"
 WORKERS = 3
@@ -88,63 +89,64 @@ def title_from_slug(slug: str) -> str:
     return re.sub(r"-\d+$", "", slug).replace("-", " ").strip().title()
 
 
-def fetch() -> SourceResult:
+def fetch(fetcher=None) -> SourceResult:
+    """Four phases: lists, per-cinema matrices, missing film details, showtimes.
+
+    Runs directly, or through the home relay when RELAY_URL / RELAY_CLIENT_KEY
+    are set (Pathé refuses requests from cloud servers)."""
     result = SourceResult("pathe")
-    http = PoliteSession(min_interval=0.2)
+    fetcher = fetcher or make_fetcher(BASE, workers=WORKERS, max_failure_streak=MAX_FAILURE_STREAK)
+    result.via = fetcher.via
     days = set(window())
 
-    def get(path):
-        r = http.get(BASE + path)
-        if r.status_code == 404:
-            return None
-        r.raise_for_status()
-        return r.json()
-
     try:
-        result.cinemas = parse_cinemas(get("/cinemas"))
-        catalogue = {s["slug"]: s for s in (get("/shows") or {}).get("shows", [])}
+        first = fetcher.get_many(["/cinemas", "/shows"])
+        result.cinemas = parse_cinemas(first["/cinemas"].json())
+        try:
+            catalogue = {s["slug"]: s for s in (first["/shows"].json() or {}).get("shows", [])}
+        except Exception as e:  # noqa: BLE001  (titles then come from /show/{slug})
+            result.errors.append(f"catalogue: {e}")
+            catalogue = {}
+
+        matrix_paths = {ref: f"/cinema/{ref}/shows" for ref in result.cinemas}
+        matrices = fetcher.get_many(list(matrix_paths.values()))
         cells = []
-        for ref in result.cinemas:
+        for ref, path in matrix_paths.items():
             try:
-                cells.extend(matrix_cells(ref, get(f"/cinema/{ref}/shows") or {}, days))
+                cells.extend(matrix_cells(ref, matrices[path].json() or {}, days))
             except Exception as e:  # noqa: BLE001
                 result.errors.append(f"matrix {ref}: {e}")
 
+        missing = sorted({c[0] for c in cells if c[0] not in catalogue})
+        details = fetcher.get_many([f"/show/{slug}" for slug in missing])
         for show_slug, _, _, cell in cells:
             if show_slug in result.films:
                 continue
             show = catalogue.get(show_slug)
             if show is None:  # one-off events are missing from the catalogue
                 try:
-                    show = get(f"/show/{show_slug}") or {"slug": show_slug, "title": title_from_slug(show_slug)}
+                    show = details[f"/show/{show_slug}"].json()
                 except Exception:  # noqa: BLE001
-                    show = {"slug": show_slug, "title": title_from_slug(show_slug)}
+                    show = None
+                show = dict(show or {"title": title_from_slug(show_slug)})
                 show.setdefault("slug", show_slug)
             result.films[show_slug] = film_meta(show, cell)
 
-        failures = {"streak": 0}
-
-        def one(cell):
-            # Stop after a long run of failures (blocked or down) rather than
-            # sending thousands of requests that will all fail.
-            if failures["streak"] >= MAX_FAILURE_STREAK:
-                return []
-            show_slug, cinema_ref, day, _ = cell
+        st_paths = {f"/show/{c[0]}/showtimes/{c[1]}/{c[2]}": c for c in cells}
+        replies = fetcher.get_many(list(st_paths))
+        skipped = 0
+        for path, (show_slug, cinema_ref, day, _) in st_paths.items():
+            reply = replies[path]
+            if reply.error.startswith("skipped"):
+                skipped += 1
+                continue
             try:
-                rows = parse_showtimes(show_slug, cinema_ref, get(f"/show/{show_slug}/showtimes/{cinema_ref}/{day}"))
-                failures["streak"] = 0
-                return rows
+                result.screenings.extend(parse_showtimes(show_slug, cinema_ref, reply.json()))
             except Exception as e:  # noqa: BLE001
-                failures["streak"] += 1
                 result.errors.append(f"showtimes {show_slug}/{cinema_ref}/{day}: {e}")
-                if failures["streak"] == MAX_FAILURE_STREAK:
-                    result.errors.append(f"stopped after {MAX_FAILURE_STREAK} failures in a row")
-                return []
-
-        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            for screenings in pool.map(one, cells):
-                result.screenings.extend(screenings)
+        if skipped:
+            result.errors.append(f"stopped after {MAX_FAILURE_STREAK} failures in a row ({skipped} requests skipped)")
     except Exception as e:  # noqa: BLE001
         result.errors.append(f"{type(e).__name__}: {e}")
-    result.requests = http.count
+    result.requests = fetcher.count
     return result
