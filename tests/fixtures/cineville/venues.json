@@ -1,0 +1,276 @@
+{
+ "_embedded": {
+  "venues": [
+   {
+    "id": "57922ba0-1dba-49bc-b893-2be7b8d9ef4d",
+    "name": "KINO",
+    "address": {
+     "street": "Gouvernestraat",
+     "houseNumber": "129 - 133",
+     "postalCode": "3014 PM",
+     "city": "Rotterdam",
+     "country": "NL",
+     "latitude": 51.9172211,
+     "longitude": 4.469523
+    },
+    "attributes": {
+     "website": "http://www.kinorotterdam.nl"
+    },
+    "localizableAttributes": {
+     "intro": "In het Oude Westen zit KINO Rotterdam, een plek voor classics, de nieuwste Cineville-films, betere blockbusters en smash burgers.",
+     "ticketInfo": "",
+     "description": "**Reserveren**  \nCinevillepashouders kunnen tickets reserveren via [de website van KINO](https://kinorotterdam.nl/?faf=today). Vergeet niet om je Cineville-reservering te activeren door je ticket op te halen bij de bar/kassa of via de Cineville-zuil. Als je pas niet is gescand, loopt KINO de inkomsten mis.  \n  \n**Reservering annuleren**  \nBen je verhinderd of maak je nieuwe plannen? Via de mail die je ontving van het filmtheater kan je je reservering annuleren. Zo maak je plaats voor een andere filmliefhebber die op zoek is naar een plekje. ",
+     "shortDescription": "In het Oude Westen zit KINO Rotterdam, een plek voor classics, de nieuwste Cineville-films, betere blockbusters en smash burgers."
+    },
+    "slug": "kino",
+    "isHidden": false,
+    "createdAt": "2023-09-21T13:11:49.201Z",
+    "updatedAt": "2026-08-03T15:18:47.180Z",
+    "assets": {
+     "cover": {
+      "id": "71d003f0-4c03-43c6-bfbd-a174bb80fce3",
+      "url": "https://culturekit-assets.imgix.net/1/assets/004bbd51-cf78-44db-b2b3-303f854c8a20.jpg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2025-07-31T12:44:08.445Z",
+      "updatedAt": "2025-07-31T12:44:08.443Z",
+      "_links": {
+       "self": {
+        "href": "/assets/71d003f0-4c03-43c6-bfbd-a174bb80fce3"
+       }
+      }
+     }
+    },
+    "_links": {
+     "self": {
+      "href": "/venues/57922ba0-1dba-49bc-b893-2be7b8d9ef4d"
+     }
+    }
+   },
+   {
+    "id": "d868b798-36c0-4942-8666-10c0150bf618",
+    "name": "LUX",
+    "address": {
+     "street": "Mariënburg",
+     "houseNumber": "38-39",
+     "postalCode": "6511 PS",
+     "city": "Nijmegen",
+     "country": "NL",
+     "latitude": 51.8453212,
+     "longitude": 5.8667633
+    },
+    "attributes": {
+     "website": "http://www.lux-nijmegen.nl"
+    },
+    "localizableAttributes": {
+     "intro": "Met 8 zalen in hartje Nijmegen is LUX een bruisend thuis voor internationale cinema, debat, muziek en theater.",
+     "ticketInfo": "",
+     "description": "**Tickets**\nCinevillepashouders kunnen kaartjes reserveren via de [website van LUX](https://www.lux-nijmegen.nl/film). Vergeet niet om je Cineville-reservering te activeren door je ticket op te halen bij de Cineville-zuil. Dit kan tot 5 minuten voor aanvang van de voorstelling. Als je pas niet is gescand, loopt LUX de inkomsten mis.\n\n**Reservering annuleren**\nBen je verhinderd of maak je nieuwe plannen? Je kan je reservering annuleren via de mail die je kreeg van LUX.  Zo weet het filmtheater waar het aan toe is en maak je plaats voor iemand anders die op zoek is naar een plekje.\n\nFoto: Brenda van Leeuwen",
+     "shortDescription": "Met 8 zalen in hartje Nijmegen is LUX een bruisend thuis voor internationale cinema, debat, muziek en theater."
+    },
+    "slug": "lux-marienburg",
+    "isHidden": false,
+    "createdAt": "2023-09-21T13:52:24.370Z",
+    "updatedAt": "2026-08-03T14:50:34.984Z",
+    "assets": {
+     "cover": {
+      "id": "a26386cc-36e6-4d3a-b814-ea53215f5f95",
+      "url": "https://culturekit-assets.imgix.net/1/assets/01a1b896-cb0b-4cc9-ad05-484c0ef6a20f.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-01-13T15:30:25.811Z",
+      "updatedAt": "2026-01-13T15:30:25.809Z",
+      "_links": {
+       "self": {
+        "href": "/assets/a26386cc-36e6-4d3a-b814-ea53215f5f95"
+       }
+      }
+     }
+    },
+    "_links": {
+     "self": {
+      "href": "/venues/d868b798-36c0-4942-8666-10c0150bf618"
+     }
+    }
+   },
+   {
+    "id": "f036f6e2-1e63-4ae1-a961-f6467cfc7ad1",
+    "name": "Cinema Oostereiland",
+    "address": {
+     "street": "Krententuin",
+     "houseNumber": "25",
+     "postalCode": "1621 DG",
+     "city": "Hoorn",
+     "country": "NL",
+     "latitude": 52.6350781,
+     "longitude": 5.0625907
+    },
+    "attributes": {
+     "website": "https://www.cinemaoostereiland.nl/"
+    },
+    "localizableAttributes": {
+     "intro": "Een eigenzinnig cinecentrum met drie zalen. Hier kan je terecht voor klassiekers, experimenteel werk, schoolprojecten en de nieuwste premières.",
+     "ticketInfo": "",
+     "description": "Maak er een uitje van en vaar per watertaxi van  parkeergarage het Jeudje naar de steiger van het Oostereiland – een voormalig havengebied, handelscentrum en gevangeniscomplex met prachtige tuin en filmcafé. Blijf je slapen? Je kan zelfs [overnachten] (https://gevangenishotelhoorn.nl/) in een van de voormalige cellen.\n\n**Tickets**  \nCinevillepashouders kunnen tickets reserveren via de website [van Cinema Oostereiland](https://www.cinemaoostereiland.nl/). Vergeet niet om je Cineville-reservering te activeren door je pas te laten scannen bij de zaal in het filmtheater. Als je pas niet is gescand, loopt Cinema Oostereiland de inkomsten mis.\n  \n**Reservering annuleren**\nBen je verhinderd of maak je nieuwe plannen? Via de mail die je ontving van het filmtheater kan je je reservering annuleren. Zo maak je plaats voor een andere filmliefhebber die op zoek is naar een plekje. \n\n**Toegankelijkheid**\nOp het Oostereiland zijn twee parkeerplaatsen voor mensen met een invalidenparkeerkaart. Iedere filmzaal is voorzien van rolstoelplaatsen, er is een lift en een aangepast toilet.\n\nKijk [hier](https://cinemaoostereiland.nl/plan-je-bezoek/) voor meer informatie.",
+     "shortDescription": "Een eigenzinnig cinecentrum met drie zalen. Hier kan je terecht voor klassiekers, schoolprojecten en de nieuwste premières."
+    },
+    "slug": "cinema-oostereiland",
+    "isHidden": false,
+    "createdAt": "2023-09-22T09:36:50.505Z",
+    "updatedAt": "2026-08-03T14:50:34.984Z",
+    "assets": {
+     "cover": {
+      "id": "9ea32041-1356-4de3-8c19-2c74e2a592a6",
+      "url": "https://culturekit-assets.imgix.net/1/assets/71635d10-16d8-4341-aef5-4fccdc494e6c.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2024-07-24T00:41:38.971Z",
+      "updatedAt": "2024-07-24T00:41:38.971Z",
+      "_links": {
+       "self": {
+        "href": "/assets/9ea32041-1356-4de3-8c19-2c74e2a592a6"
+       }
+      }
+     }
+    },
+    "_links": {
+     "self": {
+      "href": "/venues/f036f6e2-1e63-4ae1-a961-f6467cfc7ad1"
+     }
+    }
+   },
+   {
+    "id": "54590330-3032-4c98-9aa9-d600bf928b36",
+    "name": "Filmhuis Bussum",
+    "address": {
+     "street": "Brediusweg",
+     "houseNumber": "1",
+     "postalCode": "1401 AA",
+     "city": "Bussum",
+     "country": "NL",
+     "latitude": 52.2801338,
+     "longitude": 5.1631644
+    },
+    "attributes": {
+     "website": "https://www.filmhuisbussum.nl/"
+    },
+    "localizableAttributes": {
+     "intro": "In een prachtig pand met twee filmzalen, vertonen ze hier iedere dag zo veel mogelijk moois. En dat allemaal met hulp van meer dan 150 (!) vrijwilligers.",
+     "ticketInfo": "",
+     "description": "**Tickets**\nCinevillepashouders kunnen online hun tickets reserveren via [de website van het filmhuis](https://www.filmhuisbussum.nl/programma). Vergeet niet je Cinevillepas te laten scannen bij de ingang van de filmzaal. Als je pas niet is gescand, loopt Filmhuis Bussum de inkomsten mis.\n\nHeb je een reservering maar kan je toch niet komen? Als je je reservering annuleert maak je plaats voor een andere filmliefhebber. De link voor het annuleren staat in de bevestigingsmail van de gereserveerde filmvoorstelling.\n\nFoto: Brenda van Leeuwen",
+     "shortDescription": "Een prachtig pand met twee filmzalen en meer dan 150 (!) vrijwilligers die de boel draaiende houden."
+    },
+    "slug": "filmhuis-bussum",
+    "isHidden": false,
+    "createdAt": "2023-09-23T09:21:18.909Z",
+    "updatedAt": "2026-11-16T11:19:54.199Z",
+    "assets": {
+     "cover": {
+      "id": "60ae9ec4-773e-4437-96b9-c6716f066455",
+      "url": "https://culturekit-assets.imgix.net/1/assets/06cc7af8-59e1-4f94-bd50-2efe0ce3e04e.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-16T11:19:47.593Z",
+      "updatedAt": "2026-11-16T11:19:47.593Z",
+      "_links": {
+       "self": {
+        "href": "/assets/60ae9ec4-773e-4437-96b9-c6716f066455"
+       }
+      }
+     }
+    },
+    "_links": {
+     "self": {
+      "href": "/venues/54590330-3032-4c98-9aa9-d600bf928b36"
+     }
+    }
+   },
+   {
+    "id": "28461b68-b94a-4423-8a6a-b7ae2ffaa6a9",
+    "name": "Fraterhuis",
+    "address": {
+     "street": "Blijmarkt",
+     "houseNumber": "25 (bezoekersingang)",
+     "postalCode": "8011 ND",
+     "city": "Zwolle",
+     "country": "NL",
+     "latitude": 52.510542,
+     "longitude": 6.091903
+    },
+    "attributes": {
+     "website": "http://www.filmtheaterfraterhuis.nl/"
+    },
+    "localizableAttributes": {
+     "intro": "Dit podium voor de onafhankelijke film en beeldcultuur in de historische binnenstad van Zwolle wordt grotendeels gerund door een groep enthousiaste vrijwilligers.",
+     "ticketInfo": "",
+     "description": "**Reserveren**  \nCinevillepashouders kunnen tickets reserveren via de website van het Fraterhuis. Vergeet niet om je Cineville-reservering te activeren door je ticket op te halen bij de kassa. Als je pas niet is gescand, loopt Fraterhuis de inkomsten mis.\n\n**Reservering annuleren**  \nBen je verhinderd of maak je nieuwe plannen? Via de reserveermail die je ontving van het Fraterhuis kan je je reservering annuleren. Zo maak je plaats voor een andere filmliefhebber die op zoek is naar een plekje.\n\n**Rolstoeltoegankelijkheid**\nOnze filmzalen zijn toegankelijk voor (elektrische) rolstoelen. In verband met een kleine aanpassing in de zaal, verzoeken wij je dit uiterlijk twee werkdagen van tevoren aan ons door te geven per e-mail aan het secretariaat: [secretariaat@filmtheaterfraterhuis.nl](mailto:secretariaat@filmtheaterfraterhuis.nl).  \n  \n**Assistentiehond**  \nWe stellen het op prijs wanneer het bezoek met een assistentiehond van te voren wordt aangekondigd via [secretariaat@filmtheaterfraterhuis.nl](mailto:secretariaat@filmtheaterfraterhuis.nl). De hond is herkenbaar als assistentiehond middels dekje en tuigje.\n\nFoto: Brenda van Leeuwen",
+     "shortDescription": "Een podium voor de onafhankelijke film en beeldcultuur in de historische binnenstad van Zwolle."
+    },
+    "slug": "fraterhuis",
+    "isHidden": false,
+    "createdAt": "2023-09-25T12:30:32.778Z",
+    "updatedAt": "2026-11-06T15:40:35.098Z",
+    "assets": {
+     "cover": {
+      "id": "8c76b2bb-aacb-442b-8ff3-f79b32f6813c",
+      "url": "https://culturekit-assets.imgix.net/1/assets/9bdfd84e-6466-43d5-9216-0ff722bd3b8a.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-06T15:40:30.219Z",
+      "updatedAt": "2026-11-06T15:40:30.219Z",
+      "_links": {
+       "self": {
+        "href": "/assets/8c76b2bb-aacb-442b-8ff3-f79b32f6813c"
+       }
+      }
+     }
+    },
+    "_links": {
+     "self": {
+      "href": "/venues/28461b68-b94a-4423-8a6a-b7ae2ffaa6a9"
+     }
+    }
+   },
+   {
+    "id": "8e011aea-5c9d-4d55-ae39-33c569d76cb5",
+    "name": "De Lieve Vrouw",
+    "address": {
+     "street": "Lieve Vrouwestraat",
+     "houseNumber": "13",
+     "postalCode": "3811 BP",
+     "city": "Amersfoort",
+     "country": "NL",
+     "latitude": 52.1554354,
+     "longitude": 5.3882471
+    },
+    "attributes": {
+     "website": "http://www.lievevrouw.nl"
+    },
+    "localizableAttributes": {
+     "intro": "De nieuwste films, klassiekers en documentaires middenin het historische centrum van Amersfoort.",
+     "ticketInfo": "",
+     "description": "Bij De Lieve Vrouw gaan uitgaan en inhoud hand-in-hand en vertonen ze dagelijks nieuwe films die je blik op de wereld verruimen en veranderen. Naast een filmtheater is De Lieve Vrouw ook een theater-theater en kan je er terecht voor toneel, cabaret en jeugdvoorstellingen. Helemaal mooi: meer dan 70 vrijwilligers voelen zich hier helemaal thuis en samen met een team van vaste medewerkers ontvangen zij jaarlijks ruim 100.000 bezoekers. \n\n**Tickets**\nCinevillepashouders kunnen tickets reserveren via de [website](https://lievevrouw.nl/agenda) van De Lieve Vrouw. Na je reservering ontvang je een bevestiging per mail.\n\nVergeet niet om je reservering op te halen met je Cinevillepas. Als je pas niet is gescand, loopt De Lieve Vrouw de inkomsten mis.\n\nBen je verhinderd of maak je nieuwe plannen? Via je de link in je reserveringsmail kan je je reservering annuleren. Zo weet het filmtheater waar het aan toe is en maak je plaats voor iemand anders die op zoek is naar een plekje.\n\n**Toegankelijkheid**\nIn alle zalen zijn rolstoelplaatsen aanwezig, alle verdiepingen zijn met een lift te bereiken en op de -1 en 2e-verdieping zijn ruime toiletten te gebruiken. \n\nIn alle zalen is een RF-systeem (Radio Frequentie-systeem) beschikbaar. Je kan de bijbehorende neklus lenen bij de filmoperateur of zaalbeheerder.\n\nBezoekers met een visuele of auditieve beperking kunnen gebruik maken van de gratis apps [Subcatch](https://subcatch.nl/) en [Earcatch](https://www.earcatch.nl/).\n\nFoto: Brenda van Leeuwen\n",
+     "shortDescription": "De nieuwste films, klassiekers en documentaires middenin het historische centrum van Amersfoort."
+    },
+    "slug": "de-lieve-vrouw",
+    "isHidden": false,
+    "createdAt": "2023-09-25T15:00:59.905Z",
+    "updatedAt": "2026-08-11T09:37:22.713Z",
+    "assets": {
+     "cover": {
+      "id": "18df55f0-b931-4b47-b3cb-180378e8469b",
+      "url": "https://culturekit-assets.imgix.net/1/assets/661a16a8-623e-42b5-a33b-0fba1f4c6f56.jpg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2025-07-31T11:44:47.318Z",
+      "updatedAt": "2025-07-31T11:44:47.317Z",
+      "_links": {
+       "self": {
+        "href": "/assets/18df55f0-b931-4b47-b3cb-180378e8469b"
+       }
+      }
+     }
+    },
+    "_links": {
+     "self": {
+      "href": "/venues/8e011aea-5c9d-4d55-ae39-33c569d76cb5"
+     }
+    }
+   }
+  ]
+ }
+}

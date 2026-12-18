@@ -1,0 +1,298 @@
+{
+ "count": 7,
+ "_links": {},
+ "_embedded": {
+  "events": [
+   {
+    "id": "c7ae91be-cb3c-4082-89e0-89931ee2b798",
+    "productionId": "5ff9e7ec-3639-4677-b6b3-814de9fceb70",
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "Missie Muizenjacht",
+     "universalIds": [
+      {
+       "type": "MACCSBOX",
+       "value": "84000256"
+      },
+      {
+       "type": "POS",
+       "value": "51701"
+      }
+     ]
+    },
+    "attributes": {
+     "subtitles": [
+      "nl"
+     ]
+    },
+    "localizableAttributes": {},
+    "venueId": "f036f6e2-1e63-4ae1-a961-f6467cfc7ad1",
+    "ticketingUrl": "https://tickets.cinemaoostereiland.nl/shop/tickets-new.php?showid=51701",
+    "startDate": "2026-12-19T10:00:00.000Z",
+    "endDate": "2026-12-19T10:00:00.000Z",
+    "isHidden": false,
+    "createdAt": "2026-09-24T09:43:34.736Z",
+    "updatedAt": "2026-12-15T10:44:47.714Z",
+    "_links": {
+     "self": {
+      "href": "/events/c7ae91be-cb3c-4082-89e0-89931ee2b798?"
+     },
+     "production": {
+      "href": "/productions/5ff9e7ec-3639-4677-b6b3-814de9fceb70"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/f036f6e2-1e63-4ae1-a961-f6467cfc7ad1"
+     }
+    }
+   },
+   {
+    "id": "0145946f-d523-4250-a9e2-97a1735916b3",
+    "productionId": "ae26d095-2634-4004-bc8f-4e3ad8cfbab3",
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "Kort voor Kleintjes",
+     "universalIds": [
+      {
+       "type": "POS",
+       "value": "dlv-10025575"
+      }
+     ]
+    },
+    "attributes": {},
+    "localizableAttributes": {},
+    "venueId": "8e011aea-5c9d-4d55-ae39-33c569d76cb5",
+    "ticketingUrl": "https://kaartverkoop.lievevrouw.nl/mtTicket/performance/10390123",
+    "startDate": "2026-12-19T10:15:00.000Z",
+    "endDate": "2026-12-19T11:15:00.000Z",
+    "isHidden": false,
+    "createdAt": "2026-11-05T16:18:48.609Z",
+    "updatedAt": "2026-12-15T10:43:45.000Z",
+    "_links": {
+     "self": {
+      "href": "/events/0145946f-d523-4250-a9e2-97a1735916b3?"
+     },
+     "production": {
+      "href": "/productions/ae26d095-2634-4004-bc8f-4e3ad8cfbab3"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/8e011aea-5c9d-4d55-ae39-33c569d76cb5"
+     }
+    }
+   },
+   {
+    "id": "9620bef8-5a83-402b-bfb2-70dc8e3a2f8c",
+    "productionId": "adbefce1-1ea8-4fb7-9dfd-822918d72e48",
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "Dune: Part Three - a 70mm presentation",
+     "universalIds": [
+      {
+       "type": "POS",
+       "value": "3188"
+      }
+     ]
+    },
+    "attributes": {
+     "tags": [
+      "70mm"
+     ],
+     "subtitles": [
+      "nl"
+     ]
+    },
+    "localizableAttributes": {},
+    "venueId": "57922ba0-1dba-49bc-b893-2be7b8d9ef4d",
+    "ticketingUrl": "https://kinorotterdam.nl/tickets/134285",
+    "startDate": "2026-12-19T19:30:00.000Z",
+    "endDate": "2026-12-19T22:15:00.000Z",
+    "isHidden": false,
+    "createdAt": "2026-10-20T06:12:13.364Z",
+    "updatedAt": "2026-12-15T08:13:38.156Z",
+    "_links": {
+     "self": {
+      "href": "/events/9620bef8-5a83-402b-bfb2-70dc8e3a2f8c?"
+     },
+     "production": {
+      "href": "/productions/adbefce1-1ea8-4fb7-9dfd-822918d72e48"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/57922ba0-1dba-49bc-b893-2be7b8d9ef4d"
+     }
+    }
+   },
+   {
+    "id": "b8ee9150-32d7-49c6-b672-6ee8f42f120c",
+    "productionId": "5147ef1e-50d8-4448-9625-abc8e07ffb9c",
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "The Royal Ballet: De Notenkraker",
+     "universalIds": [
+      {
+       "type": "MACCSBOX",
+       "value": "44991960"
+      },
+      {
+       "type": "POS",
+       "value": "42647"
+      }
+     ]
+    },
+    "attributes": {
+     "tags": [
+      "special"
+     ],
+     "subtitles": [
+      "nl"
+     ]
+    },
+    "localizableAttributes": {},
+    "venueId": "54590330-3032-4c98-9aa9-d600bf928b36",
+    "ticketingUrl": "https://tickets.filmhuisbussum.nl/shop/tickets-new.php?showid=42647",
+    "startDate": "2026-12-19T12:30:00.000Z",
+    "endDate": "2026-12-19T14:46:00.000Z",
+    "isHidden": false,
+    "createdAt": "2026-08-01T19:11:37.046Z",
+    "updatedAt": "2026-12-14T11:06:40.042Z",
+    "_links": {
+     "self": {
+      "href": "/events/b8ee9150-32d7-49c6-b672-6ee8f42f120c?"
+     },
+     "production": {
+      "href": "/productions/5147ef1e-50d8-4448-9625-abc8e07ffb9c"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/54590330-3032-4c98-9aa9-d600bf928b36"
+     }
+    }
+   },
+   {
+    "id": "6fc5436d-e09b-4a73-9746-9f51e4355bbe",
+    "productionId": null,
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "Academie Lezing | Polderkoninginnen | Timna Rauch",
+     "universalIds": [
+      {
+       "type": "POS",
+       "value": "48905"
+      }
+     ]
+    },
+    "attributes": {
+     "tags": [],
+     "subtitles": [
+      "nl"
+     ]
+    },
+    "localizableAttributes": {},
+    "venueId": "28461b68-b94a-4423-8a6a-b7ae2ffaa6a9",
+    "ticketingUrl": "https://tickets.filmtheaterfraterhuis.nl/shop/tickets-new.php?showid=48905",
+    "startDate": "2026-12-19T10:00:00.000Z",
+    "endDate": "2026-12-19T12:00:00.000Z",
+    "isHidden": true,
+    "createdAt": "2026-10-02T14:01:03.290Z",
+    "updatedAt": "2026-12-08T15:45:29.693Z",
+    "_links": {
+     "self": {
+      "href": "/events/6fc5436d-e09b-4a73-9746-9f51e4355bbe?"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/28461b68-b94a-4423-8a6a-b7ae2ffaa6a9"
+     }
+    }
+   },
+   {
+    "id": "a08ed204-23e0-40db-ab82-18bcb5ef993b",
+    "productionId": null,
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "Teun Creemers",
+     "universalIds": [
+      {
+       "type": "POS",
+       "value": "136975"
+      }
+     ]
+    },
+    "attributes": {
+     "tags": [],
+     "subtitles": [],
+     "filmformatieId": 3123061,
+     "filmformatieExternalId": 842700,
+     "filmformatieExternalDbId": 14
+    },
+    "localizableAttributes": {},
+    "venueId": "d868b798-36c0-4942-8666-10c0150bf618",
+    "ticketingUrl": "https://webshop.lux-nijmegen.nl/nl-NL/Show/Details/842700?utm_source=Cineville&utm_campaign=ticketlink",
+    "startDate": "2026-12-19T19:30:00.000Z",
+    "endDate": "2026-12-19T21:20:00.000Z",
+    "isHidden": true,
+    "createdAt": "2026-04-22T20:47:02.429Z",
+    "updatedAt": "2026-12-16T08:38:29.518Z",
+    "_links": {
+     "self": {
+      "href": "/events/a08ed204-23e0-40db-ab82-18bcb5ef993b?"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/d868b798-36c0-4942-8666-10c0150bf618"
+     }
+    }
+   },
+   {
+    "id": "aaeea4aa-5b76-4383-95c2-33a03bd0cdc2",
+    "productionId": null,
+    "productionTypeId": "film",
+    "productionHint": {
+     "title": "CUR2: Filmcafé – Editie december 2026",
+     "universalIds": [
+      {
+       "type": "POS",
+       "value": "137552"
+      }
+     ]
+    },
+    "attributes": {
+     "tags": [],
+     "subtitles": []
+    },
+    "localizableAttributes": {},
+    "venueId": "d868b798-36c0-4942-8666-10c0150bf618",
+    "ticketingUrl": "https://webshop.lux-nijmegen.nl/Show/Details/CUR2-Filmcaf-Editie-december-2026-19-Dec-875825",
+    "startDate": "2026-12-19T14:00:00.000Z",
+    "endDate": "2026-12-19T16:00:00.000Z",
+    "isHidden": true,
+    "createdAt": "2026-08-18T08:59:14.651Z",
+    "updatedAt": "2026-09-03T18:23:47.057Z",
+    "_links": {
+     "self": {
+      "href": "/events/aaeea4aa-5b76-4383-95c2-33a03bd0cdc2?"
+     },
+     "productionType": {
+      "href": "/productionTypes/film"
+     },
+     "venue": {
+      "href": "/venues/d868b798-36c0-4942-8666-10c0150bf618"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 4 * * *"   # daily, ~05:17/06:17 Amsterdam time
   workflow_dispatch:
+    inputs:
+      skip:
+        description: "Sources to leave out this run, comma-separated (e.g. pathe). Their cinemas keep the previous times."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -36,10 +41,11 @@ jobs:
           # Pathé goes through the home relay (relay/) when these secrets exist.
           RELAY_URL: ${{ secrets.RELAY_URL }}
           RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
+          SKIP: ${{ inputs.skip }}
         # A failing source must not stop the publish: run.py keeps the previous
         # data for blocked sources and records the errors in data/status.json.
         run: |
-          if ! python -m scraper.run; then echo "failed=1" >> "$GITHUB_OUTPUT"; fi
+          if ! python -m scraper.run --skip "$SKIP"; then echo "failed=1" >> "$GITHUB_OUTPUT"; fi
 
       - name: Summary
         if: always()
@@ -68,8 +74,16 @@ jobs:
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
 
-      - name: Fail if no direct source worked
-        if: steps.scrape.outputs.failed == '1'
+      # Runs after the commit, so the site still updates. A red run makes GitHub
+      # email the repository owner: that is the alert that a source broke.
+      - name: Fail if a source broke
         run: |
-          echo "::error::No direct source (Vue, Pathé) produced screenings; see data/status.json"
-          exit 1
+          python - <<'PY'
+          import json, sys
+          s = json.load(open("data/status.json"))["sources"]
+          broken = [n for n, v in s.items() if n != "interim" and not v.get("skipped") and not v["cinemas"]]
+          for n in broken:
+              print(f"::error::{n} produced no screenings this run (previous times carried over: {s[n]['carriedOver']}). "
+                    f"First error: {(s[n]['errors'] or ['none'])[0]}")
+          sys.exit(1 if broken else 0)
+          PY

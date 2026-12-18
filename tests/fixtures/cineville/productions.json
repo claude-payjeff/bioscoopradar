@@ -1,0 +1,308 @@
+{
+ "_embedded": {
+  "productions": [
+   {
+    "id": "adbefce1-1ea8-4fb7-9dfd-822918d72e48",
+    "slug": "dune-part-three",
+    "title": "Dune: Part Three",
+    "attributes": {
+     "cast": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Florence Pugh",
+      "Robert Pattinson"
+     ],
+     "duration": 150,
+     "directors": [
+      "Denis Villeneuve"
+     ],
+     "highlights": [],
+     "releaseYear": 2026,
+     "premiereDate": "2026-12-16",
+     "spokenLanguages": [
+      "en"
+     ]
+    },
+    "localizableAttributes": {
+     "description": "Deel drie van Denis Villeneuve's zandkleurige _Dune_-verfilming, met Timothée Chalamet, Zendaya, Florence Pugh en Robert Pattinson.\n\nIn _Dune: Part Three_ zijn er bijna twintig jaar verstreken sinds Paul Atreides de macht greep over het Keizerrijk. Als oude bondgenoten terugkeren, nieuwe gevaren opduiken en er overal verraad loert, moet Paul de gevolgen van zijn wrede bewind onder ogen zien. In zijn visioenen ziet hij zijn rijk ineenstorten, en als zijn verloren gewaande geliefde Chani ineens weer verschijnt, wordt Paul meegesleurd in een mysterieuze samenzwering.",
+     "editorsNote": "",
+     "shortDescription": "Deel drie van Denis Villeneuve's zandkleurige _Dune_-verfilming, met Timothée Chalamet, Zendaya, Florence Pugh en Robert Pattinson.",
+     "highlightDescriptions": {
+      "tip": "",
+      "filmOfTheWeek": ""
+     }
+    },
+    "productionTypeId": "film",
+    "assets": {
+     "trailer": {
+      "id": "c8c6b382-ab4f-4edf-9d3f-8a1248329225",
+      "url": "https://culturekit-assets.imgix.net/1/assets/842221f4-65d8-4d20-ad6c-d35e234dedfe.mp4",
+      "mimeType": "video/mp4",
+      "createdAt": "2026-04-01T18:35:46.125Z",
+      "updatedAt": "2026-04-01T18:35:46.123Z",
+      "_links": {
+       "self": {
+        "href": "/assets/c8c6b382-ab4f-4edf-9d3f-8a1248329225"
+       }
+      }
+     },
+     "poster": {
+      "id": "c63321b6-baa7-4697-950d-3b673903df76",
+      "url": "https://culturekit-assets.imgix.net/1/assets/7881d3f3-72fd-412f-b23b-2e559d2593e8.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-08-17T08:44:01.710Z",
+      "updatedAt": "2026-08-17T08:44:01.710Z",
+      "_links": {
+       "self": {
+        "href": "/assets/c63321b6-baa7-4697-950d-3b673903df76"
+       }
+      }
+     },
+     "cover": {
+      "id": "9d286f51-3a85-43d6-b5ca-cf57dfc9d3fc",
+      "url": "https://culturekit-assets.imgix.net/1/assets/1a221fb8-76f3-4a0d-8484-97f023f5173d.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-30T14:23:00.013Z",
+      "updatedAt": "2026-11-30T14:23:00.013Z",
+      "_links": {
+       "self": {
+        "href": "/assets/9d286f51-3a85-43d6-b5ca-cf57dfc9d3fc"
+       }
+      }
+     }
+    },
+    "universalIds": [
+     {
+      "type": "MACCSBOX",
+      "value": "15002622"
+     }
+    ],
+    "createdAt": "2026-04-01T13:49:46.595Z",
+    "updatedAt": "2026-12-08T08:56:50.451Z",
+    "_links": {
+     "self": {
+      "href": "/productions/adbefce1-1ea8-4fb7-9dfd-822918d72e48"
+     },
+     "events": {
+      "href": "/productions/adbefce1-1ea8-4fb7-9dfd-822918d72e48/events"
+     }
+    }
+   },
+   {
+    "id": "5ff9e7ec-3639-4677-b6b3-814de9fceb70",
+    "slug": "missie-muizenjacht",
+    "title": "Missie muizenjacht",
+    "attributes": {
+     "cast": [],
+     "duration": 79,
+     "directors": [
+      "Henrik Martin Dahlsbakken"
+     ],
+     "highlights": [],
+     "releaseYear": 2025,
+     "premiereDate": "2026-12-09",
+     "spokenLanguages": [
+      "nl"
+     ]
+    },
+    "localizableAttributes": {
+     "description": "Een familie verruilt de drukke stad voor een gezellige kerst op het platteland. Ze trekken in een oud familiehuis en verheugen zich op warme chocolademelk, een mooie kerstboom en vooral veel rust. Maar wat ze niet weten, is dat het huis allang bewoond is. Achter de muren woont namelijk een vrolijke muizenfamilie die zich helemaal heeft voorbereid op hun eigen perfecte kerst. En zij zijn niet van plan hun huis zomaar af te staan aan een stel luidruchtige mensen.",
+     "editorsNote": "",
+     "shortDescription": "Een familie verruilt de stad voor kerst op het platteland. Maar daar zitten de muizen in dat huis niet op te wachten.",
+     "highlightDescriptions": {
+      "tip": "",
+      "filmOfTheWeek": ""
+     }
+    },
+    "productionTypeId": "film",
+    "assets": {
+     "poster": {
+      "id": "97682d5a-8619-418a-bda7-b477989ef842",
+      "url": "https://culturekit-assets.imgix.net/1/assets/c65492c3-1990-4cb0-9813-3574e7a35900.jpg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-30T11:29:55.821Z",
+      "updatedAt": "2026-11-30T11:29:55.821Z",
+      "_links": {
+       "self": {
+        "href": "/assets/97682d5a-8619-418a-bda7-b477989ef842"
+       }
+      }
+     },
+     "trailer": {
+      "id": "7a1852f9-86a2-4553-8439-01a07a92aac7",
+      "url": "https://culturekit-assets.imgix.net/1/assets/5c905d95-4730-49fa-8a00-abcae720265a.mp4",
+      "mimeType": "video/mp4",
+      "createdAt": "2026-11-30T11:30:08.784Z",
+      "updatedAt": "2026-11-30T11:30:08.784Z",
+      "_links": {
+       "self": {
+        "href": "/assets/7a1852f9-86a2-4553-8439-01a07a92aac7"
+       }
+      }
+     },
+     "cover": {
+      "id": "6e4b10db-7e19-4687-8653-d8742375951a",
+      "url": "https://culturekit-assets.imgix.net/1/assets/4d52fa02-98c6-4197-9f01-a5294b56fb09.jpg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-30T15:37:53.800Z",
+      "updatedAt": "2026-11-30T15:37:53.800Z",
+      "_links": {
+       "self": {
+        "href": "/assets/6e4b10db-7e19-4687-8653-d8742375951a"
+       }
+      }
+     }
+    },
+    "universalIds": [
+     {
+      "type": "MACCSBOX",
+      "value": "84000256"
+     }
+    ],
+    "createdAt": "2026-11-26T18:36:06.507Z",
+    "updatedAt": "2026-12-16T12:36:58.217Z",
+    "_links": {
+     "self": {
+      "href": "/productions/5ff9e7ec-3639-4677-b6b3-814de9fceb70"
+     },
+     "events": {
+      "href": "/productions/5ff9e7ec-3639-4677-b6b3-814de9fceb70/events"
+     }
+    }
+   },
+   {
+    "id": "ae26d095-2634-4004-bc8f-4e3ad8cfbab3",
+    "slug": "kort-voor-kleintjes",
+    "title": "Kort voor kleintjes",
+    "attributes": {
+     "cast": [],
+     "duration": 45,
+     "directors": [
+      "Diversen"
+     ],
+     "highlights": [],
+     "releaseYear": 2023,
+     "premiereDate": null,
+     "spokenLanguages": [
+      "nl-NL"
+     ]
+    },
+    "localizableAttributes": {
+     "description": "Een kort filmprogramma voor de kleintjes (2 t/m 5) in een sfeervol verlichte zaal, met activiteiten dus lang stilzitten is niet nodig. Na afloop staat er een gezonde snack voor de mini-filmkenner klaar.",
+     "editorsNote": "",
+     "shortDescription": "Een kort filmprogramma voor de kleintjes in een sfeervol verlichte zaal, met activiteiten dus lang stilzitten is niet nodig.",
+     "highlightDescriptions": {
+      "tip": "",
+      "filmOfTheWeek": ""
+     }
+    },
+    "productionTypeId": "film",
+    "assets": {
+     "cover": {
+      "id": "03b3c9e9-af8d-4688-b12a-6faebc7da566",
+      "url": "https://culturekit-assets.imgix.net/1/assets/52088efc-833f-42b5-961a-d671276ab001.jpeg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2024-08-20T16:01:45.627Z",
+      "updatedAt": "2024-08-20T16:01:45.627Z",
+      "_links": {
+       "self": {
+        "href": "/assets/03b3c9e9-af8d-4688-b12a-6faebc7da566"
+       }
+      }
+     },
+     "poster": null,
+     "trailer": null
+    },
+    "universalIds": [],
+    "createdAt": "2023-10-09T13:52:52.334Z",
+    "updatedAt": "2026-12-16T12:34:38.288Z",
+    "_links": {
+     "self": {
+      "href": "/productions/ae26d095-2634-4004-bc8f-4e3ad8cfbab3"
+     },
+     "events": {
+      "href": "/productions/ae26d095-2634-4004-bc8f-4e3ad8cfbab3/events"
+     }
+    }
+   },
+   {
+    "id": "5147ef1e-50d8-4448-9625-abc8e07ffb9c",
+    "slug": "royal-ballet-opera-de-notenkraker",
+    "title": "Royal Ballet & Opera: De Notenkraker",
+    "attributes": {
+     "cast": [],
+     "duration": 130,
+     "directors": [],
+     "highlights": [],
+     "releaseYear": 2026,
+     "premiereDate": "2026-12-01",
+     "spokenLanguages": []
+    },
+    "localizableAttributes": {
+     "description": "De nieuwste uitvoering van De Notenkraker door The Royal Ballet, naar een choreografie van Peter Wright uit 1984. Live opgenomen in The Royal Opera House. \n\nHet is kerstavond en Herr Drosselmeyer, de goochelaar, neemt de jonge Clara mee op een fantasieavontuur waarin de tijd stil is blijven staan. De woonkamer van het gezin verandert in een geweldig decor en een magische reis voert hen door het Land van Sneeuw en het Koninkrijk der Snoep.",
+     "editorsNote": "",
+     "shortDescription": "De nieuwste uitvoering van De Notenkraker door The Royal Ballet, naar een choreografie van Peter Wright uit 1984. Live opgenomen in The Royal Opera House. ",
+     "highlightDescriptions": {
+      "tip": "",
+      "filmOfTheWeek": ""
+     }
+    },
+    "productionTypeId": "film",
+    "assets": {
+     "poster": {
+      "id": "22d61116-3d39-43ff-b762-f4dd1b328761",
+      "url": "https://culturekit-assets.imgix.net/1/assets/9b209df2-2a1b-40c4-932e-1942f39a9c8b.jpg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-23T10:42:49.382Z",
+      "updatedAt": "2026-11-23T10:42:49.382Z",
+      "_links": {
+       "self": {
+        "href": "/assets/22d61116-3d39-43ff-b762-f4dd1b328761"
+       }
+      }
+     },
+     "cover": {
+      "id": "b565c3c1-0000-41af-b7c7-765b61939254",
+      "url": "https://culturekit-assets.imgix.net/1/assets/249de644-e6dd-4ee1-91f0-868b5e57033c.jpg",
+      "mimeType": "image/jpeg",
+      "createdAt": "2026-11-23T10:42:54.808Z",
+      "updatedAt": "2026-11-23T10:42:54.808Z",
+      "_links": {
+       "self": {
+        "href": "/assets/b565c3c1-0000-41af-b7c7-765b61939254"
+       }
+      }
+     },
+     "trailer": {
+      "id": "330cf37b-198b-44dc-a144-85a05a964d70",
+      "url": "https://culturekit-assets.imgix.net/1/assets/3ef3338b-3c15-4745-8987-9e6226c2f53e.mp4",
+      "mimeType": "video/mp4",
+      "createdAt": "2026-11-23T10:42:59.780Z",
+      "updatedAt": "2026-11-23T10:42:59.780Z",
+      "_links": {
+       "self": {
+        "href": "/assets/330cf37b-198b-44dc-a144-85a05a964d70"
+       }
+      }
+     }
+    },
+    "universalIds": [
+     {
+      "type": "MACCSBOX",
+      "value": "44991960"
+     }
+    ],
+    "createdAt": "2026-11-23T08:57:22.784Z",
+    "updatedAt": "2026-11-23T10:59:35.287Z",
+    "_links": {
+     "self": {
+      "href": "/productions/5147ef1e-50d8-4448-9625-abc8e07ffb9c"
+     },
+     "events": {
+      "href": "/productions/5147ef1e-50d8-4448-9625-abc8e07ffb9c/events"
+     }
+    }
+   }
+  ]
+ }
+}

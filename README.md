@@ -11,13 +11,13 @@ It's a single static page (`index.html`) plus JSON data files, hosted on GitHub 
 | Phase | What | State |
 |---|---|---|
 | 1 | Registry of every NL cinema with coordinates; postcode / town / GPS search with radius | **Done** |
-| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas). Pathé adapter and [home relay](relay/README.md) built and tested offline; waiting on the device. Kinepolis open (see below) |
-| 3 | Shared film-theatre feed (`/fk-feed/agenda`), plus GraphQL / WordPress sources | |
+| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas). Pathé runs through the [home relay](relay/README.md) (first full run 18 Dec). Kinepolis open (see below) |
+| 3 | Film theatres: Cineville members, then the shared film-theatre feed (`/fk-feed/agenda`), GraphQL / WordPress sources | **Cineville live** (78 theatres) |
 | 4 | Film details from TMDB (real Kijkwijzer, runtime, genres) and OMDb (IMDb / RT / Metacritic) | |
 | 5 | Long tail of independent cinemas, busiest first | |
 | 6 | Per-day data files, health page | Daily run + `data/status.json` already in place |
 
-**Showtimes for now:** all 20 Vue cinemas come straight from Vue. For cinemas that no own scraper covers yet, the scraper merges in the daily feed of the original Mijn FilmLadder project (13 more cinemas in Amsterdam, Gooi and Almere). Everywhere else the app shows which cinemas exist nearby and says honestly that their programmes aren't covered yet.
+**Showtimes for now:** Vue (20 cinemas) and Cineville's member theatres (78) come straight from their own APIs, Pathé (31) through the home relay. The feed of the original Mijn FilmLadder project still fills in the few cinemas nothing else covers (Kinepolis Almere, and the Amsterdam Pathés while the relay is new); it is being retired. Everywhere else the app shows which cinemas exist nearby and says honestly that their programmes aren't covered yet.
 
 ## Showtimes (`scraper/`)
 
@@ -27,6 +27,7 @@ A GitHub Actions workflow ([`update-showtimes.yml`](.github/workflows/update-sho
 pip install -r requirements.txt
 python -m scraper.run                 # all sources
 python -m scraper.run --only vue      # one source
+python -m scraper.run --skip pathe    # all but Pathé (its cinemas keep the previous times)
 python -m pytest -q                   # parser tests (offline, uses tests/fixtures)
 ```
 
@@ -34,13 +35,14 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 |---|---|---|
 | `vue` | Vue's own JSON API (one token, then one request per cinema) | 20 |
 | `pathe` | Pathé's JSON API: cinemas, then a title/day matrix per cinema, then one request per title, cinema and day (a few thousand requests, rate-limited). Goes through the [home relay](relay/README.md) when the `RELAY_URL` and `RELAY_CLIENT_KEY` secrets are set | 31 |
+| `cineville` | Cineville's public API (`api.cineville.nl`): venues, then a search for every screening in the week (1,000 per page), then the films. About 10 requests in all. Theatres match the registry by their Cineville slug only | 78 |
 | `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
-- Each source's cinemas are matched to the registry by feed alias, by GPS position (Pathé), or by town name within the chain (Vue).
+- Each source's cinemas are matched to the registry by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
 - Films are matched across sources by title and original title. Chain data (Kijkwijzer, runtime, genres, synopsis) wins over the interim feed.
 - **Version per screening:** `NL` means Dutch spoken (dubbed, or a Dutch film); `OV` means original version with Dutch subtitles. The app filters per screening. When a film plays in both versions, each time is marked.
-- **When a source fails** (blocked, down, changed format), its still-future screenings from the previous run are kept, and the failure shows in `data/status.json` and the workflow summary. The workflow is marked failed if no direct source worked at all, so GitHub emails the owner.
+- **When a source fails** (blocked, down, changed format), its still-future screenings from the previous run are kept, and the failure shows in `data/status.json` and the workflow summary. After publishing, the workflow is marked failed if any source produced nothing, so GitHub emails the owner. Starting the workflow by hand takes a `skip` input (e.g. `pathe`) to leave a source out of a test run.
 
 `data/schedule.json` (schema 2) is compact:
 

@@ -25,8 +25,8 @@ from pathlib import Path
 
 import requests
 
-from .adapters import interim, pathe, vue
-from .common import TZ, haversine_km, slugify, title_keys, window
+from .adapters import cineville, interim, pathe, vue
+from .common import TZ, SourceResult, haversine_km, slugify, title_keys, window
 
 ROOT = Path(__file__).resolve().parent.parent
 CINEMAS = ROOT / "data" / "cinemas.json"
@@ -34,8 +34,8 @@ OUT = ROOT / "data" / "schedule.json"
 STATUS = ROOT / "data" / "status.json"
 
 # Priority order: earlier sources win a cinema.
-SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "interim": interim.fetch}
-DIRECT = {"vue", "pathe"}
+SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "interim": interim.fetch}
+DIRECT = {"vue", "pathe", "cineville"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
 
@@ -44,8 +44,11 @@ class Registry:
     def __init__(self, cinemas):
         self.cinemas = cinemas
         self.by_alias = {a: c["id"] for c in cinemas for a in c.get("aliases", [])}
+        self.by_cineville = {c["cineville"]: c["id"] for c in cinemas if c.get("cineville")}
 
     def match(self, ref: str, info: dict) -> str | None:
+        if info.get("cineville"):  # exact only: arthouses often sit next to a chain cinema
+            return self.by_cineville.get(info["cineville"])
         if info.get("legacyId") and info["legacyId"] in self.by_alias:
             return self.by_alias[info["legacyId"]]
         chain = info.get("chain")
@@ -177,15 +180,25 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=list(SOURCES), action="append")
+    ap.add_argument("--skip", default="", help="comma-separated sources to leave out this run; "
+                    "their cinemas keep the previous run's still-future screenings")
     ap.add_argument("--previous", default=str(OUT), help="previous schedule.json (path or URL) for carry-over; 'none' to skip")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--status", default=str(STATUS))
     args = ap.parse_args(argv)
 
+    skip = {x.strip() for x in args.skip.split(",") if x.strip()}
+    if skip - set(SOURCES):
+        ap.error(f"--skip: unknown source(s) {', '.join(sorted(skip - set(SOURCES)))}")
     registry = Registry(json.loads(CINEMAS.read_text(encoding="utf-8"))["cinemas"])
     results, timings = {}, {}
     for name, fetch in SOURCES.items():
         if args.only and name not in args.only:
+            continue
+        if name in skip:
+            print(f"[{name}] skipped this run", flush=True)
+            if name in DIRECT:  # an empty result makes build() carry the previous screenings over
+                results[name] = SourceResult(name, errors=["skipped this run"])
             continue
         t0 = time.monotonic()
         print(f"[{name}] fetching…", flush=True)
@@ -201,6 +214,8 @@ def main(argv=None):
     films, screenings, cinema_source, status = build(results, registry, previous)
     for name, t in timings.items():
         status[name]["seconds"] = t
+    for name in skip & set(status):
+        status[name]["skipped"] = True
 
     updated = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     out = {
@@ -223,7 +238,7 @@ def main(argv=None):
     }
     Path(args.status).write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {len(screenings)} screenings of {len(films)} films at {len(cinema_source)} cinemas -> {args.out}")
-    direct_ok = any(status.get(s, {}).get("cinemas") for s in DIRECT if s in status)
+    direct_ok = any(status.get(s, {}).get("cinemas") for s in DIRECT if s in status and s not in skip)
     return 0 if direct_ok or args.only == ["interim"] else 1
 
 
