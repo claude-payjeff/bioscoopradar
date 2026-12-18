@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T20:47:19Z",
+ "updatedAt": "2026-12-18T20:48:15Z",
  "cinemasWithShowtimes": 33,
  "cinemasInRegistry": 215,
  "films": 149,
@@ -15,7 +15,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 14.6
+   "seconds": 10.6
   },
   "pathe": {
    "ok": false,
