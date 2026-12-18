@@ -75,7 +75,7 @@ class RelayFetcher:
     """Through the mailbox (relay/mailbox/index.php) and the device on a home connection."""
 
     def __init__(self, base: str, mailbox_url: str, client_key: str, budget_s: float = 70 * 60,
-                 poll_s: float = 10, device_grace_s: float = 180, session: requests.Session | None = None):
+                 poll_s: float = 10, device_grace_s: float = 900, session: requests.Session | None = None):
         self.base = base
         self.mailbox = mailbox_url
         self.key = client_key
@@ -122,11 +122,13 @@ class RelayFetcher:
                     break
                 seen_ago = None if st.get("device_seen") is None else st["now"] - st["device_seen"]
                 stalled = time.monotonic() - last_progress
+                # Giving up keeps what has arrived: the missing paths come back
+                # as errors, the rest as normal answers.
                 if stalled > self.device_grace_s and (seen_ago is None or seen_ago > self.device_grace_s):
                     when = "never" if seen_ago is None else f"{int(seen_ago // 60)} min ago"
-                    raise RelayError(f"relay device offline (last seen {when})")
+                    return self._collect(batch, by_url, f"relay device offline (last seen {when})")
                 if time.monotonic() > self.deadline:
-                    raise RelayError(f"relay time budget used up ({st['done']}/{st['total']} done)")
+                    return self._collect(batch, by_url, "relay time budget used up")
                 time.sleep(self.poll_s)
             return self._collect(batch, by_url)
         finally:
@@ -135,7 +137,7 @@ class RelayFetcher:
             except RelayError:
                 pass
 
-    def _collect(self, batch, by_url) -> dict[str, Reply]:
+    def _collect(self, batch, by_url, gave_up: str = "") -> dict[str, Reply]:
         out, after = {}, 0
         while True:
             r = self._call("GET", "results", params={"batch": batch, "after": after})
@@ -151,8 +153,12 @@ class RelayFetcher:
                 status = int(row["status"])
                 out[path] = Reply(status, row["body"].encode("utf-8"),
                                   "" if status else (row["body"] or "device error")[:200])
-        for url, path in by_url.items():
-            out.setdefault(path, Reply(error="no answer from relay"))
+        missing = [path for path in by_url.values() if path not in out]
+        if gave_up:
+            print(f"    relay batch {batch}: {gave_up}; keeping {len(out)} answers, {len(missing)} missing",
+                  flush=True)
+        for path in missing:
+            out[path] = Reply(error=gave_up or "no answer from relay")
         return out
 
 

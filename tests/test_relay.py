@@ -167,7 +167,8 @@ def device(env):
 
 def fetcher(env, **kw):
     from scraper.fetchers import RelayFetcher
-    return RelayFetcher(env["base"], env["mailbox"], CLIENT_KEY, poll_s=0.2, device_grace_s=20, **kw)
+    kw = {"poll_s": 0.2, "device_grace_s": 20, **kw}
+    return RelayFetcher(env["base"], env["mailbox"], CLIENT_KEY, **kw)
 
 
 def test_mailbox_rejects_bad_keys_and_urls(env):
@@ -213,3 +214,12 @@ def test_pathe_adapter_through_relay(env, device, monkeypatch):
     helmond = [s for s in res.screenings if s.cinema == "pathe-helmond"]
     assert any(s.version == "NL" for s in helmond) and any(s.version == "OV" for s in helmond)
     assert res.errors == []
+
+
+def test_relay_keeps_nothing_but_errors_when_no_device_answers(env):
+    # No device running: once the grace period passes, every path comes back as
+    # an error instead of the whole batch raising (answers that did arrive are kept).
+    f = fetcher(env, device_grace_s=1)
+    replies = f.get_many(["/cinemas", "/shows"])
+    assert set(replies) == {"/cinemas", "/shows"}
+    assert all(r.status == 0 and "offline" in r.error for r in replies.values())

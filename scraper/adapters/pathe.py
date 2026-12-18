@@ -134,11 +134,14 @@ def fetch(fetcher=None) -> SourceResult:
 
         st_paths = {f"/show/{c[0]}/showtimes/{c[1]}/{c[2]}": c for c in cells}
         replies = fetcher.get_many(list(st_paths))
-        skipped = 0
+        skipped, unanswered = 0, {}
         for path, (show_slug, cinema_ref, day, _) in st_paths.items():
             reply = replies[path]
             if reply.error.startswith("skipped"):
                 skipped += 1
+                continue
+            if not reply.status:  # no answer at all: count these instead of listing each
+                unanswered[reply.error] = unanswered.get(reply.error, 0) + 1
                 continue
             try:
                 result.screenings.extend(parse_showtimes(show_slug, cinema_ref, reply.json()))
@@ -146,6 +149,8 @@ def fetch(fetcher=None) -> SourceResult:
                 result.errors.append(f"showtimes {show_slug}/{cinema_ref}/{day}: {e}")
         if skipped:
             result.errors.append(f"stopped after {MAX_FAILURE_STREAK} failures in a row ({skipped} requests skipped)")
+        for why, n in sorted(unanswered.items(), key=lambda kv: -kv[1]):
+            result.errors.append(f"{n} of {len(st_paths)} showtime requests unanswered: {why[:120]}")
     except Exception as e:  # noqa: BLE001
         result.errors.append(f"{type(e).__name__}: {e}")
     result.requests = fetcher.count

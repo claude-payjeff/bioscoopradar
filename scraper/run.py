@@ -145,7 +145,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
                     cinema_source[cid] = name
 
         status[name] = {
-            "ok": not res.errors and added > 0,
+            # A few failed requests out of thousands still counts as working.
+            "ok": added > 0 and len(res.errors) <= max(3, res.requests // 50),
             "cinemas": len(cinemas_used),
             "screenings": added,
             "carriedOver": carried,
