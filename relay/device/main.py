@@ -40,7 +40,7 @@ def ensure_network():
             print("txpower not set:", e)
     print("connecting to Wi-Fi", config.WIFI_SSID)
     wlan.connect(config.WIFI_SSID, config.WIFI_PASSWORD)
-    for _ in range(40):
+    for _ in range(80):  # up to 40 s: some routers take a while to hand out an address
         if wlan.isconnected():
             print("Wi-Fi ok:", wlan.ifconfig()[0])
             return
