@@ -36,7 +36,7 @@ function db(array $config): PDO {
     $pdo->exec('PRAGMA busy_timeout = 10000');
     $pdo->exec('CREATE TABLE IF NOT EXISTS jobs (
         id INTEGER PRIMARY KEY AUTOINCREMENT, batch TEXT NOT NULL, url TEXT NOT NULL,
-        state TEXT NOT NULL DEFAULT "pending", leased_at INTEGER, status INTEGER,
+        state TEXT NOT NULL DEFAULT \'pending\', leased_at INTEGER, status INTEGER,
         created INTEGER NOT NULL, done_at INTEGER)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS jobs_batch ON jobs (batch, id)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS jobs_state ON jobs (state, id)');
@@ -76,7 +76,12 @@ if (strlen($config['device_key']) < 20 || strlen($config['client_key']) < 20 || 
     reply(500, ['error' => 'set two different keys of 20+ characters in config.php']);
 }
 
-$pdo = db($config);
+try {
+    $pdo = db($config);
+} catch (Throwable $e) {
+    // Usually: db_path's folder doesn't exist or isn't writable, or PHP lacks pdo_sqlite.
+    reply(500, ['error' => 'database: ' . $e->getMessage()]);
+}
 $now = time();
 
 switch ($action) {
@@ -100,12 +105,12 @@ case 'enqueue':
 case 'take':
     $n = max(1, min(MAX_TAKE, (int)($_GET['n'] ?? 10)));
     $pdo->exec('BEGIN IMMEDIATE');
-    $pdo->prepare('INSERT OR REPLACE INTO meta (k, v) VALUES ("device_seen", ?)')->execute([(string)$now]);
-    $sel = $pdo->prepare('SELECT id, url FROM jobs WHERE state = "pending" OR (state = "leased" AND leased_at < ?)
+    $pdo->prepare('INSERT OR REPLACE INTO meta (k, v) VALUES (\'device_seen\', ?)')->execute([(string)$now]);
+    $sel = $pdo->prepare('SELECT id, url FROM jobs WHERE state = \'pending\' OR (state = \'leased\' AND leased_at < ?)
                           ORDER BY id LIMIT ' . $n);
     $sel->execute([$now - LEASE_SECONDS]);
     $jobs = $sel->fetchAll(PDO::FETCH_ASSOC);
-    $upd = $pdo->prepare('UPDATE jobs SET state = "leased", leased_at = ? WHERE id = ?');
+    $upd = $pdo->prepare('UPDATE jobs SET state = \'leased\', leased_at = ? WHERE id = ?');
     foreach ($jobs as &$j) { $j['id'] = (int)$j['id']; $upd->execute([$now, $j['id']]); }
     $pdo->exec('COMMIT');
     // utc_sod (seconds since midnight UTC) lets the device time its deep sleep.
@@ -121,7 +126,7 @@ case 'put':
     $exists = $pdo->prepare('SELECT state FROM jobs WHERE id = ?');
     $clear = $pdo->prepare('DELETE FROM parts WHERE job_id = ?');
     $insPart = $pdo->prepare('INSERT OR REPLACE INTO parts (job_id, part, data) VALUES (?, ?, ?)');
-    $done = $pdo->prepare('UPDATE jobs SET state = "done", status = ?, done_at = ? WHERE id = ?');
+    $done = $pdo->prepare('UPDATE jobs SET state = \'done\', status = ?, done_at = ? WHERE id = ?');
     while ($pos < $len) {
         $nl = strpos($body, "\n", $pos);
         if ($nl === false) break;
@@ -149,7 +154,7 @@ case 'status':
     $q->execute([$batch]);
     $counts = ['pending' => 0, 'leased' => 0, 'done' => 0];
     foreach ($q->fetchAll(PDO::FETCH_NUM) as [$s, $c]) $counts[$s] = (int)$c;
-    $seen = $pdo->query('SELECT v FROM meta WHERE k = "device_seen"')->fetchColumn();
+    $seen = $pdo->query('SELECT v FROM meta WHERE k = \'device_seen\'')->fetchColumn();
     reply(200, $counts + ['total' => array_sum($counts), 'device_seen' => $seen === false ? null : (int)$seen, 'now' => $now]);
 
 case 'results':
@@ -157,7 +162,7 @@ case 'results':
     $batch = valid_batch($_GET['batch'] ?? null);
     $after = (int)($_GET['after'] ?? 0);
     $budget = 4 * 1024 * 1024;
-    $q = $pdo->prepare('SELECT id, url, status FROM jobs WHERE batch = ? AND state = "done" AND id > ? ORDER BY id LIMIT 2000');
+    $q = $pdo->prepare('SELECT id, url, status FROM jobs WHERE batch = ? AND state = \'done\' AND id > ? ORDER BY id LIMIT 2000');
     $q->execute([$batch, $after]);
     $parts = $pdo->prepare('SELECT data FROM parts WHERE job_id = ? ORDER BY part');
     header('Content-Type: application/x-ndjson');

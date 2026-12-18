@@ -36,25 +36,33 @@ The first is the **client key** (for GitHub), the second the **device key**.
 
 ## 2. Mailbox on the website
 
-The website needs PHP 7.4+ with SQLite (`php -m | grep -i sqlite` should show `pdo_sqlite`). Over SSH:
+The website needs PHP 7.4 or newer (8.x is fine) with SQLite. Most hosts have it.
+
+Many hosts have two folders in your home directory: a public one (often `www` or `public_html`) and a private one the web server doesn't serve (often `private`). The mailbox goes in the public one; its database goes in the private one. Over SSH:
 
 ```bash
-mkdir -p ~/public_html/bioscoopradar-relay && cd ~/public_html/bioscoopradar-relay
+mkdir -p ~/www/bioscoopradar-relay && cd ~/www/bioscoopradar-relay
 ```
-
-Use your site's real public folder: `public_html`, `www`, `domains/<site>/public_html` or similar.
 
 ```bash
 python3 -c "import urllib.request as u; [u.urlretrieve('https://raw.githubusercontent.com/claude-payjeff/bioscoopradar/main/relay/mailbox/' + f, f) for f in ('index.php', '.htaccess', 'config.sample.php')]"
 ```
 
+Get the full path of the private folder; you need it in a moment:
+
 ```bash
-cp config.sample.php config.php && nano config.php
+cd ~/private && pwd
 ```
 
-In `config.php`, fill in `client_key` and `device_key`. Set `db_path` to a file **outside** the public folder, for example `/home/<you>/bioscoopradar-relay.sqlite`.
+Then make the config:
 
-Check it from your Mac. The first command should print JSON with `"total":0`, the second `{"error":"bad key"}`:
+```bash
+cd ~/www/bioscoopradar-relay && cp config.sample.php config.php && nano config.php
+```
+
+Fill in `client_key` and `device_key`. Set `db_path` to that private path plus `/bioscoopradar-relay.sqlite`, e.g. `/home/you/private/bioscoopradar-relay.sqlite`. In nano, save with Ctrl-O then Enter, and quit with Ctrl-X.
+
+Check it from your Mac. The first command should print JSON with `"total":0`; an `error` here says what's wrong. The second should print `{"error":"bad key"}`:
 
 ```bash
 curl -s -H "X-Relay-Key: CLIENT_KEY" "https://payjeff.com/bioscoopradar-relay/index.php?action=status&batch=test"
@@ -64,11 +72,13 @@ curl -s -H "X-Relay-Key: CLIENT_KEY" "https://payjeff.com/bioscoopradar-relay/in
 curl -s "https://payjeff.com/bioscoopradar-relay/index.php?action=status&batch=test"
 ```
 
-And this should be refused (403), not show your keys:
+And this should be refused (403), or at least show nothing (PHP runs it and prints nothing):
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://payjeff.com/bioscoopradar-relay/config.php
+curl -s -w "\n%{http_code}\n" https://payjeff.com/bioscoopradar-relay/config.php
 ```
+
+If the first check returns your site's "page not found" instead of JSON, the domain is served from another folder; look in your hosting panel for the main domain's web folder.
 
 ## 3. GitHub secrets
 

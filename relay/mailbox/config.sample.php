@@ -6,8 +6,10 @@ return [
     'client_key' => '',
     // Used by the relay device (DEVICE_KEY in the device's config.py).
     'device_key' => '',
-    // Where the queue lives. Best outside your public web folder.
-    'db_path' => __DIR__ . '/../../bioscoopradar-relay.sqlite',
+    // Where the queue lives: a full path to a file in a folder the web server
+    // doesn't serve, e.g. your hosting's "private" folder. Find the full path
+    // with:  cd ~/private && pwd
+    'db_path' => '/full/path/to/private/bioscoopradar-relay.sqlite',
     // The only URLs the relay will fetch.
     'allowed_prefixes' => [
         'https://www.pathe.nl/api/',
