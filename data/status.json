@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-18T21:40:17Z",
+ "updatedAt": "2026-12-18T22:35:39Z",
  "cinemasWithShowtimes": 33,
  "cinemasInRegistry": 215,
  "films": 149,
- "screenings": 7572,
+ "screenings": 7537,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 5166,
+   "screenings": 5131,
    "carriedOver": 0,
-   "films": 58,
+   "films": 57,
    "requests": 22,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 61.0
+   "seconds": 36.2
   },
   "pathe": {
    "ok": false,
@@ -25,13 +25,13 @@
    "carriedOver": 0,
    "films": 0,
    "requests": 2,
-   "via": "direct",
+   "via": "relay",
    "unmappedCinemas": [],
    "errors": [
-    "RuntimeError: HTTP 403: b'{\"error\":\"Error from IP 20.106.197.90 (ref: 18.27643017.1797630016.2895ae58)\"}'"
+    "RuntimeError: HTTP 403: b'{\"error\":\"Error from IP 188.90.249.156 (ref: 18.4a1d1002.1797633332.15428def)\"}'"
    ],
    "errorCount": 1,
-   "seconds": 0.2
+   "seconds": 12.2
   },
   "interim": {
    "ok": true,
@@ -44,7 +44,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 0.2
+   "seconds": 0.4
   }
  }
 }
