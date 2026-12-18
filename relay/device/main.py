@@ -6,6 +6,8 @@
 # After plugging in or pressing RESET it stays awake for AWAKE_MINUTES (handy
 # for testing: reset, then start the workflow by hand), then joins the cycle.
 # While asleep the board is not on USB: press RESET to talk to it again.
+# The board's own LED (blue on the ESP32-C3 SuperMini, GPIO 8) is on while it is
+# awake and off while it sleeps; the red power LED is always on.
 import gc
 import time
 
@@ -27,6 +29,11 @@ sleep_enabled = getattr(config, "SLEEP", False)
 hh, mm = getattr(config, "WAKE_UTC", "04:00").split(":")
 WAKE_SOD = int(hh) * 3600 + int(mm) * 60
 AWAKE_S = getattr(config, "AWAKE_MINUTES", 100) * 60
+
+# LED_PIN = None in config.py turns this off; the SuperMini's LED lights when the pin is low.
+led = None
+if getattr(config, "LED_PIN", 8) is not None:
+    led = machine.Pin(getattr(config, "LED_PIN", 8), machine.Pin.OUT, value=0)
 
 
 def ensure_network():
@@ -69,6 +76,8 @@ def sleep_until_window(r):
     secs = max(60, secs)
     print("deep sleep for %d min" % (secs // 60))
     wlan.active(False)
+    if led:
+        led.value(1)
     time.sleep(1)
     machine.deepsleep(secs * 1000)
 

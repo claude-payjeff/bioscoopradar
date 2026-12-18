@@ -20,3 +20,7 @@ WIFI_TXPOWER = None
 SLEEP = True
 WAKE_UTC = "04:00"
 AWAKE_MINUTES = 100
+
+# The board's own LED is on while it is awake and off while it sleeps.
+# 8 is the blue LED on the ESP32-C3 SuperMini; None = leave the LED alone.
+LED_PIN = 8
