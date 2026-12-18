@@ -78,7 +78,7 @@ And this should be refused (403), or at least show nothing (PHP runs it and prin
 curl -s -w "\n%{http_code}\n" https://payjeff.com/bioscoopradar-relay/config.php
 ```
 
-If the first check returns your site's "page not found" instead of JSON, the domain is served from another folder; look in your hosting panel for the main domain's web folder.
+If `mkdir` is refused, or the first check returns your site's "page not found" instead of JSON, the domain is served from another folder. Some hosts give each subdomain its own folder inside `www` (`~/www/www` for www.example.com, `~/www/blog` for blog.example.com): look for the folder with your site's `index.html`, and use `~/www/www/bioscoopradar-relay` (or the equivalent) in the commands above.
 
 ## 3. GitHub secrets
 
