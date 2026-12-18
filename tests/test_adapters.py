@@ -96,3 +96,9 @@ def test_interim_parse():
     assert {s.version for s in res.screenings} == {"NL"}
     film = next(iter(res.films.values()))
     assert film["title"] == "Minions & Monsters" and film["ratings"] == {"audience": 6.9}
+
+
+def test_pathe_genres_are_normalized():
+    from scraper.common import normalize_genres
+    assert normalize_genres(["Animatie", "Kinderfilm", "Nog niet bekend", "Familiefilm", "Fantasie", "Nederlands"]) == \
+        ["Animation", "Kids", "Family", "Fantasy"]

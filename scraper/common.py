@@ -115,14 +115,18 @@ GENRES_NL_EN = {
     "muziek": "Music", "musical": "Musical", "mysterie": "Mystery", "oorlog": "War",
     "romantiek": "Romance", "romantisch": "Romance", "sciencefiction": "Sci-Fi", "science fiction": "Sci-Fi",
     "sport": "Sport", "thriller": "Thriller", "western": "Western", "jeugd": "Family", "kinderen": "Children",
+    # Pathé's names
+    "kinderfilm": "Kids", "familiefilm": "Family", "fantasie": "Fantasy",
 }
+# Not genres: placeholders and languages.
+NOT_GENRES = {"feature", "family / kids", "nog niet bekend", "onbekend", "nederlands", "overig"}
 
 
 def normalize_genres(genres) -> list[str]:
     out = []
     for g in genres or []:
         g = str(g).strip()
-        if not g or g.lower() in ("feature", "family / kids"):
+        if not g or g.lower() in NOT_GENRES:
             continue
         g = GENRES_NL_EN.get(g.lower(), g)
         if g not in out:
