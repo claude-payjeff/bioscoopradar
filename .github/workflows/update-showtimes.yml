@@ -1,0 +1,71 @@
+name: Update showtimes
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # daily, ~05:17/06:17 Amsterdam time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-showtimes
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Test parsers
+        run: python -m pytest -q
+
+      - name: Scrape
+        id: scrape
+        # A failing source must not stop the publish: run.py keeps the previous
+        # data for blocked sources and records the errors in data/status.json.
+        run: |
+          if ! python -m scraper.run; then echo "failed=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s = json.load(open("data/status.json"))
+          print(f"**{s['screenings']} screenings** of {s['films']} films at {s['cinemasWithShowtimes']} / {s['cinemasInRegistry']} cinemas\n")
+          print("| source | ok | cinemas | screenings | carried over | requests | errors | seconds |")
+          print("|---|---|---|---|---|---|---|---|")
+          for name, v in s["sources"].items():
+              print(f"| {name} | {'✅' if v['ok'] else '❌'} | {v['cinemas']} | {v['screenings']} | {v['carriedOver']} | {v['requests']} | {v['errorCount']} | {v.get('seconds', '')} |")
+          for name, v in s["sources"].items():
+              for e in v["errors"][:5]:
+                  print(f"\n- `{name}`: {e}")
+              if v["unmappedCinemas"]:
+                  print(f"\n- `{name}` unmapped cinemas: {', '.join(v['unmappedCinemas'])}")
+          PY
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/schedule.json data/status.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+
+      - name: Fail if no direct source worked
+        if: steps.scrape.outputs.failed == '1'
+        run: |
+          echo "::error::No direct source (Vue, Pathé) produced screenings; see data/status.json"
+          exit 1

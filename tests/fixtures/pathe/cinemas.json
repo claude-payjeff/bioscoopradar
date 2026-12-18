@@ -1,0 +1,529 @@
+[
+{
+"slug": "pathe-amsterdam-noord",
+"name": "Pathé Amsterdam-Noord",
+"theaters": [
+{
+"name": "Pathé Amsterdam-Noord",
+"addressLine1": "Buikslotermeerplein 2003",
+"addressLine2": null,
+"addressZip": "1025 XL",
+"addressCity": "Amsterdam",
+"gpsPosition": {
+"x": 52.400857376795486,
+"y": 4.934719512632164
+}
+}
+]
+},
+{
+"slug": "pathe-arena",
+"name": "Pathé Arena",
+"theaters": [
+{
+"name": "Pathé Arena",
+"addressLine1": "Johan Cruijff Boulevard 600",
+"addressLine2": null,
+"addressZip": "1101 DS",
+"addressCity": "Amsterdam",
+"gpsPosition": {
+"x": 52.31246355901714,
+"y": 4.945960320004567
+}
+}
+]
+},
+{
+"slug": "koninklijk-theater-tuschinski",
+"name": "Koninklijk Theater Tuschinski",
+"theaters": [
+{
+"name": "Koninklijk Theater Tuschinski",
+"addressLine1": "Reguliersbreestraat 26-34",
+"addressLine2": null,
+"addressZip": "1017 CN",
+"addressCity": "Amsterdam",
+"gpsPosition": {
+"x": 52.366712700554345,
+"y": 4.894966391172276
+}
+}
+]
+},
+{
+"slug": "pathe-city",
+"name": "Pathé City",
+"theaters": [
+{
+"name": "Pathé City",
+"addressLine1": "Kleine-Gartmanplantsoen 15-19",
+"addressLine2": null,
+"addressZip": "1017 RP",
+"addressCity": "Amsterdam",
+"gpsPosition": {
+"x": 52.36357235165575,
+"y": 4.884307737190723
+}
+}
+]
+},
+{
+"slug": "pathe-de-munt",
+"name": "Pathé de Munt",
+"theaters": [
+{
+"name": "Pathé de Munt",
+"addressLine1": "Vijzelstraat 15",
+"addressLine2": null,
+"addressZip": "1017 HD",
+"addressCity": "Amsterdam",
+"gpsPosition": {
+"x": 52.36657129883966,
+"y": 4.89374922243761
+}
+}
+]
+},
+{
+"slug": "pathe-de-kuip",
+"name": "Pathé de Kuip",
+"theaters": [
+{
+"name": "Pathé de Kuip",
+"addressLine1": "Cor Kieboomplein 501",
+"addressLine2": null,
+"addressZip": "3077 MK",
+"addressCity": "Rotterdam",
+"gpsPosition": {
+"x": 51.896803159670796,
+"y": 4.523312373966149
+}
+}
+]
+},
+{
+"slug": "pathe-schouwburgplein",
+"name": "Pathé Schouwburgplein",
+"theaters": [
+{
+"name": "Pathé Schouwburgplein",
+"addressLine1": "Schouwburgplein 101",
+"addressLine2": null,
+"addressZip": "3012 CL",
+"addressCity": "Rotterdam",
+"gpsPosition": {
+"x": 51.92089494399303,
+"y": 4.473890794839266
+}
+}
+]
+},
+{
+"slug": "pathe-spuimarkt",
+"name": "Pathé Spuimarkt",
+"theaters": [
+{
+"name": "Pathé Spuimarkt",
+"addressLine1": "Spui 65",
+"addressLine2": null,
+"addressZip": "2511 BL",
+"addressCity": "Den Haag",
+"gpsPosition": {
+"x": 52.07727528695965,
+"y": 4.315443460479359
+}
+}
+]
+},
+{
+"slug": "pathe-buitenhof",
+"name": "Pathé Buitenhof",
+"theaters": [
+{
+"name": "Pathé Buitenhof",
+"addressLine1": "Buitenhof 20",
+"addressLine2": null,
+"addressZip": "2513 AG",
+"addressCity": "Den Haag",
+"gpsPosition": {
+"x": 52.07857007802745,
+"y": 4.311406293002649
+}
+}
+]
+},
+{
+"slug": "pathe-scheveningen",
+"name": "Pathé Scheveningen",
+"theaters": [
+{
+"name": "Pathé Scheveningen",
+"addressLine1": "Kurhausweg 2A",
+"addressLine2": null,
+"addressZip": "2587 RT",
+"addressCity": "Den Haag",
+"gpsPosition": {
+"x": 52.112589244807445,
+"y": 4.28388626232525
+}
+}
+]
+},
+{
+"slug": "pathe-rembrandt-utrecht",
+"name": "Pathé Rembrandt Utrecht",
+"theaters": [
+{
+"name": "Pathé Rembrandt Utrecht",
+"addressLine1": "Oudegracht 73",
+"addressLine2": null,
+"addressZip": "3511 AD",
+"addressCity": "Utrecht",
+"gpsPosition": {
+"x": 52.09396270981633,
+"y": 5.1163351837825894
+}
+}
+]
+},
+{
+"slug": "pathe-utrecht-leidsche-rijn",
+"name": "Pathé Utrecht Leidsche Rijn",
+"theaters": [
+{
+"name": "Pathé Utrecht Leidsche Rijn",
+"addressLine1": "Berlijnplein 100",
+"addressLine2": null,
+"addressZip": "3541 CM ",
+"addressCity": "Utrecht",
+"gpsPosition": {
+"x": 52.09676149302285,
+"y": 5.069895926112983
+}
+}
+]
+},
+{
+"slug": "pathe-amersfoort",
+"name": "Pathé Amersfoort",
+"theaters": [
+{
+"name": "Pathé Amersfoort",
+"addressLine1": "Eemplein 2",
+"addressLine2": null,
+"addressZip": "3812 EA",
+"addressCity": "Amersfoort",
+"gpsPosition": {
+"x": 52.1589075636898,
+"y": 5.381094527960093
+}
+}
+]
+},
+{
+"slug": "pathe-arnhem",
+"name": "Pathé Arnhem",
+"theaters": [
+{
+"name": "Pathé Arnhem",
+"addressLine1": "Oude Stationsstraat 20",
+"addressLine2": null,
+"addressZip": "6811 KE",
+"addressCity": "Arnhem",
+"gpsPosition": {
+"x": 51.98421229461759,
+"y": 5.903922546979576
+}
+}
+]
+},
+{
+"slug": "pathe-breda",
+"name": "Pathé Breda",
+"theaters": [
+{
+"name": "Pathé Breda",
+"addressLine1": "Chasséveld 15",
+"addressLine2": null,
+"addressZip": "4811 DH",
+"addressCity": "Breda",
+"gpsPosition": {
+"x": 51.58967568900494,
+"y": 4.7855479046305085
+}
+}
+]
+},
+{
+"slug": "pathe-delft",
+"name": "Pathé Delft",
+"theaters": [
+{
+"name": "Pathé Delft",
+"addressLine1": "Vesteplein 5",
+"addressLine2": null,
+"addressZip": "2611 WG",
+"addressCity": "Delft",
+"gpsPosition": {
+"x": 52.008810791265205,
+"y": 4.364014558045634
+}
+}
+]
+},
+{
+"slug": "pathe-ede",
+"name": "Pathé Ede",
+"theaters": [
+{
+"name": "Pathé Ede",
+"addressLine1": "Laan der Verenigde Naties 150",
+"addressLine2": null,
+"addressZip": "6716 JE",
+"addressCity": "Ede",
+"gpsPosition": {
+"x": 52.01577461105761,
+"y": 5.648418608339153
+}
+}
+]
+},
+{
+"slug": "pathe-eindhoven",
+"name": "Pathé Eindhoven",
+"theaters": [
+{
+"name": "Pathé Eindhoven",
+"addressLine1": "Dommelstraat 27",
+"addressLine2": null,
+"addressZip": "5611 CJ",
+"addressCity": "Eindhoven",
+"gpsPosition": {
+"x": 51.4409690094436,
+"y": 5.480689760449068
+}
+}
+]
+},
+{
+"slug": "pathe-groningen",
+"name": "Pathé Groningen",
+"theaters": [
+{
+"name": "Pathé Groningen",
+"addressLine1": "Gedempte Zuiderdiep 78",
+"addressLine2": null,
+"addressZip": "9711 HL",
+"addressCity": "Groningen",
+"gpsPosition": {
+"x": 53.214500988839696,
+"y": 6.5670307139294
+}
+}
+]
+},
+{
+"slug": "pathe-haarlem",
+"name": "Pathé Haarlem",
+"theaters": [
+{
+"name": "Pathé Haarlem",
+"addressLine1": "Zijlvest 41-43",
+"addressLine2": null,
+"addressZip": "2011 BV",
+"addressCity": "Haarlem",
+"gpsPosition": {
+"x": 52.38186120470804,
+"y": 4.629798964182282
+}
+}
+]
+},
+{
+"slug": "pathe-helmond",
+"name": "Pathé Helmond",
+"theaters": [
+{
+"name": "Pathé Helmond",
+"addressLine1": "Frans Joseph van Thielpark 5",
+"addressLine2": null,
+"addressZip": "5707 BX",
+"addressCity": "Helmond",
+"gpsPosition": {
+"x": 51.4782209205849,
+"y": 5.651217916276458
+}
+}
+]
+},
+{
+"slug": "pathe-maastricht",
+"name": "Pathé Maastricht",
+"theaters": [
+{
+"name": "Pathé Maastricht",
+"addressLine1": "Sphinxcour 1",
+"addressLine2": null,
+"addressZip": "6211 XZ",
+"addressCity": "Maastricht",
+"gpsPosition": {
+"x": 50.8567322487239,
+"y": 5.690418265953943
+}
+}
+]
+},
+{
+"slug": "pathe-nijmegen",
+"name": "Pathé Nijmegen",
+"theaters": [
+{
+"name": "Pathé Nijmegen",
+"addressLine1": "Willem van Arenbergstraat 4",
+"addressLine2": null,
+"addressZip": "6515 AT",
+"addressCity": "Nijmegen",
+"gpsPosition": {
+"x": 51.88041685431923,
+"y": 5.861732219983885
+}
+}
+]
+},
+{
+"slug": "pathe-schiedam",
+"name": "Pathé Schiedam",
+"theaters": [
+{
+"name": "Pathé Schiedam",
+"addressLine1": "Noorderweg 20",
+"addressLine2": null,
+"addressZip": "3119 XX ",
+"addressCity": "Schiedam",
+"gpsPosition": {
+"x": 51.92437945227555,
+"y": 4.405754499113979
+}
+}
+]
+},
+{
+"slug": "pathe-tilburg-centrum",
+"name": "Pathé Tilburg Centrum",
+"theaters": [
+{
+"name": "Pathé Tilburg Centrum",
+"addressLine1": "Pieter Vreedeplein 174",
+"addressLine2": null,
+"addressZip": "5038 BW",
+"addressCity": "Tilburg",
+"gpsPosition": {
+"x": 51.558039686440424,
+"y": 5.090081746959305
+}
+}
+]
+},
+{
+"slug": "pathe-tilburg-stappegoor",
+"name": "Pathé Tilburg Stappegoor",
+"theaters": [
+{
+"name": "Pathé Tilburg Stappegoor",
+"addressLine1": "Olympiaplein 2",
+"addressLine2": null,
+"addressZip": "5022 DW",
+"addressCity": "Tilburg",
+"gpsPosition": {
+"x": 51.53940536814996,
+"y": 5.0762127837561914
+}
+}
+]
+},
+{
+"slug": "pathe-zaandam",
+"name": "Pathé Zaandam",
+"theaters": [
+{
+"name": "Pathé Zaandam",
+"addressLine1": "Hermitage 140",
+"addressLine2": null,
+"addressZip": "1506 TX",
+"addressCity": "Zaandam",
+"gpsPosition": {
+"x": 52.438516316849125,
+"y": 4.8181761181664715
+}
+}
+]
+},
+{
+"slug": "pathe-zwolle",
+"name": "Pathé Zwolle",
+"theaters": [
+{
+"name": "Pathé Zwolle",
+"addressLine1": "Pannekoekendijk 11",
+"addressLine2": null,
+"addressZip": "8011 BJ",
+"addressCity": "Zwolle",
+"gpsPosition": {
+"x": 52.51420910830414,
+"y": 6.087825523116287
+}
+}
+]
+},
+{
+"slug": "pathe-ypenburg",
+"name": "Pathé Ypenburg",
+"theaters": [
+{
+"name": "Pathé Ypenburg",
+"addressLine1": "Guldenlaan 3",
+"addressLine2": null,
+"addressZip": "2496 ZZ",
+"addressCity": "Den Haag",
+"gpsPosition": {
+"x": 52.056674240843506,
+"y": 4.38691537028541
+}
+}
+]
+},
+{
+"slug": "pathe-leeuwarden",
+"name": "Pathé Leeuwarden",
+"theaters": [
+{
+"name": "Pathé Leeuwarden",
+"addressLine1": "Ruiterskwartier 6a",
+"addressLine2": null,
+"addressZip": "8911 BH",
+"addressCity": "Leeuwarden",
+"gpsPosition": {
+"x": 53.200192827937535,
+"y": 5.791523974028973
+}
+}
+]
+},
+{
+"slug": "pathe-vlissingen",
+"name": "Pathé Vlissingen",
+"theaters": [
+{
+"name": "Pathé Vlissingen",
+"addressLine1": "Spuikomweg 1",
+"addressLine2": null,
+"addressZip": "4381LZ",
+"addressCity": "Vlissingen",
+"gpsPosition": {
+"x": 51.4449501,
+"y": 3.5688307
+}
+}
+]
+}
+]

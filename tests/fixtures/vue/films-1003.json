@@ -1,0 +1,370 @@
+{
+ "result": [
+  {
+   "showingGroups": [
+    {
+     "date": "2026-12-18T00:00:00",
+     "sessions": [
+      {
+       "sessionId": "4884",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000205/4884",
+       "startTime": "2026-12-18T22:00:00",
+       "endTime": "2026-12-19T01:16:00",
+       "attributes": [
+        {
+         "name": "INFINITY VISION",
+         "attributeType": "Session_Special"
+        },
+        {
+         "name": "Flitsende beelden",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Dolby Atmos",
+         "attributeType": "Session"
+        },
+        {
+         "name": "Dolby Cinema",
+         "attributeType": "Session"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-19T00:00:00",
+     "sessions": [
+      {
+       "sessionId": "7225",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000205/7225",
+       "startTime": "2026-12-19T08:50:00",
+       "endTime": "2026-12-19T12:06:00",
+       "attributes": [
+        {
+         "name": "​Actieprijs",
+         "attributeType": "Session_Special"
+        },
+        {
+         "name": "Flitsende beelden",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      },
+      {
+       "sessionId": "4889",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000205/4889",
+       "startTime": "2026-12-19T10:00:00",
+       "endTime": "2026-12-19T13:16:00",
+       "attributes": [
+        {
+         "name": "INFINITY VISION",
+         "attributeType": "Session_Special"
+        },
+        {
+         "name": "Flitsende beelden",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Dolby Atmos",
+         "attributeType": "Session"
+        },
+        {
+         "name": "Dolby Cinema",
+         "attributeType": "Session"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      },
+      {
+       "sessionId": "5410",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000205/5410",
+       "startTime": "2026-12-19T12:00:00",
+       "endTime": "2026-12-19T15:16:00",
+       "attributes": [
+        {
+         "name": "Flitsende beelden",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "filmId": "HO00000205",
+   "certificate": {
+    "name": "12",
+    "description": "",
+    "src": "https://www.vuecinemas.nl/-/media/vuecinemasnl/2026/26-08-kijkwijzer/kijkw-2021-rgb_mini-12.svg?rev=47b57b2d8a6b44329fcc898415676daa"
+   },
+   "filmUrl": "https://www.vuecinemas.nl/film/avengers-doomsday",
+   "filmAttributes": [
+    {
+     "name": "Flitsende beelden"
+    }
+   ],
+   "posterImageSrc": "https://www.vuecinemas.nl/-/media/vuecinemasnl/img/import/f897a614-2616-4e5c-ab32-aaf21efa165c_avengers-doomsday_posters_avengers_-doomsday_ps_1_jpg_sd-high_2.jpg?rev=ff19db32c21642a6b1f5295ac3260692",
+   "releaseDate": "2026-12-16T00:00:00",
+   "runningTime": 151,
+   "synopsisShort": "In Avengers: Doomsday komen geliefde helden uit drie verschillende universums op een dodelijke ramkoers terecht.",
+   "filmTitle": "Avengers: Doomsday",
+   "director": "Anthony Russo, Joe Russo",
+   "originalTitle": "Avengers: Doomsday",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Fantasy"
+   ]
+  },
+  {
+   "showingGroups": [
+    {
+     "date": "2026-12-19T00:00:00",
+     "sessions": [
+      {
+       "sessionId": "7485",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000496/7485",
+       "startTime": "2026-12-19T09:10:00",
+       "endTime": "2026-12-19T11:10:00",
+       "attributes": [
+        {
+         "name": "Donald Duck",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Nederlandse Versie",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      },
+      {
+       "sessionId": "7175",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000496/7175",
+       "startTime": "2026-12-19T16:15:00",
+       "endTime": "2026-12-19T18:15:00",
+       "attributes": [
+        {
+         "name": "Donald Duck",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Nederlandse Versie",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-20T00:00:00",
+     "sessions": [
+      {
+       "sessionId": "7516",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000496/7516",
+       "startTime": "2026-12-20T08:30:00",
+       "endTime": "2026-12-20T10:30:00",
+       "attributes": [
+        {
+         "name": "​Actieprijs",
+         "attributeType": "Session_Special"
+        },
+        {
+         "name": "Donald Duck",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Nederlandse Versie",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      },
+      {
+       "sessionId": "7430",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000496/7430",
+       "startTime": "2026-12-20T13:45:00",
+       "endTime": "2026-12-20T15:45:00",
+       "attributes": [
+        {
+         "name": "Donald Duck",
+         "attributeType": "Movie"
+        },
+        {
+         "name": "Nederlandse Versie",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "filmId": "HO00000496",
+   "certificate": {
+    "name": "al",
+    "description": "",
+    "src": "https://www.vuecinemas.nl/-/media/vuecinemasnl/2026/26-08-kijkwijzer/kijkw-2021-rgb_mini-al.svg?rev=ac53b2bfe3f04628bff839443231769a"
+   },
+   "filmUrl": "https://www.vuecinemas.nl/film/juf-braaksel-en-het-meesterbrein",
+   "filmAttributes": [
+    {
+     "name": "Donald Duck"
+    }
+   ],
+   "posterImageSrc": "https://www.vuecinemas.nl/-/media/vuecinemasnl/img/import/e65f08fa-1dba-4b16-ac6c-5d9be904f81f_juf-braaksel-en-het-meesterbrein_posters_juf-braaksel-en-het-me.jpg?rev=bf2631c104fe4aefb5ebce55638cfda1",
+   "releaseDate": "2026-12-09T00:00:00",
+   "runningTime": 80,
+   "synopsisShort": "Juf Braaksel is terug en ze is... lief?! Dit klopt niet. Milou, Lotte, Lucas en Thijs geloven er niets van.",
+   "filmTitle": "Juf Braaksel en het Meesterbrein",
+   "director": "David Cocheret",
+   "originalTitle": "Juf Braaksel en het Meesterbrein",
+   "genres": [
+    "Family"
+   ]
+  },
+  {
+   "showingGroups": [
+    {
+     "date": "2026-12-18T00:00:00",
+     "sessions": [
+      {
+       "sessionId": "5399",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000302/5399",
+       "startTime": "2026-12-18T22:15:00",
+       "endTime": "2026-12-19T01:30:00",
+       "attributes": [
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-19T00:00:00",
+     "sessions": [
+      {
+       "sessionId": "5415",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000302/5415",
+       "startTime": "2026-12-19T11:00:00",
+       "endTime": "2026-12-19T14:15:00",
+       "attributes": [
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      },
+      {
+       "sessionId": "5416",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000302/5416",
+       "startTime": "2026-12-19T14:40:00",
+       "endTime": "2026-12-19T17:55:00",
+       "attributes": [
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      },
+      {
+       "sessionId": "5417",
+       "bookingUrl": "/kopen/overzicht/1003/HO00000302/5417",
+       "startTime": "2026-12-19T16:30:00",
+       "endTime": "2026-12-19T19:45:00",
+       "attributes": [
+        {
+         "name": "Netherlands",
+         "attributeType": "Language"
+        },
+        {
+         "name": "Singleseatrule",
+         "attributeType": "Session"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "filmId": "HO00000302",
+   "certificate": {
+    "name": "12",
+    "description": "",
+    "src": "https://www.vuecinemas.nl/-/media/vuecinemasnl/2026/26-08-kijkwijzer/kijkw-2021-rgb_mini-12.svg?rev=47b57b2d8a6b44329fcc898415676daa"
+   },
+   "filmUrl": "https://www.vuecinemas.nl/film/dune-part-three",
+   "filmAttributes": [],
+   "posterImageSrc": "https://www.vuecinemas.nl/-/media/vuecinemasnl/img/import/6f758fc1-cc02-4fcb-9151-77e3db161f36_dune-part-three_posters_dune_-part-three_ps_1_jpg_sd-high_photo.jpg?rev=b1dff6cab95646d69583fa3bacacdeeb",
+   "releaseDate": "2026-12-16T00:00:00",
+   "runningTime": 150,
+   "synopsisShort": "Met Dune: Part Three, van Warner Bros. Pictures en Legendary Pictures, komt er een adembenemend einde aan de spectaculaire trilogie van regisseur Denis Villeneuve.",
+   "filmTitle": "Dune: Part Three",
+   "director": "Denis Villeneuve",
+   "originalTitle": "Dune: Part Three",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Sci-Fi"
+   ]
+  }
+ ],
+ "responseCode": 0,
+ "errorMessage": null
+}

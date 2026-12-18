@@ -1,6 +1,6 @@
 # Bioscoopradar
 
-Find films playing near you, anywhere in the Netherlands. Enter a postcode or a town, or use your location, choose a radius, then filter by kids films, NL dubbed / original version, or your favourite cinemas.
+Find films playing near you, anywhere in the Netherlands. Enter a postcode or a town, or use your location, choose a radius, then filter by kids films, Dutch-spoken / original version, or your favourite cinemas.
 
 It's a single static page (`index.html`) plus JSON data files, hosted on GitHub Pages. There's no server and nothing to pay for.
 
@@ -11,13 +11,60 @@ It's a single static page (`index.html`) plus JSON data files, hosted on GitHub 
 | Phase | What | State |
 |---|---|---|
 | 1 | Registry of every NL cinema with coordinates; postcode / town / GPS search with radius | **Done** |
-| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), incl. a runner on a home connection for sites that block cloud servers | Next |
+| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **In progress:** Vue live (20 cinemas); Pathé written, waiting on its first run from GitHub; Kinepolis open (see below) |
 | 3 | Shared film-theatre feed (`/fk-feed/agenda`), plus GraphQL / WordPress sources | |
 | 4 | Film details from TMDB (real Kijkwijzer, runtime, genres) and OMDb (IMDb / RT / Metacritic) | |
 | 5 | Long tail of independent cinemas, busiest first | |
-| 6 | Daily data files, scraper health report | |
+| 6 | Per-day data files, health page | Daily run + `data/status.json` already in place |
 
-**Showtimes for now:** until phase 2 lands, the app reads the daily feed of the original Mijn FilmLadder project (14 cinemas in Amsterdam, Weesp, Gooi and Almere). Everywhere else it shows which cinemas exist nearby and says honestly that their programmes aren't covered yet.
+**Showtimes for now:** all 20 Vue cinemas come straight from Vue. For cinemas that no own scraper covers yet, the scraper merges in the daily feed of the original Mijn FilmLadder project (13 more cinemas in Amsterdam, Gooi and Almere). Everywhere else the app shows which cinemas exist nearby and says honestly that their programmes aren't covered yet.
+
+## Showtimes (`scraper/`)
+
+A GitHub Actions workflow ([`update-showtimes.yml`](.github/workflows/update-showtimes.yml)) runs daily at about 05:00. It runs the parser tests, scrapes, and commits `data/schedule.json` and `data/status.json`. You can also start it by hand from the Actions tab.
+
+```bash
+pip install -r requirements.txt
+python -m scraper.run                 # all sources
+python -m scraper.run --only vue      # one source
+python -m pytest -q                   # parser tests (offline, uses tests/fixtures)
+```
+
+| Source | How | Cinemas |
+|---|---|---|
+| `vue` | Vue's own JSON API (one token, then one request per cinema) | 20 |
+| `pathe` | Pathé's JSON API: cinemas, then a title/day matrix per cinema, then one request per title, cinema and day (a few thousand requests, rate-limited) | 31 |
+| `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
+
+How sources are merged ([`scraper/run.py`](scraper/run.py)):
+- Each source's cinemas are matched to the registry by feed alias, by GPS position (Pathé), or by town name within the chain (Vue).
+- Films are matched across sources by title and original title. Chain data (Kijkwijzer, runtime, genres, synopsis) wins over the interim feed.
+- **Version per screening:** `NL` means Dutch spoken (dubbed, or a Dutch film); `OV` means original version with Dutch subtitles. The app filters per screening. When a film plays in both versions, each time is marked.
+- **When a source fails** (blocked, down, changed format), its still-future screenings from the previous run are kept, and the failure shows in `data/status.json` and the workflow summary. The workflow is marked failed if no direct source worked at all, so GitHub emails the owner.
+
+`data/schedule.json` (schema 2) is compact:
+
+```json
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-18T20:45:00Z",
+  "days": ["2026-12-18", "…"],
+  "fields": ["film", "cinema", "start", "version", "url", "flags"],
+  "cinemaSources": {"vue-hilversum": "vue", "filmhuis-bussum": "interim"},
+  "films": {"hexed": {"title": "Disney's Hexed", "kijkwijzer": "6", "runtime": 109, "genres": ["Animation", "Family"], "isKids": true, "url": "…"}},
+  "screenings": [["hexed", "vue-hilversum", "2026-12-19T14:00", "NL", "https://www.vuecinemas.nl/kopen/…", ""]]
+}
+```
+
+The app still reads the old Mijn FilmLadder format too, as a fallback if `schedule.json` is empty.
+
+### Blocked sites and Kinepolis
+
+Pathé and Kinepolis refuse requests from some cloud networks. Whether GitHub's runners get through shows in `data/status.json` after the first run. If they're blocked, the options are:
+1. Ask the chain for a feed (cinemas generally *want* their showtimes listed; Filmladder works this way).
+2. Run `python -m scraper.run` on a home connection (a self-hosted runner or a scheduled task) and push the result.
+
+The Kinepolis API is known (`kinepolisweb-programmation.kinepolis.com/api/Programmation/NL/NL/WWW/Cinema/{code}`), but only Cinerama's cinema code is known so far. The other 16 Dutch Kinepolis codes are still needed, so there's no Kinepolis adapter yet; Kinepolis Almere is covered by the interim feed meanwhile.
 
 ## How location search works
 
@@ -81,4 +128,6 @@ Then open http://localhost:8000. Opening the file directly (`file://`) won't wor
 - Code: GPL-3.0 (see `LICENSE`).
 - Cinema locations: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, with gaps filled from Cineville's public theatre list. `data/cinemas.json` is a derived database and is likewise available under the ODbL.
 - Postcode and place lookup: [PDOK](https://www.pdok.nl), CC BY 4.0.
+- Showtimes and film details are © the cinemas. They're shown with a link back to each cinema's own booking page.
+- Pathé API notes and test fixtures come from [pathe-cli](https://github.com/o-x-e-y/pathe-cli) (MIT).
 - **About filmladder.nl:** the interim showtime feed comes from the original personal project, which scrapes filmladder.nl. Filmladder's terms don't allow that kind of reuse, so phase 2 replaces it with data taken straight from the cinemas. The interim feed should be switched off before this site is promoted publicly.

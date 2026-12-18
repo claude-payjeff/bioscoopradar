@@ -1,0 +1,33 @@
+{
+ "updatedAt": "2026-12-18T20:46:31Z",
+ "cinemasWithShowtimes": 33,
+ "cinemasInRegistry": 215,
+ "films": 149,
+ "screenings": 7612,
+ "sources": {
+  "vue": {
+   "ok": true,
+   "cinemas": 20,
+   "screenings": 5206,
+   "carriedOver": 0,
+   "films": 58,
+   "requests": 22,
+   "unmappedCinemas": [],
+   "errors": [],
+   "errorCount": 0,
+   "seconds": 10.6
+  },
+  "interim": {
+   "ok": true,
+   "cinemas": 13,
+   "screenings": 2406,
+   "carriedOver": 0,
+   "films": 146,
+   "requests": 1,
+   "unmappedCinemas": [],
+   "errors": [],
+   "errorCount": 0,
+   "seconds": 0.3
+  }
+ }
+}
