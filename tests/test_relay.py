@@ -189,7 +189,9 @@ def test_relay_round_trip(env, device):
     assert replies["/big"].body == BIG  # 300 KB: bigger than the device's RAM, chunked upstream
     assert replies["/cinema/pathe-helmond/shows"].json()["shows"]
     assert replies["/nope"].status == 404 and replies["/nope"].json() is None
-    assert all("bioscoopradar-relay" in ua for _, ua in Upstream.seen)
+    # the allowed site gets the scraper's browser string (Pathe blocks others)
+    from scraper.common import BROWSER_HEADERS
+    assert all(ua == BROWSER_HEADERS["User-Agent"] for _, ua in Upstream.seen)
 
 
 def test_device_allowlist_is_enforced_on_the_device(env, device):

@@ -22,9 +22,14 @@ try:
 except ImportError:  # pragma: no cover
     import ussl as ssl
 
-VERSION = "1.1"
+VERSION = "1.2"
 ALLOWED = ("https://www.pathe.nl/api/",)
+# Sent to the mailbox, which is ours.
 USER_AGENT = "Mozilla/5.0 (compatible; bioscoopradar-relay/" + VERSION + "; +https://github.com/claude-payjeff/bioscoopradar)"
+# Sent to the allowed site: the same browser string the scraper sends when it
+# fetches directly (scraper/common.py). Pathe's firewall answers 403 to
+# "compatible; ..." and curl strings, even from a home connection.
+FETCH_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TAKE = 25               # jobs per round
 PART = 8192             # bytes per uploaded part
 POST_MAX = 32768        # bytes per upload request
@@ -344,7 +349,7 @@ class Relay:
                     st["n"] = 0
                     st["part"] += 1
 
-        headers = {"User-Agent": USER_AGENT, "Accept": "application/json",
+        headers = {"User-Agent": FETCH_USER_AGENT, "Accept": "application/json",
                    "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"}
         for attempt in range(2):
             try:
