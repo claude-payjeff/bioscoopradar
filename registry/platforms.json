@@ -1,0 +1,42 @@
+{
+ "de-filmhallen-amsterdam": {
+  "type": "fk-feed",
+  "url": "https://www.filmhallen.nl/fk-feed/agenda"
+ },
+ "filmkoepel-haarlem": {
+  "type": "fk-feed",
+  "url": "https://filmkoepel.nl/fk-feed/agenda"
+ },
+ "kijkhuis-leiden": {
+  "type": "fk-feed",
+  "url": "https://www.bioscopenleiden.nl/fk-feed/agenda"
+ },
+ "kino-rotterdam": {
+  "type": "fk-feed",
+  "url": "https://kinorotterdam.nl/fk-feed/agenda"
+ },
+ "lido-leiden": {
+  "type": "fk-feed",
+  "url": "https://www.bioscopenleiden.nl/fk-feed/agenda"
+ },
+ "louis-hartloopercomplex-utrecht": {
+  "type": "fk-feed",
+  "url": "https://www.hartlooper.nl/fk-feed/agenda"
+ },
+ "slachtstraat-utrecht": {
+  "type": "fk-feed",
+  "url": "https://www.slachtstraat.nl/fk-feed/agenda"
+ },
+ "springhaver-utrecht": {
+  "type": "fk-feed",
+  "url": "https://www.springhaver.nl/fk-feed/agenda"
+ },
+ "the-movies-amsterdam": {
+  "type": "fk-feed",
+  "url": "https://www.themovies.nl/fk-feed/agenda"
+ },
+ "trianon-leiden": {
+  "type": "fk-feed",
+  "url": "https://www.bioscopenleiden.nl/fk-feed/agenda"
+ }
+}

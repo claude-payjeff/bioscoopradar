@@ -1,0 +1,3705 @@
+{
+ "generatedAt": "2026-12-18T20:21:38Z",
+ "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
+ "count": 215,
+ "cinemas": [
+  {
+   "id": "kinepolis-s-hertogenbosch",
+   "name": "Kinepolis 's-Hertogenbosch",
+   "city": "'s-Hertogenbosch",
+   "address": "Bordeslaan 510",
+   "postcode": "5223MX",
+   "lat": 51.685313,
+   "lon": 5.289635,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-den-bosch/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/4988323696",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-den-bosch-s-hertogenbosch",
+   "name": "Vue Den Bosch",
+   "city": "'s-Hertogenbosch",
+   "address": "Jan Heinsstraat 4B",
+   "postcode": "5211TD",
+   "lat": 51.693102,
+   "lon": 5.301342,
+   "website": "https://www.vuecinemas.nl/cinema/den-bosch/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2571164786",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-alkmaar",
+   "name": "Filmhuis Alkmaar",
+   "city": "Alkmaar",
+   "address": "Pettemerstraat 3",
+   "postcode": "1823CW",
+   "lat": 52.637609,
+   "lon": 4.748065,
+   "website": "https://www.filmhuisalkmaar.nl/",
+   "kind": "filmtheater",
+   "osm": "node/4119654049",
+   "cineville": "filmhuis-alkmaar",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "vue-alkmaar",
+   "name": "Vue Alkmaar",
+   "city": "Alkmaar",
+   "address": "Pettemerstraat 1",
+   "postcode": "1823CW",
+   "lat": 52.637566,
+   "lon": 4.747726,
+   "website": "https://www.vuecinemas.nl/cinema/alkmaar/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/3865935512",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "movie-unlimited-almelo",
+   "name": "Movie Unlimited Almelo",
+   "city": "Almelo",
+   "address": "Prinses Catharina-Amaliaplein",
+   "postcode": "7607JP",
+   "lat": 52.354327,
+   "lon": 6.666856,
+   "website": "https://almelo.movieunlimitedbioscopen.nl/",
+   "kind": "independent",
+   "osm": "node/2305260276",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kinepolis-almere",
+   "name": "Kinepolis Almere",
+   "city": "Almere",
+   "address": "Forum 16",
+   "postcode": "1315TH",
+   "lat": 52.368775,
+   "lon": 5.218965,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-almere/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "aliases": [
+    "kinepolis-almere"
+   ],
+   "osm": "node/617036236",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "hollywoud-almkerk",
+   "name": "Hollywoud",
+   "city": "Almkerk",
+   "address": "Sportlaan 59",
+   "postcode": "4286ES",
+   "lat": 51.770747,
+   "lon": 4.941917,
+   "website": "https://www.hollywoud.nl",
+   "kind": "independent",
+   "osm": "node/1559843551",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "theater-castellum-cinema-alphen-aan-den-rijn",
+   "name": "Theater Castellum Cinema",
+   "city": "Alphen aan den Rijn",
+   "address": "Rijnplein",
+   "postcode": "2405CJ",
+   "lat": 52.129492,
+   "lon": 4.662293,
+   "website": "https://castellum.nl/",
+   "kind": "independent",
+   "osm": "node/450549544",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-alphen-aan-den-rijn",
+   "name": "Vue Alphen aan den Rijn",
+   "city": "Alphen aan den Rijn",
+   "address": "Van Boetzelaerstraat 6",
+   "postcode": "2406BG",
+   "lat": 52.128661,
+   "lon": 4.663576,
+   "website": "https://www.vuecinemas.nl/cinema/alphen-aan-den-rijn/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/450552030",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-lieve-vrouw-amersfoort",
+   "name": "De Lieve Vrouw",
+   "city": "Amersfoort",
+   "address": "Lieve Vrouwestraat 13",
+   "postcode": "3811BP",
+   "lat": 52.155435,
+   "lon": 5.388247,
+   "website": "http://www.lievevrouw.nl",
+   "kind": "filmtheater",
+   "cineville": "de-lieve-vrouw",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-amersfoort",
+   "name": "Pathé Amersfoort",
+   "city": "Amersfoort",
+   "address": "Eemplein 2",
+   "postcode": "3812EA",
+   "lat": 52.158778,
+   "lon": 5.381016,
+   "website": "https://www.pathe.nl/bioscoop/amersfoort",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/1973681969",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-amersfoort",
+   "name": "Vue Amersfoort",
+   "city": "Amersfoort",
+   "address": "Snouckaertlaan 38",
+   "postcode": "3811MB",
+   "lat": 52.153438,
+   "lon": 5.382393,
+   "website": "https://www.vuecinemas.nl/cinema/amersfoort/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2683141846",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-amstelveen",
+   "name": "Cinema Amstelveen",
+   "city": "Amstelveen",
+   "address": "Stadsplein 100",
+   "postcode": "1181ZM",
+   "lat": 52.302652,
+   "lon": 4.859012,
+   "website": "https://schouwburgamstelveen.nl/nl/cinema",
+   "kind": "filmtheater",
+   "osm": "node/295935309",
+   "cineville": "cinema-amstelveen",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "bijlmerbios-film-t-huis-amsterdam",
+   "name": "Bijlmerbios film(t)huis",
+   "city": "Amsterdam",
+   "address": "Bijlmerplein 8888",
+   "postcode": "1102MG",
+   "lat": 52.313686,
+   "lon": 4.952281,
+   "website": "https://bijlmerbios.com/",
+   "kind": "filmtheater",
+   "osm": "node/11124438153",
+   "cineville": "bijlmerbios",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "cinecenter-amsterdam",
+   "name": "Cinecenter",
+   "city": "Amsterdam",
+   "address": "Lijnbaansgracht",
+   "postcode": "1017PH",
+   "lat": 52.365001,
+   "lon": 4.881681,
+   "website": "https://www.cinecenter.nl/",
+   "kind": "filmtheater",
+   "osm": "node/936594821",
+   "cineville": "cinecenter",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "cinema-de-vlugt-amsterdam",
+   "name": "Cinema De Vlugt",
+   "city": "Amsterdam",
+   "address": "Burgemeester De Vlugtlaan 125",
+   "postcode": "1063BJ",
+   "lat": 52.379916,
+   "lon": 4.827278,
+   "website": "https://www.cinemadevlugt.nl/",
+   "kind": "filmtheater",
+   "osm": "node/1125558293",
+   "cineville": "cinema-vlugt",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "de-balie-amsterdam",
+   "name": "De Balie",
+   "city": "Amsterdam",
+   "address": "Kleine Gartmanplantsoen 10",
+   "postcode": "1017RR",
+   "lat": 52.363043,
+   "lon": 4.88286,
+   "website": "http://www.debalie.nl",
+   "kind": "filmtheater",
+   "cineville": "de-balie",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "de-filmhallen-amsterdam",
+   "name": "De FilmHallen",
+   "city": "Amsterdam",
+   "address": "Hannie Dankbaarpassage 12",
+   "postcode": "1053RT",
+   "lat": 52.366821,
+   "lon": 4.868596,
+   "website": "https://www.filmhallen.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.filmhallen.nl/fk-feed/agenda"
+   },
+   "aliases": [
+    "filmhallen"
+   ],
+   "osm": "node/4459777199",
+   "cineville": "filmhallen",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "de-omval-diemen-amsterdam",
+   "name": "De Omval Diemen",
+   "city": "Amsterdam",
+   "address": "Ouddiemerlaan 104",
+   "postcode": "1111HL",
+   "lat": 52.342054,
+   "lon": 4.964738,
+   "website": "http://www.theaterdeomval.nl",
+   "kind": "filmtheater",
+   "cineville": "de-omval",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "de-uitkijk-amsterdam",
+   "name": "De Uitkijk",
+   "city": "Amsterdam",
+   "address": "Prinsengracht 452",
+   "postcode": "1017KE",
+   "lat": 52.36476,
+   "lon": 4.884395,
+   "website": "https://uitkijk.nl",
+   "kind": "filmtheater",
+   "osm": "node/4266073401",
+   "cineville": "de-uitkijk",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "eye-filmmuseum-amsterdam",
+   "name": "Eye Filmmuseum",
+   "city": "Amsterdam",
+   "address": "IJpromenade 1",
+   "postcode": "1031KT",
+   "lat": 52.384335,
+   "lon": 4.900812,
+   "website": "http://www.eyefilm.nl",
+   "kind": "filmtheater",
+   "aliases": [
+    "eye"
+   ],
+   "cineville": "eye",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "fc-hyena-amsterdam",
+   "name": "FC Hyena",
+   "city": "Amsterdam",
+   "address": "Aambeeldstraat 24",
+   "postcode": "1021KB",
+   "lat": 52.383413,
+   "lon": 4.928932,
+   "website": "https://fchyena.nl/",
+   "kind": "filmtheater",
+   "osm": "node/4434680911",
+   "cineville": "fc-hyena",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "filmhuis-cavia-amsterdam",
+   "name": "Filmhuis Cavia",
+   "city": "Amsterdam",
+   "address": "Van Hallstraat 52-I",
+   "postcode": "1051HH",
+   "lat": 52.381974,
+   "lon": 4.870311,
+   "website": "https://www.filmhuiscavia.nl",
+   "kind": "filmtheater",
+   "osm": "node/936580930",
+   "cineville": "cavia",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "het-documentaire-paviljoen-amsterdam",
+   "name": "Het Documentaire Paviljoen",
+   "city": "Amsterdam",
+   "address": "Vondelpark 3",
+   "postcode": "1071AA",
+   "lat": 52.361078,
+   "lon": 4.875003,
+   "website": "https://www.idfa.nl/vondelpark/",
+   "kind": "filmtheater",
+   "cineville": "documentaire-paviljoen",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "ketelhuis-amsterdam",
+   "name": "Ketelhuis",
+   "city": "Amsterdam",
+   "address": "Pazzanistraat 4",
+   "postcode": "1014DB",
+   "lat": 52.38631,
+   "lon": 4.873635,
+   "website": "https://www.ketelhuis.nl/",
+   "kind": "filmtheater",
+   "osm": "node/559471074",
+   "cineville": "het-ketelhuis",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kriterion-amsterdam",
+   "name": "Kriterion",
+   "city": "Amsterdam",
+   "address": "Roetersstraat 170",
+   "postcode": "1018WE",
+   "lat": 52.362493,
+   "lon": 4.910665,
+   "website": "https://www.kriterion.nl",
+   "kind": "filmtheater",
+   "aliases": [
+    "kriterion"
+   ],
+   "osm": "node/253130481",
+   "cineville": "kriterion",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "lab111-amsterdam",
+   "name": "LAB111",
+   "city": "Amsterdam",
+   "address": "Arie Biemondstraat 111",
+   "postcode": "1054PD",
+   "lat": 52.363672,
+   "lon": 4.867249,
+   "website": "https://www.lab111.nl/",
+   "kind": "filmtheater",
+   "aliases": [
+    "lab111"
+   ],
+   "osm": "node/2809961090",
+   "cineville": "lab-111",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "melkweg-cinema-amsterdam",
+   "name": "Melkweg Cinema",
+   "city": "Amsterdam",
+   "address": "Lijnbaansgracht 234a",
+   "postcode": "1017PH",
+   "lat": 52.364778,
+   "lon": 4.881073,
+   "website": "http://www.melkweg.nl/film",
+   "kind": "filmtheater",
+   "cineville": "melkweg",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-amsterdam-noord",
+   "name": "Pathé Amsterdam Noord",
+   "city": "Amsterdam",
+   "address": "Buikslotermeerplein 2003",
+   "postcode": "1025XL",
+   "lat": 52.400864,
+   "lon": 4.934421,
+   "website": "https://www.pathe.nl/bioscoop/amsterdamnoord",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "aliases": [
+    "pathe-noord"
+   ],
+   "osm": "node/7016610745",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-arena-amsterdam",
+   "name": "Pathé Arena",
+   "city": "Amsterdam",
+   "address": "Johan Cruijff Boulevard 600",
+   "postcode": "1101DS",
+   "lat": 52.312363,
+   "lon": 4.945705,
+   "website": "https://www.pathe.nl/arena",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "aliases": [
+    "pathe-arena"
+   ],
+   "osm": "node/2862920734",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-city-amsterdam",
+   "name": "Pathé City",
+   "city": "Amsterdam",
+   "address": "Kleine-Gartmanplantsoen 15-19",
+   "postcode": "1017RP",
+   "lat": 52.36338,
+   "lon": 4.883844,
+   "website": "https://www.pathe.nl/bioscoop/city",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/1297232278",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-de-munt-amsterdam",
+   "name": "Pathé de Munt",
+   "city": "Amsterdam",
+   "address": "Vijzelstraat 15",
+   "postcode": "1017HD",
+   "lat": 52.366452,
+   "lon": 4.893471,
+   "website": "https://www.pathe.nl/bioscoop/demunt",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "aliases": [
+    "pathe-de-munt"
+   ],
+   "osm": "node/178902471",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-tuschinski-amsterdam",
+   "name": "Pathé Tuschinski",
+   "city": "Amsterdam",
+   "address": "Reguliersbreestraat 26",
+   "postcode": "1017CN",
+   "lat": 52.366506,
+   "lon": 4.894707,
+   "website": "https://www.pathe.nl/bioscoop/tuschinski",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "aliases": [
+    "pathe-tuschinski"
+   ],
+   "osm": "node/2725878867",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "rialto-de-pijp-amsterdam",
+   "name": "Rialto De Pijp",
+   "city": "Amsterdam",
+   "address": "Ceintuurbaan 338",
+   "postcode": "1072GN",
+   "lat": 52.352995,
+   "lon": 4.893943,
+   "website": "https://www.rialtofilm.nl/",
+   "kind": "filmtheater",
+   "aliases": [
+    "rialto-de-pijp"
+   ],
+   "osm": "node/249327290",
+   "cineville": "rialto",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "rialto-silo-amsterdam",
+   "name": "Rialto Silo",
+   "city": "Amsterdam",
+   "address": "Faas Wilkesstraat 102",
+   "postcode": "1095MD",
+   "lat": 52.372151,
+   "lon": 4.969202,
+   "website": "https://silo.rialtofilm.nl",
+   "kind": "filmtheater",
+   "osm": "node/14345680618",
+   "cineville": "rialto-silo",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "rialto-vu-amsterdam",
+   "name": "Rialto VU",
+   "city": "Amsterdam",
+   "address": "De Boelelaan 1111",
+   "postcode": "1081HV",
+   "lat": 52.334786,
+   "lon": 4.863682,
+   "website": "https://rialtofilm.nl/en/venues/7/rialto-vu",
+   "kind": "filmtheater",
+   "osm": "node/10779638863",
+   "cineville": "rialtovu",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "studio-k-amsterdam",
+   "name": "Studio/K",
+   "city": "Amsterdam",
+   "address": "Timorplein 62",
+   "postcode": "1094CC",
+   "lat": 52.365144,
+   "lon": 4.935903,
+   "website": "https://studio-k.nu",
+   "kind": "filmtheater",
+   "osm": "node/585121381",
+   "cineville": "studio-k",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "the-movies-amsterdam",
+   "name": "The Movies",
+   "city": "Amsterdam",
+   "address": "Haarlemmerdijk 161",
+   "postcode": "1013KH",
+   "lat": 52.384009,
+   "lon": 4.884612,
+   "website": "https://www.themovies.nl",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.themovies.nl/fk-feed/agenda"
+   },
+   "aliases": [
+    "the-movies"
+   ],
+   "osm": "node/2721294926",
+   "cineville": "the-movies",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "the-pulse-amsterdam",
+   "name": "The Pulse",
+   "city": "Amsterdam",
+   "address": "Hildegard von Bingenstraat 4",
+   "postcode": "1081LH",
+   "lat": 52.337643,
+   "lon": 4.866254,
+   "website": "https://www.cinemathepulse.com/",
+   "kind": "filmtheater",
+   "osm": "node/12798410876",
+   "cineville": "the-pulse",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "ventilator-cinema-ot301-amsterdam",
+   "name": "Ventilator Cinema – OT301",
+   "city": "Amsterdam",
+   "address": "Overtoom 301",
+   "lat": 52.36014,
+   "lon": 4.865692,
+   "website": "https://amsterdamalternative.nl/ventilator",
+   "kind": "filmtheater",
+   "cineville": "ventilator-cinema",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "vue-amsterdam",
+   "name": "Vue Amsterdam",
+   "city": "Amsterdam",
+   "address": "Koivistokade 34",
+   "postcode": "1013BB",
+   "lat": 52.397701,
+   "lon": 4.876491,
+   "website": "https://www.vuecinemas.nl/cinema/amsterdam/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/12881410688",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-en-poppodium-gigant-apeldoorn",
+   "name": "Filmhuis en Poppodium Gigant",
+   "city": "Apeldoorn",
+   "address": "Nieuwstraat 377",
+   "postcode": "7311BR",
+   "lat": 52.21575,
+   "lon": 5.958627,
+   "website": "https://www.gigant.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2671285544",
+   "cineville": "gigant",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "vue-apeldoorn",
+   "name": "Vue Apeldoorn",
+   "city": "Apeldoorn",
+   "address": "Nieuwstraat 381",
+   "postcode": "7311BR",
+   "lat": 52.215965,
+   "lon": 5.958197,
+   "website": "https://www.vuecinemas.nl/cinema/apeldoorn/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/3725194950",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "focus-filmtheater-arnhem",
+   "name": "Focus Filmtheater",
+   "city": "Arnhem",
+   "address": "Turfstraat 1",
+   "postcode": "6811EH",
+   "lat": 51.97912,
+   "lon": 5.908579,
+   "website": "https://www.focusarnhem.nl/",
+   "kind": "filmtheater",
+   "osm": "node/5082258323",
+   "cineville": "focus-filmtheater-arnhem",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-arnhem",
+   "name": "Pathé Arnhem",
+   "city": "Arnhem",
+   "address": "Oude Stationsstraat 20",
+   "postcode": "6811KE",
+   "lat": 51.984103,
+   "lon": 5.903575,
+   "website": "https://www.pathe.nl/bioscoop/Arnhem",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/3810332809",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-arnhem",
+   "name": "Vue Arnhem",
+   "city": "Arnhem",
+   "address": "Hoogstraat 10",
+   "postcode": "6811GZ",
+   "lat": 51.981577,
+   "lon": 5.903716,
+   "website": "https://www.vuecinemas.nl/cinema/arnhem/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2725641999",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-nieuwe-kolk-assen",
+   "name": "De Nieuwe Kolk",
+   "city": "Assen",
+   "address": "Weiersstraat 1",
+   "postcode": "9401ET",
+   "lat": 52.994304,
+   "lon": 6.558642,
+   "website": "https://denieuwekolk.nl/bios",
+   "kind": "independent",
+   "osm": "node/1725626986",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmtheater-cinebergen",
+   "name": "Filmtheater Cinebergen",
+   "city": "Bergen",
+   "address": "Eeuwigelaan",
+   "postcode": "1861PG",
+   "lat": 52.664926,
+   "lon": 4.688117,
+   "website": "https://www.cinebergen.nl/",
+   "kind": "filmtheater",
+   "osm": "way/274916021",
+   "cineville": "cinebergen",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "c-cinema-kiek-in-de-pot-bergen-op-zoom",
+   "name": "C-Cinema Kiek in de Pot",
+   "city": "Bergen op Zoom",
+   "address": "Burgemeester van de Laarstraat 25",
+   "postcode": "4615PB",
+   "lat": 51.490355,
+   "lon": 4.27513,
+   "website": "https://www.c-cinema.nl/bioscopen/bergen-op-zoom",
+   "kind": "independent",
+   "osm": "node/4300046605",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cineworld-beverwijk",
+   "name": "Cineworld",
+   "city": "Beverwijk",
+   "address": "Stationsplein 49",
+   "postcode": "1948LC",
+   "lat": 52.477621,
+   "lon": 4.653645,
+   "website": "https://www.cineworld.nl",
+   "kind": "independent",
+   "osm": "node/2911245493",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "chasse-cinema-breda",
+   "name": "Chassé Cinema",
+   "city": "Breda",
+   "address": "Claudius Prinsenlaan 8",
+   "postcode": "4811DK",
+   "lat": 51.587442,
+   "lon": 4.782313,
+   "website": "https://www.chasse.nl/",
+   "kind": "filmtheater",
+   "osm": "node/13822857390",
+   "cineville": "chasse",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "filmhuis-botanique-breda",
+   "name": "Filmhuis Botanique",
+   "city": "Breda",
+   "address": "Keizerstraat 19F",
+   "postcode": "4811HL",
+   "lat": 51.584605,
+   "lon": 4.779588,
+   "website": "https://www.filmhuisbreda.nl/",
+   "kind": "filmtheater",
+   "osm": "node/10548744966",
+   "cineville": "filmhuis-breda",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-breda",
+   "name": "Kinepolis Breda",
+   "city": "Breda",
+   "address": "Bavelseparklaan 4",
+   "postcode": "4817ZX",
+   "lat": 51.580363,
+   "lon": 4.835174,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-breda/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/4352959617",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-breda",
+   "name": "Pathé Breda",
+   "city": "Breda",
+   "address": "Chasséveld 15",
+   "postcode": "4811DH",
+   "lat": 51.589338,
+   "lon": 4.785182,
+   "website": "https://www.pathe.nl/bioscoop/breda",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2731454324",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-de-filmfabriek-bunne",
+   "name": "Filmhuis De Filmfabriek",
+   "city": "Bunne",
+   "address": "Peizerweg 2",
+   "postcode": "9496PC",
+   "lat": 53.117807,
+   "lon": 6.533816,
+   "website": "http://www.filmhuisdefilmfabriek.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2019769058",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-bussum",
+   "name": "Filmhuis Bussum",
+   "city": "Bussum",
+   "address": "Brediusweg 1",
+   "postcode": "1401AA",
+   "lat": 52.280134,
+   "lon": 5.163164,
+   "website": "https://www.filmhuisbussum.nl",
+   "kind": "filmtheater",
+   "aliases": [
+    "filmhuis-bussum"
+   ],
+   "osm": "node/2261866520",
+   "cineville": "filmhuis-bussum",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "corso-castricum",
+   "name": "Corso",
+   "city": "Castricum",
+   "address": "Dorpsstraat 70",
+   "postcode": "1901EM",
+   "lat": 52.547125,
+   "lon": 4.664537,
+   "website": "https://www.corsobioscoop.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2811909987",
+   "cineville": "corso-bioscoop",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "service-bioscoop-industry-cuijk",
+   "name": "Service Bioscoop Industry",
+   "city": "Cuijk",
+   "address": "Maasstraat 8",
+   "postcode": "5431EB",
+   "lat": 51.728425,
+   "lon": 5.882507,
+   "website": "https://cuijk.industrybioscoop.nl/",
+   "kind": "independent",
+   "osm": "node/2858694644",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lumen-delft",
+   "name": "Lumen",
+   "city": "Delft",
+   "address": "Van Leeuwenhoekpark 55",
+   "postcode": "2611DW",
+   "lat": 52.004704,
+   "lon": 4.358111,
+   "website": "https://filmhuis-lumen.nl",
+   "kind": "filmtheater",
+   "osm": "node/312527178",
+   "cineville": "lumen",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-delft",
+   "name": "Pathé Delft",
+   "city": "Delft",
+   "address": "Vesteplein 5",
+   "postcode": "2611WG",
+   "lat": 52.008498,
+   "lon": 4.363307,
+   "website": "https://www.pathe.nl/bioscoop/delft",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/542544476",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "verkadefabriek-den-bosch",
+   "name": "Verkadefabriek",
+   "city": "Den Bosch",
+   "address": "Boschdijkstraat 45",
+   "postcode": "5211VD",
+   "lat": 51.695628,
+   "lon": 5.297446,
+   "website": "https://www.verkadefabriek.nl/agenda",
+   "kind": "filmtheater",
+   "cineville": "Verkadefabriek",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "cinema-texel-den-burg",
+   "name": "Cinema Texel",
+   "city": "Den Burg",
+   "address": "Gravenstraat 33",
+   "postcode": "1791CJ",
+   "lat": 53.054676,
+   "lon": 4.795433,
+   "website": "https://www.cinematexel.nl/",
+   "kind": "independent",
+   "osm": "node/2419721659",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-den-haag",
+   "name": "Filmhuis Den Haag",
+   "city": "Den Haag",
+   "address": "Spui 191",
+   "postcode": "2511BN",
+   "lat": 52.076191,
+   "lon": 4.317183,
+   "website": "https://www.filmhuisdenhaag.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2727681828",
+   "cineville": "filmhuis-den-haag",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "flora-filmtheater-den-haag",
+   "name": "Flora Filmtheater",
+   "city": "Den Haag",
+   "address": "De Constant Rebecquestraat 55",
+   "postcode": "2518RC",
+   "lat": 52.077252,
+   "lon": 4.289827,
+   "website": "https://www.florafilmtheater.nl/",
+   "kind": "filmtheater",
+   "osm": "node/5266195993",
+   "cineville": "flora",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "omniversum-den-haag",
+   "name": "Omniversum",
+   "city": "Den Haag",
+   "address": "President Kennedylaan 5",
+   "postcode": "2517JK",
+   "lat": 52.089257,
+   "lon": 4.282079,
+   "website": "https://omniversum.nl/",
+   "kind": "independent",
+   "osm": "node/6634268117",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-buitenhof-den-haag",
+   "name": "Pathé Buitenhof",
+   "city": "Den Haag",
+   "address": "Buitenhof 20",
+   "postcode": "2513AG",
+   "lat": 52.078451,
+   "lon": 4.310982,
+   "website": "https://www.pathe.nl/bioscoop/buitenhof",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2722492381",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-scheveningen-den-haag",
+   "name": "Pathé Scheveningen",
+   "city": "Den Haag",
+   "address": "Kurhausweg 2",
+   "postcode": "2587RT",
+   "lat": 52.112505,
+   "lon": 4.283536,
+   "website": "https://www.pathe.nl/bioscoop/scheveningen",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2570489996",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-spuimarkt-den-haag",
+   "name": "Pathé Spuimarkt",
+   "city": "Den Haag",
+   "address": "Spui 65",
+   "postcode": "2511BL",
+   "lat": 52.077197,
+   "lon": 4.315387,
+   "website": "https://www.pathe.nl/bioscoop/spuimarkt",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/568098203",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-ypenburg-den-haag",
+   "name": "Pathé Ypenburg",
+   "city": "Den Haag",
+   "address": "Prinses Catharina-Amaliastraat",
+   "postcode": "2496XE",
+   "lat": 52.056464,
+   "lon": 4.386929,
+   "website": "https://www.pathe.nl/bioscoop/ypenburg",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "way/930686561",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "theater-dakota-den-haag",
+   "name": "Theater Dakota",
+   "city": "Den Haag",
+   "address": "Zuidlarenstraat 57",
+   "postcode": "2545VP",
+   "lat": 52.051789,
+   "lon": 4.269891,
+   "website": "http://www.theaterdakota.nl",
+   "kind": "filmtheater",
+   "cineville": "theater-dakota",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "cinema-zevenskoop-den-helder",
+   "name": "Cinema Zevenskoop",
+   "city": "Den Helder",
+   "address": "Julianaplein 43 bios",
+   "postcode": "1781HA",
+   "lat": 52.95786,
+   "lon": 4.760876,
+   "website": "https://cinemazevenskoop.nl",
+   "kind": "independent",
+   "osm": "node/2860618740",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kinepolis-den-helder",
+   "name": "Kinepolis Den Helder",
+   "city": "Den Helder",
+   "address": "Willemsoord",
+   "postcode": "1781AS",
+   "lat": 52.96073,
+   "lon": 4.769918,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-den-helder",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/1160075088",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "mimik-deventer",
+   "name": "MIMIK",
+   "city": "Deventer",
+   "address": "Achter de Muren Vispoort 10",
+   "postcode": "7411SL",
+   "lat": 52.252124,
+   "lon": 6.152939,
+   "website": "https://www.mimik.nl",
+   "kind": "filmtheater",
+   "cineville": "mimik",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "vue-deventer",
+   "name": "Vue Deventer",
+   "city": "Deventer",
+   "address": "Boreelplein 35",
+   "postcode": "7411EH",
+   "lat": 52.253044,
+   "lon": 6.166,
+   "website": "https://www.vuecinemas.nl/cinema/deventer/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/447565708",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-doetinchem",
+   "name": "Vue Doetinchem",
+   "city": "Doetinchem",
+   "address": "Hofstraat 155",
+   "postcode": "7001JD",
+   "lat": 51.968176,
+   "lon": 6.286992,
+   "website": "https://www.vuecinemas.nl/cinema/doetinchem/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/6919854824",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmtheater-de-witt-dordrecht",
+   "name": "Filmtheater De Witt",
+   "city": "Dordrecht",
+   "address": "Nieuwstraat 62",
+   "postcode": "3311XR",
+   "lat": 51.814438,
+   "lon": 4.670507,
+   "website": "https://www.dewittdordrecht.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2800763738",
+   "cineville": "filmtheater-de-witt",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-dordrecht",
+   "name": "Kinepolis Dordrecht",
+   "city": "Dordrecht",
+   "address": "Lijnbaan 200",
+   "postcode": "3311RL",
+   "lat": 51.815632,
+   "lon": 4.681844,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-dordrecht/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/3847424414",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-bios-drachten",
+   "name": "De Bios",
+   "city": "Drachten",
+   "address": "Nachtegaalstraat",
+   "postcode": "9203BV",
+   "lat": 53.108116,
+   "lon": 6.107472,
+   "kind": "independent",
+   "osm": "node/306394791",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-meerpaal-dronten",
+   "name": "De Meerpaal",
+   "city": "Dronten",
+   "address": "De Rede 80",
+   "postcode": "8251EX",
+   "lat": 52.523626,
+   "lon": 5.719755,
+   "website": "https://www.meerpaal.nl/bioscoop",
+   "kind": "independent",
+   "osm": "node/2941104810",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "royal-echt",
+   "name": "Royal Echt",
+   "city": "Echt",
+   "address": "Peijerstraat 47",
+   "postcode": "6101GA",
+   "lat": 51.101845,
+   "lon": 5.870714,
+   "website": "https://royal-echt.nl",
+   "kind": "independent",
+   "osm": "node/2811462854",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-ede",
+   "name": "Pathé Ede",
+   "city": "Ede",
+   "address": "Laan der Verenigde Naties 150",
+   "postcode": "6716JE",
+   "lat": 52.015712,
+   "lon": 5.648143,
+   "website": "https://www.pathe.nl/bioscoop/ede",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2761913433",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-de-zwarte-doos-eindhoven",
+   "name": "Filmhuis De Zwarte Doos",
+   "city": "Eindhoven",
+   "address": "Groene Loper 3",
+   "postcode": "5612AE",
+   "lat": 51.4464,
+   "lon": 5.484384,
+   "website": "https://www.dezwartedoos.nl/",
+   "kind": "filmtheater",
+   "osm": "node/4105526489",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lab-1-eindhoven",
+   "name": "LAB-1",
+   "city": "Eindhoven",
+   "address": "Keizersgracht 19",
+   "postcode": "5611GC",
+   "lat": 51.437034,
+   "lon": 5.477741,
+   "website": "https://www.lab-1.nl/",
+   "kind": "filmtheater",
+   "osm": "node/1161565957",
+   "cineville": "lab-1",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "natlab-eindhoven",
+   "name": "NatLab",
+   "city": "Eindhoven",
+   "address": "Kastanjelaan 500",
+   "postcode": "5616LZ",
+   "lat": 51.445873,
+   "lon": 5.454469,
+   "website": "https://www.natlab.nl/",
+   "kind": "filmtheater",
+   "osm": "node/4089879990",
+   "cineville": "natlab",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-eindhoven",
+   "name": "Pathé Eindhoven",
+   "city": "Eindhoven",
+   "address": "Dommelstraat 27",
+   "postcode": "5611CJ",
+   "lat": 51.440841,
+   "lon": 5.480721,
+   "website": "https://www.pathe.nl/bioscoop/eindhoven",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/119209139",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-eindhoven",
+   "name": "Vue Eindhoven",
+   "city": "Eindhoven",
+   "address": "Nieuwe Emmasingel 20",
+   "postcode": "5611AM",
+   "lat": 51.440199,
+   "lon": 5.476335,
+   "website": "https://www.vuecinemas.nl/cinema/eindhoven/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2765447371",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "movieskoop-cinemas-emmeloord",
+   "name": "Movieskoop Cinemas Emmeloord",
+   "city": "Emmeloord",
+   "address": "Beursstraat 3",
+   "postcode": "8302CW",
+   "lat": 52.711352,
+   "lon": 5.753514,
+   "website": "https://www.movieskoop.nl/",
+   "kind": "independent",
+   "osm": "node/2719950130",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kinepolis-emmen",
+   "name": "Kinepolis Emmen",
+   "city": "Emmen",
+   "address": "Westeind 70",
+   "postcode": "7811ME",
+   "lat": 52.788164,
+   "lon": 6.887829,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-emmen/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/2630206463",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-drom-enkhuizen",
+   "name": "De Drom",
+   "city": "Enkhuizen",
+   "address": "Paktuinen 1",
+   "postcode": "1601GD",
+   "lat": 52.70079,
+   "lon": 5.292999,
+   "website": "https://drom.nl/",
+   "kind": "filmtheater",
+   "cineville": "de-drom",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "concordia-enschede",
+   "name": "Concordia",
+   "city": "Enschede",
+   "address": "Oude Markt 15",
+   "postcode": "7511GA",
+   "lat": 52.221115,
+   "lon": 6.895799,
+   "website": "https://www.concordia.nl/",
+   "kind": "filmtheater",
+   "osm": "node/248661515",
+   "cineville": "concordia",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-enschede",
+   "name": "Kinepolis Enschede",
+   "city": "Enschede",
+   "address": "Colosseum 60",
+   "postcode": "7521PT",
+   "lat": 52.238317,
+   "lon": 6.835597,
+   "website": "https://kinepolis.nl/",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/1741582243",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-enschede",
+   "name": "Vue Enschede",
+   "city": "Enschede",
+   "address": "Boulevard 1945 326",
+   "postcode": "7511AJ",
+   "lat": 52.21736,
+   "lon": 6.895025,
+   "website": "https://www.vuecinemas.nl/cinema/enschede/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2775683962",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "c-cinema-etten-leur",
+   "name": "C-Cinema Etten-Leur",
+   "city": "Etten-Leur",
+   "address": "Binnentuin 2",
+   "postcode": "4873BT",
+   "lat": 51.569533,
+   "lon": 4.63477,
+   "website": "https://www.c-cinema.nl/bioscopen/etten-leur",
+   "kind": "independent",
+   "osm": "node/2751019277",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lingefilm-geldermalsen",
+   "name": "LingeFilm",
+   "city": "Geldermalsen",
+   "address": "Rijksstraatweg 64-103",
+   "postcode": "4191SG",
+   "lat": 51.873066,
+   "lon": 5.289374,
+   "website": "https://www.lingefilm.nl/",
+   "kind": "independent",
+   "osm": "node/4027257844",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "t-beest-goes",
+   "name": "'t Beest",
+   "city": "Goes",
+   "address": "Brouwersgang",
+   "postcode": "4461CP",
+   "lat": 51.504891,
+   "lon": 3.886855,
+   "website": "https://tbeest.nl/",
+   "kind": "filmtheater",
+   "osm": "node/3741022730",
+   "cineville": "podium-t-beest",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "bios-zeelandhallen-goes",
+   "name": "BIOS Zeelandhallen",
+   "city": "Goes",
+   "address": "Da Vinciplein 2",
+   "postcode": "4462GX",
+   "lat": 51.490545,
+   "lon": 3.872415,
+   "website": "https://bioscoopgoes.nl/",
+   "kind": "independent",
+   "osm": "node/2897678954",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-gorinchem",
+   "name": "Vue Gorinchem",
+   "city": "Gorinchem",
+   "address": "Franklinweg 9",
+   "postcode": "4207HX",
+   "lat": 51.841815,
+   "lon": 5.008101,
+   "website": "https://www.vuecinemas.nl/cinema/gorinchem/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/1075181155",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-gouda",
+   "name": "Cinema Gouda",
+   "city": "Gouda",
+   "address": "Burgemeester Jamessingel 25",
+   "postcode": "2803WV",
+   "lat": 52.018161,
+   "lon": 4.705748,
+   "website": "https://www.cinemagouda.nl/",
+   "kind": "independent",
+   "osm": "node/4612300666",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-gouda",
+   "name": "Filmhuis Gouda",
+   "city": "Gouda",
+   "address": "Lethmaetstraat 45",
+   "postcode": "2802KB",
+   "lat": 52.007648,
+   "lon": 4.701943,
+   "website": "https://filmhuisgouda.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2793600144",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "forum-groningen",
+   "name": "Forum Groningen",
+   "city": "Groningen",
+   "address": "Nieuwe Markt",
+   "postcode": "9712JN",
+   "lat": 53.218967,
+   "lon": 6.569994,
+   "website": "http://www.forum.nl",
+   "kind": "filmtheater",
+   "osm": "node/7006179955",
+   "cineville": "forum-groningen",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-groningen",
+   "name": "Kinepolis Groningen",
+   "city": "Groningen",
+   "address": "Boumaboulevard 53",
+   "postcode": "9723ZS",
+   "lat": 53.20577,
+   "lon": 6.590495,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-groningen/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/318693003",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "orkz-bios-groningen",
+   "name": "ORKZ Bios",
+   "city": "Groningen",
+   "address": "Dr. D. Bosstraat",
+   "postcode": "9722HG",
+   "lat": 53.197656,
+   "lon": 6.581744,
+   "kind": "independent",
+   "osm": "node/1270529308",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-groningen",
+   "name": "Pathé Groningen",
+   "city": "Groningen",
+   "address": "Gedempte Zuiderdiep 78",
+   "postcode": "9711HL",
+   "lat": 53.214312,
+   "lon": 6.566281,
+   "website": "https://www.pathe.nl/bioscoop/groningen",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/612076275",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmkoepel-haarlem",
+   "name": "Filmkoepel",
+   "city": "Haarlem",
+   "address": "Koepelplein 1B",
+   "postcode": "2031WL",
+   "lat": 52.383437,
+   "lon": 4.645976,
+   "website": "https://filmkoepel.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://filmkoepel.nl/fk-feed/agenda"
+   },
+   "osm": "node/2708513485",
+   "cineville": "filmkoepel",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-haarlem",
+   "name": "Kinepolis Haarlem",
+   "city": "Haarlem",
+   "address": "Californiëplein 1",
+   "postcode": "2037AL",
+   "lat": 52.358131,
+   "lon": 4.655142,
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/8412889672",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-haarlem",
+   "name": "Pathé Haarlem",
+   "city": "Haarlem",
+   "address": "Raaksbrug 41",
+   "postcode": "2011VB",
+   "lat": 52.381764,
+   "lon": 4.629349,
+   "website": "https://www.pathe.nl/bioscoop/haarlem",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/1379377332",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "schuur-haarlem",
+   "name": "Schuur",
+   "city": "Haarlem",
+   "address": "Lange Begijnestraat 9",
+   "postcode": "2011HH",
+   "lat": 52.381937,
+   "lon": 4.639034,
+   "website": "https://www.schuur.nl/",
+   "kind": "filmtheater",
+   "osm": "node/4450160941",
+   "cineville": "schuur",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "bios-hardenberg",
+   "name": "Bios Hardenberg",
+   "city": "Hardenberg",
+   "address": "Vechtvoorde",
+   "postcode": "7772VA",
+   "lat": 52.577738,
+   "lon": 6.617387,
+   "website": "https://www.bioshardenberg.nl/",
+   "kind": "independent",
+   "osm": "node/1550775169",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kok-cinemaxx-harderwijk",
+   "name": "Kok CinemaxX Harderwijk",
+   "city": "Harderwijk",
+   "address": "Hoofdweg 2",
+   "postcode": "3842GZ",
+   "lat": 52.344663,
+   "lon": 5.626886,
+   "website": "https://www.kokcinemaxx.nl/",
+   "kind": "independent",
+   "osm": "node/4983236078",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "theater-en-filmhuis-de-cirkel-heemskerk",
+   "name": "Theater en Filmhuis De Cirkel",
+   "city": "Heemskerk",
+   "address": "Anthonie Verherentstraat 1",
+   "postcode": "1961GD",
+   "lat": 52.511729,
+   "lon": 4.674212,
+   "website": "https://www.decirkelheemskerk.nl/",
+   "kind": "filmtheater",
+   "osm": "node/8223264807",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "charlie-heerenveen",
+   "name": "Charlie",
+   "city": "Heerenveen",
+   "address": "Burgemeester Kuperusplein 52",
+   "postcode": "8442CM",
+   "lat": 52.957575,
+   "lon": 5.927133,
+   "website": "https://www.bioscharlie.nl/",
+   "kind": "independent",
+   "osm": "node/2741021826",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-heerhugowaard",
+   "name": "Vue Heerhugowaard",
+   "city": "Heerhugowaard",
+   "address": "Middenwaard 67",
+   "postcode": "1703SC",
+   "lat": 52.662132,
+   "lon": 4.827416,
+   "website": "https://www.vuecinemas.nl/cinema/heerhugowaard/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/6969339281",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-de-spiegel-royal-heerlen",
+   "name": "Filmhuis De Spiegel/Royal",
+   "city": "Heerlen",
+   "address": "Stationsplein 5",
+   "postcode": "6411NE",
+   "lat": 50.889892,
+   "lon": 5.975395,
+   "website": "https://www.filmhuisdespiegel.nl",
+   "kind": "filmtheater",
+   "osm": "node/2514443226",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "quatro-cinema-heerlen",
+   "name": "Quatro Cinema",
+   "city": "Heerlen",
+   "address": "Geleenstraat 9",
+   "postcode": "6411HP",
+   "lat": 50.887144,
+   "lon": 5.978561,
+   "website": "https://www.quatrocinema.nl/",
+   "kind": "independent",
+   "osm": "node/1506067010",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "tivoli-hellevoetsluis",
+   "name": "Tivoli",
+   "city": "Hellevoetsluis",
+   "address": "Rijksstraatweg 42-BIOS",
+   "postcode": "3223KA",
+   "lat": 51.835584,
+   "lon": 4.132787,
+   "website": "https://tivolitheater.nl/",
+   "kind": "independent",
+   "osm": "node/1215770771",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-cacaofabriek-helmond",
+   "name": "De Cacaofabriek",
+   "city": "Helmond",
+   "address": "Cacaokade 1",
+   "postcode": "5705LA",
+   "lat": 51.473391,
+   "lon": 5.655347,
+   "website": "https://cacaofabriek.nl/",
+   "kind": "filmtheater",
+   "cineville": "cacaofabriek",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-helmond",
+   "name": "Pathé Helmond",
+   "city": "Helmond",
+   "address": "Frans Joseph van Thielpark 5",
+   "postcode": "5707BX",
+   "lat": 51.478113,
+   "lon": 5.651066,
+   "website": "https://www.pathe.nl/bioscoop/helmond",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/448536130",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmtheater-hilversum",
+   "name": "Filmtheater Hilversum",
+   "city": "Hilversum",
+   "address": "Parkeertoegang Hilvertshof",
+   "postcode": "1211EE",
+   "lat": 52.223707,
+   "lon": 5.176469,
+   "website": "https://filmtheaterhilversum.nl/",
+   "kind": "filmtheater",
+   "aliases": [
+    "filmtheater-hilversum"
+   ],
+   "osm": "way/259526579",
+   "cineville": "filmtheater-hilversum",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "vue-hilversum",
+   "name": "Vue Hilversum",
+   "city": "Hilversum",
+   "address": "Langgewenst 20",
+   "postcode": "1211BB",
+   "lat": 52.227732,
+   "lon": 5.178429,
+   "website": "https://www.vuecinemas.nl/cinema/hilversum/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "aliases": [
+    "vue-hilversum"
+   ],
+   "osm": "node/4898293265",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kinepolis-hoofddorp",
+   "name": "Kinepolis Hoofddorp",
+   "city": "Hoofddorp",
+   "address": "Raadhuisplein 12",
+   "postcode": "2132TZ",
+   "lat": 52.301779,
+   "lon": 4.695339,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-cinemeerse-hoofddorp/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/2167337846",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "luxor-hoogeveen",
+   "name": "Luxor Hoogeveen",
+   "city": "Hoogeveen",
+   "address": "van Echtenstraat 35",
+   "postcode": "7902EK",
+   "lat": 52.725451,
+   "lon": 6.47966,
+   "website": "https://luxor.nl/bioscopen/hoogeveen",
+   "kind": "independent",
+   "osm": "node/2842162508",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-hoogezand",
+   "name": "Vue Hoogezand",
+   "city": "Hoogezand",
+   "address": "Gorecht-Oost 70",
+   "postcode": "9603AC",
+   "lat": 53.154646,
+   "lon": 6.755861,
+   "website": "https://www.vuecinemas.nl/cinema/hoogezand/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/4892138812",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-oostereiland-hoorn",
+   "name": "Cinema Oostereiland",
+   "city": "Hoorn",
+   "address": "Krententuin 25",
+   "postcode": "1621DG",
+   "lat": 52.635078,
+   "lon": 5.062591,
+   "website": "https://www.cinemaoostereiland.nl/",
+   "kind": "filmtheater",
+   "osm": "node/1467700698",
+   "cineville": "cinema-oostereiland",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "vue-hoorn",
+   "name": "Vue Hoorn",
+   "city": "Hoorn",
+   "address": "Westfriese Parkweg 3",
+   "postcode": "1625MA",
+   "lat": 52.651537,
+   "lon": 5.039541,
+   "website": "https://www.vuecinemas.nl/cinema/hoorn/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/3108076232",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "aan-de-slinger-houten",
+   "name": "Aan de Slinger",
+   "city": "Houten",
+   "address": "De Slinger 40",
+   "postcode": "3995DE",
+   "lat": 52.03309,
+   "lon": 5.168138,
+   "website": "https://www.aandeslinger.nl/",
+   "kind": "filmtheater",
+   "cineville": "theater-aan-de-slinger",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "cinelounge-houten",
+   "name": "CineLounge",
+   "city": "Houten",
+   "address": "Onderdoor 4",
+   "postcode": "3995DX",
+   "lat": 52.034489,
+   "lon": 5.169099,
+   "website": "https://www.cinelounge.nl/",
+   "kind": "independent",
+   "osm": "node/1414730568",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "bioscoop-koning-van-engeland-hulst",
+   "name": "Bioscoop Koning van Engeland",
+   "city": "Hulst",
+   "address": "Overdamstraat 4",
+   "postcode": "4561AL",
+   "lat": 51.28191,
+   "lon": 4.051003,
+   "website": "https://www.koningvanengeland.com/",
+   "kind": "independent",
+   "osm": "node/12174697544",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "haventheater-ijmuiden",
+   "name": "Haventheater IJmuiden",
+   "city": "IJmuiden",
+   "address": "Dokweg 43-45",
+   "postcode": "1976CA",
+   "lat": 52.457696,
+   "lon": 4.5959,
+   "website": "https://haventheaterijmuiden.nl",
+   "kind": "filmtheater",
+   "cineville": "filmtheater-velsen",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "city-bioscoop-kampen",
+   "name": "City Bioscoop Kampen",
+   "city": "Kampen",
+   "address": "Hofstraat 118",
+   "postcode": "8261BP",
+   "lat": 52.55816,
+   "lon": 5.916188,
+   "website": "https://www.citybioscoopkampen.nl/",
+   "kind": "independent",
+   "osm": "node/2732469166",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-kerkrade",
+   "name": "Vue Kerkrade",
+   "city": "Kerkrade",
+   "address": "Roda J.C. Ring 2C",
+   "postcode": "6466NH",
+   "lat": 50.857875,
+   "lon": 6.003208,
+   "website": "https://www.vuecinemas.nl/cinema/kerkrade/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2834735266",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-kollum",
+   "name": "Filmhuis Kollum",
+   "city": "Kollum",
+   "address": "Hoog Pypke",
+   "postcode": "9291EJ",
+   "lat": 53.279325,
+   "lon": 6.150574,
+   "website": "https://www.filmhuiskollum.nl",
+   "kind": "filmtheater",
+   "osm": "node/4491498722",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-nienoord-leek",
+   "name": "Filmhuis Nienoord",
+   "city": "Leek",
+   "address": "Rosariumpad",
+   "postcode": "9351AC",
+   "lat": 53.16659,
+   "lon": 6.396467,
+   "website": "https://filmhuisnienoord.nl/",
+   "kind": "filmtheater",
+   "osm": "node/10951438440",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-leeuwarden",
+   "name": "Pathé Leeuwarden",
+   "city": "Leeuwarden",
+   "address": "Ruiterskwartier 6a",
+   "postcode": "8911BP",
+   "lat": 53.200039,
+   "lon": 5.791309,
+   "website": "https://www.pathe.nl/bioscoop/Leeuwarden",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/5168415142",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "slieker-film-leeuwarden",
+   "name": "Slieker Film",
+   "city": "Leeuwarden",
+   "address": "Wilhelminaplein 92",
+   "postcode": "8911BS",
+   "lat": 53.199672,
+   "lon": 5.794513,
+   "website": "https://sliekerfilm.nl/info/contact/",
+   "kind": "filmtheater",
+   "osm": "node/3066863947",
+   "cineville": "slieker",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kijkhuis-leiden",
+   "name": "Kijkhuis",
+   "city": "Leiden",
+   "address": "Vrouwenkerksteeg",
+   "postcode": "2312WS",
+   "lat": 52.161231,
+   "lon": 4.488997,
+   "website": "https://www.bioscopenleiden.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.bioscopenleiden.nl/fk-feed/agenda"
+   },
+   "osm": "way/288151031",
+   "cineville": "kijkhuis",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "lido-leiden",
+   "name": "Lido",
+   "city": "Leiden",
+   "address": "Steenstraat 39",
+   "postcode": "2312BV",
+   "lat": 52.162476,
+   "lon": 4.484515,
+   "website": "https://www.bioscopenleiden.nl/Lido",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.bioscopenleiden.nl/fk-feed/agenda"
+   },
+   "osm": "node/1944297316",
+   "cineville": "lido",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "trianon-leiden",
+   "name": "Trianon",
+   "city": "Leiden",
+   "address": "Breestraat 31",
+   "postcode": "2311CH",
+   "lat": 52.159872,
+   "lon": 4.487131,
+   "website": "https://www.bioscopenleiden.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.bioscopenleiden.nl/fk-feed/agenda"
+   },
+   "osm": "node/460015315",
+   "cineville": "trianon",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-leidschendam",
+   "name": "Kinepolis Leidschendam",
+   "city": "Leidschendam",
+   "address": "Kornoelje 116",
+   "postcode": "2262AX",
+   "lat": 52.089668,
+   "lon": 4.382266,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-leidschendam/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/6473815291",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kok-cinemaxx-lelystad",
+   "name": "Kok CinemaxX Lelystad",
+   "city": "Lelystad",
+   "address": "De Waag 9",
+   "postcode": "8232DX",
+   "lat": 52.511004,
+   "lon": 5.475561,
+   "website": "https://www.kokcinemaxx.nl/",
+   "kind": "independent",
+   "osm": "node/9271782737",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-floralis-lisse",
+   "name": "Cinema Floralis",
+   "city": "Lisse",
+   "address": "Floralisplein",
+   "postcode": "2161HX",
+   "lat": 52.258248,
+   "lon": 4.559437,
+   "website": "https://www.cinemafloralis.nl/",
+   "kind": "independent",
+   "osm": "node/4693688418",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "lumiere-maastricht",
+   "name": "Lumière",
+   "city": "Maastricht",
+   "address": "Bassin 88",
+   "postcode": "6211AK",
+   "lat": 50.85668,
+   "lon": 5.691102,
+   "website": "https://www.lumiere.nl/",
+   "kind": "filmtheater",
+   "osm": "node/492633789",
+   "cineville": "lumiere-cinema",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-maastricht",
+   "name": "Pathé Maastricht",
+   "city": "Maastricht",
+   "address": "Sphinxcour 1",
+   "postcode": "6211XZ",
+   "lat": 50.85586,
+   "lon": 5.689711,
+   "website": "https://www.pathe.nl/bioscoop/maastricht",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/11310486331",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cine-twins-malden",
+   "name": "Cine-Twins",
+   "city": "Malden",
+   "address": "Kerkplein 2b",
+   "postcode": "6581AC",
+   "lat": 51.780868,
+   "lon": 5.850726,
+   "website": "https://www.cinetwins.nl/",
+   "kind": "independent",
+   "osm": "node/1774502409",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "luxor-meppel",
+   "name": "Luxor Meppel",
+   "city": "Meppel",
+   "address": "Kruisstraat 20-01",
+   "postcode": "7941AN",
+   "lat": 52.699409,
+   "lon": 6.189937,
+   "website": "https://www.luxor.nl/bioscopen/meppel",
+   "kind": "independent",
+   "osm": "node/2732909814",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-middelburg",
+   "name": "Cinema Middelburg",
+   "city": "Middelburg",
+   "address": "Achter de Houttuinen 30",
+   "postcode": "4331NJ",
+   "lat": 51.49703,
+   "lon": 3.606474,
+   "website": "https://www.cinemamiddelburg.nl",
+   "kind": "filmtheater",
+   "osm": "node/2922553755",
+   "cineville": "cinema-middelburg",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "lux-nijmegen",
+   "name": "Lux",
+   "city": "Nijmegen",
+   "address": "Mariënburg 38",
+   "postcode": "6511PS",
+   "lat": 51.845018,
+   "lon": 5.867139,
+   "website": "https://www.lux-nijmegen.nl/",
+   "kind": "filmtheater",
+   "osm": "node/583471645",
+   "cineville": "lux-marienburg",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-nijmegen",
+   "name": "Pathé Nijmegen",
+   "city": "Nijmegen",
+   "address": "Willem van Arenbergstraat 4",
+   "postcode": "6515AT",
+   "lat": 51.879841,
+   "lon": 5.861508,
+   "website": "https://www.pathe.nl/bioscoop/nijmegen",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/3733155291",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-nijmegen",
+   "name": "Vue Nijmegen",
+   "city": "Nijmegen",
+   "address": "Tweede Walstraat 16",
+   "postcode": "6511LV",
+   "lat": 51.844281,
+   "lon": 5.866112,
+   "website": "https://www.vuecinemas.nl/cinema/nijmegen/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/1872414792",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "theater-de-muze-noordwijk",
+   "name": "Theater De Muze",
+   "city": "Noordwijk",
+   "address": "Wantveld",
+   "postcode": "2202TB",
+   "lat": 52.249085,
+   "lon": 4.436586,
+   "kind": "independent",
+   "osm": "node/5320574554",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "ledeltheater-oostburg",
+   "name": "Ledeltheater",
+   "city": "Oostburg",
+   "address": "Ledelplein 17",
+   "postcode": "4501BM",
+   "lat": 51.325504,
+   "lon": 3.489035,
+   "website": "https://www.ledeltheater.nl/",
+   "kind": "filmtheater",
+   "osm": "node/3784733246",
+   "cineville": "ledeltheater",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "filmhuis-oosterbeek",
+   "name": "Filmhuis Oosterbeek",
+   "city": "Oosterbeek",
+   "address": "Weverstraat 85",
+   "postcode": "6862DL",
+   "lat": 51.984359,
+   "lon": 5.841074,
+   "website": "https://filmhuisoosterbeek.nl/",
+   "kind": "filmtheater",
+   "osm": "node/3015429198",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "theater-de-bussel-oosterhout",
+   "name": "Theater de Bussel",
+   "city": "Oosterhout",
+   "address": "Torenstraat 10",
+   "postcode": "4901EJ",
+   "lat": 51.646002,
+   "lon": 4.86087,
+   "website": "https://www.theaterdebussel.nl/programma?start=&end=&production_type=movie#anchorFilters",
+   "kind": "filmtheater",
+   "cineville": "theater-de-bussel",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-oss",
+   "name": "Kinepolis Oss",
+   "city": "Oss",
+   "address": "Lievekamplaan",
+   "postcode": "5341GX",
+   "lat": 51.764711,
+   "lon": 5.521146,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-oss/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "way/289641265",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "dok6-cinema-panningen",
+   "name": "DOK6 Cinema",
+   "city": "Panningen",
+   "address": "Raadhuisplein 6",
+   "postcode": "5981AT",
+   "lat": 51.328271,
+   "lon": 5.980686,
+   "website": "https://www.dok6cinema.eu/",
+   "kind": "independent",
+   "osm": "node/320951483",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-purmerend",
+   "name": "Vue Purmerend",
+   "city": "Purmerend",
+   "address": "Geulenstraat 1",
+   "postcode": "1441RX",
+   "lat": 52.503641,
+   "lon": 4.95638,
+   "website": "https://www.vuecinemas.nl/cinema/purmerend/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/262888731",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "luxor-reuver",
+   "name": "Luxor Reuver",
+   "city": "Reuver",
+   "address": "Rijksweg 18a",
+   "postcode": "5953AE",
+   "lat": 51.283837,
+   "lon": 6.078603,
+   "website": "https://www.luxorreuver.nl/",
+   "kind": "independent",
+   "osm": "node/3000243421",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-de-winsinghhof-roden",
+   "name": "Cinema de Winsinghhof",
+   "city": "Roden",
+   "address": "Brink 10",
+   "postcode": "9301JL",
+   "lat": 53.135451,
+   "lon": 6.433574,
+   "website": "https://cinemaroden.nl",
+   "kind": "independent",
+   "osm": "node/2524773535",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "foroxity-filmarena-roermond",
+   "name": "Foroxity Filmarena",
+   "city": "Roermond",
+   "address": "Kazerneplein 4",
+   "postcode": "6041TH",
+   "lat": 51.198276,
+   "lon": 5.985964,
+   "website": "https://foroxity.nl/Browsing/Cinemas/Details/0000000002",
+   "kind": "independent",
+   "osm": "node/2932887727",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "c-cinema-roosendaal",
+   "name": "C-Cinema Roosendaal",
+   "city": "Roosendaal",
+   "address": "Nieuwstraat 2",
+   "postcode": "4701HS",
+   "lat": 51.532965,
+   "lon": 4.458711,
+   "website": "https://www.c-cinema.nl/bioscopen/roosendaal",
+   "kind": "independent",
+   "osm": "node/7843304734",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinerama-rotterdam",
+   "name": "Cinerama",
+   "city": "Rotterdam",
+   "address": "Westblaak 18",
+   "postcode": "3012KL",
+   "lat": 51.917068,
+   "lon": 4.478745,
+   "website": "https://www.cineramabios.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "kinepolis",
+    "cinema": "Cinerama"
+   },
+   "osm": "node/2610198544",
+   "cineville": "cinerama",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "filmhuis-cano-rotterdam",
+   "name": "Filmhuis Cano",
+   "city": "Rotterdam",
+   "address": "Provenierssingel 30",
+   "postcode": "3033EL",
+   "lat": 51.927464,
+   "lon": 4.472478,
+   "website": "https://www.cano.nl/",
+   "kind": "filmtheater",
+   "osm": "node/7127121619",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "kino-rotterdam",
+   "name": "KINO",
+   "city": "Rotterdam",
+   "address": "Gouvernestraat 129",
+   "postcode": "3014PM",
+   "lat": 51.917129,
+   "lon": 4.469393,
+   "website": "https://kinorotterdam.nl",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://kinorotterdam.nl/fk-feed/agenda"
+   },
+   "osm": "node/2610207030",
+   "cineville": "kino",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "lantarenvenster-rotterdam",
+   "name": "LantarenVenster",
+   "city": "Rotterdam",
+   "address": "Otto Reuchlinweg 996",
+   "postcode": "3072MD",
+   "lat": 51.904854,
+   "lon": 4.487022,
+   "website": "https://www.lantarenvenster.nl/",
+   "kind": "filmtheater",
+   "osm": "node/1608571645",
+   "cineville": "lantarenvenster",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-de-kuip-rotterdam",
+   "name": "Pathé de Kuip",
+   "city": "Rotterdam",
+   "address": "Cor Kieboomplein 501",
+   "postcode": "3077MK",
+   "lat": 51.896861,
+   "lon": 4.523108,
+   "website": "https://www.pathe.nl/nl/bioscopen/pathe-de-kuip",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/4037122125",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-schouwburgplein-rotterdam",
+   "name": "Pathé Schouwburgplein",
+   "city": "Rotterdam",
+   "address": "Schouwburgplein 101",
+   "postcode": "3012CL",
+   "lat": 51.920928,
+   "lon": 4.473251,
+   "website": "https://www.pathe.nl/bioscoop/schouwburgplein",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/29367587",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "worm-rotterdam",
+   "name": "WORM",
+   "city": "Rotterdam",
+   "address": "Boomgaardsstraat 71",
+   "postcode": "3012XA",
+   "lat": 51.915643,
+   "lon": 4.476488,
+   "website": "http://WORM.org",
+   "kind": "filmtheater",
+   "cineville": "worm",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-schagen",
+   "name": "Kinepolis Schagen",
+   "city": "Schagen",
+   "address": "Grotewallerweg 2",
+   "postcode": "1742NM",
+   "lat": 52.782521,
+   "lon": 4.808115,
+   "website": "https://business.kinepolis.nl/kinepolis-schagen",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/2782247469",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-schiedam",
+   "name": "Pathé Schiedam",
+   "city": "Schiedam",
+   "address": "Noorderweg 20",
+   "postcode": "3119XX",
+   "lat": 51.924392,
+   "lon": 4.405059,
+   "website": "https://www.pathe.nl/bioscoop/schiedam",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/4893761071",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "wenneker-cinema-schiedam",
+   "name": "Wenneker Cinema",
+   "city": "Schiedam",
+   "address": "Vijgensteeg 2",
+   "postcode": "3111PT",
+   "lat": 51.919227,
+   "lon": 4.398222,
+   "website": "http://www.wennekercinema.nl",
+   "kind": "filmtheater",
+   "cineville": "wenneker-cinema",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "foroxity-sittard",
+   "name": "Foroxity Sittard",
+   "city": "Sittard",
+   "address": "Westelijke Randweg",
+   "postcode": "6134VT",
+   "lat": 50.984834,
+   "lon": 5.846311,
+   "website": "https://foroxity.nl/",
+   "kind": "independent",
+   "osm": "way/284943973",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "forum-sittard",
+   "name": "Forum Sittard",
+   "city": "Sittard",
+   "address": "Engelenkampstraat 68",
+   "postcode": "6131JJ",
+   "lat": 50.996787,
+   "lon": 5.865697,
+   "website": "https://forumsittard.nl/",
+   "kind": "independent",
+   "osm": "node/2886129816",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinesneek",
+   "name": "Cinesneek",
+   "city": "Sneek",
+   "address": "Leeuwenburg 12",
+   "postcode": "8601BC",
+   "lat": 53.03191,
+   "lon": 5.660336,
+   "website": "https://www.cinesneek.nl/",
+   "kind": "independent",
+   "osm": "node/812611694",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "artishock-soest",
+   "name": "Artishock",
+   "city": "Soest",
+   "address": "Steenhoffstraat 46A",
+   "postcode": "3764BM",
+   "lat": 52.180508,
+   "lon": 5.30494,
+   "website": "https://www.artishocksoest.nl/film",
+   "kind": "filmtheater",
+   "cineville": "artishock",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-spijkenisse",
+   "name": "Kinepolis Spijkenisse",
+   "city": "Spijkenisse",
+   "address": "Groene Kruisweg 19",
+   "postcode": "3202ST",
+   "lat": 51.853205,
+   "lon": 4.320877,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-spijkenisse/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/875678917",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "luxor-steenwijk",
+   "name": "Luxor Steenwijk",
+   "city": "Steenwijk",
+   "address": "Burgemeester Goeman Borgesiusstraat 32A",
+   "postcode": "8331KA",
+   "lat": 52.788013,
+   "lon": 6.11761,
+   "website": "https://www.luxor.nl/bioscopen/steenwijk",
+   "kind": "independent",
+   "osm": "node/2754606351",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinecity-terneuzen",
+   "name": "CineCity",
+   "city": "Terneuzen",
+   "address": "Nieuwstraat 41",
+   "postcode": "4531CV",
+   "lat": 51.339229,
+   "lon": 3.8245,
+   "website": "https://www.cinecity.nl/",
+   "kind": "independent",
+   "osm": "node/2757435733",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinecitta-tilburg",
+   "name": "Cinecitta",
+   "city": "Tilburg",
+   "address": "Willem II-straat 29",
+   "postcode": "5038BA",
+   "lat": 51.558328,
+   "lon": 5.086458,
+   "website": "https://cinecitta.nl",
+   "kind": "filmtheater",
+   "osm": "node/2849381960",
+   "cineville": "cinecitta",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-tilburg-centrum",
+   "name": "Pathé Tilburg Centrum",
+   "city": "Tilburg",
+   "address": "Pieter Vreedeplein 174",
+   "postcode": "5038BW",
+   "lat": 51.557938,
+   "lon": 5.089857,
+   "website": "https://www.pathe.nl/bioscoop/tilburg",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2849378096",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-tilburg-stappegoor",
+   "name": "Pathé Tilburg Stappegoor",
+   "city": "Tilburg",
+   "address": "Olympiaplein 2",
+   "postcode": "5022DW",
+   "lat": 51.539448,
+   "lon": 5.075821,
+   "website": "https://www.pathe.nl/bioscoop/tilburg",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2844553248",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "take-ten-uden",
+   "name": "Take Ten",
+   "city": "Uden",
+   "address": "Pastoor Spieringsstraat 10D",
+   "postcode": "5401GT",
+   "lat": 51.660044,
+   "lon": 5.614651,
+   "website": "https://www.taketen.nl/",
+   "kind": "independent",
+   "osm": "node/3011319107",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "de-sien-utrecht",
+   "name": "De Sien",
+   "city": "Utrecht",
+   "address": "Kanaalweg 30",
+   "postcode": "3526KM",
+   "lat": 52.071868,
+   "lon": 5.109441,
+   "website": "https://desienfilm.nl",
+   "kind": "filmtheater",
+   "osm": "node/13774656650",
+   "cineville": "sien",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-jaarbeurs-utrecht",
+   "name": "Kinepolis Jaarbeurs",
+   "city": "Utrecht",
+   "address": "Jaarbeursboulevard 300",
+   "postcode": "3521BC",
+   "lat": 52.086264,
+   "lon": 5.104854,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-jaarbeurs-utrecht/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/5882263863",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "louis-hartloopercomplex-utrecht",
+   "name": "Louis Hartloopercomplex",
+   "city": "Utrecht",
+   "address": "Tolsteegbrug 1",
+   "postcode": "3511ZN",
+   "lat": 52.081788,
+   "lon": 5.124193,
+   "website": "https://www.hartlooper.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.hartlooper.nl/fk-feed/agenda"
+   },
+   "osm": "node/20986716",
+   "cineville": "louis-hartlooper-complex",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-rembrandt-utrecht",
+   "name": "Pathé Rembrandt Utrecht",
+   "city": "Utrecht",
+   "address": "Oudegracht 73",
+   "postcode": "3511AD",
+   "lat": 52.093946,
+   "lon": 5.116273,
+   "website": "https://www.pathe.nl/nl/bioscopen/pathe-rembrandt-utrecht",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2710006142",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-utrecht-leidsche-rijn",
+   "name": "Pathé Utrecht Leidsche Rijn",
+   "city": "Utrecht",
+   "address": "Berlijnplein 100",
+   "postcode": "3541CM",
+   "lat": 52.096663,
+   "lon": 5.070009,
+   "website": "https://www.pathe.nl/bioscoop/utrechtleidscherijn",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/3865615935",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "slachtstraat-utrecht",
+   "name": "Slachtstraat",
+   "city": "Utrecht",
+   "address": "Slachtstraat 5",
+   "postcode": "3512BC",
+   "lat": 52.093092,
+   "lon": 5.119666,
+   "website": "https://www.slachtstraat.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.slachtstraat.nl/fk-feed/agenda"
+   },
+   "osm": "node/2709283048",
+   "cineville": "filmtheater-slachtstraat",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "springhaver-utrecht",
+   "name": "Springhaver",
+   "city": "Utrecht",
+   "address": "Springweg 50",
+   "postcode": "3511VS",
+   "lat": 52.088146,
+   "lon": 5.119188,
+   "website": "https://www.springhaver.nl/",
+   "kind": "filmtheater",
+   "source": {
+    "type": "fk-feed",
+    "url": "https://www.springhaver.nl/fk-feed/agenda"
+   },
+   "osm": "node/386566211",
+   "cineville": "springhaver",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "servicebioscoop-industry-veghel",
+   "name": "Servicebioscoop Industry",
+   "city": "Veghel",
+   "address": "N.C.B.-laan 52A",
+   "postcode": "5462GE",
+   "lat": 51.615276,
+   "lon": 5.530881,
+   "kind": "independent",
+   "osm": "node/2218378357",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-gold-veldhoven",
+   "name": "Cinema Gold",
+   "city": "Veldhoven",
+   "address": "Geer 9",
+   "postcode": "5501LA",
+   "lat": 51.421427,
+   "lon": 5.40402,
+   "website": "https://www.cinemagold.nl",
+   "kind": "independent",
+   "osm": "node/4490323756",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "citycinema-venlo",
+   "name": "CityCinema Venlo",
+   "city": "Venlo",
+   "address": "Picardie 33",
+   "postcode": "5911BW",
+   "lat": 51.368599,
+   "lon": 6.171892,
+   "website": "https://www.citycinema.nl/",
+   "kind": "independent",
+   "osm": "node/2931005910",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmtheater-de-nieuwe-scene-venlo",
+   "name": "Filmtheater De Nieuwe Scene",
+   "city": "Venlo",
+   "address": "Nieuwstraat 13",
+   "postcode": "5911JS",
+   "lat": 51.368505,
+   "lon": 6.169543,
+   "website": "https://www.nieuwescene.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2931121150",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "luxor-venray",
+   "name": "Luxor Venray",
+   "city": "Venray",
+   "address": "Schouwburgplein 11",
+   "postcode": "5801BV",
+   "lat": 51.524873,
+   "lon": 5.973462,
+   "website": "https://www.luxorvenray.nl/",
+   "kind": "independent",
+   "osm": "node/2097236974",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "vue-vlaardingen",
+   "name": "Vue Vlaardingen",
+   "city": "Vlaardingen",
+   "address": "Veerplein 134e",
+   "postcode": "3131CN",
+   "lat": 51.909976,
+   "lon": 4.339911,
+   "website": "https://www.vuecinemas.nl/cinema/vlaardingen/nu-in-de-bioscoop",
+   "kind": "chain",
+   "chain": "Vue",
+   "source": {
+    "type": "vue"
+   },
+   "osm": "node/2780054230",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "pathe-vlissingen",
+   "name": "Pathé Vlissingen",
+   "city": "Vlissingen",
+   "address": "Spuikomweg 1",
+   "postcode": "4381LZ",
+   "lat": 51.444852,
+   "lon": 3.568773,
+   "website": "https://www.pathe.nl/nl/bioscopen/pathe-vlissingen",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2815443009",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmtheater-voorschoten",
+   "name": "Filmtheater Voorschoten",
+   "city": "Voorschoten",
+   "address": "Prinses Marijkelaan 4",
+   "postcode": "2252HH",
+   "lat": 52.128735,
+   "lon": 4.44437,
+   "website": "https://filmtheatervoorschoten.nl/",
+   "kind": "filmtheater",
+   "osm": "node/5450878382",
+   "cineville": "filmtheater-voorschoten",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "heerenstraat-theater-wageningen",
+   "name": "Heerenstraat Theater",
+   "city": "Wageningen",
+   "address": "Molenstraat",
+   "postcode": "6701BZ",
+   "lat": 51.966808,
+   "lon": 5.665161,
+   "website": "https://www.heerenstraattheater.nl/",
+   "kind": "filmtheater",
+   "osm": "node/4251157789",
+   "cineville": "heerenstraat-theater",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "movie-w-wageningen",
+   "name": "Movie W",
+   "city": "Wageningen",
+   "address": "Wilhelminaweg 3A",
+   "postcode": "6703CC",
+   "lat": 51.966327,
+   "lon": 5.672578,
+   "website": "https://movie-w.nl",
+   "kind": "filmtheater",
+   "osm": "node/3014237886",
+   "cineville": "filmhuis-movie-w",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "visum-mundi-wageningen",
+   "name": "Visum Mundi",
+   "city": "Wageningen",
+   "address": "Generaal Foulkesweg 1A",
+   "postcode": "6703BG",
+   "lat": 51.967804,
+   "lon": 5.668832,
+   "website": "https://www.visummundi.nl/",
+   "kind": "filmtheater",
+   "osm": "node/3014232620",
+   "cineville": "visum-mundi",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "gotcha-cinema-weert",
+   "name": "Gotcha! Cinema Weert",
+   "city": "Weert",
+   "address": "Beekstraat 49",
+   "postcode": "6001GG",
+   "lat": 51.255793,
+   "lon": 5.705496,
+   "website": "https://gotcha-weert.nl/",
+   "kind": "independent",
+   "osm": "node/2837677190",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinema-roma-wijchen",
+   "name": "Cinema Roma",
+   "city": "Wijchen",
+   "address": "Oude Klapstraat 76",
+   "postcode": "6602AG",
+   "lat": 51.808483,
+   "lon": 5.722128,
+   "website": "https://www.cinemaroma.nl/",
+   "kind": "independent",
+   "osm": "node/4980039442",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "bioscoop-calypso-theater-wijk-bij-duurstede",
+   "name": "Bioscoop Calypso Theater",
+   "city": "Wijk bij Duurstede",
+   "address": "Markt 4",
+   "postcode": "3961BC",
+   "lat": 51.973048,
+   "lon": 5.345107,
+   "website": "https://www.calypsotheater.nl",
+   "kind": "independent",
+   "osm": "node/3556734392",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "service-bioscoop-skopein-winterswijk",
+   "name": "Service Bioscoop Skopein",
+   "city": "Winterswijk",
+   "address": "Meddosestraat",
+   "postcode": "7101CV",
+   "lat": 51.972779,
+   "lon": 6.720135,
+   "website": "https://www.skopein.nl/",
+   "kind": "independent",
+   "osm": "node/2079088697",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "annexcinema-woerden",
+   "name": "AnnexCinema",
+   "city": "Woerden",
+   "address": "Rosmolenlaan 1",
+   "postcode": "3447GL",
+   "lat": 52.075805,
+   "lon": 4.884019,
+   "website": "https://www.annexcinema.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2832454318",
+   "cineville": "annexcinema",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "de-fabriek-zaandam",
+   "name": "De Fabriek",
+   "city": "Zaandam",
+   "address": "Jan Sijbrandsteeg 12",
+   "postcode": "1502BA",
+   "lat": 52.440883,
+   "lon": 4.825123,
+   "website": "https://www.de-fabriek.nl/",
+   "kind": "filmtheater",
+   "osm": "way/46485635",
+   "cineville": "de-fabiek",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-zaandam",
+   "name": "Pathé Zaandam",
+   "city": "Zaandam",
+   "address": "Hermitage 140",
+   "postcode": "1506TX",
+   "lat": 52.438328,
+   "lon": 4.817971,
+   "website": "https://www.pathe.nl/bioscoop/zaandam",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/2893583119",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-zeewolde",
+   "name": "Filmhuis Zeewolde",
+   "city": "Zeewolde",
+   "address": "Jupiterweg 36",
+   "postcode": "3893GD",
+   "lat": 52.340271,
+   "lon": 5.521745,
+   "kind": "filmtheater",
+   "osm": "node/2848517625",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "figi-zeist",
+   "name": "Figi",
+   "city": "Zeist",
+   "address": "2e Dorpsstraat",
+   "postcode": "3701AA",
+   "lat": 52.081752,
+   "lon": 5.239341,
+   "website": "https://www.figi.nl/bioscoop-filmtheater",
+   "kind": "independent",
+   "osm": "node/1392381083",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmhuis-zevenaar",
+   "name": "Filmhuis Zevenaar",
+   "city": "Zevenaar",
+   "address": "Sluitzegel",
+   "postcode": "6901RB",
+   "lat": 51.924632,
+   "lon": 6.075925,
+   "website": "https://filmhuiszevenaar.nl/",
+   "kind": "filmtheater",
+   "osm": "node/5632199661",
+   "cineville": "filmhuis-zevenaar",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "movie-unlimited-bioscoop-zevenaar",
+   "name": "Movie Unlimited Bioscoop Zevenaar",
+   "city": "Zevenaar",
+   "address": "Markt",
+   "postcode": "6901AE",
+   "lat": 51.926442,
+   "lon": 6.075897,
+   "website": "https://www.movieunlimitedbioscopen.nl",
+   "kind": "independent",
+   "osm": "node/795679634",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "fizi-zierikzee",
+   "name": "fiZi",
+   "city": "Zierikzee",
+   "address": "Kerkhof 3",
+   "postcode": "4301BZ",
+   "lat": 51.649712,
+   "lon": 3.915254,
+   "website": "https://www.fizi.nl/",
+   "kind": "filmtheater",
+   "cineville": "fizi-filmtheater-zierikzee",
+   "sources": [
+    "cineville"
+   ]
+  },
+  {
+   "id": "kinepolis-zoetermeer",
+   "name": "Kinepolis Zoetermeer",
+   "city": "Zoetermeer",
+   "address": "Oostwaarts 70",
+   "postcode": "2711BB",
+   "lat": 52.062355,
+   "lon": 4.494755,
+   "website": "https://kinepolis.nl/bioscopen/kinepolis-zoetermeer/info",
+   "kind": "chain",
+   "chain": "Kinepolis",
+   "source": {
+    "type": "kinepolis"
+   },
+   "osm": "node/509690741",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "cinemajestic-zutphen",
+   "name": "Cinemajestic",
+   "city": "Zutphen",
+   "address": "Dreef 8",
+   "postcode": "7202AG",
+   "lat": 52.148277,
+   "lon": 6.195359,
+   "website": "https://www.cinemajestic.nl/",
+   "kind": "independent",
+   "osm": "node/12642915204",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "filmtheater-luxor-zutphen",
+   "name": "Filmtheater Luxor",
+   "city": "Zutphen",
+   "address": "Houtmarkt 64",
+   "postcode": "7201KM",
+   "lat": 52.141045,
+   "lon": 6.196189,
+   "website": "https://www.luxorzutphen.nl/",
+   "kind": "filmtheater",
+   "osm": "node/2655953970",
+   "cineville": "luxor-theater-zutphen",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "fraterhuis-zwolle",
+   "name": "Fraterhuis",
+   "city": "Zwolle",
+   "address": "Blijmarkt 25",
+   "postcode": "8011ND",
+   "lat": 52.510542,
+   "lon": 6.091903,
+   "website": "https://www.filmtheaterfraterhuis.nl",
+   "kind": "filmtheater",
+   "osm": "node/4490868691",
+   "cineville": "fraterhuis",
+   "sources": [
+    "osm",
+    "cineville"
+   ]
+  },
+  {
+   "id": "pathe-zwolle",
+   "name": "Pathé Zwolle",
+   "city": "Zwolle",
+   "address": "Pannekoekendijk 11",
+   "postcode": "8011BJ",
+   "lat": 52.514032,
+   "lon": 6.086763,
+   "website": "https://www.pathe.nl/bioscoop/zwolle",
+   "kind": "chain",
+   "chain": "Pathé",
+   "source": {
+    "type": "pathe"
+   },
+   "osm": "node/4159699609",
+   "sources": [
+    "osm"
+   ]
+  }
+ ]
+}

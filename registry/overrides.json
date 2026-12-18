@@ -1,0 +1,132 @@
+{
+  "_comment": "Hand curation applied on top of OpenStreetMap + Cineville by tools/build_registry.py. Keys are OSM ids (node/123, way/456). 'patch' fields replace the generated ones; 'aliases' are ids used by showtime feeds (the first 14 come from the original Mijn FilmLadder scraper).",
+  "exclude": {
+    "node/2738400313": "Equipment rental company, not a cinema",
+    "node/7112050051": "Wildlands zoo attraction",
+    "way/279667983": "Efteling attraction",
+    "node/5531167600": "Slagharen theme park attraction",
+    "node/12084667011": "Club venue, not a public cinema",
+    "node/599735680": "No public film programme found",
+    "node/449387207": "No public film programme found",
+    "node/672591211": "No public film programme found",
+    "node/14246664129": "Unnamed point, not a cinema"
+  },
+  "patch": {
+    "node/2725878867": {
+      "name": "Pathé Tuschinski",
+      "aliases": [
+        "pathe-tuschinski"
+      ]
+    },
+    "node/178902471": {
+      "aliases": [
+        "pathe-de-munt"
+      ]
+    },
+    "node/2862920734": {
+      "aliases": [
+        "pathe-arena"
+      ]
+    },
+    "node/7016610745": {
+      "aliases": [
+        "pathe-noord"
+      ]
+    },
+    "node/29367587": {
+      "name": "Pathé Schouwburgplein"
+    },
+    "node/2570489996": {
+      "name": "Pathé Scheveningen"
+    },
+    "node/612076275": {
+      "name": "Pathé Groningen"
+    },
+    "node/2844553248": {
+      "name": "Pathé Tilburg Stappegoor"
+    },
+    "node/2849378096": {
+      "name": "Pathé Tilburg Centrum"
+    },
+    "node/3733155291": {
+      "city": "Nijmegen"
+    },
+    "node/12881410688": {
+      "name": "Vue Amsterdam"
+    },
+    "node/4898293265": {
+      "aliases": [
+        "vue-hilversum"
+      ]
+    },
+    "node/617036236": {
+      "aliases": [
+        "kinepolis-almere"
+      ]
+    },
+    "node/2167337846": {
+      "name": "Kinepolis Hoofddorp"
+    },
+    "node/249327290": {
+      "name": "Rialto De Pijp",
+      "aliases": [
+        "rialto-de-pijp"
+      ]
+    },
+    "node/2721294926": {
+      "aliases": [
+        "the-movies"
+      ]
+    },
+    "node/4459777199": {
+      "name": "De FilmHallen",
+      "aliases": [
+        "filmhallen"
+      ]
+    },
+    "node/2809961090": {
+      "aliases": [
+        "lab111"
+      ]
+    },
+    "node/253130481": {
+      "aliases": [
+        "kriterion"
+      ]
+    },
+    "node/2261866520": {
+      "aliases": [
+        "filmhuis-bussum"
+      ]
+    },
+    "way/259526579": {
+      "aliases": [
+        "filmtheater-hilversum"
+      ]
+    },
+    "way/46485635": {
+      "website": "https://www.de-fabriek.nl/"
+    },
+    "node/2811462854": {
+      "city": "Echt"
+    },
+    "node/1270529308": {
+      "name": "ORKZ Bios"
+    },
+    "node/2610198544": {
+      "source": {
+        "type": "kinepolis",
+        "cinema": "Cinerama"
+      }
+    }
+  },
+  "cineville_patch": {
+    "eye": {
+      "name": "Eye Filmmuseum",
+      "aliases": [
+        "eye"
+      ]
+    }
+  },
+  "add": []
+}

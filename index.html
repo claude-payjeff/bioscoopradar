@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioscoopradar — Films playing near you</title>
+  <meta name="description" content="Find films playing at cinemas near you anywhere in the Netherlands. Filter by distance, kids films, NL dubbed or original version." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Cpath d='M10 7v18M22 7v18M6 11h4m12 0h4M6 16h20M6 21h4m12 0h4' stroke='%2309090b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            cinema: {
+              950: '#09090b',
+              900: '#121216',
+              850: '#18181f',
+              800: '#22222b',
+              700: '#32323e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #121216; }
+    ::-webkit-scrollbar-thumb { background: #32323e; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0" role="status" aria-live="polite">
+    <div class="bg-amber-500 text-zinc-950 font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-cinema-950/85 backdrop-blur-md border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Logo & Title -->
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
+              <svg class="w-6 h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-extrabold tracking-tight text-white">
+                Bioscoop<span class="text-amber-400">radar</span>
+              </h1>
+              <p class="text-xs text-zinc-400">Films playing near you, anywhere in the Netherlands</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & 7-Day Date Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 lg:max-w-4xl lg:justify-end">
+          <div class="relative flex-1 min-w-[180px]">
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <label for="searchInput" class="sr-only">Search films, cinemas, genres</label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search films, cinemas, genres..."
+              class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Clear search">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div id="dateSelector" class="flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5"></div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Location Bar -->
+  <section class="bg-gradient-to-r from-amber-500/10 via-cinema-900/70 to-cinema-900/70 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+
+          <!-- Postcode / city input with suggestions -->
+          <div class="relative flex-1 sm:max-w-sm">
+            <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <label for="locationInput" class="sr-only">Postcode or city</label>
+            <input
+              id="locationInput"
+              type="text"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="locationSuggestions"
+              placeholder="Postcode or city (e.g. 1381 or Weesp)"
+              class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-950 border border-cinema-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+            />
+            <button id="clearLocationBtn" onclick="clearLocation()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Clear location" title="Clear location">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <ul id="locationSuggestions" role="listbox" class="hidden absolute z-40 mt-1.5 w-full bg-cinema-900 border border-cinema-700 rounded-xl shadow-2xl overflow-hidden text-sm"></ul>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+          <!-- My location -->
+          <button id="gpsBtn" onclick="useMyLocation()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-sm font-semibold text-zinc-200 transition shrink-0">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
+            <span id="gpsBtnLabel">My location</span>
+          </button>
+
+          <!-- Radius -->
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="radiusSelect" class="text-xs font-semibold text-zinc-400">Within</label>
+            <select id="radiusSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="5">5 km</option>
+              <option value="10">10 km</option>
+              <option value="15">15 km</option>
+              <option value="25">25 km</option>
+              <option value="50">50 km</option>
+              <option value="100">100 km</option>
+              <option value="0">All of NL</option>
+            </select>
+          </div>
+          </div>
+        </div>
+
+        <p id="locationSummary" class="text-xs text-zinc-400 font-medium md:text-right md:max-w-xs"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <section class="bg-cinema-900/70 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="kidsToggle" onclick="toggleKidsFilter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none">
+            <span class="text-base leading-none" aria-hidden="true">🧸</span>
+            <span>Kids Films Only</span>
+            <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
+          </button>
+
+          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
+            <button data-lang="ALL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+            <button data-lang="NL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Dutch dubbed">NL Dubbed</button>
+            <button data-lang="OV" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Original version with Dutch subtitles">OV Subtitled</button>
+          </div>
+
+          <button id="favToggle" onclick="toggleFavFilter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>Favourites Only</span>
+            <span id="favCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-cinema-800 text-amber-400 font-bold">0</span>
+          </button>
+
+          <button onclick="openTheaterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs sm:text-sm font-medium text-zinc-200 transition">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            Cinemas
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="sr-only">Sort films by</label>
+            <select id="sortSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="distance">Sort: Nearest First</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="showtimes">Sort: Most Showtimes</option>
+              <option value="title">Sort: Title (A–Z)</option>
+            </select>
+            <span id="resultSummary" class="text-xs text-zinc-400 font-medium hidden sm:inline"></span>
+          </div>
+          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
+            <button data-view="movie" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
+              By Film
+            </button>
+            <button data-view="theater" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              By Cinema
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="storageFallbackBanner" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs text-amber-200">
+      <span><strong>Session-only mode:</strong> this browser blocks storage here, so your location and favourites last for this visit only.</span>
+      <button onclick="document.getElementById('storageFallbackBanner').classList.add('hidden')" class="px-2 py-1 rounded-lg hover:bg-amber-500/20 text-amber-300 font-semibold shrink-0 transition">Dismiss</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingState" class="py-20 text-center text-sm text-zinc-400">Loading cinemas and showtimes…</div>
+
+    <!-- No location yet -->
+    <div id="setLocationHint" class="hidden mb-5 p-5 rounded-2xl bg-cinema-900 border border-cinema-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-white">Where are you watching?</h2>
+        <p class="text-sm text-zinc-400 mt-0.5">Enter your postcode or city above, or use your location, to see what's playing nearby.</p>
+      </div>
+      <button onclick="useMyLocation()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition shrink-0">Use my location</button>
+    </div>
+
+    <!-- Coverage notice -->
+    <details id="coverageNotice" class="hidden mb-5 rounded-xl bg-cinema-900/70 border border-cinema-800 text-xs text-zinc-300">
+      <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between gap-2">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="coverageText"></span>
+        </span>
+        <span class="text-amber-400 font-semibold shrink-0">Show</span>
+      </summary>
+      <div id="coverageList" class="px-4 pb-3 pt-1 text-zinc-400 leading-relaxed"></div>
+    </details>
+
+    <!-- Active filter hint -->
+    <div id="activeFilterNotice" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+      <span id="activeFilterText"></span>
+      <button onclick="resetAllFilters()" class="underline hover:text-white font-semibold">Reset filters</button>
+    </div>
+
+    <div id="contentContainer" class="space-y-5"></div>
+
+    <div id="emptyState" class="hidden py-20 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cinema-900 border border-cinema-800 flex items-center justify-center text-3xl">🎬</div>
+      <h3 id="emptyTitle" class="text-lg font-bold text-white mb-1">No showtimes match your filters</h3>
+      <p id="emptyText" class="text-sm text-zinc-400 max-w-md mx-auto mb-5"></p>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="widenRadiusBtn" onclick="widenRadius()" class="hidden px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">Search wider</button>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">Reset filters</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-cinema-800/80 py-6 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+      <div class="space-y-1">
+        <p id="coverageFooter"></p>
+        <p>Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location stays in your browser.</p>
+      </div>
+      <p id="dataUpdatedLabel" class="text-zinc-400 font-medium shrink-0"></p>
+    </div>
+  </footer>
+
+  <!-- Cinema list / favourites modal -->
+  <div id="theaterModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="theaterModalTitle">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeTheaterModal()"></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl bg-cinema-900 border border-cinema-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div class="px-6 py-4 border-b border-cinema-800 flex items-center justify-between">
+          <div>
+            <h2 id="theaterModalTitle" class="text-lg font-bold text-white">Cinemas</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Star the cinemas you visit most. Saved in this browser.</p>
+          </div>
+          <button onclick="closeTheaterModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800 transition" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="px-6 py-3 bg-cinema-950/60 border-b border-cinema-800 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <label for="theaterSearchInput" class="sr-only">Filter cinemas</label>
+            <input id="theaterSearchInput" type="text" placeholder="Filter by name or city..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-cinema-900 border border-cinema-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-300 font-medium cursor-pointer select-none">
+            <input id="modalInRangeOnly" type="checkbox" class="accent-amber-500" checked>
+            Only within radius
+          </label>
+          <button onclick="clearAllTheaters()" class="px-3 py-2 rounded-lg bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs font-semibold text-zinc-400 hover:text-white transition">Clear stars</button>
+        </div>
+
+        <div id="theaterModalList" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="px-6 py-4 border-t border-cinema-800 bg-cinema-950/60 flex items-center justify-between">
+          <span id="modalFavSummary" class="text-xs text-zinc-400 font-medium"></span>
+          <button onclick="closeTheaterModal()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG
+    // =========================================================================
+    const CONFIG = {
+      cinemasUrl: './data/cinemas.json',
+      // Tried in order; the first that loads wins. The second is the interim
+      // feed from the original Mijn FilmLadder project (14 cinemas) until this
+      // project's own scrapers (phase 2+) write ./data/schedule.json.
+      showtimeSources: [
+        './data/schedule.json',
+        'https://jktmail.github.io/mijn-filmladder/schedule.json',
+      ],
+      pdok: 'https://api.pdok.nl/bzk/locatieserver/search/v3_1',
+      defaultRadiusKm: 15,
+      radiusSteps: [5, 10, 15, 25, 50, 100, 0],
+    };
+
+    const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
+    const STORAGE_KEY_LOC = 'bioscoopradar_location_v1';
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ESC_MAP[ch]);
+    }
+
+    function safeUrl(url) {
+      try {
+        const u = new URL(url, location.href);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+      } catch (e) { return '#'; }
+    }
+
+    function toLocalIsoDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function formatKm(km) {
+      if (km == null) return '';
+      return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`;
+    }
+
+    function parsePoint(wkt) {
+      const m = /POINT\(([-\d.]+) ([-\d.]+)\)/.exec(wkt || '');
+      return m ? { lon: parseFloat(m[1]), lat: parseFloat(m[2]) } : null;
+    }
+
+    // Shorten PDOK display names: "Weesp, Amsterdam, Noord-Holland" -> "Weesp"
+    function shortPlaceLabel(doc) {
+      const name = doc.weergavenaam || '';
+      if (doc.type === 'postcode') {
+        const m = /(\d{4}\s?[A-Z]{2})\s+(.+)$/.exec(name);
+        return m ? `${m[1]} ${m[2]}` : name;
+      }
+      if (doc.type === 'gemeente') return name.replace(/^Gemeente\s+/, '');
+      return name.split(',')[0];
+    }
+
+    // =========================================================================
+    // STORAGE (falls back to memory inside sandboxed iframes)
+    // =========================================================================
+    const memoryStorage = {};
+    let usingMemoryStorage = false;
+    const safeStorage = {
+      getItem(key) {
+        if (!usingMemoryStorage) {
+          try { return window.localStorage.getItem(key); } catch (e) { usingMemoryStorage = true; }
+        }
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      },
+      setItem(key, value) {
+        if (!usingMemoryStorage) {
+          try { window.localStorage.setItem(key, value); return; } catch (e) { usingMemoryStorage = true; }
+        }
+        memoryStorage[key] = String(value);
+      },
+      removeItem(key) {
+        if (!usingMemoryStorage) {
+          try { window.localStorage.removeItem(key); return; } catch (e) { usingMemoryStorage = true; }
+        }
+        delete memoryStorage[key];
+      },
+    };
+
+    // =========================================================================
+    // DATES
+    // =========================================================================
+    function buildDateOptions() {
+      const base = new Date();
+      base.setHours(12, 0, 0, 0);
+      const opts = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        let label;
+        if (i === 0) label = 'Today';
+        else if (i === 1) label = 'Tomorrow';
+        else label = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+        opts.push({ iso: toLocalIsoDate(d), label, fullLabel: d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) });
+      }
+      return opts;
+    }
+    const DATE_OPTIONS = buildDateOptions();
+
+    function renderDateButtons() {
+      const container = document.getElementById('dateSelector');
+      container.innerHTML = DATE_OPTIONS.map(opt =>
+        `<button data-date="${opt.iso}" title="${esc(opt.fullLabel)}" class="date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(opt.label)}</button>`
+      ).join('');
+      container.querySelectorAll('.date-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.date = btn.dataset.date; render(); });
+      });
+    }
+
+    // =========================================================================
+    // STATE & DATA
+    // =========================================================================
+    let cinemas = [];                 // registry: every cinema in NL
+    const cinemaById = new Map();
+    const aliasToCinemaId = new Map(); // legacy / feed ids -> registry id
+    let movies = [];                  // normalized showtime data
+    let cinemasWithData = new Set();  // registry ids that appear in the showtime data
+    let dataUpdatedAt = null;
+    let favoriteTheaterIds = new Set();
+    let distanceCache = new Map();    // cinemaId -> km for the current location
+
+    const state = {
+      search: '',
+      date: DATE_OPTIONS[0].iso,
+      kidsOnly: false,
+      language: 'ALL',
+      favsOnly: false,
+      sortBy: 'distance',
+      view: 'movie',
+      location: null,                 // { label, lat, lon, source: 'search' | 'gps' }
+      radiusKm: CONFIG.defaultRadiusKm,
+    };
+
+    function getCinema(id) { return cinemaById.get(id); }
+
+    function distanceTo(cinemaId) {
+      if (!state.location) return null;
+      if (distanceCache.has(cinemaId)) return distanceCache.get(cinemaId);
+      const c = getCinema(cinemaId);
+      const km = (c && typeof c.lat === 'number') ? haversineKm(state.location.lat, state.location.lon, c.lat, c.lon) : null;
+      distanceCache.set(cinemaId, km);
+      return km;
+    }
+
+    function isInRange(cinemaId) {
+      if (!state.location || !state.radiusKm) return true;
+      const km = distanceTo(cinemaId);
+      return km != null && km <= state.radiusKm;
+    }
+
+    function compareCinemas(a, b) {
+      const favDiff = (favoriteTheaterIds.has(b.id) ? 1 : 0) - (favoriteTheaterIds.has(a.id) ? 1 : 0);
+      if (favDiff !== 0) return favDiff;
+      if (state.location) {
+        const da = distanceTo(a.id) ?? Infinity;
+        const db = distanceTo(b.id) ?? Infinity;
+        if (da !== db) return da - db;
+      }
+      return a.name.localeCompare(b.name);
+    }
+
+    // Accepts the legacy Mijn FilmLadder schedule format:
+    // { theaters: [{id,...}], movies: [{ ..., showtimes: [{theaterId, day, times}] }] }
+    function normalizeSchedule(raw) {
+      const out = [];
+      const seenCinemas = new Set();
+      const unknown = new Set();
+      for (const m of raw.movies || []) {
+        if (!m || !m.title) continue;
+        const showtimes = [];
+        for (const s of (Array.isArray(m.showtimes) ? m.showtimes : [])) {
+          if (!s || !s.theaterId || !s.day || !Array.isArray(s.times)) continue;
+          const cid = aliasToCinemaId.get(s.theaterId) || (cinemaById.has(s.theaterId) ? s.theaterId : null);
+          if (!cid) { unknown.add(s.theaterId); continue; }
+          seenCinemas.add(cid);
+          showtimes.push({ cinemaId: cid, day: s.day, times: s.times.filter(t => /^\d{1,2}:\d{2}$/.test(t)) });
+        }
+        if (showtimes.length === 0) continue;
+        const ratings = { ...(m.ratings || {}) };
+        // The legacy scraper stored Filmladder's own star score in the "imdb" field.
+        if (raw.ratingSource !== 'imdb' && typeof ratings.imdb === 'number') {
+          ratings.audience = ratings.imdb;
+          delete ratings.imdb;
+        }
+        out.push({
+          id: m.id || m.title,
+          title: m.title,
+          genres: Array.isArray(m.genres) ? m.genres.filter(g => g && g !== 'Feature' && g !== 'Family / Kids') : [],
+          kijkwijzer: m.kijkwijzer || null,   // only show real Kijkwijzer data
+          isKids: !!m.isKids,
+          language: m.language || 'OV',
+          duration: Number(m.duration) || null,
+          synopsis: m.synopsis || '',
+          ratings,
+          showtimes,
+        });
+      }
+      if (unknown.size) console.warn('Showtimes for cinemas missing from the registry:', [...unknown]);
+      return { movies: out, cinemasWithData: seenCinemas };
+    }
+
+    async function loadCinemas() {
+      const res = await fetch(CONFIG.cinemasUrl, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`Could not load cinema list (${res.status})`);
+      const data = await res.json();
+      cinemas = data.cinemas || [];
+      cinemaById.clear();
+      aliasToCinemaId.clear();
+      for (const c of cinemas) {
+        cinemaById.set(c.id, c);
+        for (const alias of c.aliases || []) aliasToCinemaId.set(alias, c.id);
+      }
+    }
+
+    async function loadShowtimes() {
+      for (const url of CONFIG.showtimeSources) {
+        try {
+          const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) continue;
+          const raw = await res.json();
+          if (!Array.isArray(raw.movies) || raw.movies.length === 0) continue;
+          const normalized = normalizeSchedule(raw);
+          movies = normalized.movies;
+          cinemasWithData = normalized.cinemasWithData;
+          dataUpdatedAt = raw.updatedAt || null;
+          return;
+        } catch (e) {
+          console.warn('Showtime source failed:', url, e);
+        }
+      }
+      console.warn('No showtime source could be loaded');
+    }
+
+    // =========================================================================
+    // PERSISTENCE
+    // =========================================================================
+    function loadPersistedState() {
+      try {
+        const savedFavs = safeStorage.getItem(STORAGE_KEY_FAVS);
+        if (savedFavs) favoriteTheaterIds = new Set(JSON.parse(savedFavs));
+      } catch (e) { /* ignore */ }
+      try {
+        const savedLoc = safeStorage.getItem(STORAGE_KEY_LOC);
+        if (savedLoc) {
+          const loc = JSON.parse(savedLoc);
+          if (CONFIG.radiusSteps.includes(Number(loc.radiusKm))) state.radiusKm = Number(loc.radiusKm);
+          if (loc.location && typeof loc.location.lat === 'number') state.location = loc.location;
+        }
+      } catch (e) { /* ignore */ }
+      if (usingMemoryStorage) document.getElementById('storageFallbackBanner').classList.remove('hidden');
+    }
+
+    function saveFavorites() {
+      safeStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify([...favoriteTheaterIds]));
+    }
+
+    function saveLocation() {
+      safeStorage.setItem(STORAGE_KEY_LOC, JSON.stringify({ location: state.location, radiusKm: state.radiusKm }));
+      // Shareable URL. GPS positions are shared only as the place name, never as coordinates.
+      const params = new URLSearchParams(location.search);
+      if (state.location) params.set('plaats', state.location.label.replace(' (my location)', '')); else params.delete('plaats');
+      params.set('km', String(state.radiusKm));
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+
+    // =========================================================================
+    // LOCATION (PDOK geocoding + browser geolocation)
+    // =========================================================================
+    async function pdok(path, params) {
+      const url = `${CONFIG.pdok}/${path}?` + new URLSearchParams(params).toString();
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`PDOK ${res.status}`);
+      return (await res.json()).response?.docs || [];
+    }
+
+    const PLACE_FILTER = 'type:(postcode OR woonplaats OR gemeente)';
+
+    async function geocodeText(text) {
+      const q = text.trim();
+      if (!q) return null;
+      // Postcodes ("1017", "1017 WL") are searched as postcodes only, otherwise
+      // PDOK may rank a village first. A 4-digit postcode resolves to one of its
+      // 6-character postcodes, which is close enough for a radius search.
+      const pc = /^(\d{4})\s?([a-z]{2})?$/i.exec(q);
+      const docs = pc
+        ? await pdok('free', { q: `postcode:${pc[1]}${pc[2] ? pc[2].toUpperCase() : '*'}`, fq: 'type:postcode', rows: 1, fl: 'weergavenaam,centroide_ll,type' })
+        : await pdok('free', { q, fq: PLACE_FILTER, rows: 1, fl: 'weergavenaam,centroide_ll,type' });
+      if (!docs.length) return null;
+      const pt = parsePoint(docs[0].centroide_ll);
+      if (!pt) return null;
+      const town = shortPlaceLabel(docs[0]).replace(/^\d{4}\s?[A-Z]{2}\s+/, '');
+      const label = pc ? `${pc[1]}${pc[2] ? ' ' + pc[2].toUpperCase() : ''} ${town}` : shortPlaceLabel(docs[0]);
+      return { label, lat: pt.lat, lon: pt.lon, source: 'search' };
+    }
+
+    async function geocodeSuggestion(id) {
+      const docs = await pdok('lookup', { id, fl: 'weergavenaam,centroide_ll,type' });
+      if (!docs.length) return null;
+      const pt = parsePoint(docs[0].centroide_ll);
+      return pt ? { label: shortPlaceLabel(docs[0]), lat: pt.lat, lon: pt.lon, source: 'search' } : null;
+    }
+
+    // Location lookups are async; only the most recent request may set the location.
+    let locationRequestSeq = 0;
+    function nextLocationRequest() { return ++locationRequestSeq; }
+    function isLatestLocationRequest(seq) { return seq === locationRequestSeq; }
+
+    function setLocation(loc) {
+      nextLocationRequest();
+      state.location = loc;
+      distanceCache = new Map();
+      document.getElementById('locationInput').value = loc ? loc.label : '';
+      saveLocation();
+      render();
+    }
+
+    function clearLocation() {
+      setLocation(null);
+      document.getElementById('locationInput').focus();
+    }
+
+    function useMyLocation() {
+      const label = document.getElementById('gpsBtnLabel');
+      if (!('geolocation' in navigator)) {
+        showToast('Location is not available in this browser — type your postcode instead');
+        return;
+      }
+      label.textContent = 'Locating…';
+      const seq = nextLocationRequest();
+      navigator.geolocation.getCurrentPosition(async pos => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        let placeLabel = 'My location';
+        try {
+          const docs = await pdok('reverse', { lat, lon, type: 'woonplaats', rows: 1, fl: 'weergavenaam,type' });
+          if (docs.length) placeLabel = `${shortPlaceLabel({ ...docs[0], type: 'woonplaats' })} (my location)`;
+        } catch (e) { /* keep generic label */ }
+        label.textContent = 'My location';
+        if (!isLatestLocationRequest(seq)) return;
+        setLocation({ label: placeLabel, lat, lon, source: 'gps' });
+        showToast(`Showing cinemas near ${placeLabel.replace(' (my location)', '')}`);
+      }, err => {
+        label.textContent = 'My location';
+        const msg = err.code === err.PERMISSION_DENIED
+          ? 'Location permission was denied — type your postcode or city instead'
+          : 'Could not get your location — type your postcode or city instead';
+        showToast(msg);
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 });
+    }
+
+    // Suggestion dropdown
+    let suggestTimer = null;
+    let suggestSeq = 0;
+    let suggestions = [];
+    let activeSuggestion = -1;
+
+    function hideSuggestions() {
+      const list = document.getElementById('locationSuggestions');
+      list.classList.add('hidden');
+      document.getElementById('locationInput').setAttribute('aria-expanded', 'false');
+      activeSuggestion = -1;
+    }
+
+    function renderSuggestions() {
+      const list = document.getElementById('locationSuggestions');
+      if (!suggestions.length) { hideSuggestions(); return; }
+      list.innerHTML = suggestions.map((s, i) => `
+        <li role="option" id="sugg-${i}" aria-selected="${i === activeSuggestion}" data-index="${i}"
+            class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-3 ${i === activeSuggestion ? 'bg-amber-500 text-zinc-950' : 'text-zinc-200 hover:bg-cinema-800'}">
+          <span class="truncate">${esc(s.weergavenaam)}</span>
+          <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-500'}">${s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode'}</span>
+        </li>`).join('');
+      list.classList.remove('hidden');
+      document.getElementById('locationInput').setAttribute('aria-expanded', 'true');
+      list.querySelectorAll('li').forEach(li => {
+        li.addEventListener('mousedown', e => { e.preventDefault(); chooseSuggestion(Number(li.dataset.index)); });
+      });
+    }
+
+    async function chooseSuggestion(index) {
+      const s = suggestions[index];
+      hideSuggestions();
+      if (!s) return;
+      const seq = nextLocationRequest();
+      try {
+        const loc = await geocodeSuggestion(s.id);
+        if (loc && isLatestLocationRequest(seq)) setLocation(loc);
+      } catch (e) {
+        showToast('Location lookup failed — please try again');
+      }
+    }
+
+    async function submitLocationText() {
+      const input = document.getElementById('locationInput');
+      if (activeSuggestion >= 0) { chooseSuggestion(activeSuggestion); return; }
+      hideSuggestions();
+      if (!input.value.trim()) { clearLocation(); return; }
+      const seq = nextLocationRequest();
+      try {
+        const loc = await geocodeText(input.value);
+        if (!isLatestLocationRequest(seq)) return;
+        if (loc) setLocation(loc);
+        else showToast(`Couldn't find "${input.value.trim()}" — try a postcode or town name`);
+      } catch (e) {
+        showToast('Location lookup failed — please try again');
+      }
+    }
+
+    function initLocationInput() {
+      const input = document.getElementById('locationInput');
+      input.addEventListener('input', () => {
+        document.getElementById('clearLocationBtn').classList.toggle('hidden', !input.value);
+        clearTimeout(suggestTimer);
+        const q = input.value.trim();
+        if (q.length < 2) { suggestions = []; hideSuggestions(); return; }
+        suggestTimer = setTimeout(async () => {
+          const seq = ++suggestSeq;
+          try {
+            const docs = await pdok('suggest', { q, fq: PLACE_FILTER, rows: 7 });
+            if (seq !== suggestSeq) return;
+            suggestions = docs;
+            activeSuggestion = -1;
+            renderSuggestions();
+          } catch (e) { /* ignore suggest errors */ }
+        }, 220);
+      });
+      input.addEventListener('keydown', e => {
+        const open = !document.getElementById('locationSuggestions').classList.contains('hidden');
+        if (e.key === 'ArrowDown' && open) { e.preventDefault(); activeSuggestion = Math.min(activeSuggestion + 1, suggestions.length - 1); renderSuggestions(); }
+        else if (e.key === 'ArrowUp' && open) { e.preventDefault(); activeSuggestion = Math.max(activeSuggestion - 1, -1); renderSuggestions(); }
+        else if (e.key === 'Enter') { e.preventDefault(); submitLocationText(); }
+        else if (e.key === 'Escape') { hideSuggestions(); }
+      });
+      input.addEventListener('blur', () => setTimeout(hideSuggestions, 150));
+      document.getElementById('radiusSelect').addEventListener('change', e => {
+        state.radiusKm = Number(e.target.value);
+        saveLocation();
+        render();
+      });
+    }
+
+    function widenRadius() {
+      const steps = CONFIG.radiusSteps;
+      const idx = steps.indexOf(state.radiusKm);
+      if (idx >= 0 && idx < steps.length - 1) {
+        state.radiusKm = steps[idx + 1];
+        saveLocation();
+        render();
+      }
+    }
+
+    // =========================================================================
+    // UI HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2600);
+    }
+
+    function getKijkwijzerBadge(rating) {
+      if (!rating) return '';
+      const styles = {
+        'AL': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        '6':  'bg-lime-500/20 text-lime-300 border-lime-500/40',
+        '9':  'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        '12': 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+        '14': 'bg-orange-600/20 text-orange-300 border-orange-600/40',
+        '16': 'bg-red-500/20 text-red-300 border-red-500/40',
+        '18': 'bg-red-700/25 text-red-300 border-red-700/50',
+      };
+      const cls = styles[rating] || 'bg-zinc-700 text-zinc-200 border-zinc-600';
+      return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="Kijkwijzer: ${esc(rating)}">${esc(rating)}</span>`;
+    }
+
+    function getLanguageBadge(lang) {
+      if (lang === 'NL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/35">NL Dubbed</span>`;
+      if (lang === 'AL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/35">No Dialogue</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">OV Subtitled</span>`;
+    }
+
+    function getNormalizedScore(movie) {
+      const r = movie.ratings || {};
+      const scores = [];
+      if (typeof r.imdb === 'number') scores.push(r.imdb * 10);
+      if (typeof r.audience === 'number') scores.push(r.audience * 10);
+      if (typeof r.rt === 'number') scores.push(r.rt);
+      if (typeof r.metacritic === 'number') scores.push(r.metacritic);
+      if (typeof r.moviemeter === 'number') scores.push(r.moviemeter * 20);
+      return scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : -1;
+    }
+
+    function ratingClasses(n) {
+      if (n >= 78) return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      if (n >= 64) return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+      return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
+    }
+
+    function getRatingBadgesHtml(ratings, compact = false) {
+      if (!ratings) return '';
+      const chip = (n, inner, title) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${ratingClasses(n)}" title="${title}">${inner}</span>`;
+      const chips = [];
+      if (typeof ratings.imdb === 'number') chips.push(chip(ratings.imdb * 10, `★ ${ratings.imdb.toFixed(1)}<span class="opacity-65 font-medium">IMDb</span>`, 'IMDb rating'));
+      if (typeof ratings.audience === 'number') chips.push(chip(ratings.audience * 10, `★ ${ratings.audience.toFixed(1)}`, 'Audience rating'));
+      if (typeof ratings.moviemeter === 'number') chips.push(chip(ratings.moviemeter * 20, `MM ${ratings.moviemeter.toFixed(1)}<span class="opacity-65 font-medium">/5</span>`, 'MovieMeter rating'));
+      if (!compact && typeof ratings.rt === 'number') chips.push(chip(ratings.rt, `🍅 ${ratings.rt}%`, 'Rotten Tomatoes'));
+      if (!compact && typeof ratings.metacritic === 'number') chips.push(chip(ratings.metacritic, `MC ${ratings.metacritic}`, 'Metacritic'));
+      return chips.join('');
+    }
+
+    const STAR_PATH = 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z';
+
+    function favButton(cinema, big = false) {
+      const isFav = favoriteTheaterIds.has(cinema.id);
+      const cls = big
+        ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-200'}`
+        : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-300'}`;
+      return `<button onclick="toggleFavorite('${esc(cinema.id)}')" class="${cls}" title="${isFav ? 'Remove from favourites' : 'Add to favourites'}" aria-pressed="${isFav}">
+        <svg class="${big ? 'w-5 h-5' : 'w-4 h-4'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
+      </button>`;
+    }
+
+    function distanceBadge(cinemaId) {
+      const km = distanceTo(cinemaId);
+      return km == null ? '' : `<span class="text-xs text-amber-300/80 font-semibold tabular-nums">${formatKm(km)}</span>`;
+    }
+
+    function cinemaLink(cinema) {
+      return safeUrl(cinema.website || `https://www.openstreetmap.org/?mlat=${cinema.lat}&mlon=${cinema.lon}#map=17/${cinema.lat}/${cinema.lon}`);
+    }
+
+    function timePills(cinema, times) {
+      const href = cinemaLink(cinema);
+      return times.map(t =>
+        `<a href="${href}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums">${esc(t)}</a>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // FILTERING
+    // =========================================================================
+    function getFilteredMovies() {
+      const q = state.search.trim().toLowerCase();
+
+      return movies.map(movie => {
+        const isKidsRating = ['AL', '6', '9'].includes(String(movie.kijkwijzer));
+        const isKidsGenre = movie.genres.some(g => ['family', 'kids', 'animation'].includes(g.toLowerCase()));
+        if (state.kidsOnly && !(movie.isKids || (isKidsRating && isKidsGenre))) return null;
+
+        if (state.language === 'NL' && movie.language !== 'NL' && movie.language !== 'AL') return null;
+        if (state.language === 'OV' && movie.language !== 'OV' && movie.language !== 'AL') return null;
+
+        const movieMatch = !q ||
+          movie.title.toLowerCase().includes(q) ||
+          movie.genres.some(g => g.toLowerCase().includes(q)) ||
+          movie.synopsis.toLowerCase().includes(q);
+
+        const byCinema = new Map();
+        for (const s of movie.showtimes) {
+          if (s.day !== state.date || s.times.length === 0) continue;
+          const cinema = getCinema(s.cinemaId);
+          if (!cinema) continue;
+          if (!isInRange(cinema.id)) continue;
+          if (state.favsOnly && !favoriteTheaterIds.has(cinema.id)) continue;
+          if (!movieMatch) {
+            const cinemaMatch = cinema.name.toLowerCase().includes(q) || (cinema.city || '').toLowerCase().includes(q);
+            if (!cinemaMatch) continue;
+          }
+          const existing = byCinema.get(cinema.id) || [];
+          byCinema.set(cinema.id, [...new Set([...existing, ...s.times])].sort());
+        }
+        if (byCinema.size === 0) return null;
+
+        let nearestKm = null;
+        if (state.location) {
+          for (const cid of byCinema.keys()) {
+            const km = distanceTo(cid);
+            if (km != null && (nearestKm == null || km < nearestKm)) nearestKm = km;
+          }
+        }
+        return { ...movie, byCinema, nearestKm };
+      }).filter(Boolean).sort((a, b) => {
+        const sortBy = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
+        if (sortBy === 'distance') {
+          const d = (a.nearestKm ?? Infinity) - (b.nearestKm ?? Infinity);
+          return d !== 0 ? d : getNormalizedScore(b) - getNormalizedScore(a);
+        }
+        if (sortBy === 'rating') return getNormalizedScore(b) - getNormalizedScore(a) || a.title.localeCompare(b.title);
+        if (sortBy === 'showtimes') {
+          const count = m => [...m.byCinema.values()].reduce((sum, arr) => sum + arr.length, 0);
+          return count(b) - count(a);
+        }
+        return a.title.localeCompare(b.title);
+      });
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function updateControlStyles() {
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      document.getElementById('clearLocationBtn').classList.toggle('hidden', !document.getElementById('locationInput').value);
+      document.getElementById('radiusSelect').value = String(state.radiusKm);
+
+      document.querySelectorAll('.date-btn').forEach(btn => {
+        const active = btn.dataset.date === state.date;
+        btn.className = `date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
+      });
+
+      const toggleOn = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
+      const toggleOff = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
+      document.getElementById('kidsToggle').className = state.kidsOnly ? toggleOn : toggleOff;
+      document.getElementById('kidsStatusDot').className = `w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
+      document.getElementById('favToggle').className = state.favsOnly ? toggleOn : toggleOff;
+      document.getElementById('favCountBadge').textContent = favoriteTheaterIds.size;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.language;
+        btn.className = `lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+      });
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        const active = btn.dataset.view === state.view;
+        btn.className = `view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+      });
+
+      const sortSelect = document.getElementById('sortSelect');
+      sortSelect.querySelector('option[value="distance"]').disabled = !state.location;
+      sortSelect.value = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
+    }
+
+    function renderLocationSummary() {
+      const summary = document.getElementById('locationSummary');
+      const hint = document.getElementById('setLocationHint');
+      const coverage = document.getElementById('coverageNotice');
+      hint.classList.toggle('hidden', !!state.location);
+
+      const inRange = cinemas.filter(c => isInRange(c.id));
+      const withData = inRange.filter(c => cinemasWithData.has(c.id));
+      const withoutData = inRange.filter(c => !cinemasWithData.has(c.id)).sort(compareCinemas);
+
+      if (!state.location) {
+        summary.textContent = `${cinemas.length} cinemas across the Netherlands`;
+      } else {
+        const where = state.radiusKm ? `within ${state.radiusKm} km of ${state.location.label.replace(' (my location)', '')}` : 'in the Netherlands';
+        summary.innerHTML = `<span class="text-zinc-200 font-semibold">${inRange.length} cinema${inRange.length === 1 ? '' : 's'}</span> ${esc(where)} · ${withData.length} with showtimes`;
+      }
+
+      if (state.location && withoutData.length) {
+        coverage.classList.remove('hidden');
+        document.getElementById('coverageText').textContent =
+          `${withoutData.length} cinema${withoutData.length === 1 ? '' : 's'} in this area ${withoutData.length === 1 ? "isn't" : "aren't"} covered yet — check their own websites for now.`;
+        document.getElementById('coverageList').innerHTML = withoutData.map(c =>
+          `<a href="${cinemaLink(c)}" target="_blank" rel="noopener" class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-500">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
+        ).join('');
+      } else {
+        coverage.classList.add('hidden');
+      }
+    }
+
+    function renderMovieCard(movie) {
+      const genresHtml = movie.genres.map(g =>
+        `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-[11px] font-medium text-zinc-300">${esc(g)}</span>`
+      ).join('');
+      const durationHtml = movie.duration ? `<span class="text-xs text-zinc-400 font-medium">${movie.duration} min</span>` : '';
+      const ratingsHtml = getRatingBadgesHtml(movie.ratings);
+
+      const rows = [...movie.byCinema.entries()]
+        .map(([cid, times]) => ({ cinema: getCinema(cid), times }))
+        .sort((a, b) => compareCinemas(a.cinema, b.cinema))
+        .map(({ cinema, times }) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 border-t border-cinema-800/80 first:border-t-0">
+            <div class="flex items-center gap-2.5">
+              ${favButton(cinema)}
+              <div class="flex flex-wrap items-baseline gap-x-1.5">
+                <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
+                <span class="text-xs text-zinc-500">${esc(cinema.city || '')}</span>
+                ${distanceBadge(cinema.id)}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times)}</div>
+          </div>`).join('');
+
+      return `
+        <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold text-white tracking-tight">${esc(movie.title)}</h2>
+                ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2 mt-2">${ratingsHtml}</div>` : ''}
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  ${getKijkwijzerBadge(movie.kijkwijzer)}
+                  ${getLanguageBadge(movie.language)}
+                  ${durationHtml}
+                  <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 Kids</span>` : ''}
+                ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">nearest <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}
+              </div>
+            </div>
+            ${movie.synopsis ? `<p class="text-sm text-zinc-400 leading-relaxed max-w-3xl">${esc(movie.synopsis)}</p>` : ''}
+            <div class="mt-2 bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+          </div>
+        </article>`;
+    }
+
+    function renderTheaterCard({ cinema, items }) {
+      const rows = items.map(({ movie, times }) => {
+        const meta = [];
+        if (movie.duration) meta.push(`${movie.duration} min`);
+        if (movie.genres.length) meta.push(movie.genres.join(', '));
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-cinema-800/80 first:border-t-0">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-white">${esc(movie.title)}</span>
+                ${getRatingBadgesHtml(movie.ratings, true)}
+                ${getKijkwijzerBadge(movie.kijkwijzer)}
+                ${getLanguageBadge(movie.language)}
+              </div>
+              ${meta.length ? `<p class="text-xs text-zinc-500 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">${timePills(cinema, times)}</div>
+          </div>`;
+      }).join('');
+
+      const host = (() => { try { return new URL(cinema.website).hostname.replace(/^www\./, ''); } catch (e) { return 'Map'; } })();
+      return `
+        <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              ${favButton(cinema, true)}
+              <div>
+                <h2 class="text-lg font-bold text-white">${esc(cinema.name)}</h2>
+                <p class="text-xs text-zinc-400">${esc([cinema.address, cinema.city].filter(Boolean).join(', '))}${distanceTo(cinema.id) != null ? ` · <span class="text-amber-300/90 font-semibold">${formatKm(distanceTo(cinema.id))}</span>` : ''}</p>
+              </div>
+            </div>
+            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
+              ${esc(host)}
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+          <div class="bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+        </article>`;
+    }
+
+    function renderEmptyState() {
+      const title = document.getElementById('emptyTitle');
+      const text = document.getElementById('emptyText');
+      const widen = document.getElementById('widenRadiusBtn');
+      const inRange = cinemas.filter(c => isInRange(c.id));
+      const coveredInRange = inRange.filter(c => cinemasWithData.has(c.id));
+      const canWiden = state.location && state.radiusKm && state.radiusKm !== 100;
+
+      if (state.location && state.radiusKm && coveredInRange.length === 0) {
+        title.textContent = inRange.length
+          ? `We don't have showtimes for cinemas near ${state.location.label.replace(' (my location)', '')} yet`
+          : `No cinemas within ${state.radiusKm} km`;
+        text.textContent = inRange.length
+          ? `There ${inRange.length === 1 ? 'is 1 cinema' : `are ${inRange.length} cinemas`} within ${state.radiusKm} km, but we're still adding their programmes. Try a wider radius in the meantime.`
+          : 'Try a wider radius.';
+      } else {
+        title.textContent = 'No showtimes match your filters';
+        text.textContent = 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.';
+      }
+      widen.classList.toggle('hidden', !canWiden);
+    }
+
+    function render() {
+      updateControlStyles();
+      renderLocationSummary();
+
+      const filtered = getFilteredMovies();
+      const container = document.getElementById('contentContainer');
+      const emptyState = document.getElementById('emptyState');
+      const summary = document.getElementById('resultSummary');
+
+      const hints = [];
+      if (state.kidsOnly) hints.push('Kids films only');
+      if (state.language !== 'ALL') hints.push(state.language === 'NL' ? 'NL dubbed' : 'OV subtitled');
+      if (state.favsOnly) hints.push(`Favourites (${favoriteTheaterIds.size})`);
+      if (state.search.trim()) hints.push(`"${state.search.trim()}"`);
+      document.getElementById('activeFilterNotice').classList.toggle('hidden', hints.length === 0);
+      document.getElementById('activeFilterText').textContent = hints.length ? `Active filters: ${hints.join(' · ')}` : '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        summary.textContent = '0 results';
+        renderEmptyState();
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      if (state.view === 'movie') {
+        summary.textContent = `${filtered.length} film${filtered.length === 1 ? '' : 's'}`;
+        container.innerHTML = filtered.map(renderMovieCard).join('');
+      } else {
+        const byCinema = new Map();
+        for (const movie of filtered) {
+          for (const [cid, times] of movie.byCinema) {
+            if (!byCinema.has(cid)) byCinema.set(cid, { cinema: getCinema(cid), items: [] });
+            byCinema.get(cid).items.push({ movie, times });
+          }
+        }
+        const grouped = [...byCinema.values()].sort((a, b) => compareCinemas(a.cinema, b.cinema));
+        summary.textContent = `${grouped.length} cinema${grouped.length === 1 ? '' : 's'}`;
+        container.innerHTML = grouped.map(renderTheaterCard).join('');
+      }
+    }
+
+    function renderFooter() {
+      const covered = cinemas.filter(c => cinemasWithData.has(c.id)).length;
+      document.getElementById('coverageFooter').textContent =
+        `Showtimes currently available for ${covered} of ${cinemas.length} cinemas in the Netherlands — more are being added.`;
+      if (dataUpdatedAt) {
+        const d = new Date(dataUpdatedAt);
+        if (!isNaN(d)) document.getElementById('dataUpdatedLabel').textContent =
+          `Showtimes updated ${d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIONS
+    // =========================================================================
+    function toggleKidsFilter() { state.kidsOnly = !state.kidsOnly; render(); }
+    function toggleFavFilter() { state.favsOnly = !state.favsOnly; render(); }
+
+    function toggleFavorite(cinemaId) {
+      const cinema = getCinema(cinemaId);
+      if (favoriteTheaterIds.has(cinemaId)) {
+        favoriteTheaterIds.delete(cinemaId);
+        showToast(`Removed ${cinema ? cinema.name : 'cinema'} from favourites`);
+      } else {
+        favoriteTheaterIds.add(cinemaId);
+        showToast(`Added ${cinema ? cinema.name : 'cinema'} to favourites`);
+      }
+      saveFavorites();
+      render();
+      if (!document.getElementById('theaterModal').classList.contains('hidden')) renderTheaterModalList();
+    }
+
+    function clearSearch() {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      render();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.kidsOnly = false;
+      state.language = 'ALL';
+      state.favsOnly = false;
+      document.getElementById('searchInput').value = '';
+      render();
+    }
+
+    // =========================================================================
+    // CINEMA MODAL
+    // =========================================================================
+    function openTheaterModal() {
+      document.getElementById('theaterModal').classList.remove('hidden');
+      document.getElementById('theaterSearchInput').value = '';
+      document.getElementById('modalInRangeOnly').parentElement.classList.toggle('hidden', !(state.location && state.radiusKm));
+      renderTheaterModalList();
+      document.getElementById('theaterSearchInput').focus();
+    }
+
+    function closeTheaterModal() {
+      document.getElementById('theaterModal').classList.add('hidden');
+    }
+
+    function renderTheaterModalList() {
+      const q = document.getElementById('theaterSearchInput').value.trim().toLowerCase();
+      const rangeOnly = document.getElementById('modalInRangeOnly').checked && state.location && state.radiusKm;
+      const list = cinemas
+        .filter(c => !q || c.name.toLowerCase().includes(q) || (c.city || '').toLowerCase().includes(q))
+        .filter(c => q || !rangeOnly || isInRange(c.id))
+        .sort(compareCinemas);
+      const shown = list.slice(0, 150);
+
+      document.getElementById('theaterModalList').innerHTML = shown.map(c => {
+        const isFav = favoriteTheaterIds.has(c.id);
+        const hasData = cinemasWithData.has(c.id);
+        const km = distanceTo(c.id);
+        return `
+          <button onclick="toggleFavorite('${esc(c.id)}')" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition ${isFav ? 'bg-amber-500/15 border-amber-400/60 text-white' : 'bg-cinema-950/60 border-cinema-800 hover:border-cinema-600 text-zinc-300'}">
+            <div class="min-w-0">
+              <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
+              <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-500'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
+              <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-600'}">${hasData ? '● Showtimes available' : '○ Not covered yet'}</div>
+            </div>
+            <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-600'}">
+              <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
+            </span>
+          </button>`;
+      }).join('') + (list.length > shown.length ? `<p class="sm:col-span-2 text-xs text-zinc-500">${list.length - shown.length} more — type to filter.</p>` : '')
+        + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-500">No cinemas match.</p>` : '');
+
+      document.getElementById('modalFavSummary').textContent = `${favoriteTheaterIds.size} favourite${favoriteTheaterIds.size === 1 ? '' : 's'}`;
+    }
+
+    function clearAllTheaters() {
+      favoriteTheaterIds.clear();
+      saveFavorites();
+      renderTheaterModalList();
+      render();
+      showToast('Cleared favourite cinemas');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function applyUrlParams() {
+      const params = new URLSearchParams(location.search);
+      const km = Number(params.get('km'));
+      if (params.has('km') && CONFIG.radiusSteps.includes(km)) state.radiusKm = km;
+      const place = params.get('plaats');
+      if (place && (!state.location || state.location.label.replace(' (my location)', '') !== place)) {
+        try {
+          const loc = await geocodeText(place);
+          if (loc) { state.location = loc; distanceCache = new Map(); }
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    async function init() {
+      loadPersistedState();
+      renderDateButtons();
+      initLocationInput();
+
+      document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
+      document.getElementById('theaterSearchInput').addEventListener('input', renderTheaterModalList);
+      document.getElementById('modalInRangeOnly').addEventListener('change', renderTheaterModalList);
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => { state.language = btn.dataset.lang; render(); }));
+      document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => { state.view = btn.dataset.view; render(); }));
+      document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheaterModal(); });
+
+      try {
+        await Promise.all([loadCinemas(), applyUrlParams()]);
+        await loadShowtimes();
+      } catch (e) {
+        document.getElementById('loadingState').textContent = 'Sorry — the cinema list could not be loaded. Please refresh the page.';
+        console.error(e);
+        return;
+      }
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('locationInput').value = state.location ? state.location.label : '';
+      if (state.location) saveLocation();
+      renderFooter();
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
