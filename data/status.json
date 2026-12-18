@@ -1,21 +1,22 @@
 {
- "updatedAt": "2026-12-18T20:48:15Z",
+ "updatedAt": "2026-12-18T21:40:17Z",
  "cinemasWithShowtimes": 33,
  "cinemasInRegistry": 215,
  "films": 149,
- "screenings": 7612,
+ "screenings": 7572,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 5206,
+   "screenings": 5166,
    "carriedOver": 0,
    "films": 58,
    "requests": 22,
+   "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 10.6
+   "seconds": 61.0
   },
   "pathe": {
    "ok": false,
@@ -23,10 +24,11 @@
    "screenings": 0,
    "carriedOver": 0,
    "films": 0,
-   "requests": 1,
+   "requests": 2,
+   "via": "direct",
    "unmappedCinemas": [],
    "errors": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://www.pathe.nl/api/cinemas"
+    "RuntimeError: HTTP 403: b'{\"error\":\"Error from IP 20.106.197.90 (ref: 18.27643017.1797630016.2895ae58)\"}'"
    ],
    "errorCount": 1,
    "seconds": 0.2
@@ -38,10 +40,11 @@
    "carriedOver": 0,
    "films": 146,
    "requests": 1,
+   "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 0.1
+   "seconds": 0.2
   }
  }
 }
