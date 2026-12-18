@@ -11,7 +11,7 @@ It's a single static page (`index.html`) plus JSON data files, hosted on GitHub 
 | Phase | What | State |
 |---|---|---|
 | 1 | Registry of every NL cinema with coordinates; postcode / town / GPS search with radius | **Done** |
-| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **In progress:** Vue live (20 cinemas); Pathé written, waiting on its first run from GitHub; Kinepolis open (see below) |
+| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas). Pathé adapter written and tested offline, but Pathé blocks GitHub's servers (403). Kinepolis open (see below) |
 | 3 | Shared film-theatre feed (`/fk-feed/agenda`), plus GraphQL / WordPress sources | |
 | 4 | Film details from TMDB (real Kijkwijzer, runtime, genres) and OMDb (IMDb / RT / Metacritic) | |
 | 5 | Long tail of independent cinemas, busiest first | |
@@ -60,7 +60,7 @@ The app still reads the old Mijn FilmLadder format too, as a fallback if `schedu
 
 ### Blocked sites and Kinepolis
 
-Pathé and Kinepolis refuse requests from some cloud networks. Whether GitHub's runners get through shows in `data/status.json` after the first run. If they're blocked, the options are:
+Pathé and Kinepolis refuse requests from cloud networks. The first runs confirmed that Pathé answers GitHub's runners with `403 Forbidden` (see `data/status.json`). Until that changes, the four Amsterdam Pathé cinemas still come from the interim feed, and the other 27 Pathé cinemas have no times. The options are:
 1. Ask the chain for a feed (cinemas generally *want* their showtimes listed; Filmladder works this way).
 2. Run `python -m scraper.run` on a home connection (a self-hosted runner or a scheduled task) and push the result.
 
