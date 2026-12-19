@@ -37,10 +37,11 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `pathe` | Pathé's JSON API: cinemas, then a title/day matrix per cinema, then one request per title, cinema and day (a few thousand requests, rate-limited). Goes through the [home relay](relay/README.md) when the `RELAY_URL` and `RELAY_CLIENT_KEY` secrets are set | 31 |
 | `cineville` | Cineville's public API (`api.cineville.nl`): venues, then a search for every screening in the week (1,000 per page), then the films. About 10 requests in all. Theatres match the registry by their Cineville slug only | 78 |
 | `rsb` | RSB Cinemas, five independents on one website platform (CineLounge Houten, Cine Twins Malden, Take Ten Uden, Cinema Gold Veldhoven, Cinema Roma Wijchen). Each site's `/filmprogramma` page carries the whole programme as embedded data, so one request per cinema. Cinemas are listed by registry id in `scraper/adapters/rsb.py` | 5 |
+| `luxor` | Luxor Hoogeveen, Meppel and Steenwijk: one server-rendered programme page on luxor.nl with all three cinemas and every day. One request. A title listed both bare and with "(NL)" makes the bare one OV | 3 |
 | `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
-- Each source's cinemas are matched to the registry by registry id (RSB), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
+- Each source's cinemas are matched to the registry by registry id (RSB, Luxor), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
 - Films are matched across sources by title and original title. Chain data (Kijkwijzer, runtime, genres, synopsis) wins over the interim feed.
 - **Version per screening:** `NL` means Dutch spoken (dubbed, or a Dutch film); `OV` means original version with Dutch subtitles. The app filters per screening. When a film plays in both versions, each time is marked.
 - **When a source fails** (blocked, down, changed format), its still-future screenings from the previous run are kept, and the failure shows in `data/status.json` and the workflow summary. After publishing, the workflow is marked failed if any source produced nothing, so GitHub emails the owner. Starting the workflow by hand takes a `skip` input (e.g. `pathe`) to leave a source out of a test run.
