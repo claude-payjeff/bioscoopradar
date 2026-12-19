@@ -22,18 +22,18 @@ def test_build_merges_films_and_prefers_direct_sources():
     vue_res = SourceResult("vue", cinemas={"1003": {"name": "Vue Hilversum", "city": "Hilversum", "chain": "Vue"}},
                            films={"HO1": {"title": "Disney's Hexed", "originalTitle": "Hexed", "kijkwijzer": "6", "isKids": True, "runtime": 109}},
                            screenings=[Screening("HO1", "1003", f"{day}T14:00", "NL", "https://vue/b", ())])
-    interim_res = SourceResult("interim",
+    small_res = SourceResult("rsb",
                                cinemas={"vue-hilversum": {"legacyId": "vue-hilversum"}, "filmhuis-bussum": {"legacyId": "filmhuis-bussum"}},
                                films={"Hexed": {"title": "Hexed", "ratings": {"audience": 7.1}}},
                                screenings=[Screening("Hexed", "vue-hilversum", f"{day}T15:00", "", "", ()),
                                            Screening("Hexed", "filmhuis-bussum", f"{day}T16:00", "", "", ())])
-    films, screenings, sources, status = run.build({"vue": vue_res, "interim": interim_res}, run.Registry(REG))
+    films, screenings, sources, status = run.build({"vue": vue_res, "rsb": small_res}, run.Registry(REG))
     assert len(films) == 1
     film = next(iter(films.values()))
     assert film["kijkwijzer"] == "6" and film["ratings"] == {"audience": 7.1} and film["isKids"]
-    assert sources == {"vue-hilversum": "vue", "filmhuis-bussum": "interim"}
+    assert sources == {"vue-hilversum": "vue", "filmhuis-bussum": "rsb"}
     assert [(s[1], s[2][11:]) for s in screenings] == [("filmhuis-bussum", "16:00"), ("vue-hilversum", "14:00")]
-    assert status["vue"]["ok"] and status["interim"]["cinemas"] == 1
+    assert status["vue"]["ok"] and status["rsb"]["cinemas"] == 1
 
 
 def test_failed_source_carries_over_previous_future_screenings():
@@ -52,11 +52,11 @@ def test_unknown_versions_are_filled_from_agreeing_sources():
     vue_res = SourceResult("vue", cinemas={"1003": {"name": "Vue Hilversum", "city": "Hilversum", "chain": "Vue"}},
                            films={"HO2": {"title": "Dikkie Dik 3"}},
                            screenings=[Screening("HO2", "1003", f"{day}T10:00", "NL", "", ())])
-    interim_res = SourceResult("interim", cinemas={"filmhuis-bussum": {"legacyId": "filmhuis-bussum"}},
+    small_res = SourceResult("rsb", cinemas={"filmhuis-bussum": {"legacyId": "filmhuis-bussum"}},
                                films={"dd": {"title": "Dikkie Dik 3"}, "other": {"title": "Other"}},
                                screenings=[Screening("dd", "filmhuis-bussum", f"{day}T11:00", "", "", ()),
                                            Screening("other", "filmhuis-bussum", f"{day}T12:00", "", "", ())])
-    _, screenings, _, _ = run.build({"vue": vue_res, "interim": interim_res}, run.Registry(REG))
+    _, screenings, _, _ = run.build({"vue": vue_res, "rsb": small_res}, run.Registry(REG))
     versions = {(s[0], s[1]): s[3] for s in screenings}
     assert versions[("dikkie-dik-3", "filmhuis-bussum")] == "NL"
     assert versions[("other", "filmhuis-bussum")] == ""

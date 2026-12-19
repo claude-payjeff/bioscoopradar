@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from scraper.adapters import interim, pathe, vue
+from scraper.adapters import pathe, vue
 from scraper.common import SourceResult, clean_title, normalize_kijkwijzer, title_keys
 
 FIX = Path(__file__).parent / "fixtures"
@@ -79,23 +79,6 @@ def test_pathe_showtimes():
     spider = pathe.parse_showtimes("spider-man-brand-new-day-48103", "pathe-arena", load("pathe/showtimes-spider-arena.json"))
     assert {r.version for r in spider} == {"OV"}
     assert any({"3D", "4DX"} <= set(r.flags) for r in spider)
-
-
-def test_interim_parse():
-    payload = {
-        "movies": [{
-            "title": "Minions & Monsters (NL)", "genres": ["Animation"], "language": "Nederlands",
-            "ratings": {"imdb": 6.9}, "duration": 90,
-            "showtimes": [{"theaterId": "filmhuis-bussum", "day": "2026-12-19", "times": ["14:00", "16:30"]}],
-        }],
-        "theaters": [{"id": "filmhuis-bussum", "name": "Filmhuis Bussum"}],
-    }
-    res = SourceResult("interim")
-    interim.parse(payload, {"2026-12-19"}, res)
-    assert [s.start for s in res.screenings] == ["2026-12-19T14:00", "2026-12-19T16:30"]
-    assert {s.version for s in res.screenings} == {"NL"}
-    film = next(iter(res.films.values()))
-    assert film["title"] == "Minions & Monsters" and film["ratings"] == {"audience": 6.9}
 
 
 def test_pathe_genres_are_normalized():

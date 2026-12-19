@@ -324,13 +324,8 @@
     // =========================================================================
     const CONFIG = {
       cinemasUrl: './data/cinemas.json',
-      // Tried in order; the first that loads with data wins. ./data/schedule.json
-      // is written daily by scraper/run.py (schema 2); the second is the old
-      // Mijn FilmLadder feed, kept only as a fallback.
-      showtimeSources: [
-        './data/schedule.json',
-        'https://jktmail.github.io/mijn-filmladder/schedule.json',
-      ],
+      // Written daily by scraper/run.py (schema 2).
+      showtimesUrl: './data/schedule.json',
       pdok: 'https://api.pdok.nl/bzk/locatieserver/search/v3_1',
       defaultRadiusKm: 15,
       radiusSteps: [5, 10, 15, 25, 50, 100, 0],
@@ -812,49 +807,6 @@
       return { movies: out, cinemasWithData: seenCinemas };
     }
 
-    // Legacy Mijn FilmLadder schedule format:
-    // { theaters: [{id,...}], movies: [{ ..., showtimes: [{theaterId, day, times}] }] }
-    function normalizeSchedule(raw) {
-      const out = [];
-      const seenCinemas = new Set();
-      const unknown = new Set();
-      for (const m of raw.movies || []) {
-        if (!m || !m.title) continue;
-        const showtimes = [];
-        for (const s of (Array.isArray(m.showtimes) ? m.showtimes : [])) {
-          if (!s || !s.theaterId || !s.day || !Array.isArray(s.times)) continue;
-          const cid = aliasToCinemaId.get(s.theaterId) || (cinemaById.has(s.theaterId) ? s.theaterId : null);
-          if (!cid) { unknown.add(s.theaterId); continue; }
-          seenCinemas.add(cid);
-          for (const t of s.times) {
-            if (!/^\d{1,2}:\d{2}$/.test(t)) continue;
-            showtimes.push({ cinemaId: cid, day: s.day, time: t.padStart(5, '0'), version: m.language || 'OV', url: '', flags: [] });
-          }
-        }
-        if (showtimes.length === 0) continue;
-        const ratings = { ...(m.ratings || {}) };
-        // The legacy scraper stored Filmladder's own star score in the "imdb" field.
-        if (raw.ratingSource !== 'imdb' && typeof ratings.imdb === 'number') {
-          ratings.audience = ratings.imdb;
-          delete ratings.imdb;
-        }
-        out.push({
-          id: m.id || m.title,
-          title: m.title,
-          genres: Array.isArray(m.genres) ? m.genres.filter(g => g && g !== 'Feature' && g !== 'Family / Kids') : [],
-          kijkwijzer: m.kijkwijzer || null,   // only show real Kijkwijzer data
-          isKids: !!m.isKids,
-          language: m.language || 'OV',
-          duration: Number(m.duration) || null,
-          synopsis: m.synopsis || '',
-          ratings,
-          showtimes,
-        });
-      }
-      if (unknown.size) console.warn('Showtimes for cinemas missing from the registry:', [...unknown]);
-      return { movies: out, cinemasWithData: seenCinemas };
-    }
-
     async function loadCinemas() {
       const res = await fetch(CONFIG.cinemasUrl, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`Could not load cinema list (${res.status})`);
@@ -869,24 +821,19 @@
     }
 
     async function loadShowtimes() {
-      for (const url of CONFIG.showtimeSources) {
-        try {
-          const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-          if (!res.ok) continue;
-          const raw = await res.json();
-          const isV2 = raw.schemaVersion === 2 && Array.isArray(raw.screenings) && raw.screenings.length > 0;
-          if (!isV2 && (!Array.isArray(raw.movies) || raw.movies.length === 0)) continue;
-          const normalized = isV2 ? normalizeScheduleV2(raw) : normalizeSchedule(raw);
-          if (normalized.movies.length === 0) continue;
-          movies = normalized.movies;
-          cinemasWithData = normalized.cinemasWithData;
-          dataUpdatedAt = raw.updatedAt || null;
-          return;
-        } catch (e) {
-          console.warn('Showtime source failed:', url, e);
-        }
+      const url = CONFIG.showtimesUrl;
+      try {
+        const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.json();
+        if (raw.schemaVersion !== 2 || !Array.isArray(raw.screenings)) throw new Error('unexpected format');
+        const normalized = normalizeScheduleV2(raw);
+        movies = normalized.movies;
+        cinemasWithData = normalized.cinemasWithData;
+        dataUpdatedAt = raw.updatedAt || null;
+      } catch (e) {
+        console.warn('Showtimes could not be loaded:', url, e);
       }
-      console.warn('No showtime source could be loaded');
     }
 
     // =========================================================================

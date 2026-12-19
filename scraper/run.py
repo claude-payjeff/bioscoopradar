@@ -7,9 +7,9 @@ Merging rules
 - Cinemas: each source's cinemas are matched to data/cinemas.json (feed alias,
   then GPS distance within the same chain, then town name within the chain).
 - Films: recognised across sources by their (original) title; metadata from
-  the chains wins over the interim feed.
-- A cinema gets its screenings from exactly one source: direct sources first,
-  the interim feed only for cinemas nothing else covers.
+  earlier sources wins.
+- A cinema gets its screenings from exactly one source: the first in SOURCES
+  that covers it.
 - If a direct source fails completely, the previous run's screenings for its
   cinemas are carried over (still-future ones only), so one blocked request
   does not empty half the country.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import requests
 
-from .adapters import ccinema, cineville, interim, kok, luxor, pathe, pauly, rsb, tricket, vue
+from .adapters import ccinema, cineville, kok, luxor, pathe, pauly, rsb, tricket, vue
 from .common import TZ, SourceResult, haversine_km, slugify, title_keys, window
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +36,7 @@ STATUS = ROOT / "data" / "status.json"
 # Priority order: earlier sources win a cinema.
 SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "rsb": rsb.fetch,
            "luxor": luxor.fetch, "ccinema": ccinema.fetch, "kok": kok.fetch,
-           "tricket": tricket.fetch, "pauly": pauly.fetch, "interim": interim.fetch}
+           "tricket": tricket.fetch, "pauly": pauly.fetch}
 DIRECT = {"vue", "pathe", "cineville", "rsb", "luxor", "ccinema", "kok", "tricket", "pauly"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
@@ -166,7 +166,7 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
             "errorCount": len(res.errors),
         }
 
-    # Fill unknown versions (interim feed) when every known screening of the film agrees.
+    # Fill unknown versions when every known screening of the film (at any cinema) agrees.
     known: dict[str, set] = {}
     for r in rows:
         if r[3]:
@@ -244,7 +244,7 @@ def main(argv=None):
     Path(args.status).write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {len(screenings)} screenings of {len(films)} films at {len(cinema_source)} cinemas -> {args.out}")
     direct_ok = any(status.get(s, {}).get("cinemas") for s in DIRECT if s in status and s not in skip)
-    return 0 if direct_ok or args.only == ["interim"] else 1
+    return 0 if direct_ok else 1
 
 
 if __name__ == "__main__":

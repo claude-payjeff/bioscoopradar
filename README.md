@@ -11,13 +11,13 @@ It's a single static page (`index.html`) plus JSON data files, hosted on GitHub 
 | Phase | What | State |
 |---|---|---|
 | 1 | Registry of every NL cinema with coordinates; postcode / town / GPS search with radius | **Done** |
-| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas). Pathé runs through the [home relay](relay/README.md) (first full run 18 Dec). Kinepolis open (see below) |
+| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas), Pathé live through the [home relay](relay/README.md) (31; first complete run 19 Dec). Kinepolis open (see below) |
 | 3 | Film theatres: Cineville members, then the shared film-theatre feed (`/fk-feed/agenda`), GraphQL / WordPress sources | **Cineville live** (78 theatres) |
 | 4 | Film details from TMDB (real Kijkwijzer, runtime, genres) and OMDb (IMDb / RT / Metacritic) | |
-| 5 | Long tail of independent cinemas, busiest first | |
+| 5 | Long tail of independent cinemas, busiest first | **Started:** 17 independents on six shared platforms |
 | 6 | Per-day data files, health page | Daily run + `data/status.json` already in place |
 
-**Showtimes for now:** Vue (20 cinemas) and Cineville's member theatres (78) come straight from their own APIs, Pathé (31) through the home relay. The feed of the original Mijn FilmLadder project still fills in the few cinemas nothing else covers (Kinepolis Almere, and the Amsterdam Pathés while the relay is new); it is being retired. Everywhere else the app shows which cinemas exist nearby and says honestly that their programmes aren't covered yet.
+**Showtimes:** every programme comes straight from the cinemas: Vue (20 cinemas) and Cineville's member theatres (78) from their own APIs, Pathé (31) through the home relay, and 17 independents from their own websites. No third-party listings are used. Where a cinema isn't covered yet, the app shows that it exists nearby and says honestly that its programme isn't included yet.
 
 ## Showtimes (`scraper/`)
 
@@ -42,11 +42,10 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `kok` | Kok CinemaxX Harderwijk and Lelystad: each cinema's programme page carries every coming show as schema.org `ScreeningEvent` data (JSON-LD). One request per cinema | 2 |
 | `tricket` | Cinemas on the Tricket platform (Movieskoop Emmeloord, Bios Hardenberg): the home page's schedule grid is an Astro island whose props hold every production and screening. One request per cinema | 2 |
 | `pauly` | Webflow sites with Pauly ticketing (Industry Cuijk, Cinema Floralis Lisse): the home page lists films and showtimes as `data-cin-*` collection items. One request per cinema | 2 |
-| `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
 - Each source's cinemas are matched to the registry by registry id (the smaller adapters), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
-- Films are matched across sources by title and original title. Chain data (Kijkwijzer, runtime, genres, synopsis) wins over the interim feed.
+- Films are matched across sources by title and original title. Details from earlier sources in the list win; later ones only fill gaps.
 - **Version per screening:** `NL` means Dutch spoken (dubbed, or a Dutch film); `OV` means original version with Dutch subtitles. The app filters per screening. When a film plays in both versions, each time is marked.
 - **When a source fails** (blocked, down, changed format), its still-future screenings from the previous run are kept, and the failure shows in `data/status.json` and the workflow summary. After publishing, the workflow is marked failed if any source produced nothing, so GitHub emails the owner. Starting the workflow by hand takes a `skip` input (e.g. `pathe`) to leave a source out of a test run.
 
@@ -58,21 +57,19 @@ How sources are merged ([`scraper/run.py`](scraper/run.py)):
   "updatedAt": "2026-12-18T20:45:00Z",
   "days": ["2026-12-18", "…"],
   "fields": ["film", "cinema", "start", "version", "url", "flags"],
-  "cinemaSources": {"vue-hilversum": "vue", "filmhuis-bussum": "interim"},
+  "cinemaSources": {"vue-hilversum": "vue", "filmhuis-bussum": "cineville"},
   "films": {"hexed": {"title": "Disney's Hexed", "kijkwijzer": "6", "runtime": 109, "genres": ["Animation", "Family"], "isKids": true, "url": "…"}},
   "screenings": [["hexed", "vue-hilversum", "2026-12-19T14:00", "NL", "https://www.vuecinemas.nl/kopen/…", ""]]
 }
 ```
 
-The app still reads the old Mijn FilmLadder format too, as a fallback if `schedule.json` is empty.
-
 ### Blocked sites and Kinepolis
 
-Pathé and Kinepolis refuse requests from cloud networks. The first runs confirmed that Pathé answers GitHub's runners with `403 Forbidden` (see `data/status.json`). Until that changes, the four Amsterdam Pathé cinemas still come from the interim feed, and the other 27 Pathé cinemas have no times. The options are:
+Pathé and Kinepolis refuse requests from cloud networks: Pathé answers GitHub's runners with `403 Forbidden`. The options are:
 1. Ask the chain for a feed (cinemas generally *want* their showtimes listed; Filmladder works this way).
 2. Fetch through a home connection. This is what [`relay/`](relay/README.md) does: an ESP32-C3 at home relays allow-listed Pathé requests through a small mailbox on a website, and the GitHub workflow does all the processing. (Ordinary web hosting is blocked too; it was tested.)
 
-The Kinepolis API is known (`kinepolisweb-programmation.kinepolis.com/api/Programmation/NL/NL/WWW/Cinema/{code}`), but only Cinerama's cinema code is known so far. The other 16 Dutch Kinepolis codes are still needed, so there's no Kinepolis adapter yet; Kinepolis Almere is covered by the interim feed meanwhile.
+The Kinepolis API is known (`kinepolisweb-programmation.kinepolis.com/api/Programmation/NL/NL/WWW/Cinema/{code}`), but only Cinerama's cinema code is known so far. The other 16 Dutch Kinepolis codes are still needed, so there's no Kinepolis adapter yet and the Kinepolis cinemas show no times.
 
 ## How location search works
 
@@ -138,4 +135,4 @@ Then open http://localhost:8000. Opening the file directly (`file://`) won't wor
 - Postcode and place lookup: [PDOK](https://www.pdok.nl), CC BY 4.0.
 - Showtimes and film details are © the cinemas. They're shown with a link back to each cinema's own booking page.
 - Pathé API notes and test fixtures come from [pathe-cli](https://github.com/o-x-e-y/pathe-cli) (MIT).
-- **About filmladder.nl:** the interim showtime feed comes from the original personal project, which scrapes filmladder.nl. Filmladder's terms don't allow that kind of reuse, so phase 2 replaces it with data taken straight from the cinemas. The interim feed should be switched off before this site is promoted publicly.
+- No data from filmladder.nl or other listing sites is used. (An early test version borrowed the original Mijn FilmLadder feed; it was removed on 19 Dec 2026.)

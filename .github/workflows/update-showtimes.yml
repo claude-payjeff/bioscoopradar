@@ -93,7 +93,7 @@ jobs:
           python - <<'PY'
           import json, sys
           s = json.load(open("data/status.json"))["sources"]
-          broken = [n for n, v in s.items() if n != "interim" and not v.get("skipped") and not v["cinemas"]]
+          broken = [n for n, v in s.items() if not v.get("skipped") and not v["cinemas"]]
           for n in broken:
               print(f"::error::{n} produced no screenings this run (previous times carried over: {s[n]['carriedOver']}). "
                     f"First error: {(s[n]['errors'] or ['none'])[0]}")
