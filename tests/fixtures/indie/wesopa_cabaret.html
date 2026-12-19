@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<!--  Ovatic WebWidgets | Embedded Ticketing Solution by LVP | ovatic.nl  --><html>
+<head><title>
+	Ovatic Widgets | Embedded Ticketing Solution
+</title><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><meta name="author" content="LVP Reserveringssystemen B.V." /><meta content="Ovatic Widgets | Embedded Ticketing Solution by LVP | ovatic.nl " name="description" />
+    <link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Bootstrap/bootstrap.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/shop_detail.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/bootstrap_overrides.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/External/jssocials.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/Theme/Wesopa/default.css?version=1" />  
+    
+<script type="text/javascript">var ServerId = 408; var Authenticated = false; var ContentHolderID = 357; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var TXTExceptions = 374; var ShowDebugMessages = true; var TwwGuid = '75e3246e-2535-4af7-84a0-8b38a3e40e64'; var MainColor = "#3F2A4C"; var Language = "nl"; var Theme = "Wesopa"; var OrderMode = 'Single'; var embeddedDetailPageUrl = ''; var ReturnURI = '-'; var embeddedCartContentsPageUrl = '-'; var WidgetPageName = "ActivityDetail"; function AddToLog(msg){if (ShowDebugMessages) console.log(msg); }</script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/TRSEmbeddedWidgetsCommon.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/iframeResizer.contentWindow.min.js?version=26-7-0-1"></script>
+<script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/jssocials.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/Widgets/State/Heartbeat.min.js?version=26-7-0-1"></script>
+
+<script type="text/javascript">!function () {window.TrsWebWidget = "tww", "tww" in window || (window.tww = function () { window.tww.q.push(arguments) }, window.tww.q = []);var t = document.createElement("script"); t.src = "https://secure.ticketunie.com/Widgets/Embed/trswebwidgets.js?d=" + (new Date()).getDay(), t.async = 1;var w = document.getElementsByTagName("script")[0]; w.parentNode.insertBefore(t, w)}();tww('Create', 408, 357, 'nl', '', TwwGuid);tww('SetTheme', 'Wesopa');</script><script>tww('SetScrollTop', '0'); tww('ActivityPrices', 265123,'activity_prices'); </script> 
+     <script type="text/javascript">
+            $(document).ready(function () {
+                $(".activity-item").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });
+                $(".navg").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["parentPage", "p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });               
+            });
+    </script>
+</head>
+<body>
+<div id=ServerMessage class="panel panel-danger" style=display:none;><div id=PanelHeading class=panel-heading>Waarschuwing</div><div id=messagePanel class=panel-body></div></div>
+
+<div id="detail_page">
+	<div class="container">    
+        <div class=navg><div class="breadcrum1 greytext"><a href="../">programma</a> ></div><div class=breadcrum2>Anne en Bas</div></div><div class=row_detail><div class=activity-items><div class="col-sm-4 col-md-4 col-lg-4 activity-item"><div class=activity-item><div class=hover-bg><div class=imagedetail><img src=https://agenda.ticketunie.com/img//thumbnail.ashx?trsid=408&coho=357&id=265123&x=320&y=213 class=img-responsive2 alt=Anne en Bas> </div><div class="imagesoldoutdetail soldoutImagedetail"></div><div class=detail_text_info><div class=detail_location><h6>Grote zaal</h6></div><div class=detail_date><h6>wo 23 december 2026</h6></div><div class=detail_time><h6>20:30 uur</h6></div><div class=detail_genre><h6>Cabaret</h6></div><input type="button" class="btn btn-info" value="Bestel kaarten" onclick="location.href = 'Order/?lang=nl&theme=Wesopa&syncID=75e3246e-2535-4af7-84a0-8b38a3e40e64';"> <div class=detail_price><h6>prijzen</h6><section id=activity_prices></section></div><div id=share hidden></div><script>
+                            jsSocials.setDefaults("facebook", {
+                                label: "Like",
+                                logo: "../../../../Images/fb-logo.png"
+                            });
+                            jsSocials.setDefaults("whatsapp", {
+                                label: "WhatsApp",
+                                logo: "../../../../Images/whatsapplogo.png",
+                                shareIn: "self"
+                            });
+                            jsSocials.setDefaults("email", {
+                                label: "E-mail",
+                                logo: "../../../../Images/emaillogo.png",
+                                shareIn: "self"
+                            });
+                            WhereAmI();
+                            NotifyWhereAmILoaded.push(function () {
+                                var shareurl = decodeURIComponent(ParentURL);
+                                shareurl = hrefappend(shareurl, "TwwAction", "TicketShopActivityDetail");
+                                shareurl = hrefappend(shareurl, "TwwActivityID", 265123);
+                                console.log(shareurl);
+                                $("#share").jsSocials({
+                                    shares: ["email", "facebook", "whatsapp"],
+                                    url: shareurl,
+                                    text: "Anne en Bas",
+                                    showLabel: true,
+                                    showCount: true,
+                                    shareIn: "popup"
+                                });
+                            });
+                        </script></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div class=detail_text><div class=detail_page_title><div class=detail_title><h4>Anne en Bas</h4></div><div class=detail_subtitle><h6>De Natte Dromen Revue</h6></div><div class="detail_text_text info_bg"><div class=actvity_short_text>De Natte Dromen Revue: schaamteloos, krankzinnig en absurd</div><div class=actvity_long_text><p><span style="color:#000000;"><span style="background-color:transparent;">Ontmoet het kersverse cabaretduo Anne &amp; Bas dat zichzelf schaamteloos de wereld inslingert met hun debuut De Natte Dromen Revue!&nbsp;</span></span></p><p><span style="color:#000000;"><span style="background-color:transparent;">Via een reeks krankzinnige sketches, absurde typetjes, zwoele dansmoves en tenenkrommende rap zetten Anne van Gorp en Bas van der Rhee een punt achter al die eindeloze jaren van seksueel ongemak en bevrijden zowel zichzelf als het publiek van achterhaalde opvattingen en idealen.&nbsp;</span></span></p><p><span style="color:#000000;"><span style="background-color:transparent;">Van het bevlogen ministerie van Seksuele Zaken tot vrijlessen bij een uitgesproken vrij-instructeur en Roodkapjes eerste keer: Anne &amp; Bas zoeken de grenzen voortdurend op en schakelen in een moordend tempo tussen verschillende personages, accenten en emoties.&nbsp;</span></span></p><p><span style="color:#000000;"><span style="background-color:transparent;">Laat het bloed lekker naar je oren stromen en de tranen langs je gloeiende wangen lopen. De Natte Dromen Revue brengt je van algehele opwinding (uiteraard mét consent, geen zorgen) tot ontroering en laat je verlangen naar alles wat je nog niet wist.&nbsp;</span></span></p><p><span style="color:#000000;"><span style="background-color:transparent;">Dit keer is het hoogtepunt pas het begin!</span></span></p><p><br><em>Beeld: Anne Claire De Breij</em></p></div><p class=activity_url></p></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div></div></div></div></div>
+	</div>        
+</div>
+
+</body>
+</html>

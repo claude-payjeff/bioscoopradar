@@ -1,8 +1,8 @@
 # Cinema registry review
 
-Generated 2026-12-19 18:04 UTC by `tools/build_registry.py`.
+Generated 2026-12-19 20:49 UTC by `tools/build_registry.py`.
 
-**212 cinemas**: 67 chain, 54 independent, 91 film theatres. 78 have a known data source (scraper or feed).
+**213 cinemas**: 67 chain, 55 independent, 91 film theatres. 78 have a known data source (scraper or feed).
 
 ## Excluded from OpenStreetMap (40)
 
@@ -49,12 +49,13 @@ Generated 2026-12-19 18:04 UTC by `tools/build_registry.py`.
 | ? | Kinderdijk | node/14246664129 | Unnamed point, not a cinema |
 | Arctic 1 | Emmen | node/7112050051 | Wildlands zoo attraction |
 
-## Added (not in OpenStreetMap) (19)
+## Added (not in OpenStreetMap) (20)
 
 | Name | Place | From |
 |---|---|---|
 | Aan de Slinger | Houten | Cineville |
 | Artishock | Soest | Cineville |
+| City of Wesopa | Weesp | manual |
 | De Balie | Amsterdam | Cineville |
 | De Cacaofabriek | Helmond | Cineville |
 | De Drom | Enkhuizen | Cineville |

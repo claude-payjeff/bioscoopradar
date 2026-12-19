@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scraper.adapters import indie
 from scraper.adapters.indie import (base, castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm,
-                                    meerpaal, nieuwekolk, quatro, rkzbios, roden, texel, zevenskoop)
+                                    meerpaal, nieuwekolk, quatro, rkzbios, roden, texel, wesopa, zevenskoop)
 from scraper.common import SourceResult
 
 FIX = Path(__file__).parent / "fixtures" / "indie"
@@ -142,6 +142,30 @@ def test_meerpaal_films_without_workshops():
     assert hexed.flags == ("3D",) and hexed.version == "NL" and hexed.kids
     assert not any("Move, Make" in s.title for s in shows)
     assert shows[0].url.startswith("https://apps.ticketmatic.com/widgets/meerpaal/")
+
+
+def test_wesopa_films_among_theatre():
+    events = wesopa.parse_list(page("wesopa_list.html"), TODAY)
+    assert len(events) == 30 and events[0] == {"id": "267365", "title": "Elfie Tromp",
+                                               "subtitle": "Aai Poesje Aai Poesje", "start": "2026-12-19T20:30"}
+    assert events[-1]["start"] == "2027-02-06T20:30"  # no year in the list: January and February are next year
+    film = wesopa.parse_detail(page("wesopa_film.html"), TODAY)
+    kids = wesopa.parse_detail(page("wesopa_kids.html"), TODAY)
+    cabaret = wesopa.parse_detail(page("wesopa_cabaret.html"), TODAY)
+    assert film == {"start": "2026-12-20T15:00", "genre": "Film"}
+    assert kids == {"start": "2026-12-20T11:00", "genre": "Familie/jeugd"}
+    by_id = {e["id"]: e for e in events}
+    cycle = wesopa.to_show(by_id["277785"], film)
+    assert (cycle.title, cycle.start, cycle.version, cycle.kids) == ("The Cycle of Love", "2026-12-20T15:00", "", False)
+    assert cycle.url == "https://secure.ticketunie.com/Widgets/408/357/TicketShop/277785/?lang=nl&theme=Wesopa"
+    mice = wesopa.to_show(by_id["278949"], kids)  # a children's film: not "Film", but a country and year
+    assert (mice.title, mice.version, mice.kids) == ("Missie Muizenjacht", "NL", True)
+    assert wesopa.to_show(by_id["265123"], cabaret) is None
+    assert wesopa.to_show(by_id["251026"], {"start": "", "genre": "Pubquiz"}) is None  # "... over heel 2026"
+    films = [e["title"] for e in events if wesopa.is_film(e["subtitle"], "")]
+    assert films == ["Missie Muizenjacht (NL versie)", "The Cycle of Love", "Toutes directions", "Disney's Hexed (NL)",
+                     "Fausse Note", "Azart: Come make Art", "Laatbloeier", "Queen at Sea", "Wild Horse Nine",
+                     "The Cat in the Hat", "The Only Living Pickpocket in New York"]
 
 
 def test_add_shows_window_dedupe_and_versions():

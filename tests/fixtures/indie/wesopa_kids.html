@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<!--  Ovatic WebWidgets | Embedded Ticketing Solution by LVP | ovatic.nl  --><html>
+<head><title>
+	Ovatic Widgets | Embedded Ticketing Solution
+</title><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><meta name="author" content="LVP Reserveringssystemen B.V." /><meta content="Ovatic Widgets | Embedded Ticketing Solution by LVP | ovatic.nl " name="description" />
+    <link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Bootstrap/bootstrap.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/shop_detail.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/bootstrap_overrides.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/External/jssocials.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/Theme/Wesopa/default.css?version=1" />  
+    
+<script type="text/javascript">var ServerId = 408; var Authenticated = false; var ContentHolderID = 357; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var TXTExceptions = 374; var ShowDebugMessages = true; var TwwGuid = '75e3246e-2535-4af7-84a0-8b38a3e40e64'; var MainColor = "#3F2A4C"; var Language = "nl"; var Theme = "Wesopa"; var OrderMode = 'Single'; var embeddedDetailPageUrl = ''; var ReturnURI = '-'; var embeddedCartContentsPageUrl = '-'; var WidgetPageName = "ActivityDetail"; function AddToLog(msg){if (ShowDebugMessages) console.log(msg); }</script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/TRSEmbeddedWidgetsCommon.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/iframeResizer.contentWindow.min.js?version=26-7-0-1"></script>
+<script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/jssocials.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/Widgets/State/Heartbeat.min.js?version=26-7-0-1"></script>
+
+<script type="text/javascript">!function () {window.TrsWebWidget = "tww", "tww" in window || (window.tww = function () { window.tww.q.push(arguments) }, window.tww.q = []);var t = document.createElement("script"); t.src = "https://secure.ticketunie.com/Widgets/Embed/trswebwidgets.js?d=" + (new Date()).getDay(), t.async = 1;var w = document.getElementsByTagName("script")[0]; w.parentNode.insertBefore(t, w)}();tww('Create', 408, 357, 'nl', '', TwwGuid);tww('SetTheme', 'Wesopa');</script><script>tww('SetScrollTop', '0'); tww('ActivityPrices', 278949,'activity_prices'); </script> 
+     <script type="text/javascript">
+            $(document).ready(function () {
+                $(".activity-item").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });
+                $(".navg").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["parentPage", "p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });               
+            });
+    </script>
+</head>
+<body>
+<div id=ServerMessage class="panel panel-danger" style=display:none;><div id=PanelHeading class=panel-heading>Waarschuwing</div><div id=messagePanel class=panel-body></div></div>
+
+<div id="detail_page">
+	<div class="container">    
+        <div class=navg><div class="breadcrum1 greytext"><a href="../">programma</a> ></div><div class=breadcrum2>Missie Muizenjacht (NL versie)</div></div><div class=row_detail><div class=activity-items><div class="col-sm-4 col-md-4 col-lg-4 activity-item"><div class=activity-item><div class=hover-bg><div class=imagedetail><img src=https://agenda.ticketunie.com/img//thumbnail.ashx?trsid=408&coho=357&id=278949&x=320&y=213 class=img-responsive2 alt=Missie Muizenjacht (NL versie)> </div><div class="imagesoldoutdetail soldoutImagedetail"></div><div class=detail_text_info><div class=detail_location><h6>Grote zaal</h6></div><div class=detail_date><h6>zo 20 december 2026</h6></div><div class=detail_time><h6>11:00 uur</h6></div><div class=detail_genre><h6>Familie/jeugd</h6></div><input type="button" class="btn btn-info" value="Bestel kaarten" onclick="location.href = 'Order/?lang=nl&theme=Wesopa&syncID=75e3246e-2535-4af7-84a0-8b38a3e40e64';"> <div class=detail_price><h6>prijzen</h6><section id=activity_prices></section></div><div id=share hidden></div><script>
+                            jsSocials.setDefaults("facebook", {
+                                label: "Like",
+                                logo: "../../../../Images/fb-logo.png"
+                            });
+                            jsSocials.setDefaults("whatsapp", {
+                                label: "WhatsApp",
+                                logo: "../../../../Images/whatsapplogo.png",
+                                shareIn: "self"
+                            });
+                            jsSocials.setDefaults("email", {
+                                label: "E-mail",
+                                logo: "../../../../Images/emaillogo.png",
+                                shareIn: "self"
+                            });
+                            WhereAmI();
+                            NotifyWhereAmILoaded.push(function () {
+                                var shareurl = decodeURIComponent(ParentURL);
+                                shareurl = hrefappend(shareurl, "TwwAction", "TicketShopActivityDetail");
+                                shareurl = hrefappend(shareurl, "TwwActivityID", 278949);
+                                console.log(shareurl);
+                                $("#share").jsSocials({
+                                    shares: ["email", "facebook", "whatsapp"],
+                                    url: shareurl,
+                                    text: "Missie Muizenjacht (NL versie)",
+                                    showLabel: true,
+                                    showCount: true,
+                                    shareIn: "popup"
+                                });
+                            });
+                        </script></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div class=detail_text><div class=detail_page_title><div class=detail_title><h4>Missie Muizenjacht (NL versie)</h4></div><div class=detail_subtitle><h6>Noorwegen 2025</h6></div><div class="detail_text_text info_bg"><div class=actvity_short_text>Deze kerst wordt het huis het strijdtoneel van een knotsgekke muizenjacht! Maar wie jaagt er eigenlijk op wie?</div><div class=actvity_long_text><p>Een familie verruilt de drukke stad voor een gezellige kerst op het platteland. Ze trekken in een oud familiehuis en verheugen zich op warme chocolademelk, een mooie kerstboom en vooral veel rust. Maar wat ze niet weten, is dat het huis allang bewoond is… Achter de muren woont namelijk een vrolijke muizenfamilie die zich helemaal heeft voorbereid op hun eigen perfecte kerst. En zij zijn niet van plan hun huis zomaar af te staan aan een stel luidruchtige mensen!</p><p>Wat volgt is een hilarische strijd om het huis vol slimme vallen, onverwachte verrassingen en een flinke dosis kerstchaos. Terwijl mensen en muizen elkaar steeds te slim af proberen te zijn, ontstaat er bovendien een bijzondere vriendschap die alles op zijn kop zet.</p><p><br></p><p><b>Releasedatum:</b> 09-12-2026<br><b>Genre:</b> Familiefilm<br><b>Land:</b> Noorwegen<br><b>Gesproken taal:</b> Nederlands<br><b>Regisseur:</b> Henrik Martin Dahlsbakken</p><p><img src="data:image/png;base64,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" width="37"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAAAXNSR0ICQMB9xQAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUATWljcm9zb2Z0IE9mZmljZX/tNXEAAAP4SURBVFjDxVhbT1NBEO6LaFSUQik9ldPds6ct/gNNfPQS4yUEEN+MGB/VELwkUhApJt4QRQEVCaBRQF9EKuFdRYM/hQSVxAu8yDizrdij57I91bjJtNtzdna+zszOfruBdDodUBWhaVHBRJ1grMdk/J1gfFnE2AqJSX3O5wQzeuKMH8KxWwqZWw0AY/vinL9AA18ShoAkSpwbgMYtQs+Suff4+yv+ziDw/UUDEZqoQQCTCTSQcDDuJPGcTk5vCufa6guI0PUmnOBT0jCVjTtJzoOLQufHCgISj/F0oR5Q9ZCps0tKQAyddSWF6ZgDhh6DcLACKoPlthIur5BjnMDQ3CYzLrkC4TpvcvME21IN1ZEIdHWm4fGjRzA6PGIRetbRfgGi4So51s0zHENvC0TXdZNWhRMIXKIQCVXCQF8feLXem7fkWNJxAkOrCm3G/wBiMjbjlpjk9rbWVlBtbedbpY5zApuAZWHGAgRDsieRXfuOEizdBGNPnliMLX37BgsLC1Kon9/GcSzpuM0pQ8T47lUg6MJpLyDlmzbDyPCwxdjQ4AOIRaNSqJ/fRnEs6XgBIdsSiAiKKoqX1/KzA3Kn9zZsKFkL69eUwIP7g5Z3T8fHPT2Sk69CiKoAuuZw0sMbTkAG+vohuLEUqipCcOrESZjOvITM1JT8PtvSIhPWs9jhckYMjZSk3X6B3O0fgI1r10kgBIj6ZfithcKgR6JKBTFrm13H/ODvEwoKdkC6r17DuqJBY30DSj0cqquHHdu2Y8ErV664ZJsw0M66rKJgB+TZxAS8efXa8mx+fh5qDxyEis1lylsE0QkMDV/xC8SpLS4uQn1tLWiVYVXPrBCQ738biGodyZPvRYXm7ewstKdSKG3w+rcQPRwZ8awjltDgx5zfZO253g2BQEDK1ctXCi5oq8nK2FzAwKVTbB2hENy+1esLCNk2Yrh8OWON/xsIYciWeF5cid+AhezmjR5fQGSJD4pwbtPjGT+b3vDQEAhkY8Q7Bu/d97np8cyv3ZexXSo0YHxszEoDlpbg44cPUqif3yZwrAoNQNs7LcQI/9XLLJ+0VyKe2tLcrFxHzp0+406M0BbZtKOKIs6Mz25lOVQWhPbWlCeIzgsdEoQbVSRbZNOePDN2xI08EzunnfZ40zGkjSlIIR3MF3pG7yKhkCuTzzIzdsT1OIEx63A6TqyGCY8MtKnZCb1z84QMCeMXlQ5YOLDjXx2wcJV0FnTkJNeh8ke3BFY/ckoPf8I/eNTXIVzTtCRO9PznKb/QQzjp0F4S52JSaFpN8dcSnO/F6jtJmV7ItYRJtwCM7ftr9yN5HtJw4jrkmDd+v6iRffbzokY0FHpR8wOpl/JqQuTmlAAAAABJRU5ErkJggg==" alt="Kijkwijzer - Wikiwand" width="34"></p><p><br></p><p><em>Deze film heeft een pauze</em></p><p><br></p><iframe id='iframelongtext' src="//www.youtube.com/embed/7SzUfX4tPOI?v=7SzUfX4tPOI" width="500" height="300" frameborder="1" allowfullscreen="true"></iframe><p><br><br></p></div><p class=activity_url></p></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div></div></div></div></div>
+	</div>        
+</div>
+
+</body>
+</html>

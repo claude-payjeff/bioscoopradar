@@ -152,5 +152,15 @@
       ]
     }
   },
-  "add": []
+  "add": [
+    {
+      "name": "City of Wesopa",
+      "city": "Weesp",
+      "address": "Herengracht 23",
+      "postcode": "1382AG",
+      "lat": 52.308857,
+      "lon": 5.039817,
+      "website": "https://wesopa.nl/programma/"
+    }
+  ]
 }

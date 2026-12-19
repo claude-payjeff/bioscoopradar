@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<!--  Ovatic WebWidgets | Embedded Ticketing Solution by LVP | ovatic.nl  --><html>
+<head><title>
+	Ovatic Widgets | Embedded Ticketing Solution
+</title><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><meta name="author" content="LVP Reserveringssystemen B.V." /><meta content="Ovatic Widgets | Embedded Ticketing Solution by LVP | ovatic.nl " name="description" />
+    <link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Bootstrap/bootstrap.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/shop_detail.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/bootstrap_overrides.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/External/jssocials.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/Theme/Wesopa/default.css?version=1" />  
+    
+<script type="text/javascript">var ServerId = 408; var Authenticated = false; var ContentHolderID = 357; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var TXTExceptions = 374; var ShowDebugMessages = true; var TwwGuid = '37b5d956-1e7f-421d-abdd-22967750d69b'; var MainColor = "#3F2A4C"; var Language = "nl"; var Theme = "Wesopa"; var OrderMode = 'Single'; var embeddedDetailPageUrl = ''; var ReturnURI = '-'; var embeddedCartContentsPageUrl = '-'; var WidgetPageName = "ActivityDetail"; function AddToLog(msg){if (ShowDebugMessages) console.log(msg); }</script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/TRSEmbeddedWidgetsCommon.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/iframeResizer.contentWindow.min.js?version=26-7-0-1"></script>
+<script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/jssocials.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/Widgets/State/Heartbeat.min.js?version=26-7-0-1"></script>
+
+<script type="text/javascript">!function () {window.TrsWebWidget = "tww", "tww" in window || (window.tww = function () { window.tww.q.push(arguments) }, window.tww.q = []);var t = document.createElement("script"); t.src = "https://secure.ticketunie.com/Widgets/Embed/trswebwidgets.js?d=" + (new Date()).getDay(), t.async = 1;var w = document.getElementsByTagName("script")[0]; w.parentNode.insertBefore(t, w)}();tww('Create', 408, 357, 'nl', '', TwwGuid);tww('SetTheme', 'Wesopa');</script><script>tww('SetScrollTop', '0'); tww('ActivityPrices', 277785,'activity_prices'); </script> 
+     <script type="text/javascript">
+            $(document).ready(function () {
+                $(".activity-item").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });
+                $(".navg").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["parentPage", "p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });               
+            });
+    </script>
+</head>
+<body>
+<div id=ServerMessage class="panel panel-danger" style=display:none;><div id=PanelHeading class=panel-heading>Waarschuwing</div><div id=messagePanel class=panel-body></div></div>
+
+<div id="detail_page">
+	<div class="container">    
+        <div class=navg><div class="breadcrum1 greytext"><a href="../">programma</a> ></div><div class=breadcrum2>The Cycle of Love</div></div><div class=row_detail><div class=activity-items><div class="col-sm-4 col-md-4 col-lg-4 activity-item"><div class=activity-item><div class=hover-bg><div class=imagedetail><img src=https://agenda.ticketunie.com/img//thumbnail.ashx?trsid=408&coho=357&id=277785&x=320&y=213 class=img-responsive2 alt=The Cycle of Love> </div><div class="imagesoldoutdetail soldoutImagedetail"></div><div class=detail_text_info><div class=detail_location><h6>Grote zaal</h6></div><div class=detail_date><h6>zo 20 december 2026</h6></div><div class=detail_time><h6>15:00 uur</h6></div><div class=detail_genre><h6>Film</h6></div><button id="btnSubmit" type="button" class="btn btn-warning" value="Uitverkocht" >Uitverkocht</button> <div class=detail_price><h6>prijzen</h6><section id=activity_prices></section></div><div id=share hidden></div><script>
+                            jsSocials.setDefaults("facebook", {
+                                label: "Like",
+                                logo: "../../../../Images/fb-logo.png"
+                            });
+                            jsSocials.setDefaults("whatsapp", {
+                                label: "WhatsApp",
+                                logo: "../../../../Images/whatsapplogo.png",
+                                shareIn: "self"
+                            });
+                            jsSocials.setDefaults("email", {
+                                label: "E-mail",
+                                logo: "../../../../Images/emaillogo.png",
+                                shareIn: "self"
+                            });
+                            WhereAmI();
+                            NotifyWhereAmILoaded.push(function () {
+                                var shareurl = decodeURIComponent(ParentURL);
+                                shareurl = hrefappend(shareurl, "TwwAction", "TicketShopActivityDetail");
+                                shareurl = hrefappend(shareurl, "TwwActivityID", 277785);
+                                console.log(shareurl);
+                                $("#share").jsSocials({
+                                    shares: ["email", "facebook", "whatsapp"],
+                                    url: shareurl,
+                                    text: "The Cycle of Love",
+                                    showLabel: true,
+                                    showCount: true,
+                                    shareIn: "popup"
+                                });
+                            });
+                        </script></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div class=detail_text><div class=detail_page_title><div class=detail_title><h4>The Cycle of Love</h4></div><div class=detail_subtitle><h6>VK, 2025</h6></div><div class="detail_text_text info_bg"><div class=actvity_short_text>Een hartverwarmende documentaire die je met hernieuwd vertrouwen in de liefde - en in de mens - de zaal doet verlaten</div><div class=actvity_long_text><p>Een liefdesverhaal zo onwaarschijnlijk romantisch en ontroerend, dat het nog steeds op Zweedse basisscholen wordt verteld. In 1975 wordt de jonge Indiër PK verliefd op de Zweedse Lotta. Wanneer zij terugkeert naar huis, stapt hij op een tweedehands fiets, met nauwelijks geld op zak, voor een reis van meer dan 10.000 kilometer om haar terug te vinden. Wat volgt is een adembenemende tocht: dwars door onbekende landen, over bergpassen en door eindeloze landschappen, voortdurend afhankelijk van de hulp van mensen die hij onderweg ontmoet. PK is een dalit, een zogenaamde onaanraakbare: geboren aan de onderkant van het Indiase kastensysteem, voorbestemd voor een leven in armoede en uitsluiting. Tegelijkertijd maakt een astroloog bij zijn geboorte een bijzondere, bijna onmogelijke, voorspelling over zijn toekomstige geliefde. De ontmoeting met Lotta in New Delhi lijkt deze profetie te doen uitkomen. Maar als zij haar belofte om hem weer op te zoeken niet nakomt, wordt dat zeer de vraag. </p><p>Oscarwinnend regisseur Orlando von Einsiedel (The White Helmets) brengt dit onvoorstelbaar waargebeurde verhaal tot leven, door de reis opnieuw af te leggen met PK en een jonge acteur die hem vertolkt. Met reconstructies, interviews en ontmoetingen onderweg verbindt hij verleden en heden tot een meeslepend verhaal over liefde, medemenselijkheid en doorzettingsvermogen. </p><p>The Cycle of Love is een van die zeldzame verhalen waarvan je nauwelijks kunt geloven dat het echt gebeurd is. Een hartverwarmende documentaire die je met hernieuwd vertrouwen in de liefde - en in de mens - de zaal doet verlaten.</p><p><b>Jaartal</b>: 2025<br><b>Genre:</b>&nbsp;Documentaire<br><b>Lengte:&nbsp;</b>98 min.<br><b>Land:</b>&nbsp;Verenigd Koninkrijk<br><b>Gesproken taal:</b>&nbsp;Engels, Hindi<br><b>Cast:</b> Lotta von Schedvin (Zichzelf), PK Mahanandia (Zichzelf), Chirag Lobo (Zichzelf), Mina Dale (Zichzelf)<br><b>Regisseur:</b>&nbsp;Orlando von Einsiedel</p><p><img src="data:image/png;base64,R0lGODlhJQAlAHcAMSH+GlNvZnR3YXJlOiBNaWNyb3NvZnQgT2ZmaWNlACH5BAEAAAAALAAAAAAlACUAhwAAAAAAAAEBAR8fHwICAgQEBAYGBgUFBQoKCgkJCQ0NDQMDAx4eHggICAcHBxEREQwMDBoaGhwcHBsbGxQUFBYWFj8/PycnJzs7Ozo6Ojc3NzY2NiwsLDIyMi0tLT09PTAwMCMjIyUlJSAgIDMzMzw8PDExMSQkJCgoKFpaWkBAQF1dXVlZWVhYWF5eXkNDQ0dHR1tbW0ZGRkJCQkRERHZ2dnNzc3l5eXBwcGNjY2FhYWBgYGJiYn5+fnt7e25ubnx8fGZmZmhoaIaGhoeHh5ubm42NjYGBgZSUlJ6enpOTk46OjpGRkYmJiZCQkJKSkpqamp2dnYCAgKqqqqCgoLS0tLOzs6SkpKmpqaampqioqLm5ubKysr+/v729vaWlpbi4uLa2tru7u6ysrKurq7q6us3NzczMzNvb297e3tPT08XFxdHR0c7OzsrKytfX19jY2NnZ2cbGxtra2s/Pz9XV1cnJycvLy8PDw8fHx8jIyPv7+/39/ff39/Ly8vn5+fz8/P7+/vj4+PX19efn5+jo6Onp6fb29vHx8erq6uLi4vr6+vPz8/T09O7u7v///wECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwj/AAEIHEiw4CMABxMWXMiwIcJHEB/18dMnIkSHGAVaNDMkhYULAy6oSEHkTEQ+GRdC3EMFg4AAMGPGFJCByp6LKTU+qqJBps+fG6zgzAixBoGfSGUSsDG04aM9K5JKlcniz0GngKJO3RqgxU2GgR7dSMrhCpYsaLVk6ZAUx6NABfk82lIAKQc0FiOm8ZCUyyOUAx8J2oDUQJe8Fr0cQOph0FWNX5IiUAPxzxowa6w+YoMgaZHHED8kTdAGIqEBAQYQgngmQVIQOB+pqYuUNMRCIQKEKMTadVI3Vx8ZkWr7USERAUTwftRa6pGDcl0QL/2I0IgAI1Yz9420xV+EL6ZD/zREQgEJQ72llkjIxwTxNyvhtIlzc7vUE4cOCrogdQESxBE1lxQDiCDU3lQNJGGRHImklxQKgiQEw1YO5IADDjqQoIiDSL0A3SM7cCXTCOjZl1QMFz2ihFQF8NCDDz88kNxyAiK1RHBzGDBaHBANgtxuHPp0ABzBPSLDaHTcdt0INHLn0wxDPRLGaHVAtIgdYtixCERqOCmTUARBRANSC4wBIERkLNBhUwjdAQFSEeABoB0SIAUBcAuFxURSEzShhBOAPmHEdUgpwaZOY4kolQ+HBvYIEIoi1UOjYT4CBQWRwlRBFJQa9EgdLbzEFQEpwPdYSmE9kkcQE0glgRB6QCUEV04DoQQRI2VIsQILLbCwwhFiNHLRHrQydGZexaYEHQC2FhsQADs=" alt="Kijkwijzer" width="37"><img src="data:image/png;base64,R0lGODlhJQAlAHcAMSH+GlNvZnR3YXJlOiBNaWNyb3NvZnQgT2ZmaWNlACH5BAEAAAAALAAAAAAlACUAhwAAAAAAAB8fHwYGBhwcHBMTEwUFBQ0NDRgYGAMDAx0dHRsbGwQEBBERERoaGgICAhAQEAgICBQUFAcHBwkJCQoKCgwMDBkZGQ4ODgEBARcXFx4eHjU1NT09PSMjIy0tLSAgICoqKiEhIT8/PywsLCsrKzw8PDQ0NDMzMzAwMD4+Pjk5OSQkJC4uLjY2Njc3NzExMSgoKCUlJTg4OCIiIllZWVdXV0dHR19fX05OTltbW1JSUkpKSkJCQl5eXktLS01NTV1dXVRUVEZGRkRERHh4eGBgYHt7e3FxcWtra3R0dG5ubmVlZXl5eXZ2dmNjY39/f2xsbGFhYWpqamlpaXx8fHp6en19fX5+fmRkZJ6enpGRkZOTk4WFhY+Pj4mJiZeXl4qKipKSkoeHh5+fn5CQkI2NjZiYmJubm4GBgYCAgIaGhoODg4uLi4yMjL6+vqOjo6KioqioqLu7u7m5ubCwsL29vbi4uK+vr6Wlpa2trb+/v7Kysqampra2tqmpqaenp7GxsbS0tK6urtfX18PDw9zc3MjIyMLCwsTExMnJydnZ2c3Nzd/f39bW1tDQ0MfHx9ra2tvb28HBwdHR0dTU1MvLy8bGxsDAwNjY2N7e3ubm5vHx8ff39+fn5/Ly8vT09Pv7+/n5+eHh4fb29vr6+vPz8+Tk5PX19f39/f7+/uzs7Onp6fz8/Orq6ujo6OPj4+3t7eLi4uvr6/j4+PDw8P///wECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwj/AAEIHEhwoC0AthIqPHiwoMOHDhdKlAixosGFhLQUMVLDSBEthChajJhw0xEBAVKqVCngyCaFIwkm5IRkwMqbKwcg4ZQwpsJCBFRyeGPj5hY4BVQSKASzYsI4BlTe6OTpwM0OtgwhUGkgTk+IT1d6+GQLB84AcmwdSrDSa8OCCQtFVYnIViKVCpLYDEAAlK0iKw0wfStw5oKVOWyF+pASxMs5DFIqsfWpwcoFPN8qRBLAgUo6trikfKBIYZeUDBbZWpLyAIQASJoi3GST0dYAjWyFSMlkoSgPKZvY8pJSx5YAA142THgkgAhbO1I6soUygCGJxwMssfUlJZhRKY98/02IcoStMCnr2CIRoMTERimd2HqS8pGtlALGE0ppwpadlFDYwkMAPUxESkpi2HJCABGEUopKISFkixYpEWCLKWyhYEtzCUAiERQpFXLKAwGY54hKWiwEWEqRrJbSHaiMUYAEISVERgAp4GFLEgE8oGMZKhWxkBEq+ZCKKmVMQEEUkHxiBgoh5aFCHajo8UMACtS1iggqGbFQDSutsIctkuDAggEORJEIK7aMIscOFVjQwhGmiHLGBSvVMCROLqCxSSitjKLIJKnYssoelLhiCymEpOHZTVKoeNZKGACho2JpdEDipCkJqRCFZ72gRSWvoKFGK7bAggQfsSSyxm04pf/I0H43SdCHKpb8wMATfpzyhx2TwNDAFK6AosSmK0WoEJcqOSBLK008MAEgl1DQRwxQkDALFQFIEIgtgdz0XE8JVbESG7ZYkdIYoBwmQwYyBBCELSqkhIktLqxUxXi2bBKBSm8omNIpb+AUgS1opHSFLZylFMFLF9miBISqWBCABrbgcRYnlaQkhC1tqDTZVxJ+skFKkGSS0gy2CILTA6h80pgtWKS0AVmESXhJVFmokRIGtNRCwU1D2ILJZzEEYMAlJMtkCyA4uWGLFDcNYgsROAHSNFxPz/WzJker1AAtcdxkgNY5k3TJySrRkLBKJXzhdQAbML31Qwl9osS/nKopFIESOMcU8SZVMHuWCFUol/ZIEmW0UUcf1Sib4E5PNBHljEtI0eIOBQQAOw==" width="37"></p><br><p><b>Deze film bevat geen pauze</b></p><br><br><iframe id='iframelongtext' src="//www.youtube.com/embed/_k4auGpPNXg?v=_k4auGpPNXg" width="500" height="300" frameborder="1" allowfullscreen="true"></iframe></div><p class=activity_url></p></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div></div></div></div></div>
+	</div>        
+</div>
+
+</body>
+</html>

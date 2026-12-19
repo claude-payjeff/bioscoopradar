@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-19T18:04:40Z",
+ "generatedAt": "2026-12-19T20:49:57Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
- "count": 212,
+ "count": 213,
  "cinemas": [
   {
    "id": "kinepolis-s-hertogenbosch",
@@ -3410,6 +3410,20 @@
    "osm": "node/2837677190",
    "sources": [
     "osm"
+   ]
+  },
+  {
+   "id": "city-of-wesopa-weesp",
+   "name": "City of Wesopa",
+   "city": "Weesp",
+   "address": "Herengracht 23",
+   "postcode": "1382AG",
+   "lat": 52.308857,
+   "lon": 5.039817,
+   "website": "https://wesopa.nl/programma/",
+   "kind": "independent",
+   "sources": [
+    "manual"
    ]
   },
   {
