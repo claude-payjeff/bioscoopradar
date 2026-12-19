@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-18T23:59:04Z",
- "cinemasWithShowtimes": 103,
+ "updatedAt": "2026-12-19T01:04:12Z",
+ "cinemasWithShowtimes": 108,
  "cinemasInRegistry": 215,
  "films": 287,
- "screenings": 13842,
+ "screenings": 14526,
  "sources": {
   "vue": {
    "ok": true,
@@ -16,7 +16,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 12.7
+   "seconds": 55.6
   },
   "pathe": {
    "ok": false,
@@ -46,7 +46,20 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.3
+   "seconds": 5.5
+  },
+  "rsb": {
+   "ok": true,
+   "cinemas": 5,
+   "screenings": 684,
+   "carriedOver": 0,
+   "films": 75,
+   "requests": 5,
+   "via": "direct",
+   "unmappedCinemas": [],
+   "errors": [],
+   "errorCount": 0,
+   "seconds": 6.9
   },
   "interim": {
    "ok": true,
@@ -59,7 +72,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 0.1
+   "seconds": 0.2
   }
  }
 }
