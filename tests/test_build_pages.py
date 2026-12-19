@@ -74,3 +74,10 @@ def test_rebuild_is_stable_and_removes_gone_towns(tmp_path):
     build_pages.build(site)
     assert not (site / "bioscoop" / "vanished").exists()
     assert {p: p.read_text() for p in site.rglob("*.html")} == before
+
+
+def test_web_url_only_http():
+    assert build_pages.web_url({"website": "https://www.example.nl/"}) == "https://www.example.nl/"
+    assert build_pages.web_url({"website": "javascript:alert(1)"}) == ""
+    assert build_pages.web_url({"website": " JavaScript:alert(1)"}) == ""
+    assert build_pages.web_url({}) == ""

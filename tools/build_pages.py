@@ -124,13 +124,20 @@ def json_ld(town, url):
             theater["address"]["streetAddress"] = c["address"]
         if c.get("postcode"):
             theater["address"]["postalCode"] = c["postcode"]
-        if c.get("website"):
-            theater["url"] = c["website"]
+        if web_url(c):
+            theater["url"] = web_url(c)
         items.append({"@type": "ListItem", "position": i, "item": theater})
     data = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Bioscopen in {town['name']}",
             "url": url, "itemListElement": items}
     # "</" can't appear inside a script element.
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def web_url(cinema):
+    """The cinema's website, only if it is an http(s) link: registry data comes from
+    OpenStreetMap, which anyone can edit, so a "javascript:" link must never reach a page."""
+    url = (cinema.get("website") or "").strip()
+    return url if re.match(r"https?://", url, re.I) else ""
 
 
 def town_section(town, towns, films, covered):
@@ -141,8 +148,8 @@ def town_section(town, towns, films, covered):
         status = ('<div class="text-[11px] mt-1 font-semibold text-emerald-400">Filmtijden op Bioscoopradar</div>'
                   if c["id"] in covered else
                   '<div class="text-[11px] mt-1 font-semibold text-zinc-500">Programma op de eigen website</div>')
-        title = (f'<a href="{esc(c["website"])}" target="_blank" rel="noopener" class="font-semibold text-white hover:text-amber-400">{esc(c["name"])}</a>'
-                 if c.get("website") else f'<span class="font-semibold text-white">{esc(c["name"])}</span>')
+        title = (f'<a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="font-semibold text-white hover:text-amber-400">{esc(c["name"])}</a>'
+                 if web_url(c) else f'<span class="font-semibold text-white">{esc(c["name"])}</span>')
         cards.append(f'          <li class="p-3.5 rounded-xl bg-cinema-900 border border-cinema-800">{title}'
                      f'<div class="text-xs text-zinc-400 mt-0.5">{esc(where)}</div>{status}</li>')
     nearby = sorted(((km_between(town["lat"], town["lon"], o["lat"], o["lon"]), o) for o in towns if o is not town),
