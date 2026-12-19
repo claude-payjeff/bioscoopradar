@@ -95,7 +95,7 @@ The Kinepolis API is known (`kinepolisweb-programmation.kinepolis.com/api/Progra
 
 It also writes the "Bioscopen per plaats" list at the bottom of the home page, `sitemap.xml` and `robots.txt`. The daily workflow runs it after the scrape. The output contains no dates, so pages only change when their content does.
 
-The site URL is `SITE_URL` in `tools/build_pages.py`; change it when the site moves to its own domain. `robots.txt` only takes effect at a domain's root, so until then submit `sitemap.xml` in Google Search Console.
+The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitHub Pages; DNS is at mijn.host). `SITE_URL` in `tools/build_pages.py` must match it. Submit https://bioscoopradar.nl/sitemap.xml in Google Search Console.
 
 ## The cinema registry (`data/cinemas.json`)
 

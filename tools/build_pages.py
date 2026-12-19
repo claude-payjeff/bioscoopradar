@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_URL = "https://claude-payjeff.github.io/bioscoopradar/"
+SITE_URL = "https://bioscoopradar.nl/"
 PAGES_DIR = "bioscoop"
 RADIUS_KM = 15          # the app's default radius: the page's film list matches what the app shows
 NEARBY_TOWNS_KM = 35

@@ -45,7 +45,7 @@ def test_town_pages(tmp_path):
 
     page = (site / "bioscoop" / "den-bosch" / "index.html").read_text()
     assert "<title>Bioscoop Den Bosch: films en filmtijden vandaag | Bioscoopradar</title>" in page
-    assert '<link rel="canonical" href="https://claude-payjeff.github.io/bioscoopradar/bioscoop/den-bosch/" />' in page
+    assert '<link rel="canonical" href="https://bioscoopradar.nl/bioscoop/den-bosch/" />' in page
     description = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
     assert "Verkadefabriek" in description and "Kinepolis" not in description   # only cinemas we have times for
     assert page.count("<h1") == 1 and "Bioscoop Den Bosch: films en filmtijden</h1>" in page

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://claude-payjeff.github.io/bioscoopradar/sitemap.xml
+Sitemap: https://bioscoopradar.nl/sitemap.xml
