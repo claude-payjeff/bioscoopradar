@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<!--  Ovatic WebWidgets | Embedded Ticketing Solution by LVP | ovatic.nl  --><html>
+<head><title>
+	Ovatic Widgets | Embedded Ticketing Solution
+</title><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><meta name="author" content="LVP Reserveringssystemen B.V." /><meta content="Ovatic Widgets | Embedded Ticketing Solution by LVP | ovatic.nl " name="description" />
+    <link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Bootstrap/bootstrap.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/shop_detail.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/Widgets/bootstrap_overrides.min.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/css/External/jssocials.css?version=26-7-0-1" />
+<link rel="stylesheet" type="text/css" href="https://secure.ticketunie.com/Widgets/Theme/Calypso/default.css?version=1" />  
+    
+<script type="text/javascript">var ServerId = 408; var Authenticated = false; var ContentHolderID = 420; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var ApplicationPath = "https://secure.ticketunie.com/Widgets"; var TXTExceptions = 0; var ShowDebugMessages = true; var TwwGuid = '56e1a2fd-0b3f-4fb6-bc6f-2c452585f28c'; var MainColor = "#3F2A4C"; var Language = "nl"; var Theme = "Calypso"; var OrderMode = 'Single'; var embeddedDetailPageUrl = ''; var ReturnURI = '-'; var embeddedCartContentsPageUrl = '-'; var WidgetPageName = "ActivityDetail"; function AddToLog(msg){if (ShowDebugMessages) console.log(msg); }</script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/TRSEmbeddedWidgetsCommon.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/iframeResizer.contentWindow.min.js?version=26-7-0-1"></script>
+<script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/External/jssocials.min.js?version=26-7-0-1"></script>
+<script src="https://secure.ticketunie.com/Widgets/ScriptLibraries/Widgets/State/Heartbeat.min.js?version=26-7-0-1"></script>
+
+<script type="text/javascript">!function () {window.TrsWebWidget = "tww", "tww" in window || (window.tww = function () { window.tww.q.push(arguments) }, window.tww.q = []);var t = document.createElement("script"); t.src = "https://secure.ticketunie.com/Widgets/Embed/trswebwidgets.js?d=" + (new Date()).getDay(), t.async = 1;var w = document.getElementsByTagName("script")[0]; w.parentNode.insertBefore(t, w)}();tww('Create', 408, 420, 'nl', '', TwwGuid);tww('SetTheme', 'Calypso');</script><script>tww('SetScrollTop', '0'); tww('ActivityPrices', 306003,'activity_prices'); </script> 
+     <script type="text/javascript">
+            $(document).ready(function () {
+                $(".activity-item").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });
+                $(".navg").find("a").each(function () {
+                    this.href = getPreserverdQueryString(["parentPage", "p", "s", "theme", "embeddedDetailPageUrl"], this.href);
+                });               
+            });
+    </script>
+</head>
+<body>
+<div id=ServerMessage class="panel panel-danger" style=display:none;><div id=PanelHeading class=panel-heading>Waarschuwing</div><div id=messagePanel class=panel-body></div></div>
+
+<div id="detail_page">
+	<div class="container">    
+        <div class=navg><div class="breadcrum1 greytext"><a href="../">programma</a> ></div><div class=breadcrum2>Laatbloeier</div></div><div class=row_detail><div class=activity-items><div class="col-sm-4 col-md-4 col-lg-4 activity-item"><div class=activity-item><div class=hover-bg><div class=imagedetail><img src=https://agenda.ticketunie.com/img//thumbnail.ashx?trsid=408&coho=420&id=306003&x=320&y=213 class=img-responsive2 alt=Laatbloeier> </div><div class="imagesoldoutdetail soldoutImagedetail"></div><div class=detail_text_info><div class=detail_location><h6>Filmzaal</h6></div><div class=detail_date><h6>ma 21 december 2026</h6></div><div class=detail_time><h6>20:00 uur</h6></div><div class=detail_genre><h6>Film</h6></div><input type="button" class="btn btn-info" value="Bestel kaarten" onclick="location.href = 'Order/?lang=nl&theme=Calypso&syncID=56e1a2fd-0b3f-4fb6-bc6f-2c452585f28c';"> <div class=detail_price><h6>prijzen</h6><section id=activity_prices></section></div><div id=share hidden></div><script>
+                            jsSocials.setDefaults("facebook", {
+                                label: "Like",
+                                logo: "../../../../Images/fb-logo.png"
+                            });
+                            jsSocials.setDefaults("whatsapp", {
+                                label: "WhatsApp",
+                                logo: "../../../../Images/whatsapplogo.png",
+                                shareIn: "self"
+                            });
+                            jsSocials.setDefaults("email", {
+                                label: "E-mail",
+                                logo: "../../../../Images/emaillogo.png",
+                                shareIn: "self"
+                            });
+                            WhereAmI();
+                            NotifyWhereAmILoaded.push(function () {
+                                var shareurl = decodeURIComponent(ParentURL);
+                                shareurl = hrefappend(shareurl, "TwwAction", "TicketShopActivityDetail");
+                                shareurl = hrefappend(shareurl, "TwwActivityID", 306003);
+                                console.log(shareurl);
+                                $("#share").jsSocials({
+                                    shares: ["email", "facebook", "whatsapp"],
+                                    url: shareurl,
+                                    text: "Laatbloeier",
+                                    showLabel: true,
+                                    showCount: true,
+                                    shareIn: "popup"
+                                });
+                            });
+                        </script></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div class=detail_text><div class=detail_page_title><div class=detail_title><h4>Laatbloeier</h4></div><div class=detail_subtitle><h6>komedie, drama</h6></div><div class="detail_text_text info_bg"><div class=actvity_short_text>Laatbloeier is een nieuwe tragikomedie van de makers van de bioscoophit De Terugreis. Raymonde de Kuyper kruipt in de rol van 65plusser Joke, die na een totaal onverwachte scheiding moet uitvinden wie ze zelf eigenlijk is.</div><div class=actvity_long_text><p>Als Joke's man vlak voor zijn pensioen aankondigt dat hij wil scheiden en zijn koffers pakt, worstelt zij met de vraag wie ze nog meer is behalve de vrouw en moeder van. Vastbesloten zichzelf opnieuw uit te vinden, vindt ze een baan bij een hip podcastbedrijf en daar gaat een nieuwe wereld voor haar open. Wanneer Joke onverwacht een hit wordt in de podcast van Gen-Z collega Amber, slaat haar herwonnen zelfvertrouwen door in een iets te fanatieke inhaalslag van alles wat ze jarenlang gemist heeft.<br><br><img src="https://www.kijkwijzer.nl/media/ovmjwgmq/al.png?width=80&amp;height=80&amp;mode=max" width="36px"><img src="https://www.kijkwijzer.nl/media/cdwludj4/taal.png?width=80&amp;height=80&amp;mode=max" width="36px"><br><br><span style="color:black;">Wilt u gebruik maken van een rolstoelplaats? Neem dan even contact met ons op, 0343-591030.<br><br></span></p><iframe id='iframelongtext' src="https://www.youtube.com/embed/DPMhkz0IioY" width="530" height="296" frameborder="1" allowfullscreen="true"></iframe></div><p class=activity_url></p></div></div></div></div><div class="col-sm-8 col-md-8 col-lg-8"><div></div></div></div></div>
+	</div>        
+</div>
+
+</body>
+</html>

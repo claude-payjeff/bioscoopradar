@@ -75,3 +75,15 @@ def test_a_failed_cinema_of_a_working_source_carries_over():
     # Bussum (failed) keeps yesterday's show; Hilversum (read fine) only has today's data.
     assert sorted((s[1], s[2][11:]) for s in screenings) == [("filmhuis-bussum", "20:00"), ("vue-hilversum", "18:00")]
     assert sources == {"filmhuis-bussum": "rsb", "vue-hilversum": "rsb"} and status["rsb"]["carriedOver"] == 1
+
+
+def test_checked_cinema_without_films_this_week_is_covered():
+    day = window()[1]
+    res = SourceResult("indie", cinemas={"filmhuis-bussum": {"registryId": "filmhuis-bussum"},
+                                         "vue-hilversum": {"registryId": "vue-hilversum"}},
+                       films={"x": {"title": "Yugly"}},
+                       screenings=[Screening("x", "vue-hilversum", f"{day}T14:00", "", "", ())],
+                       checked={"filmhuis-bussum", "vue-hilversum"})
+    films, screenings, sources, status = run.build({"indie": res}, run.Registry(REG))
+    assert sources == {"filmhuis-bussum": "indie", "vue-hilversum": "indie"}
+    assert [s[1] for s in screenings] == ["vue-hilversum"]

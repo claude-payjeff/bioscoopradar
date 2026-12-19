@@ -1,0 +1,457 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "items": [
+  {
+   "id": "07249da2-6ebb-4327-a496-0951d2dc1122_44153",
+   "cmsId": "07249da2-6ebb-4327-a496-0951d2dc1122",
+   "productionId": "456",
+   "showId": "44153",
+   "parentId": "867fa76c-fafb-471b-8465-ddb1979729cb",
+   "agendaItemType": {
+    "id": "Films",
+    "name": "Films",
+    "sortOrder": null,
+    "idName": "Films|Films|"
+   },
+   "productionType": "Film",
+   "dayPart": {
+    "id": "1",
+    "name": "Dag",
+    "sortOrder": 1,
+    "idName": "1|Dag|1"
+   },
+   "minimumAge": null,
+   "title": "Het verhaal van twee Wombats ",
+   "image": [],
+   "prices": [
+    {
+     "id": "44153",
+     "ticketType": "Filmticket",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Filmticket dome dag",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Museumkaart/VIP kaart € 0,00",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Sales",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Scholen PO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44153",
+     "ticketType": "Scholen VO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44153",
+     "ticketType": "Scholen VO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Scholen PO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Scholen PO - ARCTIC",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Je toekomst verbeeld",
+     "rank": "-",
+     "amount": 12.5
+    },
+    {
+     "id": "44153",
+     "ticketType": "Educatie",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44153",
+     "ticketType": "Tweede show 2025",
+     "rank": "-",
+     "amount": 8.5
+    }
+   ],
+   "start": "2026-12-21T10:00:00+01:00",
+   "end": "2026-12-21T10:45:00+01:00",
+   "availability": {
+    "id": "44153",
+    "capacity": 285,
+    "available": 247,
+    "sold": 38,
+    "orderUrl": "/winkelwagen/?gtid=43929&sid=44153",
+    "buttonText": "Bestellen"
+   },
+   "detailUrl": "/agenda/films/het-verhaal-van-twee-wombats/?sid=44153",
+   "filterDate": "2026-12-21"
+  },
+  {
+   "id": "64643986-f792-40b6-9e80-991b10c86e63_44135",
+   "cmsId": "64643986-f792-40b6-9e80-991b10c86e63",
+   "productionId": "367",
+   "showId": "44135",
+   "parentId": "867fa76c-fafb-471b-8465-ddb1979729cb",
+   "agendaItemType": {
+    "id": "Films",
+    "name": "Films",
+    "sortOrder": null,
+    "idName": "Films|Films|"
+   },
+   "productionType": "Film",
+   "dayPart": {
+    "id": "1",
+    "name": "Dag",
+    "sortOrder": 1,
+    "idName": "1|Dag|1"
+   },
+   "minimumAge": null,
+   "title": "Hazelnootjes",
+   "image": [],
+   "prices": [
+    {
+     "id": "44135",
+     "ticketType": "Sales",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Filmticket",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Filmticket dome dag",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Museumkaart/VIP kaart € 0,00",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Scholen PO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44135",
+     "ticketType": "Scholen VO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44135",
+     "ticketType": "Scholen VO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Scholen PO - ARCTIC",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Je toekomst verbeeld",
+     "rank": "-",
+     "amount": 12.5
+    },
+    {
+     "id": "44135",
+     "ticketType": "Scholen PO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Educatie",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44135",
+     "ticketType": "Tweede show 2025",
+     "rank": "-",
+     "amount": 8.5
+    }
+   ],
+   "start": "2026-12-21T11:00:00+01:00",
+   "end": "2026-12-21T11:27:00+01:00",
+   "availability": {
+    "id": "44135",
+    "capacity": 285,
+    "available": 237,
+    "sold": 48,
+    "orderUrl": "/winkelwagen/?gtid=43929&sid=44135",
+    "buttonText": "Bestellen"
+   },
+   "detailUrl": "/agenda/films/hazelnootjes/?sid=44135",
+   "filterDate": "2026-12-21"
+  },
+  {
+   "id": "11227664-3881-48bf-9793-744e6aef74c9_44136",
+   "cmsId": "11227664-3881-48bf-9793-744e6aef74c9",
+   "productionId": "368",
+   "showId": "44136",
+   "parentId": "867fa76c-fafb-471b-8465-ddb1979729cb",
+   "agendaItemType": {
+    "id": "Films",
+    "name": "Films",
+    "sortOrder": null,
+    "idName": "Films|Films|"
+   },
+   "productionType": "Film",
+   "dayPart": {
+    "id": "1",
+    "name": "Dag",
+    "sortOrder": 1,
+    "idName": "1|Dag|1"
+   },
+   "minimumAge": null,
+   "title": "A New Blue: The Exoplanet Movie",
+   "image": [],
+   "prices": [
+    {
+     "id": "44136",
+     "ticketType": "Filmticket",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Filmticket dome dag",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Museumkaart/VIP kaart € 0,00",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Sales",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Scholen PO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44136",
+     "ticketType": "Scholen VO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44136",
+     "ticketType": "Scholen VO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Scholen PO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Scholen PO - ARCTIC",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Je toekomst verbeeld",
+     "rank": "-",
+     "amount": 12.5
+    },
+    {
+     "id": "44136",
+     "ticketType": "Educatie",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44136",
+     "ticketType": "Tweede show 2025",
+     "rank": "-",
+     "amount": 8.5
+    }
+   ],
+   "start": "2026-12-21T12:00:00+01:00",
+   "end": "2026-12-21T12:30:00+01:00",
+   "availability": {
+    "id": "44136",
+    "capacity": 285,
+    "available": 268,
+    "sold": 17,
+    "orderUrl": "/winkelwagen/?gtid=43929&sid=44136",
+    "buttonText": "Bestellen"
+   },
+   "detailUrl": "/agenda/films/a-new-blue/?sid=44136",
+   "filterDate": "2026-12-21"
+  },
+  {
+   "id": "07249da2-6ebb-4327-a496-0951d2dc1122_44161",
+   "cmsId": "07249da2-6ebb-4327-a496-0951d2dc1122",
+   "productionId": "456",
+   "showId": "44161",
+   "parentId": "867fa76c-fafb-471b-8465-ddb1979729cb",
+   "agendaItemType": {
+    "id": "Films",
+    "name": "Films",
+    "sortOrder": null,
+    "idName": "Films|Films|"
+   },
+   "productionType": "Film",
+   "dayPart": {
+    "id": "1",
+    "name": "Dag",
+    "sortOrder": 1,
+    "idName": "1|Dag|1"
+   },
+   "minimumAge": null,
+   "title": "Het verhaal van twee Wombats ",
+   "image": [],
+   "prices": [
+    {
+     "id": "44161",
+     "ticketType": "Sales",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Filmticket",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Filmticket dome dag",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Museumkaart/VIP kaart € 0,00",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Scholen PO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44161",
+     "ticketType": "Scholen VO Film 26/27",
+     "rank": "-",
+     "amount": 6
+    },
+    {
+     "id": "44161",
+     "ticketType": "Scholen VO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Scholen PO - MTU",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Scholen PO - ARCTIC",
+     "rank": "-",
+     "amount": 0
+    },
+    {
+     "id": "44161",
+     "ticketType": "Je toekomst verbeeld",
+     "rank": "-",
+     "amount": 12.5
+    },
+    {
+     "id": "44161",
+     "ticketType": "Tweede show 2025",
+     "rank": "-",
+     "amount": 8.5
+    },
+    {
+     "id": "44161",
+     "ticketType": "Educatie",
+     "rank": "-",
+     "amount": 0
+    }
+   ],
+   "start": "2026-12-21T13:00:00+01:00",
+   "end": "2026-12-21T13:45:00+01:00",
+   "availability": {
+    "id": "44161",
+    "capacity": 285,
+    "available": 190,
+    "sold": 95,
+    "orderUrl": "/winkelwagen/?gtid=43929&sid=44161",
+    "buttonText": "Bestellen"
+   },
+   "detailUrl": "/agenda/films/het-verhaal-van-twee-wombats/?sid=44161",
+   "filterDate": "2026-12-21"
+  }
+ ],
+ "totalCount": 395,
+ "queryCount": 11,
+ "columns": [],
+ "facets": [],
+ "filterItems": [],
+ "orderItems": [],
+ "suggestedSearchTerms": null,
+ "itemScores": null,
+ "averages": null,
+ "sums": null,
+ "tags": null,
+ "performance": {
+  "querytime": 0,
+  "queryexecutiontime": 3
+ }
+}

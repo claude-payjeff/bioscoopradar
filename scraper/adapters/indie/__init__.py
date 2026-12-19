@@ -3,16 +3,18 @@
 One parser per site (see the modules in this package), all reported as one source so a
 week without films at one small venue does not mark the whole source as broken. A site
 that fails is listed in result.failed, and the runner keeps its previous screenings.
-About 25 requests a night in all (Castellum needs one page per day; Wesopa one per coming event).
+About 50 requests a night in all, a second apart (Castellum and Omniversum need one per day; TicketUnie
+venues one per coming event).
 """
 from __future__ import annotations
 
 from ...common import PoliteSession, Screening, SourceResult, slugify, today_nl, window
-from . import castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm, meerpaal, nieuwekolk, quatro, rkzbios, roden, texel, wesopa, zevenskoop
+from . import castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, lingefilm, meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, quatro, rkzbios, roden, texel, ticketunie, ventilator, zevenskoop, zwartedoos
 from .base import HEADERS, Show
 
 SITES = [quatro, forumsittard, filmhuisgouda, lingefilm, zevenskoop, castellum, nieuwekolk, roden, decirkel, texel,
-         demuze, rkzbios, meerpaal, wesopa]
+         demuze, rkzbios, meerpaal, omniversum, despiegel, oosterbeek,
+         nienoord, melkweg, zwartedoos, ventilator, *ticketunie.VENUES]
 
 
 def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult) -> int:
@@ -56,6 +58,8 @@ def fetch() -> SourceResult:
     for site in SITES:
         try:
             add_shows(site.CINEMA_ID, site.fetch(http, today), days, result)
+            result.cinemas.setdefault(site.CINEMA_ID, {"name": site.CINEMA_ID, "registryId": site.CINEMA_ID})
+            result.checked.add(site.CINEMA_ID)
         except Exception as e:  # noqa: BLE001
             result.failed.add(site.CINEMA_ID)
             result.errors.append(f"{site.CINEMA_ID}: {type(e).__name__}: {e}")

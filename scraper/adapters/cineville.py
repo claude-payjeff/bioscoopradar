@@ -115,11 +115,16 @@ def film_meta(p: dict) -> dict:
     }
 
 
+# Venues whose own site another adapter reads in full: Cineville lists only some of their
+# screenings, and the first source with screenings for a cinema would claim it.
+OWN_SITE = {"melkweg", "ventilator-cinema"}
+
+
 def add_screenings(events: list, venues: dict, productions: dict, days: set, result: SourceResult):
     for e in events:
         prod = productions.get(e.get("productionId"))
         venue = venues.get(e.get("venueId"))
-        if prod is None or venue is None or e.get("isHidden"):
+        if prod is None or venue is None or e.get("isHidden") or venue["slug"] in OWN_SITE:
             continue
         start = local_start(e["startDate"])
         if start[:10] not in days:

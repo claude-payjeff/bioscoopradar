@@ -241,7 +241,7 @@ def build(root=ROOT):
     root = Path(root)
     cinemas = json.loads((root / "data" / "cinemas.json").read_text())["cinemas"]
     schedule = json.loads((root / "data" / "schedule.json").read_text())
-    covered = {row[1] for row in schedule.get("screenings", [])}
+    covered = {row[1] for row in schedule.get("screenings", [])} | set(schedule.get("cinemaSources") or {})
     towns = build_towns(cinemas, app_city_centres((root / "app.js").read_text()))
 
     index_path = root / "index.html"

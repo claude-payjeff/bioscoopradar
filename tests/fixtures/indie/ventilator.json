@@ -1,0 +1,279 @@
+{
+ "daterange": {
+  "start": "Tue, 01 Dec 2026 00:00:00 +0100",
+  "end": "Thu, 31 Dec 2026 23:59:59 +0100"
+ },
+ "query": {
+  "rows": 154,
+  "count": false,
+  "time": 67.18
+ },
+ "filter": {
+  "month": 12,
+  "venue": false,
+  "type": false,
+  "price": false
+ },
+ "items": [
+  {
+   "id": 23643,
+   "start": 1796326200,
+   "started": true,
+   "past": true,
+   "venue": "Filmhuis Cavia",
+   "venue_room": false,
+   "type": {
+    "id": 1006,
+    "label": "Film"
+   },
+   "header": {
+    "id": 22521,
+    "kind": "image",
+    "file": "22521.jpg"
+   },
+   "title": "Brazil Unfiltered: 'Piripkura'",
+   "lineup": "Renata Terra, Mariana Oliva, Bruno Jorge | 2017 | Brazil | 81’ | EN subtitles",
+   "price": "5",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 0,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23460,
+   "start": 1796580000,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Cinema",
+   "type": {
+    "id": 1006,
+    "label": "Film"
+   },
+   "header": {
+    "id": 23033,
+    "kind": "image",
+    "file": "23033.jpeg"
+   },
+   "title": "Devagan ",
+   "lineup": "",
+   "price": "7",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 51,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23690,
+   "start": 1796814000,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Café Gilde",
+   "type": {
+    "id": 1007,
+    "label": "Food, kitchen"
+   },
+   "header": {
+    "id": 20120,
+    "kind": "image",
+    "file": "20120.png"
+   },
+   "title": "Lunch at Café Gilde",
+   "lineup": "",
+   "price": "0",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 0,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23661,
+   "start": 1796839200,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Cinema",
+   "type": {
+    "id": 1006,
+    "label": "Film"
+   },
+   "header": {
+    "id": 23316,
+    "kind": "image",
+    "file": "23316.jpg"
+   },
+   "title": "Radio Isteria",
+   "lineup": "L'Epigone + Radio Tosunian, Fortuna, Dill Live, Late Night Show + Radio Isteria",
+   "price": "10",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 56,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23728,
+   "start": 1796923800,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Bar",
+   "type": {
+    "id": 1011,
+    "label": "Poetry, reading, literature"
+   },
+   "header": {
+    "id": 23401,
+    "kind": "image",
+    "file": "23401.jpg"
+   },
+   "title": "Abortion Borders: Counter-Mapping Abortion in Europe",
+   "lineup": "Spookstad, Abortion Network Amsterdam, SAFE, Rodante van der Waal, Alex van Vliet",
+   "price": "Free",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 0,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23322,
+   "start": 1797010200,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Cinema",
+   "type": {
+    "id": 1006,
+    "label": "Film"
+   },
+   "header": {
+    "id": 22860,
+    "kind": "player",
+    "file": "https://vimeo.com/1236959406?share=copy&fl=sv&fe=ci"
+   },
+   "title": "We Are Making A Film About Mark Fisher",
+   "lineup": "Simon Poulter",
+   "price": "5",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 7,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23560,
+   "start": 1797172200,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Cinema",
+   "type": {
+    "id": 1006,
+    "label": "Film"
+   },
+   "header": {
+    "id": 23167,
+    "kind": "image",
+    "file": "23167.jpeg"
+   },
+   "title": "Minnie’s Romance & Danger cinema",
+   "lineup": "Bonnie & Clyde",
+   "price": "5",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 63,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23791,
+   "start": 1797530400,
+   "started": true,
+   "past": true,
+   "venue": "OT301",
+   "venue_room": "-Studios",
+   "type": {
+    "id": 1010,
+    "label": "Electronic music, party"
+   },
+   "header": {
+    "id": 23467,
+    "kind": "image",
+    "file": "23467.png"
+   },
+   "title": "Sandberg End of Year Party x Orsimanirana Soundsystem",
+   "lineup": "Afram, Orsimanirana Soundsystem (24-Channel Collective Performance), Future Kids (Live), Matcha, britch, Didi (Drag Performance), Oo+34, Dr. Giggle, Giulia Principe & Lana Kosovel",
+   "price": "Free",
+   "presale": false,
+   "aa_presale": false,
+   "aa_donation": false,
+   "aa_available": 0,
+   "fb": "",
+   "adult": 1
+  },
+  {
+   "id": 23757,
+   "start": 1797771600,
+   "started": false,
+   "past": false,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Cinema",
+   "type": {
+    "id": 1010,
+    "label": "Electronic music, party"
+   },
+   "header": {
+    "id": 23437,
+    "kind": "image",
+    "file": "23437.jpg"
+   },
+   "title": "The Noodle Show with Paul Tas (Error Instruments)",
+   "lineup": "Paul Tas",
+   "price": "10",
+   "presale": "",
+   "aa_presale": true,
+   "aa_donation": false,
+   "aa_available": 45,
+   "fb": "",
+   "adult": 0
+  },
+  {
+   "id": 23788,
+   "start": 1797791400,
+   "started": false,
+   "past": false,
+   "venue": "OT301",
+   "venue_room": "-Ventilator Cinema",
+   "type": {
+    "id": 1006,
+    "label": "Film"
+   },
+   "header": {
+    "id": 23464,
+    "kind": "image",
+    "file": "23464.jpg"
+   },
+   "title": "Cinema Dérive - The suspended step of the stork ",
+   "lineup": "",
+   "price": "3",
+   "presale": "",
+   "aa_presale": true,
+   "aa_donation": false,
+   "aa_available": 72,
+   "fb": "",
+   "adult": 0
+  }
+ ]
+}

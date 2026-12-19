@@ -1,10 +1,10 @@
 # Cinema registry review
 
-Generated 2026-12-19 20:49 UTC by `tools/build_registry.py`.
+Generated 2026-12-19 21:59 UTC by `tools/build_registry.py`.
 
-**213 cinemas**: 67 chain, 55 independent, 91 film theatres. 78 have a known data source (scraper or feed).
+**212 cinemas**: 67 chain, 54 independent, 91 film theatres. 78 have a known data source (scraper or feed).
 
-## Excluded from OpenStreetMap (40)
+## Excluded from OpenStreetMap (41)
 
 | Name | Place | OSM | Reason |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Generated 2026-12-19 20:49 UTC by `tools/build_registry.py`.
 | Sexbios Zwolle | Zwolle | node/2498670609 | Adult venue |
 | Sexcinema Marilyn | Hilversum | node/2878862348 | Adult venue |
 | Sexshop Pussycat | Geleen | node/2830194709 | Adult venue |
+| Cinesneek | Sneek | node/812611694 | CineSneek: closed for good after its last day on 31 May (BiosAgenda: sluit definitief na ruim 100 jaar) |
 | Club Acapella | Helvoirt | node/12084667011 | Club venue, not a public cinema |
 | Fabula | Kaatsheuvel | way/279667983 | Efteling attraction |
 | Het Licht lighting and camera equipment rental | Amsterdam | node/2738400313 | Equipment rental company, not a cinema |

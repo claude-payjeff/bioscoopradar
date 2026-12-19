@@ -138,6 +138,12 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
             added += 1
         for cid in cinemas_used:
             cinema_source[cid] = name
+        # A cinema whose programme was read but has no film this week (a monthly film house)
+        # is still covered: the app says "nothing on" rather than "not covered yet".
+        for ref in res.checked:
+            cid = mapping.get(ref)
+            if cid and cid in claimed and cid not in cinema_source:
+                cinema_source[cid] = name
 
         carried = 0
         if name in DIRECT and previous and (not cinemas_used or res.failed):

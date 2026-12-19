@@ -4,8 +4,9 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (base, castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm,
-                                    meerpaal, nieuwekolk, quatro, rkzbios, roden, texel, wesopa, zevenskoop)
+from scraper.adapters.indie import (base, castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, lingefilm,
+                                    meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, quatro, rkzbios, roden, texel, ticketunie, ventilator,
+                                    zevenskoop, zwartedoos)
 from scraper.common import SourceResult
 
 FIX = Path(__file__).parent / "fixtures" / "indie"
@@ -145,27 +146,108 @@ def test_meerpaal_films_without_workshops():
 
 
 def test_wesopa_films_among_theatre():
-    events = wesopa.parse_list(page("wesopa_list.html"), TODAY)
+    events = ticketunie.parse_list(page("wesopa_list.html"), TODAY)
     assert len(events) == 30 and events[0] == {"id": "267365", "title": "Elfie Tromp",
                                                "subtitle": "Aai Poesje Aai Poesje", "start": "2026-12-19T20:30"}
     assert events[-1]["start"] == "2027-02-06T20:30"  # no year in the list: January and February are next year
-    film = wesopa.parse_detail(page("wesopa_film.html"), TODAY)
-    kids = wesopa.parse_detail(page("wesopa_kids.html"), TODAY)
-    cabaret = wesopa.parse_detail(page("wesopa_cabaret.html"), TODAY)
+    film = ticketunie.parse_detail(page("wesopa_film.html"), TODAY)
+    kids = ticketunie.parse_detail(page("wesopa_kids.html"), TODAY)
+    cabaret = ticketunie.parse_detail(page("wesopa_cabaret.html"), TODAY)
     assert film == {"start": "2026-12-20T15:00", "genre": "Film"}
     assert kids == {"start": "2026-12-20T11:00", "genre": "Familie/jeugd"}
     by_id = {e["id"]: e for e in events}
-    cycle = wesopa.to_show(by_id["277785"], film)
+    cycle = ticketunie.to_show(by_id["277785"], film, ticketunie.WESOPA.ticket_url)
     assert (cycle.title, cycle.start, cycle.version, cycle.kids) == ("The Cycle of Love", "2026-12-20T15:00", "", False)
     assert cycle.url == "https://secure.ticketunie.com/Widgets/408/357/TicketShop/277785/?lang=nl&theme=Wesopa"
-    mice = wesopa.to_show(by_id["278949"], kids)  # a children's film: not "Film", but a country and year
+    mice = ticketunie.to_show(by_id["278949"], kids, ticketunie.WESOPA.ticket_url)  # a children's film: not "Film", but a country and year
     assert (mice.title, mice.version, mice.kids) == ("Missie Muizenjacht", "NL", True)
-    assert wesopa.to_show(by_id["265123"], cabaret) is None
-    assert wesopa.to_show(by_id["251026"], {"start": "", "genre": "Pubquiz"}) is None  # "... over heel 2026"
-    films = [e["title"] for e in events if wesopa.is_film(e["subtitle"], "")]
+    assert ticketunie.to_show(by_id["265123"], cabaret, "") is None
+    assert ticketunie.to_show(by_id["251026"], {"start": "", "genre": "Pubquiz"}, "") is None  # "... over heel 2026"
+    films = [e["title"] for e in events if ticketunie.is_film(e["subtitle"], "")]
     assert films == ["Missie Muizenjacht (NL versie)", "The Cycle of Love", "Toutes directions", "Disney's Hexed (NL)",
                      "Fausse Note", "Azart: Come make Art", "Laatbloeier", "Queen at Sea", "Wild Horse Nine",
                      "The Cat in the Hat", "The Only Living Pickpocket in New York"]
+
+
+
+def test_ticketunie_calypso_genres():
+    events = ticketunie.parse_list(page("calypso_list.html"), TODAY)
+    assert events[0] == {"id": events[0]["id"], "title": "Laatbloeier", "subtitle": "komedie, drama", "start": "2026-12-21T20:00"}
+    film = ticketunie.parse_detail(page("calypso_film.html"), TODAY)
+    assert film == {"start": "2026-12-21T20:00", "genre": "Film"}
+    show = ticketunie.to_show(events[0], film, ticketunie.CALYPSO.ticket_url)
+    assert show.title == "Laatbloeier" and not show.kids and "/408/420/" in show.url and "theme=Calypso" in show.url
+    yugly = ticketunie.to_show(events[1], {"start": "2026-12-22T11:00", "genre": "Familiefilm"}, "")
+    assert yugly.title == "Yugly" and yugly.kids
+    assert ticketunie.to_show(events[11], {"start": "", "genre": "Muziektheater"}, "") is None
+
+
+def test_omniversum_api():
+    payload = json.loads(page("omniversum_day.json"))
+    shows = omniversum.parse(payload)
+    assert [(s.start, s.title) for s in shows][:2] == [(payload["items"][0]["start"][:16], payload["items"][0]["title"].strip()),
+                                                        (payload["items"][1]["start"][:16], payload["items"][1]["title"].strip())]
+    assert shows[0].url.startswith("https://www.museon-omniversum.nl/agenda/films/") and "?sid=" in shows[0].url
+    assert omniversum.parse({"items": [{"agendaItemType": {"id": "Liveevents"}, "start": "2027-01-08T19:00", "title": "Star Party"}]}) == []
+    q = omniversum.query("2026-12-21")
+    assert q["FilterItems"] == [{"Key": "agendaItemType.id", "Values": ["Films"]}, {"Key": "filterDate", "Values": ["2026-12-21"]}]
+
+
+def test_despiegel_plt_tiles():
+    shows = despiegel.parse(page("despiegel.html"), TODAY)
+    assert len(shows) == 30
+    assert summary(shows, 2) == [("2026-12-22T20:00", "Minotaur", ""), ("2026-12-23T20:00", "Sense and Sensibility", "")]
+    assert shows[0].url == "https://www.plt.nl/programma/minotaur/22-12-2026-20-00"
+    assert shows[7].start == "2027-01-02T15:00"  # the year comes from the tile
+
+
+def test_oosterbeek_products_with_a_category():
+    shows = oosterbeek.parse(page("oosterbeek.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-20T20:00", "Wild Horse Nine", ""), ("2026-12-27T14:00", "Missie Muizenjacht", "")]
+    assert shows[1].kids and not shows[0].kids
+    assert not any(s.title in ("Oudjaarsfeest", "Filmclub Oosterbeek") for s in shows)  # no category: not a film
+    assert "Billy Preston, That's the Way God Planned It" in [s.title for s in shows]
+    assert shows[0].url == "https://filmhuisoosterbeek.nl/film/wild-horse-nine-zondag/"
+
+
+def test_nienoord_dates_in_post_text():
+    shows = nienoord.parse(json.loads(page("nienoord.json")))
+    cycle = [s.start for s in shows if s.title == "The Cycle of Love"]
+    assert cycle == ["2027-01-07T20:00", "2027-01-08T20:00", "2027-01-10T14:00", "2027-01-12T14:00"]
+    assert [s.kids for s in shows if s.title == "Brammetje Baas"] == [True]
+    assert nienoord.screenings("Woensdagmiddag 19 oktober 2022, 14:00 uur") == ["2022-10-19T14:00"]
+    assert nienoord.screenings("Zondag 24 januari 2027 \u201cEigenwijs ouder worden\u201d") == []
+
+
+def test_melkweg_next_data_films():
+    shows = melkweg.parse(page("melkweg.html"))
+    assert summary(shows, 2) == [("2027-01-21T19:00", "Charlotte Cardin: Midnight, Mon Amour - The Film", ""),
+                                 ("2027-01-23T21:15", "Your Name", "")]  # UTC start times, shown in Dutch time
+    assert len(shows) == len({s.url for s in shows}) == 10
+    assert shows[1].url == "https://www.melkweg.nl/nl/agenda/your-name-2016-23-01-2027"
+
+
+def test_zwartedoos_films_in_the_filmhuis():
+    shows = zwartedoos.parse(page("zwartedoos.html"))
+    assert summary(shows, 3) == [("2027-01-04T19:30", "Hundreds of Beavers", ""),
+                                 ("2027-01-05T19:30", "Hundreds of Beavers", ""),
+                                 ("2027-01-06T19:30", "Spreadsheet Champions", "")]
+    titles = {s.title for s in shows}
+    assert "The Odyssey" in titles  # sold out: the "| uitverkocht" mark is dropped
+    assert "Architecture Film: Life, Assembled (La vie en kit)" in titles  # a lecture-film in the Filmzaal
+    assert not titles & {"Supervolcanoes", "Campus Heritage Tour", "Downtown Culture: Soweto Gospel Choir at Muziekgebouw"}
+    assert not any("CANCEL" in t for t in titles)
+    assert shows[0].url == "https://studiumgenerale-eindhoven.nl/nl/programma/film/hundreds-of-beavers-40699/"
+
+
+def test_ventilator_films_in_the_cinema_room():
+    shows = ventilator.parse(json.loads(page("ventilator.json")))
+    assert summary(shows) == [("2026-12-06T19:00", "Devagan", ""),  # Unix times, shown in Dutch time
+                              ("2026-12-09T19:00", "Radio Isteria", ""),
+                              ("2026-12-11T18:30", "We Are Making A Film About Mark Fisher", ""),
+                              ("2026-12-13T15:30", "Minnie's Romance & Danger cinema", ""),
+                              ("2026-12-20T19:30", "Cinema Dérive - The suspended step of the stork", "")]
+    assert shows[-1].url == "https://amsterdamalternative.nl/agenda/23788"  # a party in the same room is left out
 
 
 def test_add_shows_window_dedupe_and_versions():

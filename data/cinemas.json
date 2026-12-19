@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-19T20:49:57Z",
+ "generatedAt": "2026-12-19T21:59:41Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
- "count": 213,
+ "count": 212,
  "cinemas": [
   {
    "id": "kinepolis-s-hertogenbosch",
@@ -1944,11 +1944,11 @@
    "id": "filmhuis-de-spiegel-royal-heerlen",
    "name": "Filmhuis De Spiegel/Royal",
    "city": "Heerlen",
-   "address": "Stationsplein 5",
-   "postcode": "6411NE",
-   "lat": 50.889892,
-   "lon": 5.975395,
-   "website": "https://www.filmhuisdespiegel.nl",
+   "address": "Burg. van Grunsvenplein 145",
+   "postcode": "6411AS",
+   "lat": 50.886734,
+   "lon": 5.973158,
+   "website": "https://filmhuisdespiegel.nl/",
    "kind": "filmtheater",
    "osm": "node/2514443226",
    "sources": [
@@ -2926,21 +2926,6 @@
    "website": "https://forumsittard.nl/",
    "kind": "independent",
    "osm": "node/2886129816",
-   "sources": [
-    "osm"
-   ]
-  },
-  {
-   "id": "cinesneek",
-   "name": "Cinesneek",
-   "city": "Sneek",
-   "address": "Leeuwenburg 12",
-   "postcode": "8601BC",
-   "lat": 53.03191,
-   "lon": 5.660336,
-   "website": "https://www.cinesneek.nl/",
-   "kind": "independent",
-   "osm": "node/812611694",
    "sources": [
     "osm"
    ]

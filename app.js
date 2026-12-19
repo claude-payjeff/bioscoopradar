@@ -214,7 +214,7 @@ const STRINGS = {
     nCinemas: v => `${v.n} cinema${v.n === 1 ? '' : 's'}`,
     withinOf: v => `within ${v.km} km of ${v.place}`,
     inNL: 'in the Netherlands',
-    withShowtimes: v => `${v.n} with showtimes`,
+    withShowtimes: v => `${v.n} with programme`,
     notCovered: v => `${v.n} cinema${v.n === 1 ? '' : 's'} in this area ${v.n === 1 ? "isn't" : "aren't"} covered yet — check their own websites for now.`,
     kids: 'Kids',
     nearest: 'nearest',
@@ -235,7 +235,7 @@ const STRINGS = {
     cinemaFallback: 'cinema',
     addedFav: v => `Added ${v.name} to favourites`,
     removedFav: v => `Removed ${v.name} from favourites`,
-    hasShowtimes: '● Showtimes available', notCoveredYet: '○ Not covered yet',
+    hasShowtimes: '● Programme available', notCoveredYet: '○ Not covered yet',
     nMore: v => `${v.n} more — type to filter.`,
     noCinemasMatch: 'No cinemas match.',
     nFavourites: v => `${v.n} favourite${v.n === 1 ? '' : 's'}`,
@@ -330,7 +330,7 @@ const STRINGS = {
     nCinemas: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'}`,
     withinOf: v => `binnen ${v.km} km van ${v.place}`,
     inNL: 'in Nederland',
-    withShowtimes: v => `${v.n} met voorstellingen`,
+    withShowtimes: v => `${v.n} met programma`,
     notCovered: v => `Van ${v.n === 1 ? '1 bioscoop' : `${v.n} bioscopen`} in deze buurt ${v.n === 1 ? 'hebben we het programma' : 'hebben we de programma’s'} nog niet. Kijk voorlopig op hun eigen website.`,
     kids: 'Kinderfilm',
     nearest: 'dichtstbij',
@@ -351,7 +351,7 @@ const STRINGS = {
     cinemaFallback: 'bioscoop',
     addedFav: v => `${v.name} toegevoegd aan favorieten`,
     removedFav: v => `${v.name} verwijderd uit favorieten`,
-    hasShowtimes: '● Voorstellingen beschikbaar', notCoveredYet: '○ Nog niet beschikbaar',
+    hasShowtimes: '● Programma beschikbaar', notCoveredYet: '○ Nog niet beschikbaar',
     nMore: v => `Nog ${v.n}. Typ om te filteren.`,
     noCinemasMatch: 'Geen bioscopen gevonden.',
     nFavourites: v => `${v.n} ${v.n === 1 ? 'favoriet' : 'favorieten'}`,
@@ -473,7 +473,7 @@ let cinemas = [];                 // registry: every cinema in NL
 const cinemaById = new Map();
 const aliasToCinemaId = new Map(); // legacy / feed ids -> registry id
 let movies = [];                  // normalized showtime data
-let cinemasWithData = new Set();  // registry ids that appear in the showtime data
+let cinemasWithData = new Set();  // registry ids we have the programme of (some may have nothing on this week)
 let dataUpdatedAt = null;
 let favoriteTheaterIds = new Set();
 let distanceCache = new Map();    // cinemaId -> km for the current location
@@ -560,6 +560,11 @@ function normalizeScheduleV2(raw) {
       ratings: f.ratings || {},
       showtimes,
     });
+  }
+  // Cinemas whose programme was read but that have no film this week still count as covered.
+  for (const ref of Object.keys(raw.cinemaSources || {})) {
+    const cid = cinemaById.has(ref) ? ref : aliasToCinemaId.get(ref);
+    if (cid) seenCinemas.add(cid);
   }
   if (unknown.size) console.warn('Showtimes for cinemas missing from the registry:', [...unknown]);
   return { movies: out, cinemasWithData: seenCinemas };
