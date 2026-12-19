@@ -1,0 +1,114 @@
+{
+ "events": [
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/verhalen-uit-de-magische-tuin/",
+   "title": "Verhalen uit de Magische tuin",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/10/Verhalen-uit-de-Magische-tuin_st_4_jpg_sd-low.webp"
+   },
+   "start_date": "2026-12-20 14:00:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Film"
+    },
+    {
+     "name": "Jeugdfilm"
+    }
+   ]
+  },
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/sense-and-sensibility/",
+   "title": "Sense and Sensibility",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/10/Sense-and-Sensibility_st_15_jpg_sd-low_2026-Focus-Features-LLC-All-Rights-Reserved.webp"
+   },
+   "start_date": "2026-12-20 20:00:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Film"
+    }
+   ]
+  },
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/sense-and-sensibility1/",
+   "title": "Sense and Sensibility",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/10/Sense-and-Sensibility_st_15_jpg_sd-low_2026-Focus-Features-LLC-All-Rights-Reserved.webp"
+   },
+   "start_date": "2026-12-23 15:00:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Film"
+    }
+   ]
+  },
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/sense-and-sensibility2/",
+   "title": "Sense and Sensibility",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/10/Sense-and-Sensibility_st_15_jpg_sd-low_2026-Focus-Features-LLC-All-Rights-Reserved.webp"
+   },
+   "start_date": "2026-12-23 20:00:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Film"
+    }
+   ]
+  },
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/astarte-strijkkwartet/",
+   "title": "Astarte Strijkkwartet",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/06/Theater-en-filmhuis-De-Cirkel-3.webp"
+   },
+   "start_date": "2026-12-27 11:30:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Koffieconcert"
+    }
+   ]
+  },
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/digger-2/",
+   "title": "Digger",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/10/Digger_st_15_jpg_sd-low_2026-Warner-Bros-Entertainment-Inc-All-Rights-Reserved-Photo-Credit-Photo-by-Seoju-Park.webp"
+   },
+   "start_date": "2026-12-27 15:00:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Film"
+    }
+   ]
+  },
+  {
+   "url": "https://www.decirkelheemskerk.nl/agenda/digger/",
+   "title": "Digger",
+   "excerpt": "",
+   "image": {
+    "url": "https://www.decirkelheemskerk.nl/wp-content/uploads/2026/10/Digger_st_15_jpg_sd-low_2026-Warner-Bros-Entertainment-Inc-All-Rights-Reserved-Photo-Credit-Photo-by-Seoju-Park.webp"
+   },
+   "start_date": "2026-12-27 20:00:00",
+   "website": "",
+   "categories": [
+    {
+     "name": "Film"
+    }
+   ]
+  }
+ ],
+ "total": 7,
+ "total_pages": 1
+}

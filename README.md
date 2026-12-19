@@ -44,6 +44,7 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `pauly` | Webflow sites with Pauly ticketing (Industry Cuijk, Cinema Floralis Lisse): the home page lists films and showtimes as `data-cin-*` collection items. One request per cinema | 2 |
 | `vista` | Foroxity Roermond and Sittard (Vista web ticketing): each cinema's Browsing page lists every film and coming session with language, 2D/3D and a ticket link. One request per cinema | 2 |
 | `cinemagouda` | Cinema Gouda: the film agenda page has a block per day (today + 8) with times, 2D/3D, NL/OV and ticket links. One request | 1 |
+| `indie` | Small independents, one parser each (`scraper/adapters/indie/`): Quatro Heerlen, Forum Sittard, Filmhuis Gouda, LingeFilm, Zevenskoop Den Helder, Castellum Alphen, De Nieuwe Kolk Assen, Winsinghhof Roden, De Cirkel Heemskerk (Events Calendar API), CinemaTexel. One page per site (Castellum: one per day); a failing site keeps its previous screenings | 10 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
 - Each source's cinemas are matched to the registry by registry id (the smaller adapters), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).

@@ -1,0 +1,147 @@
+"""Small independent cinema sites: trimmed real pages from 19 Dec 2026."""
+import json
+from datetime import date
+from pathlib import Path
+
+from scraper.adapters import indie
+from scraper.adapters.indie import (base, castellum, decirkel, filmhuisgouda, forumsittard, lingefilm, nieuwekolk,
+                                    quatro, roden, texel, zevenskoop)
+from scraper.common import SourceResult
+
+FIX = Path(__file__).parent / "fixtures" / "indie"
+TODAY = date(2026, 12, 19)
+WEEK = {f"2026-12-{d}" for d in range(19, 27)}
+
+
+def page(name):
+    return (FIX / name).read_text(encoding="utf-8")
+
+
+def summary(shows, n=None):
+    return [(s.start, s.title, s.version) for s in shows[:n]]
+
+
+def test_nl_date_and_titles():
+    assert base.nl_date("zaterdag 19 december", TODAY) == "2026-12-19"
+    assert base.nl_date("Morgen 20 dec", TODAY) == "2026-12-20"
+    assert base.nl_date("zaterdag 2 januari", TODAY) == "2027-01-02"
+    assert base.nl_date("ZO 24 JAN", TODAY) == "2027-01-24"
+    assert base.nl_date("1 november", TODAY) == "2026-11-01"  # recent past stays in this year
+    assert base.nl_date("Vandaag", TODAY) == ""
+    assert base.tidy_title("Hexed (Nederlands gesproken)") == ("Hexed", "NL", ())
+    assert base.tidy_title("Disney&#39;s Hexed NL") == ("Disney's Hexed", "NL", ())
+    assert base.tidy_title("Angry Birds Movie 3 <sup>2D NL</sup>") == ("Angry Birds Movie 3", "NL", ())
+    assert base.tidy_title("Violent Night 2 (16 jr.)") == ("Violent Night 2", "", ())
+    assert base.tidy_title("A Talent For Murder (Avond)") == ("A Talent For Murder", "", ())
+    assert base.tidy_title("Avatar 3D") == ("Avatar", "", ("3D",))
+
+
+def test_quatro_days_and_versions():
+    shows = quatro.parse(page("quatro.html"), TODAY)
+    assert {s.start[:10] for s in shows} == {"2026-12-19", "2026-12-20", "2026-12-21"}
+    assert ("2026-12-20T13:45", "Angry Birds Movie 3", "NL") in summary(shows)
+    avengers = [s.start for s in shows if s.title == "Avengers: Doomsday" and s.start.startswith("2026-12-20")]
+    assert avengers == ["2026-12-20T15:15", "2026-12-20T20:45"]  # "15:15 · 20:45" on one line
+    assert shows[0].poster.startswith("https://www.quatrocinema.nl/wp-content/uploads/")
+
+
+def test_forum_sittard_films_only_without_session_labels():
+    shows = forumsittard.parse(page("forumsittard.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-19T14:00", "André Rieu - Let It Snow", ""),
+                                 ("2026-12-19T20:00", "Toon Hermans - One Man Show 1993", "")]
+    assert all("(Avond)" not in s.title and "(Matinee)" not in s.title for s in shows)
+
+
+def test_filmhuis_gouda_day_from_timestamp_time_from_button():
+    shows = filmhuisgouda.parse(page("filmhuisgouda.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-19T14:30", "Fjord", ""), ("2026-12-19T20:00", "La vie d'une femme", "")]
+    assert shows[0].url == "https://kassa.filmhuisgouda.nl/shop/tickets-and-seats.php?showid=24607"
+    assert shows[0].film_url.startswith("https://www.filmhuisgouda.nl/films/")
+
+
+def test_lingefilm():
+    shows = lingefilm.parse(page("lingefilm.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-19T20:00", "Amadeus (4K Restoration)", ""),
+                                 ("2026-12-23T14:30", "Disney's Hexed", "NL")]
+    assert shows[0].url == "https://tickets.lingefilm.nl/nl-nl/Show/Details/46189" and shows[0].kijkwijzer == "12"
+
+
+def test_zevenskoop_repeated_tabs_are_deduplicated():
+    shows = zevenskoop.parse(page("zevenskoop.html"), TODAY)
+    starts = [s.start for s in shows if s.title == "Spinoza"]
+    assert len(starts) == len(set(starts)) and "2026-12-19T20:00" in starts
+
+
+def test_castellum_one_day():
+    shows = castellum.parse(page("castellum-2026-12-20.html"), "2026-12-20")
+    assert summary(shows, 2) == [("2026-12-20T11:30", "Racing Johnny", ""),
+                                 ("2026-12-20T11:30", "Juf Braaksel en Het Meesterbrein", "")]
+    assert shows[0].url == "https://castellum.nl/film/racing-johnny"
+    # A page that shows another day than asked for (the site fell back) gives nothing.
+    assert castellum.parse(page("castellum-2026-12-20.html"), "2026-12-21") == []
+
+
+def test_nieuwe_kolk_ticket_labels():
+    shows = nieuwekolk.parse(page("nieuwekolk.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-19T15:40", "Disney's Hexed", "NL"),
+                                 ("2026-12-19T13:00", "Dikkie Dik 3: Dikkie Dik krijgt bezoek", "")]
+    assert shows[0].url.startswith("https://denieuwekolk.nl/bios/agenda/disneys-hexed-nl/bestel/")
+
+
+def test_roden_films_among_theatre_events():
+    shows = roden.parse(page("roden.html"), TODAY)
+    assert summary(shows, 3) == [("2026-12-20T14:00", "André Rieu: Christmas Concert - Let it snow", ""),
+                                 ("2026-12-23T13:00", "Yugly", ""),
+                                 ("2026-12-23T15:30", "Juf Braaksel en het Meesterbrein", "")]
+    assert [s.kids for s in shows[:3]] == [False, True, True]
+    assert shows[1].url == "https://theaterroden.podiumnederland.nl/mtTicket/performance/10387130"
+
+
+def test_de_cirkel_film_category_only():
+    data = json.loads(page("decirkel.json"))
+    shows = decirkel.parse(data, TODAY)
+    assert "Astarte Strijkkwartet" not in {s.title for s in shows}
+    assert summary(shows, 2) == [("2026-12-20T14:00", "Verhalen uit de Magische tuin", ""),
+                                 ("2026-12-20T20:00", "Sense and Sensibility", "")]
+    assert shows[0].kids and not shows[1].kids
+
+
+def test_texel_microdata():
+    shows = texel.parse(page("texel.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-19T13:45", "Juf Braaksel en het Meesterbrein", ""),
+                                 ("2026-12-19T14:00", "The Cat in the Hat", "NL")]
+    assert shows[0].url == "https://tickets.cinematexel.nl/nl-NL/Show/Details/-1381501"
+    assert shows[0].film_url.startswith("https://www.cinematexel.nl/films/film/")
+
+
+def test_add_shows_window_dedupe_and_versions():
+    shows = [base.Show("Hexed", "2026-12-19T14:00", "u1", version="NL"),
+             base.Show("Hexed", "2026-12-19T16:00", "u2"),
+             base.Show("Hexed", "2026-12-19T16:00", "u2"),
+             base.Show("Hexed", "2027-02-01T16:00", "u3"),
+             base.Show("Yugly", "2026-12-20T13:00", "u4", kids=True)]
+    result = SourceResult("indie")
+    assert indie.add_shows("cinema-x", shows, WEEK, result) == 3
+    assert [(s.start, s.version) for s in result.screenings[:2]] == [("2026-12-19T14:00", "NL"), ("2026-12-19T16:00", "OV")]
+    assert result.films["cinema-x#yugly"]["isKids"] and set(result.cinemas) == {"cinema-x"}
+
+
+def test_a_failing_site_is_reported_and_the_rest_still_count(monkeypatch):
+    class Boom:
+        CINEMA_ID = "broken-cinema"
+
+        @staticmethod
+        def fetch(http, today):
+            raise TimeoutError("slow")
+
+    class Fine:
+        CINEMA_ID = "fine-cinema"
+
+        @staticmethod
+        def fetch(http, today):
+            return [base.Show("Film", f"{sorted(indie.window())[0]}T20:00", "u")]
+
+    monkeypatch.setattr(indie, "SITES", [Boom, Fine])
+    result = indie.fetch()
+    assert result.failed == {"broken-cinema"} and set(result.cinemas) == {"fine-cinema"}
+    assert result.errors == ["broken-cinema: TimeoutError: slow"]
