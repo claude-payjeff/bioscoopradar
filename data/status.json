@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-19T12:09:32Z",
- "cinemasWithShowtimes": 163,
- "cinemasInRegistry": 215,
+ "updatedAt": "2026-12-19T18:10:28Z",
+ "cinemasWithShowtimes": 164,
+ "cinemasInRegistry": 212,
  "films": 331,
- "screenings": 26004,
+ "screenings": 25034,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 5549,
+   "screenings": 5294,
    "carriedOver": 0,
    "films": 57,
    "requests": 22,
@@ -16,13 +16,13 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 12.7
+   "seconds": 24.6
   },
   "pathe": {
    "ok": false,
    "cinemas": 0,
    "screenings": 0,
-   "carriedOver": 9922,
+   "carriedOver": 9390,
    "films": 0,
    "requests": 0,
    "via": "direct",
@@ -36,22 +36,22 @@
   "cineville": {
    "ok": true,
    "cinemas": 78,
-   "screenings": 6861,
+   "screenings": 6913,
    "carriedOver": 0,
    "films": 280,
-   "requests": 10,
+   "requests": 11,
    "via": "direct",
    "unmappedCinemas": [
     "Landvast (landvast)"
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.1
+   "seconds": 6.0
   },
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 636,
+   "screenings": 576,
    "carriedOver": 0,
    "films": 75,
    "requests": 5,
@@ -59,12 +59,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 4.8
+   "seconds": 4.6
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 456,
+   "screenings": 425,
    "carriedOver": 0,
    "films": 19,
    "requests": 1,
@@ -72,12 +72,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.2
+   "seconds": 2.5
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 345,
+   "screenings": 301,
    "carriedOver": 0,
    "films": 16,
    "requests": 1,
@@ -85,12 +85,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.8
+   "seconds": 122.1
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 552,
+   "screenings": 506,
    "carriedOver": 0,
    "films": 38,
    "requests": 3,
@@ -98,7 +98,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.9
+   "seconds": 3.2
   },
   "tricket": {
    "ok": true,
@@ -111,7 +111,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.5
+   "seconds": 1.7
   },
   "pauly": {
    "ok": true,
@@ -124,12 +124,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.2
+   "seconds": 2.5
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 423,
+   "screenings": 395,
    "carriedOver": 0,
    "films": 21,
    "requests": 2,
@@ -137,12 +137,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.6
+   "seconds": 4.1
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 225,
+   "screenings": 209,
    "carriedOver": 0,
    "films": 29,
    "requests": 1,
@@ -150,20 +150,20 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.0
+   "seconds": 1.3
   },
   "indie": {
    "ok": true,
-   "cinemas": 12,
-   "screenings": 433,
+   "cinemas": 13,
+   "screenings": 423,
    "carriedOver": 0,
-   "films": 105,
-   "requests": 19,
+   "films": 116,
+   "requests": 22,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 20.5
+   "seconds": 26.8
   }
  }
 }
