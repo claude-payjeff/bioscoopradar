@@ -1,0 +1,1216 @@
+{
+ "data": [
+  {
+   "uuid": "9520cef9-ad43-40f7-af06-ef20acc66816",
+   "slug": "angry-birds-3-2d",
+   "name": "Angry Birds 3 - 2D",
+   "excerpt": null,
+   "description": "Deze kerst staat één angry bird voor zijn grootste uitdaging tot nu toe: het vaderschap overleven... terwijl hij de wereld redt!",
+   "content": null,
+   "releaseDate": "2026-12-23T23:00:00.000000Z",
+   "expectedDate": "2026-12-23T23:00:00.000000Z",
+   "distributor": "Paramount Pictures (via Universal)",
+   "productionYear": 2026,
+   "runtime": 98,
+   "director": "John Rice",
+   "spokenLanguages": "Nederlands",
+   "subtitles": null,
+   "trailer": "https://www.youtube.com/embed/nMQKPU006BE?v=nMQKPU006BE",
+   "paradiso": false,
+   "kids": true,
+   "rating": 0,
+   "createdAt": "2026-11-13T12:30:11.000000Z",
+   "updatedAt": "2026-11-18T11:45:06.000000Z",
+   "shows": [
+    {
+     "uuid": "fa0c65d6-2dbf-4e22-bbed-1478085b8e12",
+     "zticketsId": 1329449,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329449",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "b978aab1-a98b-456a-a949-da09ef9fecb6",
+     "zticketsId": 1329601,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329601",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "df9f9644-f472-4d48-97aa-a8577a378c3b",
+     "zticketsId": 1329389,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329389",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "4a249a52-76da-4002-bdac-395349cb4936",
+     "zticketsId": 1329393,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T12:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329393",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "14a601c7-f9b0-4741-8f1e-245a17a36753",
+     "zticketsId": 1329455,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T12:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329455",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "f5cc80ad-59ac-4830-972b-0b1c14043fba",
+     "zticketsId": 1329603,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T12:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329603",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "b85737d3-72cb-43c4-b989-50708e43b6f3",
+     "zticketsId": 1329395,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329395",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "69086f50-2966-4902-b250-933b53e90fb2",
+     "zticketsId": 1329460,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329460",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "24a0c98e-34be-4334-832e-4570adcb0eb1",
+     "zticketsId": 1329612,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329612",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "2d94dce2-7d48-4998-b488-76e94752ae6e",
+     "zticketsId": 1329399,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329399",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "7d064a38-3a3b-434f-9cea-e835d0a3faa7",
+     "zticketsId": 1329403,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T12:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329403",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "59203999-dd8d-48a4-94e0-a41c2c6c2c2c",
+     "zticketsId": 1329466,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T12:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329466",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    }
+   ],
+   "classifications": [
+    {
+     "uuid": "316dd659-3a93-4a85-9879-1052816e7ab9",
+     "code": "6",
+     "name": "vanaf 6 jaar"
+    },
+    {
+     "uuid": "975a69c3-3926-4499-a8ae-6a5129669fef",
+     "code": "A",
+     "name": "Angst"
+    }
+   ],
+   "genres": [
+    {
+     "uuid": "1bc28132-9808-49bc-b4b0-e42f4f5d8843",
+     "name": "animatie"
+    },
+    {
+     "uuid": "ca603129-3973-4486-bb2f-a1ab613dd1a2",
+     "name": "familiefilm"
+    },
+    {
+     "uuid": "3932562f-3b70-480a-a34a-f6e3f2037a3d",
+     "name": "actie"
+    },
+    {
+     "uuid": "e2a31fd5-a774-40f7-ba77-a17f4c35c258",
+     "name": "avontuur"
+    }
+   ],
+   "media": [
+    {
+     "uuid": "d4745b9e-f8e8-492b-ace4-a5e25e1eaafe",
+     "path": "movies/angry-birds-3-2d/poster-6b06f7fe97d2c.jpg",
+     "type": "poster",
+     "urls": {
+      "small": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-2d%2Fposter-6b06f7fe97d2c.jpg&output=webp&a=entropy&w=418",
+      "medium": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-2d%2Fposter-6b06f7fe97d2c.jpg&output=webp&a=entropy&w=674",
+      "large": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-2d%2Fposter-6b06f7fe97d2c.jpg&output=webp&a=entropy&w=1080",
+      "hd": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-2d%2Fposter-6b06f7fe97d2c.jpg&output=webp&a=entropy&w=1920&h=1080&fit=cover",
+      "4k": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-2d%2Fposter-6b06f7fe97d2c.jpg&output=webp&a=entropy&w=3840&h=2160&fit=cover"
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "5095d0b8-747f-46f6-bbaf-502ea01ca60c",
+   "slug": "angry-birds-3-3d",
+   "name": "Angry Birds 3 - 3D",
+   "excerpt": null,
+   "description": "Deze kerst staat één angry bird voor zijn grootste uitdaging tot nu toe: het vaderschap overleven... terwijl hij de wereld redt!",
+   "content": null,
+   "releaseDate": "2026-12-23T23:00:00.000000Z",
+   "expectedDate": "2026-12-23T23:00:00.000000Z",
+   "distributor": "Paramount Pictures (via Universal)",
+   "productionYear": 2026,
+   "runtime": 98,
+   "director": "John Rice",
+   "spokenLanguages": "Nederlands",
+   "subtitles": null,
+   "trailer": "https://www.youtube.com/embed/nMQKPU006BE?v=nMQKPU006BE",
+   "paradiso": false,
+   "kids": false,
+   "rating": 0,
+   "createdAt": "2026-11-13T12:30:11.000000Z",
+   "updatedAt": "2026-11-22T19:30:45.000000Z",
+   "shows": [
+    {
+     "uuid": "18b5649e-a9a2-4902-9b5c-ecc661cce111",
+     "zticketsId": 1329534,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329534",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "39ae680a-e9bf-4d10-b550-8b00a51093a1",
+     "zticketsId": 1329608,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329608",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "5ac7bab2-1ea0-4e02-899e-ca7a03b87477",
+     "zticketsId": 1329535,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T15:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329535",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "47559d73-926a-4419-8e02-92bfbeef032e",
+     "zticketsId": 1329619,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T15:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329619",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    }
+   ],
+   "classifications": [
+    {
+     "uuid": "316dd659-3a93-4a85-9879-1052816e7ab9",
+     "code": "6",
+     "name": "vanaf 6 jaar"
+    },
+    {
+     "uuid": "975a69c3-3926-4499-a8ae-6a5129669fef",
+     "code": "A",
+     "name": "Angst"
+    }
+   ],
+   "genres": [
+    {
+     "uuid": "1bc28132-9808-49bc-b4b0-e42f4f5d8843",
+     "name": "animatie"
+    },
+    {
+     "uuid": "ca603129-3973-4486-bb2f-a1ab613dd1a2",
+     "name": "familiefilm"
+    },
+    {
+     "uuid": "3932562f-3b70-480a-a34a-f6e3f2037a3d",
+     "name": "actie"
+    },
+    {
+     "uuid": "e2a31fd5-a774-40f7-ba77-a17f4c35c258",
+     "name": "avontuur"
+    }
+   ],
+   "media": [
+    {
+     "uuid": "09c1af73-1e47-4088-838a-95a22f73fc80",
+     "path": "movies/angry-birds-3-3d/poster-6b06f7ff4f056.jpg",
+     "type": "poster",
+     "urls": {
+      "small": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-3d%2Fposter-6b06f7ff4f056.jpg&output=webp&a=entropy&w=418",
+      "medium": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-3d%2Fposter-6b06f7ff4f056.jpg&output=webp&a=entropy&w=674",
+      "large": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-3d%2Fposter-6b06f7ff4f056.jpg&output=webp&a=entropy&w=1080",
+      "hd": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-3d%2Fposter-6b06f7ff4f056.jpg&output=webp&a=entropy&w=1920&h=1080&fit=cover",
+      "4k": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fangry-birds-3-3d%2Fposter-6b06f7ff4f056.jpg&output=webp&a=entropy&w=3840&h=2160&fit=cover"
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "807acd4a-dfbe-417a-954c-8bdc47a14e61",
+   "slug": "avengers-doomsday-2d",
+   "name": "Avengers: Doomsday - 2D",
+   "excerpt": "<div>In Marvel Studios’ Avengers: Doomsday komen geliefde helden uit drie verschillende universums op een dodelijke ramkoers terecht en worden ze geconfronteerd met een existentiële dreiging zoals ze die nog nooit eerder hebben meegemaakt.</div>",
+   "description": "In Marvel Studios’ Avengers: Doomsday komen geliefde helden uit drie verschillende universums op een dodelijke ramkoers terecht en worden ze geconfronteerd met een existentiële dreiging zoals ze die nog nooit eerder hebben meegemaakt. De film wordt geregisseerd door Anthony en Joe Russo en is geschreven door Stephen McFeely en Michael Waldron. Kevin Feige, Louis D’Esposito en Jonathan Schwartz zijn de producenten. De cast bestaat uit Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Ebon Moss-Bachrach, Wyatt Russell, Channing Tatum, Simu Liu, Hayley Atwell, Tom Hiddleston, James Marsden, Joseph Quinn, Sebastian Stan, David Harbour, Letitia Wright, Lewis Pullman, Kelsey Grammer, Kathryn Newton, Danny Ramirez, Winston Duke, Alan Cumming, Hannah John-Kamen, Rebecca Romijn, Tenoch Huerta Mejia, Mabel Cadena, Alex Livinalli, Ian McKellen en Patrick Stewart.\n\n<br/><br/><li>\nAvengers: Doomsday bevat verschillende reeksen met beelden en langdurige flitsende lichteffecten die invloed zouden kunnen hebben op mensen met lichtgevoelige epilepsie of een andere vorm van fotosensitiviteit.\n</li>",
+   "content": null,
+   "releaseDate": "2026-12-15T23:00:00.000000Z",
+   "expectedDate": "2026-12-15T23:00:00.000000Z",
+   "distributor": "The Walt Disney Company Benelux",
+   "productionYear": 2026,
+   "runtime": 151,
+   "director": "Anthony Russo",
+   "spokenLanguages": "Engels",
+   "subtitles": "Nederlands ondertiteld",
+   "trailer": "https://www.youtube.com/embed/hvCqxb2fMLs?v=hvCqxb2fMLs",
+   "paradiso": false,
+   "kids": false,
+   "rating": 0,
+   "createdAt": "2026-10-02T07:30:10.000000Z",
+   "updatedAt": "2026-12-17T22:45:41.000000Z",
+   "shows": [
+    {
+     "uuid": "9626c088-7b4f-4bb0-87af-cd295ae20bfd",
+     "zticketsId": 1333820,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T14:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1333820",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "bd1a9e05-fb77-4f87-b8a9-16e1feae799d",
+     "zticketsId": 1333802,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1333802",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "87750696-cb8d-4b39-9789-9b2277226ef0",
+     "zticketsId": 1333839,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1333839",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "114eabfc-441c-4c08-861c-1efb977004e6",
+     "zticketsId": 1333803,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T17:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1333803",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "17cf8870-8e19-4d5e-ad06-501e3f18b40b",
+     "zticketsId": 1333821,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T17:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1333821",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "8c24402c-a6d5-4c13-8712-b60c5925a1fd",
+     "zticketsId": 1333840,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T17:45:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1333840",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "0d740f6e-7afb-4896-ae5c-8b20151186f0",
+     "zticketsId": 1333804,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T19:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1333804",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "35acb5c3-cef0-4538-827f-1591eea948e8",
+     "zticketsId": 1333822,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T19:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1333822",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "6df9fc45-17d2-4e23-bad0-509f9474e57c",
+     "zticketsId": 1333841,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T19:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1333841",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "2fb18af3-799f-4f05-92f6-5e3a25e6740e",
+     "zticketsId": 1333823,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T14:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1333823",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "ec04adc8-b84b-4a4d-929a-19fe50c45ce6",
+     "zticketsId": 1333805,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1333805",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "f7d47324-6710-49ff-9d5d-ef23f211bc9c",
+     "zticketsId": 1333842,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1333842",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    }
+   ],
+   "classifications": [],
+   "genres": [
+    {
+     "uuid": "3932562f-3b70-480a-a34a-f6e3f2037a3d",
+     "name": "actie"
+    },
+    {
+     "uuid": "e2a31fd5-a774-40f7-ba77-a17f4c35c258",
+     "name": "avontuur"
+    }
+   ],
+   "media": [
+    {
+     "uuid": "fc4d74db-fb95-4b67-a602-df8432167e4f",
+     "path": "movies/avengers-doomsday-2d/poster-6b06cdcac65c0.jpg",
+     "type": "poster",
+     "urls": {
+      "small": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Favengers-doomsday-2d%2Fposter-6b06cdcac65c0.jpg&output=webp&a=entropy&w=418",
+      "medium": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Favengers-doomsday-2d%2Fposter-6b06cdcac65c0.jpg&output=webp&a=entropy&w=674",
+      "large": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Favengers-doomsday-2d%2Fposter-6b06cdcac65c0.jpg&output=webp&a=entropy&w=1080",
+      "hd": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Favengers-doomsday-2d%2Fposter-6b06cdcac65c0.jpg&output=webp&a=entropy&w=1920&h=1080&fit=cover",
+      "4k": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Favengers-doomsday-2d%2Fposter-6b06cdcac65c0.jpg&output=webp&a=entropy&w=3840&h=2160&fit=cover"
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "7c0fb399-dfb1-493f-94bb-da487cd26157",
+   "slug": "c-cine-500-miles",
+   "name": "C-Cine+ 500 Miles",
+   "excerpt": null,
+   "description": "De Engelse Finn en zijn broertje Charlie rennen in alle vroegte weg van huis. Nu hun ouders uit elkaar gaan, willen ze voorkomen dat ze van elkaar gescheiden worden. Ze trekken naar de Ierse westkust richting hun excentrieke opa. Tijdens hun lange reis moeten ze het hebben van hun charme, intelligentie en vriendelijkheid van vreemden. Vooral van Kait, een vrijgevochten straatmuzikant die zelf ook voor de nodige problemen op de vlucht is.",
+   "content": null,
+   "releaseDate": "2026-09-23T22:00:00.000000Z",
+   "expectedDate": "2026-09-16T22:00:00.000000Z",
+   "distributor": "September Film Distribution",
+   "productionYear": 2026,
+   "runtime": 101,
+   "director": "Morgan Matthews",
+   "spokenLanguages": "Engels",
+   "subtitles": "Nederlands ondertiteld",
+   "trailer": "https://www.youtube.com/embed/1WzdLcWVg0k?v=1WzdLcWVg0k",
+   "paradiso": false,
+   "kids": false,
+   "rating": 7.03,
+   "createdAt": "2026-11-09T18:00:42.000000Z",
+   "updatedAt": "2026-11-09T18:00:46.000000Z",
+   "shows": [
+    {
+     "uuid": "a1d70475-213e-4ad0-90b4-e014b5f93a28",
+     "zticketsId": 1326584,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-15T13:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1326584",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "f4b9a48a-2815-4f9f-aeaa-27c0dcbda2fd",
+     "zticketsId": 1326585,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-18T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1326585",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "393f8865-89e3-4bec-8d84-5650bc1d6254",
+     "zticketsId": 1326586,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-18T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1326586",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "92befe29-0a8d-4891-8bf9-39b3fc67213b",
+     "zticketsId": 1326587,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-18T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1326587",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "4af0ba1e-ada9-4e97-85b4-ab6c623769e5",
+     "zticketsId": 1326588,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-20T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1326588",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "848b94a1-0e69-4180-a4ce-dac81e1768a8",
+     "zticketsId": 1326589,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-20T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1326589",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "ba0bbe4a-8039-4f9b-bf42-9c210b9aa093",
+     "zticketsId": 1326590,
+     "label": "",
+     "price": 0,
+     "startsAt": "2027-01-20T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1326590",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    }
+   ],
+   "classifications": [
+    {
+     "uuid": "364a088b-ae52-4b2e-9b2c-43b17ff754b7",
+     "code": "9",
+     "name": "vanaf 9 jaar"
+    },
+    {
+     "uuid": "975a69c3-3926-4499-a8ae-6a5129669fef",
+     "code": "A",
+     "name": "Angst"
+    }
+   ],
+   "genres": [
+    {
+     "uuid": "a2119467-0467-464a-a5aa-b5183b808a3a",
+     "name": "drama"
+    }
+   ],
+   "media": [
+    {
+     "uuid": "c09dc0b4-36f4-4a94-9703-e64535608e37",
+     "path": "movies/c-cine-500-miles/poster-6af20a4be0329.jpg",
+     "type": "poster",
+     "urls": {
+      "small": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fc-cine-500-miles%2Fposter-6af20a4be0329.jpg&output=webp&a=entropy&w=418",
+      "medium": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fc-cine-500-miles%2Fposter-6af20a4be0329.jpg&output=webp&a=entropy&w=674",
+      "large": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fc-cine-500-miles%2Fposter-6af20a4be0329.jpg&output=webp&a=entropy&w=1080",
+      "hd": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fc-cine-500-miles%2Fposter-6af20a4be0329.jpg&output=webp&a=entropy&w=1920&h=1080&fit=cover",
+      "4k": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fc-cine-500-miles%2Fposter-6af20a4be0329.jpg&output=webp&a=entropy&w=3840&h=2160&fit=cover"
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "f19a34b2-0428-4f95-a6d4-b4846cd483eb",
+   "slug": "disneys-hexed-nl-2d-3",
+   "name": "Disney's Hexed (NL) - 2D",
+   "excerpt": "In Disney's Hexed, de gloednieuwe magische animatiefilm van Walt Disney Animation Studios, ontdekt een eigenzinnige tiener dat ze over verborgen magische krachten beschikt. Wanneer deze onverwachts vrijkomen, belandt ze in een spectaculair avontuur in een geheime wereld vol heksen.",
+   "description": "In Disney's Hexed, de gloednieuwe magische coming-of-age-film van Walt Disney Animation Studios, ontdekt de impulsieve en eigenzinnige tiener Billie dat ze over geheime magische krachten beschikt. Wanneer deze krachten onverwachts vrijkomen, belandt ze in een spectaculair avontuur dat haar vanuit haar rustige buitenwijk naar Hexe voert: een mysterieuze wereld vol heksen.\r\nWanneer Billie wordt gedwongen om de krachten te bundelen met haar voorzichtige moeder Alice, ontdekken ze familiegeheimen die de wereld van de heksen voorgoed zouden kunnen veranderen.\r\nDisney's Hexed is geregisseerd door Fawn Veerasunthorn en Jason Hand, met Josie Trinidad als coregisseur, en geproduceerd door Roy Conli en Yvett Merino.\r\nIn de Nederlandse versie worden Billie en Alice ingesproken door respectievelijk Gaia Karim en Leonie ter Braak. Daarnaast zijn Hilde de Mildt als Koningin Celeste en Peter Blok als Directeur Huggins te horen. De regie van de Nederlandse versie is in handen van Hilde de Mildt.",
+   "content": null,
+   "releaseDate": "2026-11-24T23:00:00.000000Z",
+   "expectedDate": "2026-11-24T23:00:00.000000Z",
+   "distributor": "The Walt Disney Company Benelux",
+   "productionYear": 2026,
+   "runtime": 109,
+   "director": "Jason Hand",
+   "spokenLanguages": "Nederlands",
+   "subtitles": null,
+   "trailer": "https://www.youtube.com/embed/j18BGbVN_gw?v=j18BGbVN_gw",
+   "paradiso": false,
+   "kids": true,
+   "rating": 0,
+   "createdAt": "2026-11-18T10:00:53.000000Z",
+   "updatedAt": "2026-11-27T22:45:30.000000Z",
+   "shows": [
+    {
+     "uuid": "54a95b7e-3c6d-4b4e-b274-46999c0cc509",
+     "zticketsId": 1329448,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329448",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "98b00d9c-59d3-4605-a421-478ba8c2b0c5",
+     "zticketsId": 1329600,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329600",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "a0e54bdb-f1ff-4f22-9b3d-3591128ebb49",
+     "zticketsId": 1329391,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T12:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329391",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "701f1941-9208-4e54-ac64-b4a81608575c",
+     "zticketsId": 1329452,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T12:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329452",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "880736db-7de4-4b76-b04a-c0e76b3f780c",
+     "zticketsId": 1329602,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T12:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329602",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "b983ddfa-f51b-4b0e-8e1c-9c2b0b0ef764",
+     "zticketsId": 1329394,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:00:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329394",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "a24f4edb-36da-4db0-a038-fab121894572",
+     "zticketsId": 1329458,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329458",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "746d4038-b413-445a-b0b0-d96296e9badb",
+     "zticketsId": 1329607,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-19T15:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329607",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "62116a73-49d6-49a3-b34f-3e068a924758",
+     "zticketsId": 1329459,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329459",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    },
+    {
+     "uuid": "47b381e5-00de-4d6c-8ec6-d84f681ed9b6",
+     "zticketsId": 1329611,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T10:15:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329611",
+     "venue": {
+      "uuid": "0e5ca04d-41ac-4d94-8954-2730c91dd557",
+      "name": "Bergen op Zoom",
+      "slug": "bergen-op-zoom"
+     }
+    },
+    {
+     "uuid": "1e1924c9-2c44-4fe5-9fd1-759c42b66e61",
+     "zticketsId": 1329401,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T12:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329401",
+     "venue": {
+      "uuid": "4b6e3d59-ede9-4d48-bc80-aa8319a3eea3",
+      "name": "Etten-Leur",
+      "slug": "etten-leur"
+     }
+    },
+    {
+     "uuid": "8b543361-1252-4e0f-8fb0-12e2d6ba6a54",
+     "zticketsId": 1329463,
+     "label": "",
+     "price": 0,
+     "startsAt": "2026-12-20T12:30:00.000000Z",
+     "isDeleted": false,
+     "isSoldOut": false,
+     "hasTickets": false,
+     "salesBlocked": false,
+     "availability": 0,
+     "ticketUrl": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329463",
+     "venue": {
+      "uuid": "ec715b60-7f16-4f32-9442-e19acbf4db32",
+      "name": "Roosendaal",
+      "slug": "roosendaal"
+     }
+    }
+   ],
+   "classifications": [
+    {
+     "uuid": "316dd659-3a93-4a85-9879-1052816e7ab9",
+     "code": "6",
+     "name": "vanaf 6 jaar"
+    },
+    {
+     "uuid": "975a69c3-3926-4499-a8ae-6a5129669fef",
+     "code": "A",
+     "name": "Angst"
+    },
+    {
+     "uuid": "6fe286f3-dbb8-4da9-9da1-6d82d5118458",
+     "code": "G",
+     "name": "Geweld"
+    }
+   ],
+   "genres": [
+    {
+     "uuid": "1bc28132-9808-49bc-b4b0-e42f4f5d8843",
+     "name": "animatie"
+    },
+    {
+     "uuid": "ca603129-3973-4486-bb2f-a1ab613dd1a2",
+     "name": "familiefilm"
+    }
+   ],
+   "media": [
+    {
+     "uuid": "2cf3a1d8-8a32-4ab4-bdd0-42ef81ae348b",
+     "path": "movies/disneys-hexed-2d-nl/poster-6afd77581477b.jpg",
+     "type": "poster",
+     "urls": {
+      "small": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fdisneys-hexed-2d-nl%2Fposter-6afd77581477b.jpg&output=webp&a=entropy&w=418",
+      "medium": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fdisneys-hexed-2d-nl%2Fposter-6afd77581477b.jpg&output=webp&a=entropy&w=674",
+      "large": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fdisneys-hexed-2d-nl%2Fposter-6afd77581477b.jpg&output=webp&a=entropy&w=1080",
+      "hd": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fdisneys-hexed-2d-nl%2Fposter-6afd77581477b.jpg&output=webp&a=entropy&w=1920&h=1080&fit=cover",
+      "4k": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fdisneys-hexed-2d-nl%2Fposter-6afd77581477b.jpg&output=webp&a=entropy&w=3840&h=2160&fit=cover"
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "f1cd4758-7cbe-4524-9415-24fca4b1f089",
+   "slug": "la-bola-negra-2d",
+   "name": "La Bola Negra - 2D",
+   "excerpt": null,
+   "description": "La Bola Negra is een meeslepend drieluik over onverwachte verbanden tussen generaties. Door de verhalen van drie Spaanse mannen, ieder in hun eigen tijd, ontvouwt zich een filmisch epos over verlangen, verboden liefde en maatschappelijke onderdrukking. De film is de Spaanse Oscarinzending en bevat verrassende rollen van Oscarwinnares Penélope Cruz en Golden Globewinnares Glenn Close. 'An epic must-see. Magnificently moving' (Observer).\r\n\r\nIn het Spanje van 1932, 1937 en 2017 volgen we Carlos, Sebastián en Alberto. Terwijl Carlos vanwege zijn homoseksualiteit wordt afgewezen als lid van een elitaire club, vindt soldaat Sebastián tijdens de Spaanse Burgeroorlog de liefde op een plek waar deze onmogelijk lijkt. Decennia later doet Alberto historisch onderzoek naar queer-identiteit en stuit hij op een groot familiegeheim. Wat volgt is een intieme zoektocht naar liefde en vrijheid die meerdere generaties overstijgt.\r\n\r\nRegisseurs Javier Calvo en Javier Ambrossi (Los Javis) wonnen met La Bola Negra de prijs voor Beste Regie op het Filmfestival van Cannes, en ontvingen de publieksprijs op zowel het filmfestival van Toronto als dat van San Sebastián. De film is geïnspireerd op een onvoltooid toneelstuk van Federico García Lorca en vormt een eerbetoon aan deze legendarische Spaanse schrijver.",
+   "content": null,
+   "releaseDate": "2027-01-20T23:00:00.000000Z",
+   "expectedDate": "2027-01-20T23:00:00.000000Z",
+   "distributor": "Cinéart Nederland",
+   "productionYear": 2026,
+   "runtime": 160,
+   "director": "Javier Ambrossi",
+   "spokenLanguages": "Spaans, Italiaans, Engels",
+   "subtitles": "Nederlands ondertiteld",
+   "trailer": "https://www.youtube.com/embed/8VzHbnJextA?v=8VzHbnJextA",
+   "paradiso": true,
+   "kids": false,
+   "rating": 7.9,
+   "createdAt": "2026-12-01T19:30:12.000000Z",
+   "updatedAt": "2026-12-01T19:30:16.000000Z",
+   "shows": [],
+   "classifications": [
+    {
+     "uuid": "4e8a7e8d-9c50-4af7-ab66-42d19ebe625d",
+     "code": "16",
+     "name": "vanaf 16 jaar"
+    },
+    {
+     "uuid": "6fe286f3-dbb8-4da9-9da1-6d82d5118458",
+     "code": "G",
+     "name": "Geweld"
+    },
+    {
+     "uuid": "060a418d-7291-4ce0-83b6-c855b49edbdc",
+     "code": "GT",
+     "name": "Grof taalgebruik"
+    }
+   ],
+   "genres": [
+    {
+     "uuid": "a2119467-0467-464a-a5aa-b5183b808a3a",
+     "name": "drama"
+    }
+   ],
+   "media": [
+    {
+     "uuid": "d471e2bc-ce04-4cd5-92d8-dc110028743c",
+     "path": "movies/la-bola-negra-2d/poster-6b0f2045bcaf0.jpg",
+     "type": "poster",
+     "urls": {
+      "small": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fla-bola-negra-2d%2Fposter-6b0f2045bcaf0.jpg&output=webp&a=entropy&w=418",
+      "medium": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fla-bola-negra-2d%2Fposter-6b0f2045bcaf0.jpg&output=webp&a=entropy&w=674",
+      "large": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fla-bola-negra-2d%2Fposter-6b0f2045bcaf0.jpg&output=webp&a=entropy&w=1080",
+      "hd": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fla-bola-negra-2d%2Fposter-6b0f2045bcaf0.jpg&output=webp&a=entropy&w=1920&h=1080&fit=cover",
+      "4k": "https://cdn.c-cinema.nl?url=https%3A%2F%2Fstorage.c-cinema.nl%2Fuploads%2Fmovies%2Fla-bola-negra-2d%2Fposter-6b0f2045bcaf0.jpg&output=webp&a=entropy&w=3840&h=2160&fit=cover"
+     }
+    }
+   ]
+  }
+ ]
+}
