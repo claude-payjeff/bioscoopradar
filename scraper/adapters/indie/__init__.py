@@ -8,11 +8,11 @@ About 20 requests a night in all (Castellum needs one page per day).
 from __future__ import annotations
 
 from ...common import PoliteSession, Screening, SourceResult, slugify, today_nl, window
-from . import castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm, nieuwekolk, quatro, rkzbios, roden, texel, zevenskoop
+from . import castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm, meerpaal, nieuwekolk, quatro, rkzbios, roden, texel, zevenskoop
 from .base import HEADERS, Show
 
 SITES = [quatro, forumsittard, filmhuisgouda, lingefilm, zevenskoop, castellum, nieuwekolk, roden, decirkel, texel,
-         demuze, rkzbios]
+         demuze, rkzbios, meerpaal]
 
 
 def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult) -> int:

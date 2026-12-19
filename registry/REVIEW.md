@@ -1,10 +1,10 @@
 # Cinema registry review
 
-Generated 2026-12-19 12:06 UTC by `tools/build_registry.py`.
+Generated 2026-12-19 18:04 UTC by `tools/build_registry.py`.
 
-**215 cinemas**: 67 chain, 55 independent, 93 film theatres. 78 have a known data source (scraper or feed).
+**212 cinemas**: 67 chain, 54 independent, 91 film theatres. 78 have a known data source (scraper or feed).
 
-## Excluded from OpenStreetMap (37)
+## Excluded from OpenStreetMap (40)
 
 | Name | Place | OSM | Reason |
 |---|---|---|---|
@@ -35,6 +35,9 @@ Generated 2026-12-19 12:06 UTC by `tools/build_registry.py`.
 | Club Acapella | Helvoirt | node/12084667011 | Club venue, not a public cinema |
 | Fabula | Kaatsheuvel | way/279667983 | Efteling attraction |
 | Het Licht lighting and camera equipment rental | Amsterdam | node/2738400313 | Equipment rental company, not a cinema |
+| Filmhuis Cano | Rotterdam | node/7127121619 | Filmhuis Cano Rotterdam: closed (domain for sale, no programme anywhere) |
+| Filmhuis De Filmfabriek | Bunne | node/2019769058 | Filmhuis De Filmfabriek Bunne: closed (website gone, no programme anywhere) |
+| Movie Unlimited Bioscoop Zevenaar | Zevenaar | node/795679634 | Movie Unlimited Zevenaar: closed (listed as closed; its domain now serves an unrelated site) |
 | Landvast | Alblasserdam | node/449387207 | No public film programme found |
 | Royal Theater BV | Roermond | node/672591211 | No public film programme found |
 | Smoky | Stadskanaal | node/599735680 | No public film programme found |

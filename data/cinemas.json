@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-19T12:06:55Z",
+ "generatedAt": "2026-12-19T18:04:40Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
- "count": 215,
+ "count": 212,
  "cinemas": [
   {
    "id": "kinepolis-s-hertogenbosch",
@@ -971,21 +971,6 @@
    ]
   },
   {
-   "id": "filmhuis-de-filmfabriek-bunne",
-   "name": "Filmhuis De Filmfabriek",
-   "city": "Bunne",
-   "address": "Peizerweg 2",
-   "postcode": "9496PC",
-   "lat": 53.117807,
-   "lon": 6.533816,
-   "website": "http://www.filmhuisdefilmfabriek.nl/",
-   "kind": "filmtheater",
-   "osm": "node/2019769058",
-   "sources": [
-    "osm"
-   ]
-  },
-  {
    "id": "filmhuis-bussum",
    "name": "Filmhuis Bussum",
    "city": "Bussum",
@@ -1138,14 +1123,14 @@
    ]
   },
   {
-   "id": "omniversum-den-haag",
-   "name": "Omniversum",
+   "id": "museon-omniversum-den-haag",
+   "name": "Museon-Omniversum",
    "city": "Den Haag",
    "address": "President Kennedylaan 5",
    "postcode": "2517JK",
    "lat": 52.089257,
    "lon": 4.282079,
-   "website": "https://omniversum.nl/",
+   "website": "https://www.museon-omniversum.nl/films/",
    "kind": "independent",
    "osm": "node/6634268117",
    "sources": [
@@ -1388,7 +1373,7 @@
    "postcode": "8251EX",
    "lat": 52.523626,
    "lon": 5.719755,
-   "website": "https://www.meerpaal.nl/bioscoop",
+   "website": "https://www.meerpaal.nl/film",
    "kind": "independent",
    "osm": "node/2941104810",
    "sources": [
@@ -2772,21 +2757,6 @@
    ]
   },
   {
-   "id": "filmhuis-cano-rotterdam",
-   "name": "Filmhuis Cano",
-   "city": "Rotterdam",
-   "address": "Provenierssingel 30",
-   "postcode": "3033EL",
-   "lat": 51.927464,
-   "lon": 4.472478,
-   "website": "https://www.cano.nl/",
-   "kind": "filmtheater",
-   "osm": "node/7127121619",
-   "sources": [
-    "osm"
-   ]
-  },
-  {
    "id": "kino-rotterdam",
    "name": "KINO",
    "city": "Rotterdam",
@@ -3584,20 +3554,6 @@
    "sources": [
     "osm",
     "cineville"
-   ]
-  },
-  {
-   "id": "movie-unlimited-bioscoop-zevenaar",
-   "name": "Movie Unlimited Bioscoop Zevenaar",
-   "city": "Zevenaar",
-   "address": "Markt",
-   "postcode": "6901AE",
-   "lat": 51.926442,
-   "lon": 6.075897,
-   "kind": "independent",
-   "osm": "node/795679634",
-   "sources": [
-    "osm"
    ]
   },
   {

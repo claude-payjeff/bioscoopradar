@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scraper.adapters import indie
 from scraper.adapters.indie import (base, castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm,
-                                    nieuwekolk, quatro, rkzbios, roden, texel, zevenskoop)
+                                    meerpaal, nieuwekolk, quatro, rkzbios, roden, texel, zevenskoop)
 from scraper.common import SourceResult
 
 FIX = Path(__file__).parent / "fixtures" / "indie"
@@ -131,6 +131,17 @@ def test_rkz_bios_page_data():
     assert shows[0].url.startswith("https://rkzbios.nl/tickets?movieId=279&movieDateId=497")
     assert shows[0].poster == "https://rkzbiosapi.jimboplatform.nl/media/original_images/wild_horse_nine_poster.jpg"
     assert rkzbios.version_of("Nederlands") == "NL" and rkzbios.version_of("") == ""
+
+
+def test_meerpaal_films_without_workshops():
+    shows = meerpaal.parse(page("meerpaal.html"), TODAY)
+    assert summary(shows, 3) == [("2026-12-19T10:30", "Dikkie Dik 3: Dikkie Dik krijgt bezoek", ""),
+                                 ("2026-12-19T13:00", "Juf Braaksel en Het Meesterbrein", ""),
+                                 ("2026-12-19T15:15", "The Cat in the Hat", "NL")]
+    hexed = [s for s in shows if s.title == "Disney's Hexed"][0]
+    assert hexed.flags == ("3D",) and hexed.version == "NL" and hexed.kids
+    assert not any("Move, Make" in s.title for s in shows)
+    assert shows[0].url.startswith("https://apps.ticketmatic.com/widgets/meerpaal/")
 
 
 def test_add_shows_window_dedupe_and_versions():

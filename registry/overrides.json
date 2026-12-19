@@ -9,7 +9,10 @@
     "node/599735680": "No public film programme found",
     "node/449387207": "No public film programme found",
     "node/672591211": "No public film programme found",
-    "node/14246664129": "Unnamed point, not a cinema"
+    "node/14246664129": "Unnamed point, not a cinema",
+    "node/795679634": "Movie Unlimited Zevenaar: closed (listed as closed; its domain now serves an unrelated site)",
+    "node/7127121619": "Filmhuis Cano Rotterdam: closed (domain for sale, no programme anywhere)",
+    "node/2019769058": "Filmhuis De Filmfabriek Bunne: closed (website gone, no programme anywhere)"
   },
   "patch": {
     "node/2725878867": {
@@ -111,7 +114,10 @@
       "city": "Echt"
     },
     "node/1270529308": {
-      "name": "ORKZ Bios"
+      "name": "RKZ Bios",
+      "address": "Emmastraat 15",
+      "postcode": "9722EW",
+      "website": "https://rkzbios.nl/"
     },
     "node/2610198544": {
       "source": {
@@ -125,19 +131,17 @@
     "node/2218378357": {
       "website": "https://veghel.industrybioscoop.nl/"
     },
-    "node/1270529308": {
-      "name": "RKZ Bios",
-      "address": "Emmastraat 15",
-      "postcode": "9722EW",
-      "website": "https://rkzbios.nl/"
-    },
     "node/5320574554": {
       "address": "Wantveld 2",
       "postcode": "2202NS",
       "website": "https://demuze.nl/programma/"
     },
-    "node/795679634": {
-      "website": ""
+    "node/6634268117": {
+      "name": "Museon-Omniversum",
+      "website": "https://www.museon-omniversum.nl/films/"
+    },
+    "node/2941104810": {
+      "website": "https://www.meerpaal.nl/film"
     }
   },
   "cineville_patch": {
