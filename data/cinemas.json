@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T20:21:38Z",
+ "generatedAt": "2026-12-19T01:21:27Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
  "count": 215,
  "cinemas": [
@@ -85,7 +85,6 @@
    "postcode": "7607JP",
    "lat": 52.354327,
    "lon": 6.666856,
-   "website": "https://almelo.movieunlimitedbioscopen.nl/",
    "kind": "independent",
    "osm": "node/2305260276",
    "sources": [
@@ -3592,7 +3591,6 @@
    "postcode": "6901AE",
    "lat": 51.926442,
    "lon": 6.075897,
-   "website": "https://www.movieunlimitedbioscopen.nl",
    "kind": "independent",
    "osm": "node/795679634",
    "sources": [

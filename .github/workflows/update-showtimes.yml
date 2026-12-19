@@ -22,7 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
+      # The branch tip, not the commit the run was started from: a queued run must
+      # start from the data the previous run published.
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v6
         with:
@@ -72,7 +76,15 @@ jobs:
           git add data/schedule.json data/status.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+          # If data changed upstream meanwhile, this run's data is the newest: on a
+          # conflict keep ours ("theirs" is the commit being replayed in a rebase).
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::error::Could not push the new data"
+          exit 1
 
       # Runs after the commit, so the site still updates. A red run makes GitHub
       # email the repository owner: that is the alert that a source broke.
