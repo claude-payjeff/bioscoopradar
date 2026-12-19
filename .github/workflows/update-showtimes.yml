@@ -2,7 +2,7 @@ name: Update showtimes
 
 on:
   schedule:
-    - cron: "17 4 * * *"   # daily, ~05:17/06:17 Amsterdam time
+    - cron: "19 4 * * *"   # daily, ~05:17/06:17 Amsterdam time
   workflow_dispatch:
     inputs:
       skip:
