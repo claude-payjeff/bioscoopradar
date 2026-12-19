@@ -1,15 +1,15 @@
-"""Kok CinemaxX adapter: the schema.org JSON-LD of kokcinemaxx.nl/films/harderwijk/ (19 Dec 2026, trimmed)."""
+"""schema.org JSON-LD adapter: kokcinemaxx.nl/films/harderwijk/ (19 Dec 2026, trimmed)."""
 from pathlib import Path
 
-from scraper.adapters import kok
+from scraper.adapters import jsonld as kok
 from scraper.common import SourceResult
 
-PAGE = (Path(__file__).parent / "fixtures" / "kok" / "films-harderwijk.html").read_text(encoding="utf-8")
+PAGE = (Path(__file__).parent / "fixtures" / "jsonld" / "films-harderwijk.html").read_text(encoding="utf-8")
 
 
 def parsed(days=("2026-12-19",)):
     result = SourceResult("kok")
-    kok.add_events(kok.screening_events(PAGE), "kok-cinemaxx-harderwijk", set(days), result)
+    kok.add_events("https://www.kokcinemaxx.nl/films/harderwijk/", kok.screening_events(PAGE), "kok-cinemaxx-harderwijk", set(days), result)
     return result
 
 
@@ -58,3 +58,33 @@ def test_titles():
     assert kok.film_title("Peuter- en kleuterbios Fien en Teun: De Feestparade")[0] == "Fien en Teun: De Feestparade"
     assert kok.film_title("Ladiesnight Nooit Te Oud")[0] == "Nooit Te Oud"
     assert kok.film_title("Sense and Sensibility (Filmtheater)")[0] == "Sense and Sensibility"
+
+
+CINEWORLD = (Path(__file__).parent / "fixtures" / "jsonld" / "cineworld-films.html").read_text(encoding="utf-8")
+
+
+def test_cineworld_escaped_script_type_and_dmy_dates():
+    result = SourceResult("jsonld")
+    events = kok.screening_events(CINEWORLD)
+    assert len(events) == 4
+    kok.add_events("https://www.cineworld.nl/films", events, "cineworld-beverwijk", {"2026-12-19"}, result)
+    rows = sorted((result.films[s.film]["title"], s.start, s.version) for s in result.screenings)
+    assert rows == [("Avengers: Doomsday", "2026-12-19T12:45", "OV"), ("Chateau Moordland", "2026-12-19T18:30", "NL"),
+                    ("Dune: Part Three", "2026-12-19T15:30", "OV"), ("Ebenezer", "2026-12-19T16:00", "OV")]
+    avengers = next(f for f in result.films.values() if f["title"] == "Avengers: Doomsday")
+    assert avengers["poster"].startswith("https://www.cineworld.nl/media/")
+    assert avengers["director"] == "Anthony Russo, Joe Russo"
+
+
+def test_dates_languages_and_formats():
+    assert kok.local_start("19-12-2026 12:45:00") == "2026-12-19T12:45"
+    assert kok.local_start("2026-12-19T10:00:00+01:00") == "2026-12-19T10:00"
+    assert kok.local_start("2026-12-19T09:00:00Z") == "2026-12-19T10:00"
+    assert kok.language_version("EN, NL-ond") == "OV"
+    assert kok.language_version("NL") == "NL"
+    assert kok.language_version("") == ""
+    assert kok.film_title("Violent Night 2 (16&#x2B;)")[0] == "Violent Night 2"
+    result = SourceResult("jsonld")
+    kok.add_events("https://x.nl/films", [{"@type": "ScreeningEvent", "name": "Film", "startDate": "2026-12-19T20:00:00+01:00",
+                                         "videoFormat": "3D", "url": "https://x.nl/t/1"}], "x", {"2026-12-19"}, result)
+    assert result.screenings[0].flags == ("3D",)

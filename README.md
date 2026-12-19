@@ -39,7 +39,7 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `rsb` | RSB Cinemas, five independents on one website platform (CineLounge Houten, Cine Twins Malden, Take Ten Uden, Cinema Gold Veldhoven, Cinema Roma Wijchen). Each site's `/filmprogramma` page carries the whole programme as embedded data, so one request per cinema. Cinemas are listed by registry id in `scraper/adapters/rsb.py` | 5 |
 | `luxor` | Luxor Hoogeveen, Meppel and Steenwijk: one server-rendered programme page on luxor.nl with all three cinemas and every day. One request. A title listed both bare and with "(NL)" makes the bare one OV | 3 |
 | `ccinema` | C-Cinema Bergen op Zoom, Etten-Leur and Roosendaal: the public JSON API behind c-cinema.nl. One request for every film with its shows (slow to answer, about a minute). 2D and 3D listings of a film become one film with a 3D mark | 3 |
-| `kok` | Kok CinemaxX Harderwijk and Lelystad: each cinema's programme page carries every coming show as schema.org `ScreeningEvent` data (JSON-LD). One request per cinema | 2 |
+| `jsonld` | Kok CinemaxX Harderwijk and Lelystad, Cineworld Beverwijk: each cinema's programme page carries every coming show as schema.org `ScreeningEvent` data (JSON-LD). One request per cinema | 3 |
 | `tricket` | Cinemas on the Tricket platform (Movieskoop Emmeloord, Bios Hardenberg): the home page's schedule grid is an Astro island whose props hold every production and screening. One request per cinema | 2 |
 | `pauly` | Webflow sites with Pauly ticketing (Industry Cuijk, Cinema Floralis Lisse): the home page lists films and showtimes as `data-cin-*` collection items. One request per cinema | 2 |
 
