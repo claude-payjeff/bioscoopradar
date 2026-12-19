@@ -3,18 +3,19 @@
 One parser per site (see the modules in this package), all reported as one source so a
 week without films at one small venue does not mark the whole source as broken. A site
 that fails is listed in result.failed, and the runner keeps its previous screenings.
-About 50 requests a night in all, a second apart (Castellum and Omniversum need one per day; TicketUnie
-venues one per coming event).
+About 60 requests a night in all, a second apart (Castellum and Omniversum need one per day; TicketUnie
+venues one per coming event). Theatres on a shared platform (TicketUnie, Peppered, itix) are one module each.
 """
 from __future__ import annotations
 
 from ...common import PoliteSession, Screening, SourceResult, slugify, today_nl, window
-from . import castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, lingefilm, meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, quatro, rkzbios, roden, texel, ticketunie, ventilator, zevenskoop, zwartedoos
+from . import (castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, itix, lingefilm, meerpaal, melkweg, nieuwekolk, nienoord,
+               omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie, ventilator, zevenskoop, zwartedoos)
 from .base import HEADERS, Show
 
 SITES = [quatro, forumsittard, filmhuisgouda, lingefilm, zevenskoop, castellum, nieuwekolk, roden, decirkel, texel,
          demuze, rkzbios, meerpaal, omniversum, despiegel, oosterbeek,
-         nienoord, melkweg, zwartedoos, ventilator, *ticketunie.VENUES]
+         nienoord, melkweg, zwartedoos, ventilator, *ticketunie.VENUES, *peppered.VENUES, *itix.VENUES]
 
 
 def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult) -> int:

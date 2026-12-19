@@ -4,8 +4,8 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (base, castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, lingefilm,
-                                    meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, quatro, rkzbios, roden, texel, ticketunie, ventilator,
+from scraper.adapters.indie import (base, castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, itix, lingefilm,
+                                    meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie, ventilator,
                                     zevenskoop, zwartedoos)
 from scraper.common import SourceResult
 
@@ -281,3 +281,37 @@ def test_a_failing_site_is_reported_and_the_rest_still_count(monkeypatch):
     result = indie.fetch()
     assert result.failed == {"broken-cinema"} and set(result.cinemas) == {"fine-cinema"}
     assert result.errors == ["broken-cinema: TimeoutError: slow"]
+
+
+def test_peppered_films_with_order_times():
+    shows = peppered.parse(page("peppered_naald.html"), "https://www.westlandtheater.nl", TODAY)
+    assert summary(shows, 3) == [("2026-12-20T10:30", "Disney's Hexed", "NL"), ("2026-12-20T11:00", "Dikkie Dik 3", ""),
+                                 ("2026-12-20T12:45", "The Cat in the Hat", "NL")]
+    assert shows[0].kids and shows[0].kijkwijzer == "6" and shows[1].kijkwijzer == "AL"
+    assert shows[0].url == "https://www.westlandtheater.nl/programma/disney-s-hexed-nl-5sbr"
+    assert peppered.page_links(page("peppered_naald.html")) == ("p54_page", 2)
+
+
+def test_peppered_film_genre_when_films_are_not_marked():
+    shows = peppered.parse(page("peppered_veluvine.html"), "https://www.veluvinenunspeet.nl", TODAY, films_only=False)
+    assert summary(shows) == [("2027-01-05T14:00", "Agatha's Almanac", ""), ("2027-01-07T19:30", "Agatha's Almanac", ""),
+                              ("2027-01-08T19:30", "La Vita va Cosi", "")]  # concerts, quiz and children's theatre left out
+    assert peppered.parse(page("peppered_veluvine.html"), "https://www.veluvinenunspeet.nl", TODAY) == []
+
+
+def test_peppered_asks_for_films_in_the_window():
+    leest, veluvine = peppered.VENUES[0], peppered.VENUES[-1]
+    assert leest.url(TODAY) == ("https://www.deleest.nl/programma?list_type=events&start=2026-12-19&end=2026-12-26"
+                                "&production_type=movie")
+    assert "production_type" not in veluvine.url(TODAY, {"p54_page": 2}) and veluvine.url(TODAY, {"p54_page": 2}).endswith("p54_page=2")
+
+
+def test_itix_title_or_subtitle():
+    hof = itix.parse(json.loads(page("itix_hof88.json")), "https://www.hof88.nl", title_in_subtitle=True)
+    assert summary(hof, 2) == [("2027-01-06T20:15", "500 miles", ""), ("2027-01-08T14:00", "Digger", "")]
+    assert hof[0].url == "https://www.hof88.nl/filmhuis/500-miles-morgan-matthews/06-01-2027-20-15"
+    assert hof[0].poster == "https://www.hof88.nl/resolve/image/3696/540x540"
+    regge = itix.parse(json.loads(page("itix_reggehof.json")), "https://www.reggehof.nl")
+    assert len(regge) == 14
+    assert summary(regge, 2) == [("2026-12-22T19:30", "The Cycle of Love", ""), ("2026-12-29T19:30", "EPiC: Elvis Presley in Concert", "")]
+    assert regge[0].poster == "https://www.reggehof.nl/resolve/image/2357/400x240"

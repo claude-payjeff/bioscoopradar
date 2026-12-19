@@ -1,8 +1,8 @@
 # Cinema registry review
 
-Generated 2026-12-19 21:59 UTC by `tools/build_registry.py`.
+Generated 2026-12-19 23:16 UTC by `tools/build_registry.py`.
 
-**212 cinemas**: 67 chain, 54 independent, 91 film theatres. 78 have a known data source (scraper or feed).
+**251 cinemas**: 67 chain, 83 independent, 101 film theatres. 78 have a known data source (scraper or feed).
 
 ## Excluded from OpenStreetMap (41)
 
@@ -50,29 +50,68 @@ Generated 2026-12-19 21:59 UTC by `tools/build_registry.py`.
 | ? | Kinderdijk | node/14246664129 | Unnamed point, not a cinema |
 | Arctic 1 | Emmen | node/7112050051 | Wildlands zoo attraction |
 
-## Added (not in OpenStreetMap) (20)
+## Added (not in OpenStreetMap) (59)
 
 | Name | Place | From |
 |---|---|---|
 | Aan de Slinger | Houten | Cineville |
+| Amphion | Doetinchem | manual |
 | Artishock | Soest | Cineville |
+| Arto Theater | Schoonhoven | manual |
+| Astra Theater | Klazienaveen | manual |
 | City of Wesopa | Weesp | manual |
+| DRU Cultuurfabriek | Ulft | manual |
 | De Balie | Amsterdam | Cineville |
 | De Cacaofabriek | Helmond | Cineville |
 | De Drom | Enkhuizen | Cineville |
+| De Koornbeurs | Franeker | manual |
+| De Lawei | Drachten | manual |
 | De Lieve Vrouw | Amersfoort | Cineville |
+| De Molenberg | Delfzijl | manual |
+| De Nieuwe Vorst | Tilburg | manual |
 | De Omval Diemen | Amsterdam | Cineville |
+| De Reggehof | Goor | manual |
+| De Ruchte | Someren | manual |
+| De Weijer | Boxmeer | manual |
+| ECI Cultuurfabriek | Roermond | manual |
 | Eye Filmmuseum | Amsterdam | Cineville |
+| Filmhuis Cameo | Zoetermeer | manual |
+| Filmhuis De Pul | Uden | manual |
+| Filmhuis Denekamp | Denekamp | manual |
+| Filmhuis Dieren | Dieren | manual |
+| Filmhuis Doesburg | Doesburg | manual |
+| Filmhuis Het Doek | Lichtenvoorde | manual |
+| Filmhuis Hoofddorp | Hoofddorp | manual |
+| Filmhuis Oldenzaal | Oldenzaal | manual |
+| Filmhuis ZICHT | Sittard | manual |
+| Filmtheater Wassenaar | Wassenaar | manual |
+| Fulcotheater | IJsselstein | manual |
 | Haventheater IJmuiden | IJmuiden | Cineville |
+| Het Diekhuus | Middelharnis | manual |
 | Het Documentaire Paviljoen | Amsterdam | Cineville |
+| Het Postkantoor | Bovenkarspel | manual |
+| Het Veur Theater | Leidschendam | manual |
+| Islemunda | Rotterdam | manual |
 | MIMIK | Deventer | Cineville |
 | Melkweg Cinema | Amsterdam | Cineville |
+| Scagon De Luxe | Schagen | manual |
 | Theater Dakota | Den Haag | Cineville |
+| Theater De Hofnar | Valkenswaard | manual |
+| Theater De Kappen | Haaksbergen | manual |
+| Theater De Kattendans | Bergeijk | manual |
+| Theater De Leest | Waalwijk | manual |
+| Theater Hof 88 | Almelo | manual |
 | Theater de Bussel | Oosterhout | Cineville |
+| Theater de Fransche School | Culemborg | manual |
+| Theater het Kruispunt | Barendrecht | manual |
+| Theaterkerk Bemmel | Bemmel | manual |
+| Veluvine | Nunspeet | manual |
 | Ventilator Cinema – OT301 | Amsterdam | Cineville |
+| Vera Zienema | Groningen | manual |
 | Verkadefabriek | Den Bosch | Cineville |
 | WORM | Rotterdam | Cineville |
 | Wenneker Cinema | Schiedam | Cineville |
+| Westland Theater De Naald | Naaldwijk | manual |
 | fiZi | Zierikzee | Cineville |
 
 ## Cineville theatres matched to OSM (63)

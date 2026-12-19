@@ -169,6 +169,354 @@
       "lat": 52.308857,
       "lon": 5.039817,
       "website": "https://wesopa.nl/programma/"
+    },
+    {
+      "name": "Theater Hof 88",
+      "city": "Almelo",
+      "address": "Elisabethhof 4",
+      "postcode": "7607ZD",
+      "lat": 52.35375,
+      "lon": 6.670793,
+      "website": "https://www.hof88.nl/filmhuis"
+    },
+    {
+      "name": "Theaterkerk Bemmel",
+      "city": "Bemmel",
+      "address": "Markt 5",
+      "postcode": "6681AE",
+      "lat": 51.892767,
+      "lon": 5.897462,
+      "website": "https://theaterkerk.nl/programma"
+    },
+    {
+      "name": "Theater het Kruispunt",
+      "city": "Barendrecht",
+      "address": "Middenbaan 111",
+      "postcode": "2991CS",
+      "lat": 51.856274,
+      "lon": 4.536757,
+      "website": "https://www.theaterhetkruispunt.nl/"
+    },
+    {
+      "name": "Theater De Kattendans",
+      "city": "Bergeijk",
+      "address": "Eerselsedijk 4",
+      "postcode": "5571CM",
+      "lat": 51.324061,
+      "lon": 5.359537,
+      "website": "https://www.kattendans.nl/"
+    },
+    {
+      "name": "Het Postkantoor",
+      "city": "Bovenkarspel",
+      "address": "Hoofdstraat 17",
+      "postcode": "1611AA",
+      "lat": 52.697729,
+      "lon": 5.235728,
+      "website": "https://www.hetpostkantoor.info/"
+    },
+    {
+      "name": "De Weijer",
+      "city": "Boxmeer",
+      "address": "de Raetsingel 1",
+      "postcode": "5831KC",
+      "lat": 51.649467,
+      "lon": 5.950519,
+      "website": "https://www.deweijer.nl/"
+    },
+    {
+      "name": "Theater de Fransche School",
+      "city": "Culemborg",
+      "address": "Havendijk 1",
+      "postcode": "4101AA",
+      "lat": 51.959478,
+      "lon": 5.223019,
+      "website": "https://www.theaterdefranscheschool.nl/film"
+    },
+    {
+      "name": "De Molenberg",
+      "city": "Delfzijl",
+      "address": "Molenberg 11",
+      "postcode": "9934CG",
+      "lat": 53.330315,
+      "lon": 6.926329,
+      "website": "https://www.demolenberg.nl/"
+    },
+    {
+      "name": "Filmhuis Denekamp",
+      "city": "Denekamp",
+      "address": "Oranjestraat 21",
+      "postcode": "7591GA",
+      "lat": 52.374724,
+      "lon": 7.000319,
+      "website": "https://www.kulturhusdenekamp.nl/filmhuis-denekamp"
+    },
+    {
+      "name": "Filmhuis Dieren",
+      "city": "Dieren",
+      "address": "Ericaplein 5a",
+      "postcode": "6951CP",
+      "lat": 52.051889,
+      "lon": 6.102201,
+      "website": "https://www.filmhuisdieren.nl/"
+    },
+    {
+      "name": "Filmhuis Doesburg",
+      "city": "Doesburg",
+      "address": "Kloostertuin 10",
+      "postcode": "6981DT",
+      "lat": 52.013176,
+      "lon": 6.134217,
+      "website": "https://filmhuis-doesburg.nl/"
+    },
+    {
+      "name": "Amphion",
+      "city": "Doetinchem",
+      "address": "Hofstraat 159",
+      "postcode": "7001JD",
+      "lat": 51.968345,
+      "lon": 6.287841,
+      "website": "https://www.amphion.nl/film/"
+    },
+    {
+      "name": "De Lawei",
+      "city": "Drachten",
+      "address": "Laweiplein 1",
+      "postcode": "9203KL",
+      "lat": 53.102932,
+      "lon": 6.097887,
+      "website": "https://www.lawei.nl/"
+    },
+    {
+      "name": "De Koornbeurs",
+      "city": "Franeker",
+      "address": "Noord 2",
+      "postcode": "8801KP",
+      "lat": 53.187584,
+      "lon": 5.543389,
+      "website": "https://www.theaterdekoornbeurs.nl/film/"
+    },
+    {
+      "name": "De Reggehof",
+      "city": "Goor",
+      "address": "de Höfte 5",
+      "postcode": "7471DK",
+      "lat": 52.233337,
+      "lon": 6.584414,
+      "website": "https://www.reggehof.nl/"
+    },
+    {
+      "name": "Theater De Kappen",
+      "city": "Haaksbergen",
+      "address": "Blankenburgerstraat 40",
+      "postcode": "7481EB",
+      "lat": 52.155372,
+      "lon": 6.744321,
+      "website": "https://www.dekappen.nl/"
+    },
+    {
+      "name": "Filmhuis Hoofddorp",
+      "city": "Hoofddorp",
+      "address": "Raadhuisplein 3",
+      "postcode": "2132TZ",
+      "lat": 52.301113,
+      "lon": 4.696736,
+      "website": "https://www.cpunt.nl/agenda/film"
+    },
+    {
+      "name": "Fulcotheater",
+      "city": "IJsselstein",
+      "address": "Overtoom 3",
+      "postcode": "3401BK",
+      "lat": 52.017765,
+      "lon": 5.0403,
+      "website": "https://www.fulcotheater.nl/filmhuis/"
+    },
+    {
+      "name": "Astra Theater",
+      "city": "Klazienaveen",
+      "address": "Jhr. M.W.C. de Jongestraat 15",
+      "postcode": "7891KN",
+      "lat": 52.723863,
+      "lon": 6.989879
+    },
+    {
+      "name": "Het Veur Theater",
+      "city": "Leidschendam",
+      "address": "Damlaan 44",
+      "postcode": "2265AP",
+      "lat": 52.082443,
+      "lon": 4.395486,
+      "website": "https://www.hetveurtheater.nl/"
+    },
+    {
+      "name": "Filmhuis Het Doek",
+      "city": "Lichtenvoorde",
+      "address": "Dijkstraat 30",
+      "postcode": "7131DP",
+      "lat": 51.987164,
+      "lon": 6.572391,
+      "website": "https://www.hetdoek.nl/"
+    },
+    {
+      "name": "Het Diekhuus",
+      "city": "Middelharnis",
+      "address": "Beneden Zandpad 7a",
+      "postcode": "3241GA",
+      "lat": 51.759968,
+      "lon": 4.160759,
+      "website": "https://www.diekhuus.nl/"
+    },
+    {
+      "name": "Westland Theater De Naald",
+      "city": "Naaldwijk",
+      "address": "Stokdijkkade 3",
+      "postcode": "2671GW",
+      "lat": 51.994042,
+      "lon": 4.209601,
+      "website": "https://www.westlandtheater.nl/"
+    },
+    {
+      "name": "Veluvine",
+      "city": "Nunspeet",
+      "address": "F.A. Molijnlaan 186",
+      "postcode": "8071AK",
+      "lat": 52.383168,
+      "lon": 5.789582,
+      "website": "https://www.veluvinenunspeet.nl/"
+    },
+    {
+      "name": "Filmhuis Oldenzaal",
+      "city": "Oldenzaal",
+      "address": "Molenstraat 25",
+      "postcode": "7573BJ",
+      "lat": 52.315864,
+      "lon": 6.931977
+    },
+    {
+      "name": "ECI Cultuurfabriek",
+      "city": "Roermond",
+      "address": "Het Steel 2",
+      "postcode": "6041MM",
+      "lat": 51.189489,
+      "lon": 5.979829,
+      "website": "https://ecicultuurfabriek.nl/"
+    },
+    {
+      "name": "Islemunda",
+      "city": "Rotterdam",
+      "address": "Herenwaard 17",
+      "postcode": "3078AK",
+      "lat": 51.888144,
+      "lon": 4.548363,
+      "website": "https://islemunda.nl/programma/"
+    },
+    {
+      "name": "Scagon De Luxe",
+      "city": "Schagen",
+      "address": "Torenstraat 1B",
+      "postcode": "1741CB",
+      "lat": 52.7862,
+      "lon": 4.797547,
+      "website": "https://www.scagondeluxe.nl/"
+    },
+    {
+      "name": "Arto Theater",
+      "city": "Schoonhoven",
+      "address": "Het Klooster 5",
+      "postcode": "2871BJ",
+      "lat": 51.944765,
+      "lon": 4.853738,
+      "website": "https://artotheater.nl/programma/"
+    },
+    {
+      "name": "Filmhuis ZICHT",
+      "city": "Sittard",
+      "address": "Ligne 3",
+      "postcode": "6131MT",
+      "lat": 51.000208,
+      "lon": 5.866286,
+      "website": "https://www.dedomijnen.nl/filmhuis"
+    },
+    {
+      "name": "De Ruchte",
+      "city": "Someren",
+      "address": "Laan ten Roode 71",
+      "postcode": "5711GB",
+      "lat": 51.381197,
+      "lon": 5.714315,
+      "website": "https://www.deruchte.nl/"
+    },
+    {
+      "name": "De Nieuwe Vorst",
+      "city": "Tilburg",
+      "address": "Willem II-straat 49",
+      "postcode": "5038BD",
+      "lat": 51.556931,
+      "lon": 5.086444,
+      "website": "https://denieuwevorst.nl/"
+    },
+    {
+      "name": "Filmhuis De Pul",
+      "city": "Uden",
+      "address": "Kapelstraat 13",
+      "postcode": "5401EC",
+      "lat": 51.663236,
+      "lon": 5.610296,
+      "website": "https://www.livepul.com/"
+    },
+    {
+      "name": "DRU Cultuurfabriek",
+      "city": "Ulft",
+      "address": "Hutteweg 24",
+      "postcode": "7071BV",
+      "lat": 51.895183,
+      "lon": 6.383739,
+      "website": "https://www.dru-industriepark.nl/agenda"
+    },
+    {
+      "name": "Theater De Hofnar",
+      "city": "Valkenswaard",
+      "address": "de Hofnar 10",
+      "postcode": "5554DA",
+      "lat": 51.350008,
+      "lon": 5.460192,
+      "website": "https://www.hofnar.nl/film/"
+    },
+    {
+      "name": "Theater De Leest",
+      "city": "Waalwijk",
+      "address": "Vredesplein 12",
+      "postcode": "5142RA",
+      "lat": 51.687257,
+      "lon": 5.070457,
+      "website": "https://www.deleest.nl/programma/film"
+    },
+    {
+      "name": "Filmtheater Wassenaar",
+      "city": "Wassenaar",
+      "address": "Langstraat 40",
+      "postcode": "2242KM",
+      "lat": 52.144044,
+      "lon": 4.392911
+    },
+    {
+      "name": "Filmhuis Cameo",
+      "city": "Zoetermeer",
+      "address": "Leidsewallen 80",
+      "postcode": "2722PC",
+      "lat": 52.057345,
+      "lon": 4.497603,
+      "website": "https://www.filmhuiscameo.nl/"
+    },
+    {
+      "name": "Vera Zienema",
+      "city": "Groningen",
+      "address": "Oosterstraat 44",
+      "postcode": "9711NV",
+      "lat": 53.217048,
+      "lon": 6.570059,
+      "website": "https://www.vera-groningen.nl/"
     }
   ]
 }

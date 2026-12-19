@@ -19,7 +19,7 @@ Once a place is chosen, the default view is **Op tijd** (By time): every screeni
 | 5 | Long tail of independent cinemas, busiest first | **Started:** 17 independents on six shared platforms, 22 more with a parser of their own |
 | 6 | Per-day data files, health page | Daily run + `data/status.json` already in place |
 
-**Showtimes:** every programme comes straight from the cinemas: Vue (20 cinemas) and Cineville's member theatres (78) from their own APIs, Pathé (31) through the home relay, and about 40 independents and small film theatres from their own websites (a site that is read counts as covered even in a week without films). No third-party listings are used. Where a cinema isn't covered yet, the app shows that it exists nearby and says honestly that its programme isn't included yet.
+**Showtimes:** every programme comes straight from the cinemas: Vue (20 cinemas) and Cineville's member theatres (78) from their own APIs, Pathé (31) through the home relay, and about 50 independents and small film theatres from their own websites (a site that is read counts as covered even in a week without films). No third-party listings are used. Where a cinema isn't covered yet, the app shows that it exists nearby and says honestly that its programme isn't included yet.
 
 ## Showtimes (`scraper/`)
 
@@ -46,7 +46,7 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `pauly` | Webflow sites with Pauly ticketing (Industry Cuijk and Veghel, Cinema Floralis Lisse): the home page lists films and showtimes as `data-cin-*` collection items. One request per cinema | 3 |
 | `vista` | Foroxity Roermond and Sittard (Vista web ticketing): each cinema's Browsing page lists every film and coming session with language, 2D/3D and a ticket link. One request per cinema | 2 |
 | `cinemagouda` | Cinema Gouda: the film agenda page has a block per day (today + 8) with times, 2D/3D, NL/OV and ticket links. One request | 1 |
-| `indie` | Small independents, one parser each (`scraper/adapters/indie/`): Quatro Heerlen, Forum Sittard, Filmhuis Gouda, LingeFilm, Zevenskoop Den Helder, Castellum Alphen, De Nieuwe Kolk Assen, Winsinghhof Roden, De Cirkel Heemskerk (Events Calendar API), CinemaTexel, De Muze Noordwijk, RKZ Bios Groningen, De Meerpaal Dronten, Omniversum Den Haag (agenda API, one request per day), Filmhuis De Spiegel Heerlen (PLT Theater programme tiles), Filmhuis Oosterbeek (WooCommerce products with a category), Filmhuis Nienoord Leek (WordPress posts with the dates in the text), Melkweg Amsterdam (`__NEXT_DATA__` on its film page; Cineville skips it), De Zwarte Doos Eindhoven (Studium Generale programme, film tiles located in the filmhuis), Ventilator Amsterdam (Amsterdam Alternative's events feed, room "Ventilator Cinema" and type Film; Cineville skips it), and two venues on the TicketUnie widget: City of Wesopa Weesp and Calypso Wijk bij Duurstede (films are the events with a genre containing "film" or a country-and-year subtitle). About 50 requests a night, a second apart; a failing site keeps its previous screenings | 22 |
+| `indie` | Small independents, one parser each (`scraper/adapters/indie/`): Quatro Heerlen, Forum Sittard, Filmhuis Gouda, LingeFilm, Zevenskoop Den Helder, Castellum Alphen, De Nieuwe Kolk Assen, Winsinghhof Roden, De Cirkel Heemskerk (Events Calendar API), CinemaTexel, De Muze Noordwijk, RKZ Bios Groningen, De Meerpaal Dronten, Omniversum Den Haag (agenda API, one request per day), Filmhuis De Spiegel Heerlen (PLT Theater programme tiles), Filmhuis Oosterbeek (WooCommerce products with a category), Filmhuis Nienoord Leek (WordPress posts with the dates in the text), Melkweg Amsterdam (`__NEXT_DATA__` on its film page; Cineville skips it), De Zwarte Doos Eindhoven (Studium Generale programme, film tiles located in the filmhuis), Ventilator Amsterdam (Amsterdam Alternative's events feed, room "Ventilator Cinema" and type Film; Cineville skips it), two venues on the TicketUnie widget: City of Wesopa Weesp and Calypso Wijk bij Duurstede (films are the events with a genre containing "film" or a country-and-year subtitle), five theatres on Peppered (`peppered.py`: De Leest Waalwijk, Westland Theater De Naald, De Lawei Drachten, Het Kruispunt Barendrecht, Veluvine Nunspeet; the agenda's single performances between two dates, films only) and two on itix (`itix.py`: Hof 88 Almelo, De Reggehof Goor; the `shows.php?type=film` feed). About 60 requests a night, a second apart; a failing site keeps its previous screenings | 29 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
 - Each source's cinemas are matched to the registry by registry id (the smaller adapters), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
@@ -99,7 +99,7 @@ The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitH
 
 ## The cinema registry (`data/cinemas.json`)
 
-212 cinemas: 67 chain cinemas, 91 film theatres and 54 independents. Each record looks like this:
+251 cinemas: 67 chain cinemas, 101 film theatres and 83 independents. Each record looks like this:
 
 ```json
 {
