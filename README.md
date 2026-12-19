@@ -41,6 +41,7 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `ccinema` | C-Cinema Bergen op Zoom, Etten-Leur and Roosendaal: the public JSON API behind c-cinema.nl. One request for every film with its shows (slow to answer, about a minute). 2D and 3D listings of a film become one film with a 3D mark | 3 |
 | `kok` | Kok CinemaxX Harderwijk and Lelystad: each cinema's programme page carries every coming show as schema.org `ScreeningEvent` data (JSON-LD). One request per cinema | 2 |
 | `tricket` | Cinemas on the Tricket platform (Movieskoop Emmeloord, Bios Hardenberg): the home page's schedule grid is an Astro island whose props hold every production and screening. One request per cinema | 2 |
+| `pauly` | Webflow sites with Pauly ticketing (Industry Cuijk, Cinema Floralis Lisse): the home page lists films and showtimes as `data-cin-*` collection items. One request per cinema | 2 |
 | `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
