@@ -25,7 +25,7 @@ from pathlib import Path
 
 import requests
 
-from .adapters import ccinema, cineville, interim, luxor, pathe, rsb, vue
+from .adapters import ccinema, cineville, interim, kok, luxor, pathe, rsb, vue
 from .common import TZ, SourceResult, haversine_km, slugify, title_keys, window
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,8 +35,9 @@ STATUS = ROOT / "data" / "status.json"
 
 # Priority order: earlier sources win a cinema.
 SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "rsb": rsb.fetch,
-           "luxor": luxor.fetch, "ccinema": ccinema.fetch, "interim": interim.fetch}
-DIRECT = {"vue", "pathe", "cineville", "rsb", "luxor", "ccinema"}
+           "luxor": luxor.fetch, "ccinema": ccinema.fetch, "kok": kok.fetch,
+           "interim": interim.fetch}
+DIRECT = {"vue", "pathe", "cineville", "rsb", "luxor", "ccinema", "kok"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
 
