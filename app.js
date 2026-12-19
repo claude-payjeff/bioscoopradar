@@ -1,9 +1,14 @@
 // =========================================================================
 // CONFIG
 // =========================================================================
-// Town pages (bioscoop/<town>/, written by tools/build_pages.py) set window.BR_PAGE
-// before loading this file: { base: '../../', slug, place: { label, lat, lon }, intro: { nl, en } }.
-const PAGE = window.BR_PAGE || null;
+// Town pages (bioscoop/<town>/, written by tools/build_pages.py) carry a JSON block
+// <script type="application/json" id="br-page">: { base: '../../', slug, place: { label, lat, lon }, intro: { nl, en } }.
+// It is data, not code, so the Content-Security-Policy can forbid inline scripts.
+const PAGE = (() => {
+  const el = document.getElementById('br-page');
+  if (!el) return null;
+  try { return JSON.parse(el.textContent); } catch (e) { console.error(e); return null; }
+})();
 const BASE = (PAGE && PAGE.base) || './';
 
 const CONFIG = {
@@ -183,7 +188,8 @@ const STRINGS = {
     show: 'Show',
     resetFilters: 'Reset filters',
     searchWider: 'Search wider',
-    credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location stays in your browser.',
+    privacyLink: 'Privacy & cookies',
+    credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location is not stored by us.',
     starHint: 'Star the cinemas you visit most. Saved in this browser.',
     close: 'Close',
     filterCinemas: 'Filter cinemas',
@@ -298,7 +304,8 @@ const STRINGS = {
     show: 'Toon',
     resetFilters: 'Filters wissen',
     searchWider: 'Zoek verder weg',
-    credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie blijft in je browser.',
+    privacyLink: 'Privacy en cookies',
+    credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie wordt niet door ons opgeslagen.',
     starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
     close: 'Sluiten',
     filterCinemas: 'Filter bioscopen',
@@ -365,13 +372,11 @@ const LOCALES = { nl: 'nl-NL', en: 'en-GB' };
 function initialUiLang() {
   const fromUrl = new URLSearchParams(location.search).get('lang');
   if (fromUrl === 'nl' || fromUrl === 'en') return fromUrl;
-  // Search engines index the Dutch page, the same one Dutch visitors get.
-  if (/bot|crawler|spider|slurp/i.test(navigator.userAgent || '')) return 'nl';
   const saved = safeStorage.getItem(STORAGE_KEY_UI_LANG);
   if (saved === 'nl' || saved === 'en') return saved;
-  // Dutch unless the browser prefers another language and lists no Dutch at all.
-  const prefs = navigator.languages || [navigator.language || 'nl'];
-  return prefs.some(l => String(l).toLowerCase().startsWith('nl')) || !prefs.length ? 'nl' : 'en';
+  // Dutch for everyone until they pick English: many Dutch people run their phone or
+  // browser in English, so the browser language says little. Search engines get Dutch too.
+  return 'nl';
 }
 let uiLang = initialUiLang();
 
@@ -912,7 +917,7 @@ function favButton(cinema, big = false) {
   const cls = big
     ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-200'}`
     : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-300'}`;
-  return `<button onclick="toggleFavorite('${esc(cinema.id)}')" class="${cls}" title="${esc(t(isFav ? 'removeFav' : 'addFav'))}" aria-pressed="${isFav}">
+  return `<button data-action="toggleFavorite" data-id="${esc(cinema.id)}" class="${cls}" title="${esc(t(isFav ? 'removeFav' : 'addFav'))}" aria-pressed="${isFav}">
     <svg class="${big ? 'w-5 h-5' : 'w-4 h-4'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
   </button>`;
 }
@@ -1297,7 +1302,7 @@ function renderTimeline({ today, rows, tomorrow }) {
   }
   const total = rows.length + tomorrow.length;
   if (total > shown) {
-    parts.push(`<div class="pt-4 text-center"><button onclick="showMoreTimeline()" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">${esc(t('showMore', { n: Math.min(TIMELINE_PAGE, total - shown) }))}</button></div>`);
+    parts.push(`<div class="pt-4 text-center"><button data-action="showMoreTimeline" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">${esc(t('showMore', { n: Math.min(TIMELINE_PAGE, total - shown) }))}</button></div>`);
   }
   return parts.join('');
 }
@@ -1457,7 +1462,7 @@ function renderTheaterModalList() {
     const hasData = cinemasWithData.has(c.id);
     const km = distanceTo(c.id);
     return `
-      <button onclick="toggleFavorite('${esc(c.id)}')" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition ${isFav ? 'bg-amber-500/15 border-amber-400/60 text-white' : 'bg-cinema-950/60 border-cinema-800 hover:border-cinema-600 text-zinc-300'}">
+      <button data-action="toggleFavorite" data-id="${esc(c.id)}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition ${isFav ? 'bg-amber-500/15 border-amber-400/60 text-white' : 'bg-cinema-950/60 border-cinema-800 hover:border-cinema-600 text-zinc-300'}">
         <div class="min-w-0">
           <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
           <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-500'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
@@ -1522,6 +1527,7 @@ async function init() {
   document.addEventListener('visibilitychange', tickTimeline);
   document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheaterModal(); });
+  document.addEventListener('click', onActionClick);
 
   try {
     await Promise.all([loadCinemas(), applyUrlParams()]);
@@ -1536,6 +1542,34 @@ async function init() {
   if (state.location) saveLocation();
   renderFooter();
   render();
+}
+
+// Buttons say what they do with data-action="name" (and data-id where needed) instead of
+// inline onclick, which the Content-Security-Policy blocks.
+const ACTIONS = {
+  clearAllTheaters: () => clearAllTheaters(),
+  clearLocation: () => clearLocation(),
+  clearSearch: () => clearSearch(),
+  closeTheaterModal: () => closeTheaterModal(),
+  dismissStorageBanner: () => document.getElementById('storageFallbackBanner').classList.add('hidden'),
+  focusLocationInput: () => focusLocationInput(),
+  openTheaterModal: () => openTheaterModal(),
+  resetAllFilters: () => resetAllFilters(),
+  showMoreTimeline: () => showMoreTimeline(),
+  toggleFavFilter: () => toggleFavFilter(),
+  toggleFavorite: el => toggleFavorite(el.dataset.id),
+  toggleKidsFilter: () => toggleKidsFilter(),
+  useMyLocation: () => useMyLocation(),
+  widenRadius: () => widenRadius(),
+};
+
+function onActionClick(e) {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = ACTIONS[el.dataset.action];
+  if (!action) return;
+  e.preventDefault();
+  action(el, e);
 }
 
 init();

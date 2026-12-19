@@ -50,6 +50,9 @@ def test_town_pages(tmp_path):
     assert "Verkadefabriek" in description and "Kinepolis" not in description   # only cinemas we have times for
     assert page.count("<h1") == 1 and "Bioscoop Den Bosch: films en filmtijden</h1>" in page
     assert '<script src="../../app.js"></script>' in page and '"base": "../../"' in page
+    assert '<script type="application/json" id="br-page">' in page and "window.BR_PAGE" not in page
+    assert 'href="../../assets/site.css"' in page and 'href="../../privacy/"' in page
+    assert "Content-Security-Policy" in page
     assert '"place": {"label": "Den Bosch", "lat": 51.6978, "lon": 5.3037}' in page   # the app's city centre
     assert "Film A · Film B &amp; co" in page
     assert '<a href="../oss/"' in page

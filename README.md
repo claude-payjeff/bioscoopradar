@@ -147,6 +147,13 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Opening the file directly (`file://`) won't work, because the browser blocks loading the JSON files.
 
+## Styling, security and privacy
+
+- **CSS is built, not loaded from a CDN.** `assets/site.css` comes from `assets/tailwind.in.css` and `tailwind.config.js`. After adding or changing Tailwind classes in `index.html`, `app.js`, `privacy/` or `tools/build_pages.py`, run `python tools/build_css.py` (needs Node; the daily workflow runs it too). The Inter font is served from `assets/fonts/` (SIL Open Font License).
+- **Content-Security-Policy.** Every page carries a CSP meta tag: scripts, styles and fonts only from this site, and network requests only to this site and PDOK. So: no inline `<script>` code, no `onclick=` attributes and no `style=` attributes. Buttons use `data-action="name"` (handled by `ACTIONS` at the end of `app.js`), and town pages pass their settings as a JSON block (`<script type="application/json" id="br-page">`). If you add an outside service, add its host to the CSP in `index.html` and mention it on the privacy page.
+- **Privacy page** (`privacy/`, Dutch and English): no cookies, no tracking, settings kept in the browser's localStorage, location only on click, lookups through PDOK, hosting on GitHub Pages. Keep it accurate when anything changes. It gives info@bioscoopradar.nl as the contact address.
+- **Language:** the site is in Dutch for everyone until a visitor picks English, which is remembered. `?lang=en` also works.
+
 ## Data and licences
 
 - Code: GPL-3.0 (see `LICENSE`).

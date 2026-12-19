@@ -220,9 +220,13 @@ def town_page(template, town, towns, cinemas, schedule, covered):
     page = replace_marked(page, "TOWNS", town_section(town, towns, films_near(town, cinemas, schedule), covered))
     preset = {"base": "../../", "slug": town["slug"],
               "place": {"label": town["name"], "lat": town["lat"], "lon": town["lon"]}, "intro": texts["intro"]}
-    preset_js = json.dumps(preset, ensure_ascii=False).replace("</", "<\\/")
+    # A JSON data block, not a script: the Content-Security-Policy allows no inline code.
+    preset_json = json.dumps(preset, ensure_ascii=False).replace("</", "<\\/")
     page = replace_once(page, '<script src="app.js"></script>',
-                        f'<script>window.BR_PAGE = {preset_js};</script>\n  <script src="../../app.js"></script>')
+                        f'<script type="application/json" id="br-page">{preset_json}</script>\n  <script src="../../app.js"></script>')
+    page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
+                        '<link rel="stylesheet" href="../../assets/site.css" />')
+    page = replace_once(page, '<a href="privacy/"', '<a href="../../privacy/"')
     return page
 
 
