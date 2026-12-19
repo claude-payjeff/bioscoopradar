@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T01:21:27Z",
+ "generatedAt": "2026-12-19T12:04:50Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
  "count": 215,
  "cinemas": [
@@ -3252,6 +3252,7 @@
    "postcode": "5462GE",
    "lat": 51.615276,
    "lon": 5.530881,
+   "website": "https://veghel.industrybioscoop.nl/",
    "kind": "independent",
    "osm": "node/2218378357",
    "sources": [

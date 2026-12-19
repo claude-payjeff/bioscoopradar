@@ -15,6 +15,7 @@ from .cineville import plain_text
 
 SITES = {
     "https://cuijk.industrybioscoop.nl": "service-bioscoop-industry-cuijk",
+    "https://veghel.industrybioscoop.nl": "servicebioscoop-industry-veghel",
     "https://cinemafloralis.nl": "cinema-floralis-lisse",
 }
 HEADERS = {
