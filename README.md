@@ -40,10 +40,11 @@ python -m pytest -q                   # parser tests (offline, uses tests/fixtur
 | `luxor` | Luxor Hoogeveen, Meppel and Steenwijk: one server-rendered programme page on luxor.nl with all three cinemas and every day. One request. A title listed both bare and with "(NL)" makes the bare one OV | 3 |
 | `ccinema` | C-Cinema Bergen op Zoom, Etten-Leur and Roosendaal: the public JSON API behind c-cinema.nl. One request for every film with its shows (slow to answer, about a minute). 2D and 3D listings of a film become one film with a 3D mark | 3 |
 | `kok` | Kok CinemaxX Harderwijk and Lelystad: each cinema's programme page carries every coming show as schema.org `ScreeningEvent` data (JSON-LD). One request per cinema | 2 |
+| `tricket` | Cinemas on the Tricket platform (Movieskoop Emmeloord, Bios Hardenberg): the home page's schedule grid is an Astro island whose props hold every production and screening. One request per cinema | 2 |
 | `interim` | The Mijn FilmLadder feed, only for cinemas no other source covers. Turn it off with `INTERIM_FEED_URL = ""` in `scraper/adapters/interim.py` | 14 |
 
 How sources are merged ([`scraper/run.py`](scraper/run.py)):
-- Each source's cinemas are matched to the registry by registry id (RSB, Luxor, C-Cinema, Kok), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
+- Each source's cinemas are matched to the registry by registry id (the smaller adapters), by feed alias, by Cineville slug, by GPS position (Pathé), or by town name within the chain (Vue).
 - Films are matched across sources by title and original title. Chain data (Kijkwijzer, runtime, genres, synopsis) wins over the interim feed.
 - **Version per screening:** `NL` means Dutch spoken (dubbed, or a Dutch film); `OV` means original version with Dutch subtitles. The app filters per screening. When a film plays in both versions, each time is marked.
 - **When a source fails** (blocked, down, changed format), its still-future screenings from the previous run are kept, and the failure shows in `data/status.json` and the workflow summary. After publishing, the workflow is marked failed if any source produced nothing, so GitHub emails the owner. Starting the workflow by hand takes a `skip` input (e.g. `pathe`) to leave a source out of a test run.
