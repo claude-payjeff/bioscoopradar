@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-19T10:36:22Z",
- "cinemasWithShowtimes": 147,
+ "updatedAt": "2026-12-19T10:44:55Z",
+ "cinemasWithShowtimes": 146,
  "cinemasInRegistry": 215,
- "films": 301,
- "screenings": 25054,
+ "films": 315,
+ "screenings": 24774,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 5658,
+   "screenings": 5619,
    "carriedOver": 0,
    "films": 57,
    "requests": 22,
@@ -16,20 +16,22 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 64.3
+   "seconds": 60.8
   },
   "pathe": {
-   "ok": true,
-   "cinemas": 31,
-   "screenings": 10098,
-   "carriedOver": 0,
-   "films": 60,
-   "requests": 4196,
-   "via": "relay",
+   "ok": false,
+   "cinemas": 0,
+   "screenings": 0,
+   "carriedOver": 10059,
+   "films": 0,
+   "requests": 0,
+   "via": "direct",
    "unmappedCinemas": [],
-   "errors": [],
-   "errorCount": 0,
-   "seconds": 2798.1
+   "errors": [
+    "skipped this run"
+   ],
+   "errorCount": 1,
+   "skipped": true
   },
   "cineville": {
    "ok": true,
@@ -44,12 +46,12 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 6.6
+   "seconds": 5.4
   },
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 653,
+   "screenings": 650,
    "carriedOver": 0,
    "films": 75,
    "requests": 5,
@@ -57,7 +59,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.0
+   "seconds": 5.3
   },
   "luxor": {
    "ok": true,
@@ -70,7 +72,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.3
+   "seconds": 2.7
   },
   "ccinema": {
    "ok": true,
@@ -78,12 +80,12 @@
    "screenings": 345,
    "carriedOver": 0,
    "films": 16,
-   "requests": 2,
+   "requests": 1,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 184.1
+   "seconds": 2.1
   },
   "kok": {
    "ok": true,
@@ -96,7 +98,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.4
+   "seconds": 1.3
   },
   "tricket": {
    "ok": true,
@@ -109,7 +111,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.7
+   "seconds": 1.5
   },
   "pauly": {
    "ok": true,
@@ -122,20 +124,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.4
-  },
-  "interim": {
-   "ok": true,
-   "cinemas": 1,
-   "screenings": 199,
-   "carriedOver": 0,
-   "films": 145,
-   "requests": 1,
-   "via": "direct",
-   "unmappedCinemas": [],
-   "errors": [],
-   "errorCount": 0,
-   "seconds": 0.2
+   "seconds": 1.3
   }
  }
 }
