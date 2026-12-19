@@ -34,6 +34,7 @@ class SourceResult:
     errors: list = field(default_factory=list)
     requests: int = 0
     via: str = "direct"  # or "relay" (fetched through the home relay)
+    failed: set = field(default_factory=set)  # registry ids whose page could not be read this run
 
 
 @dataclass

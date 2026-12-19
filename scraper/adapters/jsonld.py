@@ -155,10 +155,12 @@ def fetch() -> SourceResult:
             r.raise_for_status()
             events = screening_events(r.text)
             if not events:
+                result.failed.add(cinema_id)
                 result.errors.append(f"{cinema_id}: no ScreeningEvent data in the page (layout changed?)")
                 continue
             add_events(url, events, cinema_id, days, result)
         except Exception as e:  # noqa: BLE001
+            result.failed.add(cinema_id)
             result.errors.append(f"{cinema_id}: {type(e).__name__}: {e}")
     result.requests = http.count
     return result

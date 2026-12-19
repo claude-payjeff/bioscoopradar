@@ -132,10 +132,12 @@ def fetch() -> SourceResult:
             r = http.get(url)
             r.raise_for_status()
             if 'class="film-item' not in r.text:
+                result.failed.add(cinema_id)
                 result.errors.append(f"{cinema_id}: no film list in the page (layout changed?)")
                 continue
             add_cinema(r.text, url, cinema_id, days, result)
         except Exception as e:  # noqa: BLE001
+            result.failed.add(cinema_id)
             result.errors.append(f"{cinema_id}: {type(e).__name__}: {e}")
     result.requests = http.count
     return result

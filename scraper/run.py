@@ -139,19 +139,20 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
             cinema_source[cid] = name
 
         carried = 0
-        if name in DIRECT and not cinemas_used and previous:
-            # Source failed: keep yesterday's still-future screenings for its cinemas.
+        if name in DIRECT and previous and (not cinemas_used or res.failed):
+            # Source failed, or some of its cinemas did: keep yesterday's still-future screenings for them.
             prev_sources = previous.get("cinemaSources") or {}
             prev_films = previous.get("films") or {}
+            keep = {cid for cid, src in prev_sources.items()
+                    if src == name and cid not in cinema_source and (not cinemas_used or cid in res.failed)}
             for row in previous.get("screenings") or []:
                 fid, cid, start = row[0], row[1], row[2]
-                if prev_sources.get(cid) == name and cid not in cinema_source and start >= now_local and start[:10] in days:
+                if cid in keep and start >= now_local and start[:10] in days:
                     rows.add(tuple(row[:6]) if len(row) >= 6 else tuple(row) + ("",) * (6 - len(row)))
                     films.setdefault(fid, prev_films.get(fid, {"title": fid}))
                     carried += 1
-            for cid, src in prev_sources.items():
-                if src == name and cid not in cinema_source:
-                    cinema_source[cid] = name
+            for cid in keep:
+                cinema_source[cid] = name
 
         status[name] = {
             # A few failed requests out of thousands still counts as working.

@@ -99,10 +99,12 @@ def fetch() -> SourceResult:
             r.raise_for_status()
             films, shows = items(r.text)
             if not shows:
+                result.failed.add(cinema_id)
                 result.errors.append(f"{cinema_id}: no showtimes in the page (layout changed?)")
                 continue
             add_programme(site, cinema_id, films, shows, days, result)
         except Exception as e:  # noqa: BLE001
+            result.failed.add(cinema_id)
             result.errors.append(f"{cinema_id}: {type(e).__name__}: {e}")
     result.requests = http.count
     return result

@@ -60,3 +60,18 @@ def test_unknown_versions_are_filled_from_agreeing_sources():
     versions = {(s[0], s[1]): s[3] for s in screenings}
     assert versions[("dikkie-dik-3", "filmhuis-bussum")] == "NL"
     assert versions[("other", "filmhuis-bussum")] == ""
+
+
+def test_a_failed_cinema_of_a_working_source_carries_over():
+    day = window()[2]
+    previous = {"cinemaSources": {"filmhuis-bussum": "rsb", "vue-hilversum": "rsb"}, "films": {"dune": {"title": "Dune"}},
+                "screenings": [["dune", "filmhuis-bussum", f"{day}T20:00", "OV", "", ""],
+                               ["dune", "vue-hilversum", f"{day}T21:00", "OV", "", ""]]}
+    res = SourceResult("rsb", cinemas={"vue-hilversum": {"registryId": "vue-hilversum"}},
+                       films={"x": {"title": "Other"}},
+                       screenings=[Screening("x", "vue-hilversum", f"{day}T18:00", "", "", ())],
+                       errors=["filmhuis-bussum: timeout"], failed={"filmhuis-bussum"})
+    _, screenings, sources, status = run.build({"rsb": res}, run.Registry(REG), previous)
+    # Bussum (failed) keeps yesterday's show; Hilversum (read fine) only has today's data.
+    assert sorted((s[1], s[2][11:]) for s in screenings) == [("filmhuis-bussum", "20:00"), ("vue-hilversum", "18:00")]
+    assert sources == {"filmhuis-bussum": "rsb", "vue-hilversum": "rsb"} and status["rsb"]["carriedOver"] == 1

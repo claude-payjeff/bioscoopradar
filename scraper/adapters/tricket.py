@@ -137,10 +137,12 @@ def fetch() -> SourceResult:
             r.raise_for_status()
             prods = productions(r.text)
             if not prods:
+                result.failed.add(cinema_id)
                 result.errors.append(f"{cinema_id}: no schedule data in the page (layout changed?)")
                 continue
             add_productions(site, cinema_id, prods, days, result)
         except Exception as e:  # noqa: BLE001
+            result.failed.add(cinema_id)
             result.errors.append(f"{cinema_id}: {type(e).__name__}: {e}")
     result.requests = http.count
     return result

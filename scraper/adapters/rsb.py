@@ -144,11 +144,13 @@ def fetch() -> SourceResult:
             r.raise_for_status()
             films = programme(r.text)
             if not films:
+                result.failed.add(cinema_id)
                 result.errors.append(f"{cinema_id}: no programme found in the page (layout changed?)")
                 continue
             result.cinemas[cinema_id] = {"name": cinema_id, "registryId": cinema_id}
             add_programme(site, cinema_id, films, days, result)
         except Exception as e:  # noqa: BLE001
+            result.failed.add(cinema_id)
             result.errors.append(f"{cinema_id}: {type(e).__name__}: {e}")
     result.requests = http.count
     return result
