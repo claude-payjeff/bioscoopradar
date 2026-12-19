@@ -1,0 +1,1541 @@
+// =========================================================================
+// CONFIG
+// =========================================================================
+// Town pages (bioscoop/<town>/, written by tools/build_pages.py) set window.BR_PAGE
+// before loading this file: { base: '../../', slug, place: { label, lat, lon }, intro: { nl, en } }.
+const PAGE = window.BR_PAGE || null;
+const BASE = (PAGE && PAGE.base) || './';
+
+const CONFIG = {
+  cinemasUrl: BASE + 'data/cinemas.json',
+  // Written daily by scraper/run.py (schema 2).
+  showtimesUrl: BASE + 'data/schedule.json',
+  pdok: 'https://api.pdok.nl/bzk/locatieserver/search/v3_1',
+  defaultRadiusKm: 15,
+  radiusSteps: [5, 10, 15, 25, 50, 100, 0],
+};
+
+const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
+const STORAGE_KEY_LOC = 'bioscoopradar_location_v1';
+const STORAGE_KEY_VIEW = 'bioscoopradar_view_v1';
+
+// One-tap shortcuts on the start card. Fixed centre points, so a tap needs no lookup
+// and never asks the browser for the visitor's position.
+// tools/build_pages.py reads this list too: its town pages use the same centre points.
+const CITIES = [
+  ['Amsterdam', 52.3728, 4.8936], ['Rotterdam', 51.9225, 4.4792], ['Den Haag', 52.0786, 4.2887],
+  ['Utrecht', 52.0907, 5.1214], ['Eindhoven', 51.4416, 5.4697], ['Groningen', 53.2194, 6.5665],
+  ['Tilburg', 51.5555, 5.0913], ['Almere', 52.3508, 5.2647], ['Breda', 51.5719, 4.7683],
+  ['Nijmegen', 51.8126, 5.8372], ['Arnhem', 51.9851, 5.8987], ['Haarlem', 52.3874, 4.6462],
+  ['Enschede', 52.2215, 6.8937], ['Zwolle', 52.5168, 6.0830], ['Maastricht', 50.8514, 5.6910],
+  ['Leiden', 52.1601, 4.4970], ['Den Bosch', 51.6978, 5.3037], ['Amersfoort', 52.1561, 5.3878],
+  ['Apeldoorn', 52.2112, 5.9699], ['Leeuwarden', 53.2012, 5.7999],
+];
+
+// Same rule as slugify() in tools/build_pages.py.
+function townSlug(name) {
+  return name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// =========================================================================
+// HELPERS
+// =========================================================================
+const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ESC_MAP[ch]);
+}
+
+function safeUrl(url) {
+  try {
+    const u = new URL(url, location.href);
+    return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+  } catch (e) { return '#'; }
+}
+
+function toLocalIsoDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+function formatKm(km) {
+  if (km == null) return '';
+  return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`;
+}
+
+function parsePoint(wkt) {
+  const m = /POINT\(([-\d.]+) ([-\d.]+)\)/.exec(wkt || '');
+  return m ? { lon: parseFloat(m[1]), lat: parseFloat(m[2]) } : null;
+}
+
+// Shorten PDOK display names: "Weesp, Amsterdam, Noord-Holland" -> "Weesp"
+function shortPlaceLabel(doc) {
+  const name = doc.weergavenaam || '';
+  if (doc.type === 'postcode') {
+    const m = /(\d{4}\s?[A-Z]{2})\s+(.+)$/.exec(name);
+    return m ? `${m[1]} ${m[2]}` : name;
+  }
+  if (doc.type === 'gemeente') return name.replace(/^Gemeente\s+/, '');
+  return name.split(',')[0];
+}
+
+// =========================================================================
+// STORAGE (falls back to memory inside sandboxed iframes)
+// =========================================================================
+const memoryStorage = {};
+let usingMemoryStorage = false;
+const safeStorage = {
+  getItem(key) {
+    if (!usingMemoryStorage) {
+      try { return window.localStorage.getItem(key); } catch (e) { usingMemoryStorage = true; }
+    }
+    return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+  },
+  setItem(key, value) {
+    if (!usingMemoryStorage) {
+      try { window.localStorage.setItem(key, value); return; } catch (e) { usingMemoryStorage = true; }
+    }
+    memoryStorage[key] = String(value);
+  },
+  removeItem(key) {
+    if (!usingMemoryStorage) {
+      try { window.localStorage.removeItem(key); return; } catch (e) { usingMemoryStorage = true; }
+    }
+    delete memoryStorage[key];
+  },
+};
+
+// =========================================================================
+// LANGUAGE (Dutch / English)
+// =========================================================================
+// Strings are plain text unless used with data-i18n-html (our own markup only).
+// Functions take an object of values; plurals are handled inside them.
+const STRINGS = {
+  en: {
+    pageTitle: 'Bioscoopradar — Films playing near you',
+    pageDescription: 'Find films playing at cinemas near you anywhere in the Netherlands. Filter by distance, kids films, NL dubbed or original version.',
+    tagline: 'Films playing near you, anywhere in the Netherlands',
+    searchLabel: 'Search films, cinemas, genres',
+    searchPlaceholder: 'Search films, cinemas, genres...',
+    clearSearch: 'Clear search',
+    locationLabel: 'Postcode or city',
+    locationPlaceholder: 'Postcode or city (e.g. 1381 or Weesp)',
+    clearLocation: 'Clear location',
+    myLocation: 'My location',
+    myLocationSuffix: 'my location',
+    locating: 'Locating…',
+    within: 'Within',
+    allOfNL: 'All of NL',
+    kidsOnly: 'Kids Films Only',
+    langAll: 'All',
+    nlSpoken: 'NL Spoken',
+    nlSpokenTitle: 'Dutch spoken: dubbed, or a Dutch film',
+    ovSubtitled: 'OV Subtitled',
+    ovSubtitledTitle: 'Original version with Dutch subtitles',
+    mixTitle: 'Both dubbed (NL) and original-version (OV) screenings',
+    noDialogue: 'No Dialogue',
+    favsOnly: 'Favourites Only',
+    cinemas: 'Cinemas',
+    sortLabel: 'Sort films by',
+    sortDistance: 'Sort: Nearest First',
+    sortRating: 'Sort: Highest Rated',
+    sortShowtimes: 'Sort: Most Showtimes',
+    sortTitle: 'Sort: Title (A–Z)',
+    byFilm: 'By Film',
+    byCinema: 'By Cinema',
+    sessionOnly: '<strong>Session-only mode:</strong> this browser blocks storage here, so your location and favourites last for this visit only.',
+    dismiss: 'Dismiss',
+    loading: 'Loading cinemas and showtimes…',
+    loadFailed: 'Sorry — the cinema list could not be loaded. Please refresh the page.',
+    whereTitle: "What's on near you?",
+    whereText: "Tap your city, use your location or type your postcode. You'll see straight away what starts next.",
+    useMyLocation: 'Use my location',
+    typePostcode: 'Type postcode or town',
+    orPickCity: 'Or pick a city',
+    byTime: 'By Time',
+    byTimeNeedsLocation: 'Choose a place first to see screenings by start time',
+    upNext: 'Starting soon',
+    upNextText: v => `Every screening ${v.where}, from now on. Tap one for tickets.`,
+    dayByTime: v => `${v.day}, by start time`,
+    dayByTimeText: v => `Every screening ${v.where}. Tap one for tickets.`,
+    nearPlace: v => `within ${v.km} km of ${v.place}`,
+    startsNow: 'starting now',
+    inMinutes: v => v.n < 60 ? `in ${v.n} min` : `in ${Math.floor(v.n / 60)} h${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
+    tickets: 'Tickets',
+    website: 'Website',
+    showMore: v => `Show ${v.n} more`,
+    nShowtimes: v => `${v.n} showtime${v.n === 1 ? '' : 's'}`,
+    tomorrowFrom: 'Tomorrow',
+    nothingLeftToday: "That's it for today nearby. Here's tomorrow.",
+    townsTitle: 'Cinemas by town',
+    townsText: 'Every cinema and showtime in a town, on one page.',
+    show: 'Show',
+    resetFilters: 'Reset filters',
+    searchWider: 'Search wider',
+    credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location stays in your browser.',
+    starHint: 'Star the cinemas you visit most. Saved in this browser.',
+    close: 'Close',
+    filterCinemas: 'Filter cinemas',
+    filterPlaceholder: 'Filter by name or city...',
+    onlyInRadius: 'Only within radius',
+    clearStars: 'Clear stars',
+    done: 'Done',
+    today: 'Today',
+    tomorrow: 'Tomorrow',
+    place: 'place', municipality: 'municipality', postcode: 'postcode',
+    noGeolocation: 'Location is not available in this browser — type your postcode instead',
+    showingNear: v => `Showing cinemas near ${v.place}`,
+    permissionDenied: 'Location permission was denied — type your postcode or city instead',
+    noPosition: 'Could not get your location — type your postcode or city instead',
+    lookupFailed: 'Location lookup failed — please try again',
+    notFound: v => `Couldn't find "${v.q}" — try a postcode or town name`,
+    kijkwijzer: 'Kijkwijzer',
+    imdbRating: 'IMDb rating', audienceRating: 'Audience rating', moviemeterRating: 'MovieMeter rating',
+    addFav: 'Add to favourites', removeFav: 'Remove from favourites',
+    bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
+    cinemasNationwide: v => `${v.n} cinemas across the Netherlands`,
+    nCinemas: v => `${v.n} cinema${v.n === 1 ? '' : 's'}`,
+    withinOf: v => `within ${v.km} km of ${v.place}`,
+    inNL: 'in the Netherlands',
+    withShowtimes: v => `${v.n} with showtimes`,
+    notCovered: v => `${v.n} cinema${v.n === 1 ? '' : 's'} in this area ${v.n === 1 ? "isn't" : "aren't"} covered yet — check their own websites for now.`,
+    kids: 'Kids',
+    nearest: 'nearest',
+    minutes: v => `${v.n} min`,
+    noDataNear: v => `We don't have showtimes for cinemas near ${v.place} yet`,
+    noCinemasWithin: v => `No cinemas within ${v.km} km`,
+    stillAdding: v => `There ${v.n === 1 ? 'is 1 cinema' : `are ${v.n} cinemas`} within ${v.km} km, but we're still adding their programmes. Try a wider radius in the meantime.`,
+    tryWider: 'Try a wider radius.',
+    noMatch: 'No showtimes match your filters',
+    noMatchText: 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.',
+    hintKids: 'Kids films only', hintNL: 'NL spoken', hintOV: 'OV subtitled',
+    hintFavs: v => `Favourites (${v.n})`,
+    activeFilters: v => `Active filters: ${v.list}`,
+    zeroResults: '0 results',
+    nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
+    coverageFooter: v => `Showtimes currently available for ${v.covered} of ${v.total} cinemas in the Netherlands — more are being added.`,
+    updated: v => `Showtimes updated ${v.when}`,
+    cinemaFallback: 'cinema',
+    addedFav: v => `Added ${v.name} to favourites`,
+    removedFav: v => `Removed ${v.name} from favourites`,
+    hasShowtimes: '● Showtimes available', notCoveredYet: '○ Not covered yet',
+    nMore: v => `${v.n} more — type to filter.`,
+    noCinemasMatch: 'No cinemas match.',
+    nFavourites: v => `${v.n} favourite${v.n === 1 ? '' : 's'}`,
+    clearedFavs: 'Cleared favourite cinemas',
+    map: 'Map',
+    genres: {},
+  },
+  nl: {
+    pageTitle: 'Bioscoopradar — Films bij jou in de buurt',
+    pageDescription: 'Vind films in bioscopen bij jou in de buurt, overal in Nederland. Filter op afstand, kinderfilms, Nederlands gesproken of originele versie.',
+    tagline: 'Films bij jou in de buurt, overal in Nederland',
+    searchLabel: 'Zoek films, bioscopen, genres',
+    searchPlaceholder: 'Zoek films, bioscopen, genres...',
+    clearSearch: 'Zoekopdracht wissen',
+    locationLabel: 'Postcode of plaats',
+    locationPlaceholder: 'Postcode of plaats (bijv. 1381 of Weesp)',
+    clearLocation: 'Locatie wissen',
+    myLocation: 'Mijn locatie',
+    myLocationSuffix: 'mijn locatie',
+    locating: 'Locatie zoeken…',
+    within: 'Binnen',
+    allOfNL: 'Heel Nederland',
+    kidsOnly: 'Alleen kinderfilms',
+    langAll: 'Alle',
+    nlSpoken: 'NL gesproken',
+    nlSpokenTitle: 'Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film',
+    ovSubtitled: 'OV ondertiteld',
+    ovSubtitledTitle: 'Originele versie met Nederlandse ondertiteling',
+    mixTitle: 'Zowel Nederlands gesproken (NL) als originele versie (OV)',
+    noDialogue: 'Zonder dialoog',
+    favsOnly: 'Alleen favorieten',
+    cinemas: 'Bioscopen',
+    sortLabel: 'Sorteer films op',
+    sortDistance: 'Sorteer: dichtstbij',
+    sortRating: 'Sorteer: best beoordeeld',
+    sortShowtimes: 'Sorteer: meeste voorstellingen',
+    sortTitle: 'Sorteer: titel (A–Z)',
+    byFilm: 'Per film',
+    byCinema: 'Per bioscoop',
+    sessionOnly: '<strong>Alleen voor dit bezoek:</strong> deze browser blokkeert opslag hier, dus je locatie en favorieten worden niet bewaard.',
+    dismiss: 'Sluiten',
+    loading: 'Bioscopen en voorstellingen laden…',
+    loadFailed: 'Sorry, de lijst met bioscopen kon niet worden geladen. Ververs de pagina.',
+    whereTitle: 'Wat draait er bij jou in de buurt?',
+    whereText: 'Tik op je stad, gebruik je locatie of typ je postcode. Dan zie je meteen wat er straks begint.',
+    useMyLocation: 'Gebruik mijn locatie',
+    typePostcode: 'Postcode of plaats typen',
+    orPickCity: 'Of kies een stad',
+    byTime: 'Op tijd',
+    byTimeNeedsLocation: 'Kies eerst een plaats om voorstellingen op begintijd te zien',
+    upNext: 'Straks te zien',
+    upNextText: v => `Alle voorstellingen ${v.where}, vanaf nu. Tik erop voor kaartjes.`,
+    dayByTime: v => `${v.day}, op begintijd`,
+    dayByTimeText: v => `Alle voorstellingen ${v.where}. Tik erop voor kaartjes.`,
+    nearPlace: v => `binnen ${v.km} km van ${v.place}`,
+    startsNow: 'begint nu',
+    inMinutes: v => v.n < 60 ? `over ${v.n} min` : `over ${Math.floor(v.n / 60)} u${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
+    tickets: 'Kaartjes',
+    website: 'Website',
+    showMore: v => `Nog ${v.n} tonen`,
+    nShowtimes: v => `${v.n} ${v.n === 1 ? 'voorstelling' : 'voorstellingen'}`,
+    tomorrowFrom: 'Morgen',
+    nothingLeftToday: 'Vandaag draait er in de buurt niets meer. Dit is morgen.',
+    townsTitle: 'Bioscopen per plaats',
+    townsText: 'Alle bioscopen en filmtijden in een plaats, op één pagina.',
+    show: 'Toon',
+    resetFilters: 'Filters wissen',
+    searchWider: 'Zoek verder weg',
+    credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie blijft in je browser.',
+    starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
+    close: 'Sluiten',
+    filterCinemas: 'Filter bioscopen',
+    filterPlaceholder: 'Filter op naam of plaats...',
+    onlyInRadius: 'Alleen binnen de straal',
+    clearStars: 'Sterren wissen',
+    done: 'Klaar',
+    today: 'Vandaag',
+    tomorrow: 'Morgen',
+    place: 'plaats', municipality: 'gemeente', postcode: 'postcode',
+    noGeolocation: 'Locatie is niet beschikbaar in deze browser. Typ je postcode.',
+    showingNear: v => `Bioscopen bij ${v.place}`,
+    permissionDenied: 'Geen toestemming voor je locatie. Typ je postcode of plaats.',
+    noPosition: 'Je locatie kon niet worden bepaald. Typ je postcode of plaats.',
+    lookupFailed: 'Locatie opzoeken mislukt. Probeer het opnieuw.',
+    notFound: v => `"${v.q}" niet gevonden. Probeer een postcode of plaatsnaam.`,
+    kijkwijzer: 'Kijkwijzer',
+    imdbRating: 'IMDb-score', audienceRating: 'Publieksscore', moviemeterRating: 'MovieMeter-score',
+    addFav: 'Toevoegen aan favorieten', removeFav: 'Verwijderen uit favorieten',
+    bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
+    cinemasNationwide: v => `${v.n} bioscopen in heel Nederland`,
+    nCinemas: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'}`,
+    withinOf: v => `binnen ${v.km} km van ${v.place}`,
+    inNL: 'in Nederland',
+    withShowtimes: v => `${v.n} met voorstellingen`,
+    notCovered: v => `Van ${v.n === 1 ? '1 bioscoop' : `${v.n} bioscopen`} in deze buurt ${v.n === 1 ? 'hebben we het programma' : 'hebben we de programma’s'} nog niet. Kijk voorlopig op hun eigen website.`,
+    kids: 'Kinderfilm',
+    nearest: 'dichtstbij',
+    minutes: v => `${v.n} min`,
+    noDataNear: v => `We hebben nog geen voorstellingen van bioscopen bij ${v.place}`,
+    noCinemasWithin: v => `Geen bioscopen binnen ${v.km} km`,
+    stillAdding: v => `Er ${v.n === 1 ? 'is 1 bioscoop' : `zijn ${v.n} bioscopen`} binnen ${v.km} km, maar hun programma’s voegen we nog toe. Probeer intussen een grotere straal.`,
+    tryWider: 'Probeer een grotere straal.',
+    noMatch: 'Geen voorstellingen met deze filters',
+    noMatchText: 'Zet het kinder-, taal- of favorietenfilter uit, zoek verder weg, of kies een andere dag.',
+    hintKids: 'Alleen kinderfilms', hintNL: 'NL gesproken', hintOV: 'OV ondertiteld',
+    hintFavs: v => `Favorieten (${v.n})`,
+    activeFilters: v => `Actieve filters: ${v.list}`,
+    zeroResults: '0 resultaten',
+    nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
+    coverageFooter: v => `Voorstellingen nu beschikbaar voor ${v.covered} van de ${v.total} bioscopen in Nederland. Er komen er steeds meer bij.`,
+    updated: v => `Voorstellingen bijgewerkt ${v.when}`,
+    cinemaFallback: 'bioscoop',
+    addedFav: v => `${v.name} toegevoegd aan favorieten`,
+    removedFav: v => `${v.name} verwijderd uit favorieten`,
+    hasShowtimes: '● Voorstellingen beschikbaar', notCoveredYet: '○ Nog niet beschikbaar',
+    nMore: v => `Nog ${v.n}. Typ om te filteren.`,
+    noCinemasMatch: 'Geen bioscopen gevonden.',
+    nFavourites: v => `${v.n} ${v.n === 1 ? 'favoriet' : 'favorieten'}`,
+    clearedFavs: 'Favoriete bioscopen gewist',
+    map: 'Kaart',
+    genres: {
+      Action: 'Actie', Adventure: 'Avontuur', Animation: 'Animatie', Biography: 'Biografie', Comedy: 'Komedie',
+      Crime: 'Misdaad', Documentary: 'Documentaire', Drama: 'Drama', Family: 'Familie', Fantasy: 'Fantasy',
+      History: 'Geschiedenis', Horror: 'Horror', Music: 'Muziek', Musical: 'Musical', Mystery: 'Mysterie',
+      Romance: 'Romantiek', 'Sci-Fi': 'Sciencefiction', Sport: 'Sport', Thriller: 'Thriller', War: 'Oorlog',
+      Western: 'Western', Children: 'Kinderen', Kids: 'Kinderfilm',
+    },
+  },
+};
+const STORAGE_KEY_UI_LANG = 'bioscoopradar_lang_v1';
+const LOCALES = { nl: 'nl-NL', en: 'en-GB' };
+
+function initialUiLang() {
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  if (fromUrl === 'nl' || fromUrl === 'en') return fromUrl;
+  // Search engines index the Dutch page, the same one Dutch visitors get.
+  if (/bot|crawler|spider|slurp/i.test(navigator.userAgent || '')) return 'nl';
+  const saved = safeStorage.getItem(STORAGE_KEY_UI_LANG);
+  if (saved === 'nl' || saved === 'en') return saved;
+  // Dutch unless the browser prefers another language and lists no Dutch at all.
+  const prefs = navigator.languages || [navigator.language || 'nl'];
+  return prefs.some(l => String(l).toLowerCase().startsWith('nl')) || !prefs.length ? 'nl' : 'en';
+}
+let uiLang = initialUiLang();
+
+function t(key, values) {
+  const entry = STRINGS[uiLang][key] ?? STRINGS.en[key] ?? key;
+  return typeof entry === 'function' ? entry(values || {}) : entry;
+}
+function genreLabel(g) { return STRINGS[uiLang].genres[g] || g; }
+function locale() { return LOCALES[uiLang]; }
+
+// "Weesp" or "Weesp (my location)"; a GPS fix without a place name is just "My location".
+function placeName(loc) { return loc ? (loc.label || t('myLocation')) : ''; }
+function displayLabel(loc) {
+  if (!loc) return '';
+  if (loc.source !== 'gps') return loc.label;
+  return loc.label ? `${loc.label} (${t('myLocationSuffix')})` : t('myLocation');
+}
+
+function applyStaticText() {
+  document.documentElement.lang = uiLang;
+  if (PAGE) {
+    // Town pages keep their own Dutch title and description; only the visible intro follows the language.
+    const intro = (PAGE.intro || {})[uiLang] || (PAGE.intro || {}).nl;
+    if (intro) {
+      document.getElementById('pageIntroTitle').textContent = intro.title;
+      document.getElementById('pageIntroText').textContent = intro.text;
+    }
+  } else {
+    document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').setAttribute('content', t('pageDescription'));
+  }
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('.ui-lang-btn').forEach(btn => {
+    const active = btn.dataset.uiLang === uiLang;
+    btn.setAttribute('aria-pressed', String(active));
+    btn.className = `ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+  });
+}
+
+function setUiLang(lang) {
+  if (lang === uiLang || !STRINGS[lang]) return;
+  uiLang = lang;
+  safeStorage.setItem(STORAGE_KEY_UI_LANG, lang);
+  const params = new URLSearchParams(location.search);
+  if (params.has('lang')) { params.set('lang', lang); history.replaceState(null, '', location.pathname + '?' + params + location.hash); }
+  applyStaticText();
+  DATE_OPTIONS = buildDateOptions();
+  renderDateButtons();
+  document.getElementById('locationInput').value = displayLabel(state.location);
+  if (!document.getElementById('loadingState').classList.contains('hidden')) return;
+  renderFooter();
+  render();
+  if (!document.getElementById('theaterModal').classList.contains('hidden')) renderTheaterModalList();
+}
+
+// =========================================================================
+// DATES
+// =========================================================================
+function buildDateOptions() {
+  const base = new Date();
+  base.setHours(12, 0, 0, 0);
+  const opts = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(base);
+    d.setDate(base.getDate() + i);
+    let label;
+    if (i === 0) label = t('today');
+    else if (i === 1) label = t('tomorrow');
+    else label = d.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric' });
+    opts.push({ iso: toLocalIsoDate(d), label, fullLabel: d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }) });
+  }
+  return opts;
+}
+let DATE_OPTIONS = buildDateOptions();
+
+function renderDateButtons() {
+  const container = document.getElementById('dateSelector');
+  container.innerHTML = DATE_OPTIONS.map(opt =>
+    `<button data-date="${opt.iso}" title="${esc(opt.fullLabel)}" class="date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(opt.label)}</button>`
+  ).join('');
+  container.querySelectorAll('.date-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.date = btn.dataset.date; render(); });
+  });
+}
+
+// =========================================================================
+// STATE & DATA
+// =========================================================================
+let cinemas = [];                 // registry: every cinema in NL
+const cinemaById = new Map();
+const aliasToCinemaId = new Map(); // legacy / feed ids -> registry id
+let movies = [];                  // normalized showtime data
+let cinemasWithData = new Set();  // registry ids that appear in the showtime data
+let dataUpdatedAt = null;
+let favoriteTheaterIds = new Set();
+let distanceCache = new Map();    // cinemaId -> km for the current location
+
+const state = {
+  search: '',
+  date: DATE_OPTIONS[0].iso,
+  kidsOnly: false,
+  language: 'ALL',
+  favsOnly: false,
+  sortBy: 'distance',
+  view: 'now',                    // 'now' (by start time), 'movie' or 'theater'; remembered once chosen
+  location: null,                 // { label, lat, lon, source: 'search' | 'gps' }
+  radiusKm: CONFIG.defaultRadiusKm,
+};
+
+function getCinema(id) { return cinemaById.get(id); }
+
+function distanceTo(cinemaId) {
+  if (!state.location) return null;
+  if (distanceCache.has(cinemaId)) return distanceCache.get(cinemaId);
+  const c = getCinema(cinemaId);
+  const km = (c && typeof c.lat === 'number') ? haversineKm(state.location.lat, state.location.lon, c.lat, c.lon) : null;
+  distanceCache.set(cinemaId, km);
+  return km;
+}
+
+function isInRange(cinemaId) {
+  if (!state.location || !state.radiusKm) return true;
+  const km = distanceTo(cinemaId);
+  return km != null && km <= state.radiusKm;
+}
+
+function compareCinemas(a, b) {
+  const favDiff = (favoriteTheaterIds.has(b.id) ? 1 : 0) - (favoriteTheaterIds.has(a.id) ? 1 : 0);
+  if (favDiff !== 0) return favDiff;
+  if (state.location) {
+    const da = distanceTo(a.id) ?? Infinity;
+    const db = distanceTo(b.id) ?? Infinity;
+    if (da !== db) return da - db;
+  }
+  return a.name.localeCompare(b.name);
+}
+
+// Internal shape: movies [{ id, title, genres, kijkwijzer, isKids, language, duration, synopsis, url,
+//   ratings, showtimes: [{ cinemaId, day, time, version, url, flags }] }]
+// language is 'NL' / 'OV' / 'AL' when every screening agrees, 'MIX' otherwise.
+function filmLanguage(showtimes) {
+  const versions = new Set(showtimes.map(s => s.version).filter(Boolean));
+  return versions.size === 1 ? [...versions][0] : (versions.size === 0 ? 'OV' : 'MIX');
+}
+
+// Schema 2, written by this project's scraper (scraper/run.py):
+// { schemaVersion: 2, films: {key: {...}}, screenings: [[film, cinema, start, version, url, flags]] }
+function normalizeScheduleV2(raw) {
+  const byFilm = new Map();
+  const seenCinemas = new Set();
+  const unknown = new Set();
+  for (const row of raw.screenings || []) {
+    if (!Array.isArray(row) || row.length < 3) continue;
+    const [fid, cinemaRef, start, version, url, flags] = row;
+    const cid = cinemaById.has(cinemaRef) ? cinemaRef : aliasToCinemaId.get(cinemaRef);
+    if (!cid) { unknown.add(cinemaRef); continue; }
+    const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(start || '');
+    if (!m || !raw.films || !raw.films[fid]) continue;
+    seenCinemas.add(cid);
+    if (!byFilm.has(fid)) byFilm.set(fid, []);
+    byFilm.get(fid).push({ cinemaId: cid, day: m[1], time: m[2], version: version || '', url: url || '',
+                           flags: flags ? String(flags).split(',').filter(Boolean) : [] });
+  }
+  const out = [];
+  for (const [fid, showtimes] of byFilm) {
+    const f = raw.films[fid];
+    out.push({
+      id: fid,
+      title: f.title || fid,
+      genres: Array.isArray(f.genres) ? f.genres : [],
+      kijkwijzer: f.kijkwijzer || null,
+      isKids: !!f.isKids,
+      language: filmLanguage(showtimes),
+      duration: Number(f.runtime) || null,
+      synopsis: f.synopsis || '',
+      url: f.url || '',
+      ratings: f.ratings || {},
+      showtimes,
+    });
+  }
+  if (unknown.size) console.warn('Showtimes for cinemas missing from the registry:', [...unknown]);
+  return { movies: out, cinemasWithData: seenCinemas };
+}
+
+async function loadCinemas() {
+  const res = await fetch(CONFIG.cinemasUrl, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`Could not load cinema list (${res.status})`);
+  const data = await res.json();
+  cinemas = data.cinemas || [];
+  cinemaById.clear();
+  aliasToCinemaId.clear();
+  for (const c of cinemas) {
+    cinemaById.set(c.id, c);
+    for (const alias of c.aliases || []) aliasToCinemaId.set(alias, c.id);
+  }
+}
+
+async function loadShowtimes() {
+  const url = CONFIG.showtimesUrl;
+  try {
+    const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const raw = await res.json();
+    if (raw.schemaVersion !== 2 || !Array.isArray(raw.screenings)) throw new Error('unexpected format');
+    const normalized = normalizeScheduleV2(raw);
+    movies = normalized.movies;
+    cinemasWithData = normalized.cinemasWithData;
+    dataUpdatedAt = raw.updatedAt || null;
+  } catch (e) {
+    console.warn('Showtimes could not be loaded:', url, e);
+  }
+}
+
+// =========================================================================
+// PERSISTENCE
+// =========================================================================
+function loadPersistedState() {
+  try {
+    const savedFavs = safeStorage.getItem(STORAGE_KEY_FAVS);
+    if (savedFavs) favoriteTheaterIds = new Set(JSON.parse(savedFavs));
+  } catch (e) { /* ignore */ }
+  try {
+    const savedLoc = safeStorage.getItem(STORAGE_KEY_LOC);
+    if (savedLoc) {
+      const loc = JSON.parse(savedLoc);
+      if (CONFIG.radiusSteps.includes(Number(loc.radiusKm))) state.radiusKm = Number(loc.radiusKm);
+      if (loc.location && typeof loc.location.lat === 'number') {
+        state.location = loc.location;
+        if (state.location.source === 'gps') state.location.label = String(state.location.label || '').replace(/^My location$/, '').replace(/ \(my location\)$/, '');
+      }
+    }
+  } catch (e) { /* ignore */ }
+  // A town page is about that town, whatever place was used last time.
+  if (PAGE && PAGE.place) state.location = { ...PAGE.place, source: 'town' };
+  const savedView = safeStorage.getItem(STORAGE_KEY_VIEW);
+  if (['now', 'movie', 'theater'].includes(savedView)) state.view = savedView;
+  if (usingMemoryStorage) document.getElementById('storageFallbackBanner').classList.remove('hidden');
+}
+
+function saveFavorites() {
+  safeStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify([...favoriteTheaterIds]));
+}
+
+function saveLocation() {
+  safeStorage.setItem(STORAGE_KEY_LOC, JSON.stringify({ location: state.location, radiusKm: state.radiusKm }));
+  // Shareable URL. GPS positions are shared only as the place name, never as coordinates.
+  const params = new URLSearchParams(location.search);
+  const isPagePlace = PAGE && PAGE.place && state.location && state.location.label === PAGE.place.label;
+  if (state.location && state.location.label && !isPagePlace) params.set('plaats', state.location.label); else params.delete('plaats');
+  if (state.radiusKm !== CONFIG.defaultRadiusKm) params.set('km', String(state.radiusKm)); else params.delete('km');
+  const qs = params.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+}
+
+// =========================================================================
+// LOCATION (PDOK geocoding + browser geolocation)
+// =========================================================================
+async function pdok(path, params) {
+  const url = `${CONFIG.pdok}/${path}?` + new URLSearchParams(params).toString();
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`PDOK ${res.status}`);
+  return (await res.json()).response?.docs || [];
+}
+
+const PLACE_FILTER = 'type:(postcode OR woonplaats OR gemeente)';
+
+async function geocodeText(text) {
+  const q = text.trim();
+  if (!q) return null;
+  // Postcodes ("1017", "1017 WL") are searched as postcodes only, otherwise
+  // PDOK may rank a village first. A 4-digit postcode resolves to one of its
+  // 6-character postcodes, which is close enough for a radius search.
+  const pc = /^(\d{4})\s?([a-z]{2})?$/i.exec(q);
+  const docs = pc
+    ? await pdok('free', { q: `postcode:${pc[1]}${pc[2] ? pc[2].toUpperCase() : '*'}`, fq: 'type:postcode', rows: 1, fl: 'weergavenaam,centroide_ll,type' })
+    : await pdok('free', { q, fq: PLACE_FILTER, rows: 1, fl: 'weergavenaam,centroide_ll,type' });
+  if (!docs.length) return null;
+  const pt = parsePoint(docs[0].centroide_ll);
+  if (!pt) return null;
+  const town = shortPlaceLabel(docs[0]).replace(/^\d{4}\s?[A-Z]{2}\s+/, '');
+  const label = pc ? `${pc[1]}${pc[2] ? ' ' + pc[2].toUpperCase() : ''} ${town}` : shortPlaceLabel(docs[0]);
+  return { label, lat: pt.lat, lon: pt.lon, source: 'search' };
+}
+
+async function geocodeSuggestion(id) {
+  const docs = await pdok('lookup', { id, fl: 'weergavenaam,centroide_ll,type' });
+  if (!docs.length) return null;
+  const pt = parsePoint(docs[0].centroide_ll);
+  return pt ? { label: shortPlaceLabel(docs[0]), lat: pt.lat, lon: pt.lon, source: 'search' } : null;
+}
+
+// Location lookups are async; only the most recent request may set the location.
+let locationRequestSeq = 0;
+function nextLocationRequest() { return ++locationRequestSeq; }
+function isLatestLocationRequest(seq) { return seq === locationRequestSeq; }
+
+function setLocation(loc) {
+  nextLocationRequest();
+  state.location = loc;
+  distanceCache = new Map();
+  document.getElementById('locationInput').value = displayLabel(loc);
+  saveLocation();
+  render();
+}
+
+function clearLocation() {
+  setLocation(null);
+  document.getElementById('locationInput').focus();
+}
+
+function focusLocationInput() {
+  const input = document.getElementById('locationInput');
+  input.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  input.focus();
+}
+
+function chooseCity(name) {
+  const city = CITIES.find(c => c[0] === name);
+  if (!city) return;
+  setLocation({ label: city[0], lat: city[1], lon: city[2], source: 'city' });
+}
+
+function renderCityChips() {
+  document.getElementById('cityChips').innerHTML = CITIES.map(([name]) =>
+    `<a href="${BASE}bioscoop/${townSlug(name)}/" data-city="${esc(name)}" class="city-btn px-3.5 py-2 rounded-xl bg-cinema-950/80 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-sm font-semibold text-zinc-200 transition">${esc(name)}</a>`
+  ).join('');
+  // A plain click sets the place right here (no page load); ctrl/cmd-click still opens the town page.
+  document.querySelectorAll('.city-btn').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    chooseCity(a.dataset.city);
+  }));
+}
+
+function useMyLocation() {
+  const label = document.getElementById('gpsBtnLabel');
+  if (!('geolocation' in navigator)) {
+    showToast(t('noGeolocation'));
+    return;
+  }
+  label.textContent = t('locating');
+  const seq = nextLocationRequest();
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const { latitude: lat, longitude: lon } = pos.coords;
+    let placeLabel = '';  // shown as "My location" when the place can't be named
+    try {
+      const docs = await pdok('reverse', { lat, lon, type: 'woonplaats', rows: 1, fl: 'weergavenaam,type' });
+      if (docs.length) placeLabel = shortPlaceLabel({ ...docs[0], type: 'woonplaats' });
+    } catch (e) { /* keep generic label */ }
+    label.textContent = t('myLocation');
+    if (!isLatestLocationRequest(seq)) return;
+    const loc = { label: placeLabel, lat, lon, source: 'gps' };
+    setLocation(loc);
+    showToast(t('showingNear', { place: placeName(loc) }));
+  }, err => {
+    label.textContent = t('myLocation');
+    const msg = err.code === err.PERMISSION_DENIED ? t('permissionDenied') : t('noPosition');
+    showToast(msg);
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 });
+}
+
+// Suggestion dropdown
+let suggestTimer = null;
+let suggestSeq = 0;
+let suggestions = [];
+let activeSuggestion = -1;
+
+function hideSuggestions() {
+  const list = document.getElementById('locationSuggestions');
+  list.classList.add('hidden');
+  document.getElementById('locationInput').setAttribute('aria-expanded', 'false');
+  activeSuggestion = -1;
+}
+
+function renderSuggestions() {
+  const list = document.getElementById('locationSuggestions');
+  if (!suggestions.length) { hideSuggestions(); return; }
+  list.innerHTML = suggestions.map((s, i) => `
+    <li role="option" id="sugg-${i}" aria-selected="${i === activeSuggestion}" data-index="${i}"
+        class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-3 ${i === activeSuggestion ? 'bg-amber-500 text-zinc-950' : 'text-zinc-200 hover:bg-cinema-800'}">
+      <span class="truncate">${esc(s.weergavenaam)}</span>
+      <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-500'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
+    </li>`).join('');
+  list.classList.remove('hidden');
+  document.getElementById('locationInput').setAttribute('aria-expanded', 'true');
+  list.querySelectorAll('li').forEach(li => {
+    li.addEventListener('mousedown', e => { e.preventDefault(); chooseSuggestion(Number(li.dataset.index)); });
+  });
+}
+
+async function chooseSuggestion(index) {
+  const s = suggestions[index];
+  hideSuggestions();
+  if (!s) return;
+  const seq = nextLocationRequest();
+  try {
+    const loc = await geocodeSuggestion(s.id);
+    if (loc && isLatestLocationRequest(seq)) setLocation(loc);
+  } catch (e) {
+    showToast(t('lookupFailed'));
+  }
+}
+
+async function submitLocationText() {
+  const input = document.getElementById('locationInput');
+  if (activeSuggestion >= 0) { chooseSuggestion(activeSuggestion); return; }
+  hideSuggestions();
+  if (!input.value.trim()) { clearLocation(); return; }
+  const seq = nextLocationRequest();
+  try {
+    const loc = await geocodeText(input.value);
+    if (!isLatestLocationRequest(seq)) return;
+    if (loc) setLocation(loc);
+    else showToast(t('notFound', { q: input.value.trim() }));
+  } catch (e) {
+    showToast(t('lookupFailed'));
+  }
+}
+
+function initLocationInput() {
+  const input = document.getElementById('locationInput');
+  input.addEventListener('input', () => {
+    document.getElementById('clearLocationBtn').classList.toggle('hidden', !input.value);
+    clearTimeout(suggestTimer);
+    const q = input.value.trim();
+    if (q.length < 2) { suggestions = []; hideSuggestions(); return; }
+    suggestTimer = setTimeout(async () => {
+      const seq = ++suggestSeq;
+      try {
+        const docs = await pdok('suggest', { q, fq: PLACE_FILTER, rows: 7 });
+        if (seq !== suggestSeq) return;
+        suggestions = docs;
+        activeSuggestion = -1;
+        renderSuggestions();
+      } catch (e) { /* ignore suggest errors */ }
+    }, 220);
+  });
+  input.addEventListener('keydown', e => {
+    const open = !document.getElementById('locationSuggestions').classList.contains('hidden');
+    if (e.key === 'ArrowDown' && open) { e.preventDefault(); activeSuggestion = Math.min(activeSuggestion + 1, suggestions.length - 1); renderSuggestions(); }
+    else if (e.key === 'ArrowUp' && open) { e.preventDefault(); activeSuggestion = Math.max(activeSuggestion - 1, -1); renderSuggestions(); }
+    else if (e.key === 'Enter') { e.preventDefault(); submitLocationText(); }
+    else if (e.key === 'Escape') { hideSuggestions(); }
+  });
+  input.addEventListener('blur', () => setTimeout(hideSuggestions, 150));
+  document.getElementById('radiusSelect').addEventListener('change', e => {
+    state.radiusKm = Number(e.target.value);
+    saveLocation();
+    render();
+  });
+}
+
+function widenRadius() {
+  const steps = CONFIG.radiusSteps;
+  const idx = steps.indexOf(state.radiusKm);
+  if (idx >= 0 && idx < steps.length - 1) {
+    state.radiusKm = steps[idx + 1];
+    saveLocation();
+    render();
+  }
+}
+
+// =========================================================================
+// UI HELPERS
+// =========================================================================
+let toastTimer = null;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  toast.classList.remove('hidden');
+  requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.add('translate-y-4', 'opacity-0');
+    setTimeout(() => toast.classList.add('hidden'), 300);
+  }, 2600);
+}
+
+function getKijkwijzerBadge(rating) {
+  if (!rating) return '';
+  const styles = {
+    'AL': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    '6':  'bg-lime-500/20 text-lime-300 border-lime-500/40',
+    '9':  'bg-amber-500/20 text-amber-300 border-amber-500/40',
+    '12': 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+    '14': 'bg-orange-600/20 text-orange-300 border-orange-600/40',
+    '16': 'bg-red-500/20 text-red-300 border-red-500/40',
+    '18': 'bg-red-700/25 text-red-300 border-red-700/50',
+  };
+  const cls = styles[rating] || 'bg-zinc-700 text-zinc-200 border-zinc-600';
+  return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="${esc(t('kijkwijzer'))}: ${esc(rating)}">${esc(rating)}</span>`;
+}
+
+function getLanguageBadge(lang) {
+  if (lang === 'NL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/35" title="${esc(t('nlSpokenTitle'))}">${esc(t('nlSpoken'))}</span>`;
+  if (lang === 'MIX') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35" title="${esc(t('mixTitle'))}">NL + OV</span>`;
+  if (lang === 'AL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/35">${esc(t('noDialogue'))}</span>`;
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700" title="${esc(t('ovSubtitledTitle'))}">${esc(t('ovSubtitled'))}</span>`;
+}
+
+function getNormalizedScore(movie) {
+  const r = movie.ratings || {};
+  const scores = [];
+  if (typeof r.imdb === 'number') scores.push(r.imdb * 10);
+  if (typeof r.audience === 'number') scores.push(r.audience * 10);
+  if (typeof r.rt === 'number') scores.push(r.rt);
+  if (typeof r.metacritic === 'number') scores.push(r.metacritic);
+  if (typeof r.moviemeter === 'number') scores.push(r.moviemeter * 20);
+  return scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : -1;
+}
+
+function ratingClasses(n) {
+  if (n >= 78) return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+  if (n >= 64) return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+  return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
+}
+
+function getRatingBadgesHtml(ratings, compact = false) {
+  if (!ratings) return '';
+  const chip = (n, inner, title) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${ratingClasses(n)}" title="${title}">${inner}</span>`;
+  const chips = [];
+  if (typeof ratings.imdb === 'number') chips.push(chip(ratings.imdb * 10, `★ ${ratings.imdb.toFixed(1)}<span class="opacity-65 font-medium">IMDb</span>`, esc(t('imdbRating'))));
+  if (typeof ratings.audience === 'number') chips.push(chip(ratings.audience * 10, `★ ${ratings.audience.toFixed(1)}`, esc(t('audienceRating'))));
+  if (typeof ratings.moviemeter === 'number') chips.push(chip(ratings.moviemeter * 20, `MM ${ratings.moviemeter.toFixed(1)}<span class="opacity-65 font-medium">/5</span>`, esc(t('moviemeterRating'))));
+  if (!compact && typeof ratings.rt === 'number') chips.push(chip(ratings.rt, `🍅 ${ratings.rt}%`, 'Rotten Tomatoes'));
+  if (!compact && typeof ratings.metacritic === 'number') chips.push(chip(ratings.metacritic, `MC ${ratings.metacritic}`, 'Metacritic'));
+  return chips.join('');
+}
+
+const STAR_PATH = 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z';
+
+function favButton(cinema, big = false) {
+  const isFav = favoriteTheaterIds.has(cinema.id);
+  const cls = big
+    ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-200'}`
+    : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-300'}`;
+  return `<button onclick="toggleFavorite('${esc(cinema.id)}')" class="${cls}" title="${esc(t(isFav ? 'removeFav' : 'addFav'))}" aria-pressed="${isFav}">
+    <svg class="${big ? 'w-5 h-5' : 'w-4 h-4'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
+  </button>`;
+}
+
+function distanceBadge(cinemaId) {
+  const km = distanceTo(cinemaId);
+  return km == null ? '' : `<span class="text-xs text-amber-300/80 font-semibold tabular-nums">${formatKm(km)}</span>`;
+}
+
+function cinemaLink(cinema) {
+  return safeUrl(cinema.website || `https://www.openstreetmap.org/?mlat=${cinema.lat}&mlon=${cinema.lon}#map=17/${cinema.lat}/${cinema.lon}`);
+}
+
+// slots: [{ time, version, url, flags }]. The version is marked on a pill only
+// when the film shows in both versions, so single-version films stay clean.
+function timePills(cinema, slots, showVersion = false) {
+  const fallback = cinemaLink(cinema);
+  return slots.map(s => {
+    const marks = [];
+    if (showVersion && s.version && s.version !== 'AL') marks.push(s.version);
+    marks.push(...(s.flags || []));
+    const markHtml = marks.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(marks.join(' · '))}</span>` : '';
+    const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
+    const href = s.url && safeUrl(s.url) !== '#' ? safeUrl(s.url) : fallback;
+    return `<a href="${href}" target="_blank" rel="noopener" title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
+  }).join('');
+}
+
+// An unknown version counts as OV: almost every film without a marker is.
+function versionMatches(version) {
+  if (state.language === 'ALL' || version === 'AL') return true;
+  return (version || 'OV') === state.language;
+}
+
+// =========================================================================
+// FILTERING
+// =========================================================================
+function getFilteredMovies(date = state.date) {
+  const q = state.search.trim().toLowerCase();
+
+  return movies.map(movie => {
+    const isKidsRating = ['AL', '6', '9'].includes(String(movie.kijkwijzer));
+    const isKidsGenre = movie.genres.some(g => ['family', 'kids', 'animation'].includes(g.toLowerCase()));
+    if (state.kidsOnly && !(movie.isKids || (isKidsRating && isKidsGenre))) return null;
+
+    const movieMatch = !q ||
+      movie.title.toLowerCase().includes(q) ||
+      movie.genres.some(g => g.toLowerCase().includes(q) || genreLabel(g).toLowerCase().includes(q)) ||
+      movie.synopsis.toLowerCase().includes(q);
+
+    const byCinema = new Map();
+    for (const s of movie.showtimes) {
+      if (s.day !== date || !versionMatches(s.version)) continue;
+      const cinema = getCinema(s.cinemaId);
+      if (!cinema) continue;
+      if (!isInRange(cinema.id)) continue;
+      if (state.favsOnly && !favoriteTheaterIds.has(cinema.id)) continue;
+      if (!movieMatch) {
+        const cinemaMatch = cinema.name.toLowerCase().includes(q) || (cinema.city || '').toLowerCase().includes(q);
+        if (!cinemaMatch) continue;
+      }
+      if (!byCinema.has(cinema.id)) byCinema.set(cinema.id, new Map());
+      const slots = byCinema.get(cinema.id);
+      const key = `${s.time}|${s.version}|${(s.flags || []).join(',')}`;
+      if (!slots.has(key)) slots.set(key, s);
+    }
+    if (byCinema.size === 0) return null;
+    for (const [cid, slots] of byCinema) {
+      byCinema.set(cid, [...slots.values()].sort((a, b) => a.time.localeCompare(b.time)));
+    }
+    const shown = new Set([...byCinema.values()].flat().map(s => s.version).filter(v => v && v !== 'AL'));
+    const shownLanguage = shown.size > 1 ? 'MIX' : (shown.size === 1 ? [...shown][0] : movie.language);
+
+    let nearestKm = null;
+    if (state.location) {
+      for (const cid of byCinema.keys()) {
+        const km = distanceTo(cid);
+        if (km != null && (nearestKm == null || km < nearestKm)) nearestKm = km;
+      }
+    }
+    return { ...movie, language: shownLanguage, byCinema, nearestKm };
+  }).filter(Boolean).sort((a, b) => {
+    const sortBy = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
+    if (sortBy === 'distance') {
+      const d = (a.nearestKm ?? Infinity) - (b.nearestKm ?? Infinity);
+      return d !== 0 ? d : getNormalizedScore(b) - getNormalizedScore(a);
+    }
+    if (sortBy === 'rating') return getNormalizedScore(b) - getNormalizedScore(a) || a.title.localeCompare(b.title);
+    if (sortBy === 'showtimes') {
+      const count = m => [...m.byCinema.values()].reduce((sum, arr) => sum + arr.length, 0);
+      return count(b) - count(a);
+    }
+    return a.title.localeCompare(b.title);
+  });
+}
+
+// =========================================================================
+// RENDERING
+// =========================================================================
+function updateControlStyles() {
+  document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+  document.getElementById('clearLocationBtn').classList.toggle('hidden', !document.getElementById('locationInput').value);
+  document.getElementById('radiusSelect').value = String(state.radiusKm);
+
+  document.querySelectorAll('.date-btn').forEach(btn => {
+    const active = btn.dataset.date === state.date;
+    btn.className = `date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
+  });
+
+  const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
+  const toggleOff = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
+  document.getElementById('kidsToggle').className = state.kidsOnly ? toggleOn : toggleOff;
+  document.getElementById('kidsStatusDot').className = `w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
+  document.getElementById('favToggle').className = state.favsOnly ? toggleOn : toggleOff;
+  document.getElementById('favCountBadge').textContent = favoriteTheaterIds.size;
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    const active = btn.dataset.lang === state.language;
+    btn.className = `lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+  });
+  const view = effectiveView();
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    const active = btn.dataset.view === view;
+    const unavailable = btn.dataset.view === 'now' && !state.location;
+    btn.disabled = unavailable;
+    btn.title = unavailable ? t('byTimeNeedsLocation') : '';
+    btn.className = `view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : unavailable ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-white'}`;
+  });
+
+  const sortSelect = document.getElementById('sortSelect');
+  sortSelect.classList.toggle('hidden', view === 'now');
+  sortSelect.querySelector('option[value="distance"]').disabled = !state.location;
+  sortSelect.value = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
+}
+
+function renderLocationSummary() {
+  const summary = document.getElementById('locationSummary');
+  const hint = document.getElementById('setLocationHint');
+  const coverage = document.getElementById('coverageNotice');
+  hint.classList.toggle('hidden', !!state.location);
+  document.getElementById('filterBar').classList.toggle('max-sm:hidden', !state.location);
+
+  const inRange = cinemas.filter(c => isInRange(c.id));
+  const withData = inRange.filter(c => cinemasWithData.has(c.id));
+  const withoutData = inRange.filter(c => !cinemasWithData.has(c.id)).sort(compareCinemas);
+
+  if (!state.location) {
+    summary.textContent = t('cinemasNationwide', { n: cinemas.length });
+  } else {
+    const where = state.radiusKm ? t('withinOf', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+    summary.innerHTML = `<span class="text-zinc-200 font-semibold">${esc(t('nCinemas', { n: inRange.length }))}</span> ${esc(where)} · ${esc(t('withShowtimes', { n: withData.length }))}`;
+  }
+
+  if (state.location && withoutData.length) {
+    coverage.classList.remove('hidden');
+    document.getElementById('coverageText').textContent = t('notCovered', { n: withoutData.length });
+    document.getElementById('coverageList').innerHTML = withoutData.map(c =>
+      `<a href="${cinemaLink(c)}" target="_blank" rel="noopener" class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-500">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
+    ).join('');
+  } else {
+    coverage.classList.add('hidden');
+  }
+}
+
+function renderMovieCard(movie) {
+  const genresHtml = movie.genres.map(g =>
+    `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-[11px] font-medium text-zinc-300">${esc(genreLabel(g))}</span>`
+  ).join('');
+  const durationHtml = movie.duration ? `<span class="text-xs text-zinc-400 font-medium">${esc(t('minutes', { n: movie.duration }))}</span>` : '';
+  const ratingsHtml = getRatingBadgesHtml(movie.ratings);
+
+  const rows = [...movie.byCinema.entries()]
+    .map(([cid, times]) => ({ cinema: getCinema(cid), times }))
+    .sort((a, b) => compareCinemas(a.cinema, b.cinema))
+    .map(({ cinema, times }) => `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 border-t border-cinema-800/80 first:border-t-0">
+        <div class="flex items-center gap-2.5">
+          ${favButton(cinema)}
+          <div class="flex flex-wrap items-baseline gap-x-1.5">
+            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
+            <span class="text-xs text-zinc-500">${esc(cinema.city || '')}</span>
+            ${distanceBadge(cinema.id)}
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX')}</div>
+      </div>`).join('');
+
+  return `
+    <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-tight">${movie.url ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>` : esc(movie.title)}</h2>
+            ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2 mt-2">${ratingsHtml}</div>` : ''}
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              ${getKijkwijzerBadge(movie.kijkwijzer)}
+              ${getLanguageBadge(movie.language)}
+              ${durationHtml}
+              <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
+            ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}
+          </div>
+        </div>
+        ${movie.synopsis ? `<p class="text-sm text-zinc-400 leading-relaxed max-w-3xl">${esc(movie.synopsis)}</p>` : ''}
+        <div class="mt-2 bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+      </div>
+    </article>`;
+}
+
+function renderTheaterCard({ cinema, items }) {
+  const rows = items.map(({ movie, times }) => {
+    const meta = [];
+    if (movie.duration) meta.push(t('minutes', { n: movie.duration }));
+    if (movie.genres.length) meta.push(movie.genres.map(genreLabel).join(', '));
+    return `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-cinema-800/80 first:border-t-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-bold text-white">${esc(movie.title)}</span>
+            ${getRatingBadgesHtml(movie.ratings, true)}
+            ${getKijkwijzerBadge(movie.kijkwijzer)}
+            ${getLanguageBadge(movie.language)}
+          </div>
+          ${meta.length ? `<p class="text-xs text-zinc-500 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">${timePills(cinema, times, movie.language === 'MIX')}</div>
+      </div>`;
+  }).join('');
+
+  const host = (() => { try { return new URL(cinema.website).hostname.replace(/^www\./, ''); } catch (e) { return t('map'); } })();
+  return `
+    <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          ${favButton(cinema, true)}
+          <div>
+            <h2 class="text-lg font-bold text-white">${esc(cinema.name)}</h2>
+            <p class="text-xs text-zinc-400">${esc([cinema.address, cinema.city].filter(Boolean).join(', '))}${distanceTo(cinema.id) != null ? ` · <span class="text-amber-300/90 font-semibold">${formatKm(distanceTo(cinema.id))}</span>` : ''}</p>
+          </div>
+        </div>
+        <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
+          ${esc(host)}
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+    </article>`;
+}
+
+function renderEmptyState() {
+  const title = document.getElementById('emptyTitle');
+  const text = document.getElementById('emptyText');
+  const widen = document.getElementById('widenRadiusBtn');
+  const inRange = cinemas.filter(c => isInRange(c.id));
+  const coveredInRange = inRange.filter(c => cinemasWithData.has(c.id));
+  const canWiden = state.location && state.radiusKm && state.radiusKm !== 100;
+
+  if (state.location && state.radiusKm && coveredInRange.length === 0) {
+    title.textContent = inRange.length
+      ? t('noDataNear', { place: placeName(state.location) })
+      : t('noCinemasWithin', { km: state.radiusKm });
+    text.textContent = inRange.length ? t('stillAdding', { n: inRange.length, km: state.radiusKm }) : t('tryWider');
+  } else {
+    title.textContent = t('noMatch');
+    text.textContent = t('noMatchText');
+  }
+  widen.classList.toggle('hidden', !canWiden);
+}
+
+// =========================================================================
+// BY START TIME ("what starts next near me")
+// =========================================================================
+const TIMELINE_PAGE = 60;
+const STARTED_GRACE_MS = 5 * 60 * 1000;   // trailers run first, so a film that "started" 5 minutes ago is still catchable
+let timelineLimit = TIMELINE_PAGE;
+
+// Needs a place: a by-time list of the whole country is no use to anyone.
+function effectiveView() { return state.view === 'now' && !state.location ? 'movie' : state.view; }
+function isToday(iso) { return iso === toLocalIsoDate(new Date()); }
+function startMs(day, time) { return new Date(`${day}T${time}:00`).getTime(); }
+function nextDayIso(iso) {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + 1);
+  return toLocalIsoDate(d);
+}
+
+// Every screening of the filtered films on one day, earliest first, then favourites, then nearest.
+function timelineRows(date, fromMs) {
+  const rows = [];
+  for (const movie of getFilteredMovies(date)) {
+    for (const [cid, slots] of movie.byCinema) {
+      for (const slot of slots) {
+        const at = startMs(date, slot.time);
+        if (fromMs != null && at < fromMs) continue;
+        rows.push({ movie, cinema: getCinema(cid), slot, at, km: distanceTo(cid), fav: favoriteTheaterIds.has(cid) });
+      }
+    }
+  }
+  return rows.sort((a, b) => a.at - b.at || (b.fav - a.fav) || ((a.km ?? Infinity) - (b.km ?? Infinity)) || a.movie.title.localeCompare(b.movie.title));
+}
+
+// Today: from now on, and tomorrow's too when the evening is nearly over. Other days: the whole day.
+function buildTimeline() {
+  const today = isToday(state.date);
+  const rows = timelineRows(state.date, today ? Date.now() - STARTED_GRACE_MS : null);
+  const tomorrow = today && rows.length < 8 ? timelineRows(nextDayIso(state.date), null) : [];
+  return { today, rows, tomorrow };
+}
+
+function relativeLabel(at, now = Date.now()) {
+  const mins = Math.round((at - now) / 60000);
+  if (mins <= 0) return t('startsNow');
+  return mins > 180 ? '' : t('inMinutes', { n: mins });
+}
+
+function versionChip(version) {
+  if (version === 'NL') return `<span class="px-1.5 py-px rounded bg-sky-500/20 text-sky-300 border border-sky-500/35 text-[10px] font-bold" title="${esc(t('nlSpokenTitle'))}">NL</span>`;
+  if (version === 'OV') return `<span class="px-1.5 py-px rounded bg-zinc-800 text-zinc-300 border border-zinc-700 text-[10px] font-bold" title="${esc(t('ovSubtitledTitle'))}">OV</span>`;
+  return '';
+}
+
+function timelineRow(r, live) {
+  const s = r.slot;
+  const hasTicket = !!s.url && safeUrl(s.url) !== '#';
+  const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
+  const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
+  const flags = (s.flags || []).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(s.flags.join(' · '))}</span>` : '';
+  return `
+    <a href="${href}" target="_blank" rel="noopener" data-at="${r.at}" ${live ? 'data-live="1"' : ''}
+       title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}"
+       class="timeline-row group flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 hover:border-amber-400/70 hover:bg-cinema-850 transition">
+      <div class="w-[4.5rem] shrink-0">
+        <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
+        <div class="rel text-[11px] text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-bold text-white truncate">${esc(r.movie.title)}</span>
+          ${r.movie.isKids ? '<span class="shrink-0" aria-hidden="true">🧸</span>' : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
+          <span><span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
+          ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
+          ${versionChip(s.version)}
+          ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-500" title="${esc(t('kijkwijzer'))}">${esc(r.movie.kijkwijzer)}</span>` : ''}
+          ${flags}
+        </div>
+      </div>
+      <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
+      <svg class="sm:hidden w-4 h-4 text-zinc-500 group-hover:text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </a>`;
+}
+
+function renderTimeline({ today, rows, tomorrow }) {
+  const where = state.radiusKm ? t('nearPlace', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+  const dayLabel = (DATE_OPTIONS.find(o => o.iso === state.date) || {}).fullLabel || state.date;
+  const head = today
+    ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t('upNext'))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('upNextText', { where }))}</p>`
+    : `<h2 class="text-xl font-extrabold text-white tracking-tight first-letter:uppercase">${esc(t('dayByTime', { day: dayLabel }))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('dayByTimeText', { where }))}</p>`;
+
+  const divider = text => `<div class="pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-500">${esc(text)}</div>`;
+  const parts = [`<div class="mb-2">${head}</div>`];
+  let shown = 0;
+  let lastHour = null;
+  const add = (list, live) => {
+    for (const r of list) {
+      if (shown >= timelineLimit) return;
+      const hour = r.slot.time.slice(0, 2);
+      if (hour !== lastHour) { parts.push(divider(`${hour}:00`)); lastHour = hour; }
+      parts.push(timelineRow(r, live));
+      shown++;
+    }
+  };
+  add(rows, today);
+  if (tomorrow.length && shown < timelineLimit) {
+    parts.push(`<div class="pt-6 pb-1 border-t border-cinema-800 mt-4"><h3 class="text-base font-extrabold text-white">${esc(t('tomorrowFrom'))}</h3>${rows.length ? '' : `<p class="text-sm text-zinc-400 mt-0.5">${esc(t('nothingLeftToday'))}</p>`}</div>`);
+    lastHour = null;
+    add(tomorrow, false);
+  }
+  const total = rows.length + tomorrow.length;
+  if (total > shown) {
+    parts.push(`<div class="pt-4 text-center"><button onclick="showMoreTimeline()" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">${esc(t('showMore', { n: Math.min(TIMELINE_PAGE, total - shown) }))}</button></div>`);
+  }
+  return parts.join('');
+}
+
+function showMoreTimeline() {
+  timelineLimit += TIMELINE_PAGE;
+  render(true);
+}
+
+// Keeps "in 12 min" current, drops screenings that have started, and rolls over at midnight.
+function tickTimeline() {
+  if (document.hidden || !document.getElementById('loadingState').classList.contains('hidden')) return;
+  const todayIso = toLocalIsoDate(new Date());
+  if (DATE_OPTIONS[0].iso !== todayIso) {
+    const wasToday = state.date === DATE_OPTIONS[0].iso;
+    DATE_OPTIONS = buildDateOptions();
+    if (wasToday || !DATE_OPTIONS.some(o => o.iso === state.date)) state.date = todayIso;
+    renderDateButtons();
+    render();
+    return;
+  }
+  if (effectiveView() !== 'now' || !isToday(state.date)) return;
+  const now = Date.now();
+  const live = [...document.querySelectorAll('.timeline-row[data-live]')];
+  if (live.some(el => Number(el.dataset.at) < now - STARTED_GRACE_MS)) { render(true); return; }
+  for (const el of live) el.querySelector('.rel').textContent = relativeLabel(Number(el.dataset.at), now);
+}
+
+function render(keepTimelineLimit = false) {
+  if (!keepTimelineLimit) timelineLimit = TIMELINE_PAGE;
+  updateControlStyles();
+  renderLocationSummary();
+
+  const container = document.getElementById('contentContainer');
+  const emptyState = document.getElementById('emptyState');
+  const summary = document.getElementById('resultSummary');
+  const view = effectiveView();
+  container.className = view === 'now' ? 'space-y-2' : 'space-y-5';
+
+  const hints = [];
+  if (state.kidsOnly) hints.push(t('hintKids'));
+  if (state.language !== 'ALL') hints.push(t(state.language === 'NL' ? 'hintNL' : 'hintOV'));
+  if (state.favsOnly) hints.push(t('hintFavs', { n: favoriteTheaterIds.size }));
+  if (state.search.trim()) hints.push(`"${state.search.trim()}"`);
+  document.getElementById('activeFilterNotice').classList.toggle('hidden', hints.length === 0);
+  document.getElementById('activeFilterText').textContent = hints.length ? t('activeFilters', { list: hints.join(' · ') }) : '';
+
+  const showEmpty = () => {
+    container.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    summary.textContent = t('zeroResults');
+    renderEmptyState();
+  };
+
+  if (view === 'now') {
+    const timeline = buildTimeline();
+    const total = timeline.rows.length + timeline.tomorrow.length;
+    if (!total) { showEmpty(); return; }
+    emptyState.classList.add('hidden');
+    summary.textContent = t('nShowtimes', { n: total });
+    container.innerHTML = renderTimeline(timeline);
+    return;
+  }
+
+  const filtered = getFilteredMovies();
+  if (filtered.length === 0) { showEmpty(); return; }
+  emptyState.classList.add('hidden');
+
+  if (view === 'movie') {
+    summary.textContent = t('nFilms', { n: filtered.length });
+    container.innerHTML = filtered.map(renderMovieCard).join('');
+  } else {
+    const byCinema = new Map();
+    for (const movie of filtered) {
+      for (const [cid, times] of movie.byCinema) {
+        if (!byCinema.has(cid)) byCinema.set(cid, { cinema: getCinema(cid), items: [] });
+        byCinema.get(cid).items.push({ movie, times });
+      }
+    }
+    const grouped = [...byCinema.values()].sort((a, b) => compareCinemas(a.cinema, b.cinema));
+    summary.textContent = t('nCinemas', { n: grouped.length });
+    container.innerHTML = grouped.map(renderTheaterCard).join('');
+  }
+}
+
+function renderFooter() {
+  const covered = cinemas.filter(c => cinemasWithData.has(c.id)).length;
+  document.getElementById('coverageFooter').textContent = t('coverageFooter', { covered, total: cinemas.length });
+  if (dataUpdatedAt) {
+    const d = new Date(dataUpdatedAt);
+    if (!isNaN(d)) document.getElementById('dataUpdatedLabel').textContent =
+      t('updated', { when: d.toLocaleString(locale(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) });
+  }
+}
+
+// =========================================================================
+// INTERACTIONS
+// =========================================================================
+function toggleKidsFilter() { state.kidsOnly = !state.kidsOnly; render(); }
+function toggleFavFilter() { state.favsOnly = !state.favsOnly; render(); }
+
+function toggleFavorite(cinemaId) {
+  const cinema = getCinema(cinemaId);
+  if (favoriteTheaterIds.has(cinemaId)) {
+    favoriteTheaterIds.delete(cinemaId);
+    showToast(t('removedFav', { name: cinema ? cinema.name : t('cinemaFallback') }));
+  } else {
+    favoriteTheaterIds.add(cinemaId);
+    showToast(t('addedFav', { name: cinema ? cinema.name : t('cinemaFallback') }));
+  }
+  saveFavorites();
+  render();
+  if (!document.getElementById('theaterModal').classList.contains('hidden')) renderTheaterModalList();
+}
+
+function clearSearch() {
+  state.search = '';
+  document.getElementById('searchInput').value = '';
+  render();
+}
+
+function resetAllFilters() {
+  state.search = '';
+  state.kidsOnly = false;
+  state.language = 'ALL';
+  state.favsOnly = false;
+  document.getElementById('searchInput').value = '';
+  render();
+}
+
+// =========================================================================
+// CINEMA MODAL
+// =========================================================================
+function openTheaterModal() {
+  document.getElementById('theaterModal').classList.remove('hidden');
+  document.getElementById('theaterSearchInput').value = '';
+  document.getElementById('modalInRangeOnly').parentElement.classList.toggle('hidden', !(state.location && state.radiusKm));
+  renderTheaterModalList();
+  document.getElementById('theaterSearchInput').focus();
+}
+
+function closeTheaterModal() {
+  document.getElementById('theaterModal').classList.add('hidden');
+}
+
+function renderTheaterModalList() {
+  const q = document.getElementById('theaterSearchInput').value.trim().toLowerCase();
+  const rangeOnly = document.getElementById('modalInRangeOnly').checked && state.location && state.radiusKm;
+  const list = cinemas
+    .filter(c => !q || c.name.toLowerCase().includes(q) || (c.city || '').toLowerCase().includes(q))
+    .filter(c => q || !rangeOnly || isInRange(c.id))
+    .sort(compareCinemas);
+  const shown = list.slice(0, 150);
+
+  document.getElementById('theaterModalList').innerHTML = shown.map(c => {
+    const isFav = favoriteTheaterIds.has(c.id);
+    const hasData = cinemasWithData.has(c.id);
+    const km = distanceTo(c.id);
+    return `
+      <button onclick="toggleFavorite('${esc(c.id)}')" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition ${isFav ? 'bg-amber-500/15 border-amber-400/60 text-white' : 'bg-cinema-950/60 border-cinema-800 hover:border-cinema-600 text-zinc-300'}">
+        <div class="min-w-0">
+          <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
+          <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-500'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
+          <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-600'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
+        </div>
+        <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-600'}">
+          <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
+        </span>
+      </button>`;
+  }).join('') + (list.length > shown.length ? `<p class="sm:col-span-2 text-xs text-zinc-500">${esc(t('nMore', { n: list.length - shown.length }))}</p>` : '')
+    + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-500">${esc(t('noCinemasMatch'))}</p>` : '');
+
+  document.getElementById('modalFavSummary').textContent = t('nFavourites', { n: favoriteTheaterIds.size });
+}
+
+function clearAllTheaters() {
+  favoriteTheaterIds.clear();
+  saveFavorites();
+  renderTheaterModalList();
+  render();
+  showToast(t('clearedFavs'));
+}
+
+// =========================================================================
+// INIT
+// =========================================================================
+async function applyUrlParams() {
+  const params = new URLSearchParams(location.search);
+  const km = Number(params.get('km'));
+  if (params.has('km') && CONFIG.radiusSteps.includes(km)) state.radiusKm = km;
+  const place = params.get('plaats');
+  const city = place && CITIES.find(c => c[0].toLowerCase() === place.toLowerCase());
+  if (city && (!state.location || state.location.label !== city[0])) {
+    state.location = { label: city[0], lat: city[1], lon: city[2], source: 'city' };
+    distanceCache = new Map();
+  } else if (place && !city && (!state.location || state.location.label !== place)) {
+    try {
+      const loc = await geocodeText(place);
+      if (loc) { state.location = loc; distanceCache = new Map(); }
+    } catch (e) { /* ignore */ }
+  }
+}
+
+async function init() {
+  applyStaticText();
+  loadPersistedState();
+  renderDateButtons();
+  document.querySelectorAll('.ui-lang-btn').forEach(btn => btn.addEventListener('click', () => setUiLang(btn.dataset.uiLang)));
+  initLocationInput();
+
+  document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
+  document.getElementById('theaterSearchInput').addEventListener('input', renderTheaterModalList);
+  document.getElementById('modalInRangeOnly').addEventListener('change', renderTheaterModalList);
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => { state.language = btn.dataset.lang; render(); }));
+  document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
+    state.view = btn.dataset.view;
+    safeStorage.setItem(STORAGE_KEY_VIEW, state.view);
+    render();
+  }));
+  renderCityChips();
+  setInterval(tickTimeline, 30 * 1000);
+  document.addEventListener('visibilitychange', tickTimeline);
+  document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheaterModal(); });
+
+  try {
+    await Promise.all([loadCinemas(), applyUrlParams()]);
+    await loadShowtimes();
+  } catch (e) {
+    document.getElementById('loadingState').textContent = t('loadFailed');
+    console.error(e);
+    return;
+  }
+  document.getElementById('loadingState').classList.add('hidden');
+  document.getElementById('locationInput').value = displayLabel(state.location);
+  if (state.location) saveLocation();
+  renderFooter();
+  render();
+}
+
+init();

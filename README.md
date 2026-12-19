@@ -2,7 +2,9 @@
 
 Find films playing near you, anywhere in the Netherlands. Enter a postcode or a town, or use your location, choose a radius, then filter by kids films, Dutch-spoken / original version, or your favourite cinemas.
 
-It's a single static page (`index.html`) plus JSON data files, hosted on GitHub Pages. There's no server and nothing to pay for.
+It's a static page (`index.html` + `app.js`) plus JSON data files, hosted on GitHub Pages. There's no server and nothing to pay for.
+
+Once a place is chosen, the default view is **Op tijd** (By time): every screening nearby from now on, earliest first, each one tap to tickets.
 
 > Working title. Successor to [Mijn FilmLadder](https://github.com/jktmail/mijn-filmladder), which covered 14 cinemas near Weesp.
 
@@ -79,7 +81,21 @@ The Kinepolis API is known (`kinepolisweb-programmation.kinepolis.com/api/Progra
 - **Postcode or town:** the Dutch government's free [PDOK Locatieserver](https://api.pdok.nl/bzk/locatieserver/search/v3_1/) turns what you type into coordinates. No API key is needed, and it's called straight from the browser.
 - **My location:** the browser's own geolocation. Only the town name is looked up (PDOK reverse geocoding). Coordinates are never put in the URL.
 - **Distance:** straight-line distance (haversine), calculated in the browser. The radius can be 5, 10, 15, 25, 50 or 100 km, or all of NL.
-- The chosen place and radius are remembered in `localStorage` and kept in the URL (`?plaats=Weesp&km=15`), so a link can be shared.
+- The chosen place and radius are remembered in `localStorage` and kept in the URL (`?plaats=Weesp&km=25`), so a link can be shared.
+- The location is only asked for when someone taps "Gebruik mijn locatie". The city buttons on the start card use fixed centre points, so they need no lookup.
+
+## Town pages (`bioscoop/<town>/`)
+
+`python tools/build_pages.py` writes one page per town that has a cinema (116 now), for example `bioscoop/utrecht/`. Each is the full app opened on that town, plus plain HTML that search engines read without running scripts:
+- a Dutch title and description, naming only cinemas we have times for;
+- a canonical link and `MovieTheater` structured data;
+- the town's cinemas with addresses;
+- the films playing within 15 km this week;
+- links to nearby towns.
+
+It also writes the "Bioscopen per plaats" list at the bottom of the home page, `sitemap.xml` and `robots.txt`. The daily workflow runs it after the scrape. The output contains no dates, so pages only change when their content does.
+
+The site URL is `SITE_URL` in `tools/build_pages.py`; change it when the site moves to its own domain. `robots.txt` only takes effect at a domain's root, so until then submit `sitemap.xml` in Google Search Console.
 
 ## The cinema registry (`data/cinemas.json`)
 
