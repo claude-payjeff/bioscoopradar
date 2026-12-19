@@ -4,8 +4,8 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (base, castellum, decirkel, filmhuisgouda, forumsittard, lingefilm, nieuwekolk,
-                                    quatro, roden, texel, zevenskoop)
+from scraper.adapters.indie import (base, castellum, decirkel, demuze, filmhuisgouda, forumsittard, lingefilm,
+                                    nieuwekolk, quatro, rkzbios, roden, texel, zevenskoop)
 from scraper.common import SourceResult
 
 FIX = Path(__file__).parent / "fixtures" / "indie"
@@ -112,6 +112,25 @@ def test_texel_microdata():
                                  ("2026-12-19T14:00", "The Cat in the Hat", "NL")]
     assert shows[0].url == "https://tickets.cinematexel.nl/nl-NL/Show/Details/-1381501"
     assert shows[0].film_url.startswith("https://www.cinematexel.nl/films/film/")
+
+
+def test_de_muze_films_only_and_ticket_links():
+    shows = demuze.parse(page("demuze.html"), TODAY)
+    titles = {s.title for s in shows}
+    assert "Angry Birds 3" in titles and not any("Game Night" in t for t in titles)
+    first = [s for s in shows if s.start == "2026-12-21T15:20"]
+    assert len(first) == 1 and first[0].url == "https://tickets.demuze.nl/mtTicket/performance/10396312"
+    assert first[0].film_url == "https://demuze.nl/programma/angry-birds-3/"
+
+
+def test_rkz_bios_page_data():
+    shows = rkzbios.parse(page("rkzbios.html"), TODAY)
+    assert summary(shows, 3) == [("2026-12-19T20:30", "Wild Horse Nine", "OV"),
+                                 ("2026-12-21T20:30", "Wild Horse Nine", "OV"),
+                                 ("2026-12-28T20:30", "Wildwood", "OV")]
+    assert shows[0].url.startswith("https://rkzbios.nl/tickets?movieId=279&movieDateId=497")
+    assert shows[0].poster == "https://rkzbiosapi.jimboplatform.nl/media/original_images/wild_horse_nine_poster.jpg"
+    assert rkzbios.version_of("Nederlands") == "NL" and rkzbios.version_of("") == ""
 
 
 def test_add_shows_window_dedupe_and_versions():

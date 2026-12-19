@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T12:04:50Z",
+ "generatedAt": "2026-12-19T12:06:55Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
  "count": 215,
  "cinemas": [
@@ -1768,20 +1768,6 @@
    ]
   },
   {
-   "id": "orkz-bios-groningen",
-   "name": "ORKZ Bios",
-   "city": "Groningen",
-   "address": "Dr. D. Bosstraat",
-   "postcode": "9722HG",
-   "lat": 53.197656,
-   "lon": 6.581744,
-   "kind": "independent",
-   "osm": "node/1270529308",
-   "sources": [
-    "osm"
-   ]
-  },
-  {
    "id": "pathe-groningen",
    "name": "Pathé Groningen",
    "city": "Groningen",
@@ -1796,6 +1782,21 @@
     "type": "pathe"
    },
    "osm": "node/612076275",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "id": "rkz-bios-groningen",
+   "name": "RKZ Bios",
+   "city": "Groningen",
+   "address": "Emmastraat 15",
+   "postcode": "9722EW",
+   "lat": 53.197656,
+   "lon": 6.581744,
+   "website": "https://rkzbios.nl/",
+   "kind": "independent",
+   "osm": "node/1270529308",
    "sources": [
     "osm"
    ]
@@ -2578,10 +2579,11 @@
    "id": "theater-de-muze-noordwijk",
    "name": "Theater De Muze",
    "city": "Noordwijk",
-   "address": "Wantveld",
-   "postcode": "2202TB",
+   "address": "Wantveld 2",
+   "postcode": "2202NS",
    "lat": 52.249085,
    "lon": 4.436586,
+   "website": "https://demuze.nl/programma/",
    "kind": "independent",
    "osm": "node/5320574554",
    "sources": [
