@@ -25,7 +25,7 @@ from pathlib import Path
 
 import requests
 
-from .adapters import ccinema, cinemagouda, cineville, indie, jsonld, luxor, pathe, pauly, rsb, tricket, vista, vue
+from .adapters import ccinema, cinemagouda, cineville, indie, jsonld, kinepolis, luxor, pathe, pauly, rsb, tricket, vista, vue
 from .common import TZ, SourceResult, haversine_km, slugify, title_keys, window
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,12 +34,13 @@ OUT = ROOT / "data" / "schedule.json"
 STATUS = ROOT / "data" / "status.json"
 
 # Priority order: earlier sources win a cinema.
-SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "rsb": rsb.fetch,
+SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "kinepolis": kinepolis.fetch,
+           "rsb": rsb.fetch,
            "luxor": luxor.fetch, "ccinema": ccinema.fetch, "jsonld": jsonld.fetch,
            "tricket": tricket.fetch, "pauly": pauly.fetch,
            "vista": vista.fetch, "cinemagouda": cinemagouda.fetch,
            "indie": indie.fetch}
-DIRECT = {"vue", "pathe", "cineville", "rsb", "luxor", "ccinema", "jsonld", "tricket", "pauly", "vista", "cinemagouda", "indie"}
+DIRECT = {"vue", "pathe", "cineville", "kinepolis", "rsb", "luxor", "ccinema", "jsonld", "tricket", "pauly", "vista", "cinemagouda", "indie"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
 

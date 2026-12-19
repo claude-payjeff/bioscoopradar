@@ -22,8 +22,16 @@ try:
 except ImportError:  # pragma: no cover
     import ussl as ssl
 
-VERSION = "1.2"
-ALLOWED = ("https://www.pathe.nl/api/",)
+VERSION = "1.3"
+ALLOWED = ("https://www.pathe.nl/api/",
+           "https://kinepolisweb-programmation.kinepolis.com/api/Programmation/")
+# Extra headers per site: the ones the site's own web page sends with its API calls.
+SITE_HEADERS = {
+    "kinepolisweb-programmation.kinepolis.com": {"Origin": "https://kinepolis.nl", "Referer": "https://kinepolis.nl/"},
+}
+# Bigger answers allowed per site (Kinepolis sends the whole country at once).
+# Never more than the flash has free for the spool, see body_limit().
+SITE_MAX_BODY = {"kinepolisweb-programmation.kinepolis.com": 4_000_000}
 # Sent to the mailbox, which is ours.
 USER_AGENT = "Mozilla/5.0 (compatible; bioscoopradar-relay/" + VERSION + "; +https://github.com/claude-payjeff/bioscoopradar)"
 # Sent to the allowed site: the same browser string the scraper sends when it
@@ -84,6 +92,26 @@ def is_allowed(url, allowed):
 
 class HttpError(Exception):
     pass
+
+
+def flash_free(path):
+    """Free bytes on the file system that holds path, or None if unknown."""
+    try:
+        import os
+        st = os.statvfs(path.rsplit("/", 1)[0] or "/")
+        return st[0] * st[3]
+    except Exception:
+        return None
+
+
+def body_limit(host, spool_path):
+    """Largest answer to accept from host: its own limit, capped by free flash
+    (less 64 KB for the spool's record headers and the other files)."""
+    limit = SITE_MAX_BODY.get(host, MAX_BODY)
+    free = flash_free(spool_path)
+    if free is not None:
+        limit = max(MAX_BODY // 4, min(limit, free - 65536))
+    return limit
 
 
 class Conn:
@@ -351,10 +379,12 @@ class Relay:
 
         headers = {"User-Agent": FETCH_USER_AGENT, "Accept": "application/json",
                    "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"}
+        headers.update(SITE_HEADERS.get(host, {}))
+        limit = body_limit(host, self.spool_path)
         for attempt in range(2):
             try:
                 self.last_request[key] = _ticks()
-                status = conn.request("GET", path, headers, sink=sink)
+                status = conn.request("GET", path, headers, sink=sink, limit=limit)
                 spool.add(job["id"], st["part"], True, status, memoryview(pbuf)[:st["n"]])
                 return
             except (OSError, HttpError, ValueError) as e:

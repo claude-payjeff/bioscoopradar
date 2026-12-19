@@ -42,7 +42,7 @@ jobs:
       - name: Scrape
         id: scrape
         env:
-          # Pathé goes through the home relay (relay/) when these secrets exist.
+          # Pathé and Kinepolis go through the home relay (relay/) when these secrets exist.
           RELAY_URL: ${{ secrets.RELAY_URL }}
           RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
           SKIP: ${{ inputs.skip }}

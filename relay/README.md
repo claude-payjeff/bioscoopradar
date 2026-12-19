@@ -1,8 +1,8 @@
 # Home relay for sites that block cloud servers
 
-Pathé refuses requests from cloud networks: GitHub's servers, and ordinary web
+Pathé and Kinepolis refuse requests from cloud networks: GitHub's servers, and ordinary web
 hosting too. A home internet connection gets through. The relay lets the daily
-GitHub workflow fetch Pathé's data through a small device at home, an
+GitHub workflow fetch their data through a small device at home, an
 **ESP32-C3** running MicroPython, without opening anything at home to the
 internet:
 
@@ -12,12 +12,14 @@ GitHub workflow ◀──collects answers── mailbox
 ```
 
 - **The device only connects outward.** It asks the mailbox for work, so no port forwarding is needed and nothing at home can be reached from outside.
-- **It fetches only `https://www.pathe.nl/api/…`.** This allowlist is hard-coded in `device/relay.py`. Whatever the mailbox asks, the device can't be used to fetch anything else, on the internet or on your home network. The mailbox checks the same list.
+- **It fetches only `https://www.pathe.nl/api/…` and Kinepolis's programme (`https://kinepolisweb-programmation.kinepolis.com/api/Programmation/…`).** This allowlist is hard-coded in `device/relay.py`. Whatever the mailbox asks, the device can't be used to fetch anything else, on the internet or on your home network. The mailbox checks the same list.
 - **Two separate keys.** The workflow's key can only queue and collect; the device's key can only take and answer.
 - **No GitHub credentials** live on the device or the website.
 - **It sleeps most of the day.** The board wakes shortly before the 04:17 UTC workflow run, works for about 20–30 minutes, and deep-sleeps until the next day.
 
-If the device is offline, the workflow notices within a few minutes. It keeps the previous Pathé showtimes and reports it in `data/status.json`.
+If the device is offline, the workflow notices within a few minutes. It keeps the previous Pathé and Kinepolis showtimes and reports it in `data/status.json`.
+
+Kinepolis sends the programme of all its Dutch cinemas in one answer of a few MB. The device accepts up to 4 MB from Kinepolis (2 MB from Pathé), but never more than its flash has free for the spool file.
 
 Known limitation: the device doesn't check the TLS certificates of the mailbox
 or of Pathé (MicroPython has no certificate store). Someone who could intercept
@@ -141,6 +143,36 @@ You should see `Wi-Fi ok` and then `idle; 0 jobs, 0 errors so far; next check in
 ## 5. First run
 
 After plugging in or pressing RESET, the board stays awake for 100 minutes. So: reset it, then start **Actions → Update showtimes → Run workflow** on GitHub. The board's log shows the rounds; the workflow's summary should list `pathe` with screenings, and `data/status.json` shows `"via": "relay"`.
+
+## Updating to relay 1.3 (Kinepolis)
+
+Relay 1.3 adds Kinepolis. Two small changes, on the website and on the board:
+
+**1. Mailbox:** allow the Kinepolis address in `config.php` on the website. Over SSH:
+
+```bash
+nano ~/www/bioscoopradar-relay/config.php
+```
+
+Add this line under `'https://www.pathe.nl/api/',` (same indentation), then save with Ctrl-O, Enter, Ctrl-X:
+
+```
+        'https://kinepolisweb-programmation.kinepolis.com/api/Programmation/',
+```
+
+`index.php` itself hasn't changed.
+
+**2. Board:** get the new `relay.py` and copy it over. Plug the board into the Mac and press **RESET** (it doesn't show up on USB while it sleeps), then within a minute:
+
+```bash
+cd ~/bioscoopradar && git pull
+```
+
+```bash
+.venv/bin/mpremote connect auto fs cp relay/device/relay.py :relay.py + reset
+```
+
+`config.py` and `main.py` stay as they are. The board prints `bioscoopradar relay 1.3` when it starts (watch with `.venv/bin/mpremote connect auto repl`, leave with Ctrl-]). The next run (or **Actions → Update showtimes → Run workflow** while the board is awake) fetches Kinepolis; `data/status.json` then lists `kinepolis` with `"via": "relay"`.
 
 ## Daily life
 

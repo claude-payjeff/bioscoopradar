@@ -1,0 +1,21 @@
+{
+  "_note": "Made up for the tests, in the shape of the Kinepolis programme API (sessions with complexOperator, UTC showtime, vistaSessionId, rawSessionAttributes; films by id). Not a real answer.",
+  "sessions": [
+    {"documentType": "session", "complexOperator": "DORD", "showtime": "2026-12-20T13:30:00+00:00", "businessDay": "2026-12-20T04:00:00+00:00",
+     "hall": 3, "vistaSessionId": 105001, "rawSessionAttributes": "2D,English,nl", "isPublicScreening": true, "film": {"id": "HO00012154"}},
+    {"documentType": "session", "complexOperator": "DORD", "showtime": "2026-12-20T19:00:00+00:00", "businessDay": "2026-12-20T04:00:00+00:00",
+     "hall": 1, "vistaSessionId": 105002, "rawSessionAttributes": "IMAX,English,nl", "isPublicScreening": true, "film": {"id": "HO00012154"}},
+    {"documentType": "session", "complexOperator": "JAAR", "showtime": "2026-12-21T10:15:00+00:00", "businessDay": "2026-12-21T04:00:00+00:00",
+     "hall": 5, "vistaSessionId": 205001, "rawSessionAttributes": "2D,Dutch", "isPublicScreening": true, "film": {"id": "HO00012999"}},
+    {"documentType": "session", "complexOperator": "JAAR", "showtime": "2026-12-21T12:00:00+00:00", "businessDay": "2026-12-21T04:00:00+00:00",
+     "hall": 5, "vistaSessionId": 205002, "rawSessionAttributes": "2D", "isPublicScreening": false, "film": {"id": "HO00012999"}},
+    {"documentType": "session", "complexOperator": "XQZW", "showtime": "2026-12-21T18:00:00+00:00", "businessDay": "2026-12-21T04:00:00+00:00",
+     "hall": 2, "vistaSessionId": 305001, "rawSessionAttributes": "2D,English", "isPublicScreening": true, "film": {"id": "HO00012154"}},
+    {"documentType": "session", "complexOperator": "DORD", "showtime": "2027-02-01T19:00:00+00:00", "businessDay": "2027-02-01T04:00:00+00:00",
+     "hall": 1, "vistaSessionId": 105099, "rawSessionAttributes": "2D,English", "isPublicScreening": true, "film": {"id": "HO00012154"}}
+  ],
+  "films": [
+    {"id": "HO00012154", "corporateId": 35300, "title": "The Odyssey", "duration": 172, "genres": ["Avontuur", "Drama"]},
+    {"id": "HO00012999", "corporateId": 35444, "title": "Angry Birds 3 (NL)", "duration": 98, "genres": ["Animatie", "Familie"]}
+  ]
+}

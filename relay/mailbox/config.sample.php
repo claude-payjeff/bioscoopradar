@@ -13,5 +13,6 @@ return [
     // The only URLs the relay will fetch.
     'allowed_prefixes' => [
         'https://www.pathe.nl/api/',
+        'https://kinepolisweb-programmation.kinepolis.com/api/Programmation/',
     ],
 ];
