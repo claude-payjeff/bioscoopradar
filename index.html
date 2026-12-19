@@ -56,8 +56,8 @@
   </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-cinema-950/85 backdrop-blur-md border-b border-cinema-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+  <header class="lg:sticky lg:top-0 z-30 bg-cinema-950/85 backdrop-blur-md border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 
         <!-- Logo & Title -->
@@ -72,7 +72,7 @@
               <h1 class="text-xl font-extrabold tracking-tight text-white">
                 Bioscoop<span class="text-amber-400">radar</span>
               </h1>
-              <p class="text-xs text-zinc-400" data-i18n="tagline">Films playing near you, anywhere in the Netherlands</p>
+              <p class="hidden sm:block text-xs text-zinc-400" data-i18n="tagline">Films playing near you, anywhere in the Netherlands</p>
             </div>
           </div>
           <div class="inline-flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1 ml-4" role="group" aria-label="Taal / Language">
@@ -163,19 +163,20 @@
     </div>
   </section>
 
-  <!-- Filter Bar -->
-  <section class="bg-cinema-900/70 border-b border-cinema-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <!-- Filter Bar (hidden on phones until a place is chosen, so the start card comes first) -->
+  <section id="filterBar" class="bg-cinema-900/70 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <!-- One scrollable row on phones, wrapping on wider screens -->
+        <div class="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 w-[calc(100%+2rem)] sm:w-auto">
           <button id="kidsToggle" onclick="toggleKidsFilter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none">
             <span class="text-base leading-none" aria-hidden="true">🧸</span>
             <span data-i18n="kidsOnly">Kids Films Only</span>
             <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
           </button>
 
-          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
+          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0">
             <button data-lang="ALL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="langAll">All</button>
             <button data-lang="NL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Dutch spoken: dubbed, or a Dutch film" data-i18n="nlSpoken" data-i18n-title="nlSpokenTitle">NL Spoken</button>
             <button data-lang="OV" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Original version with Dutch subtitles" data-i18n="ovSubtitled" data-i18n-title="ovSubtitledTitle">OV Subtitled</button>
@@ -187,13 +188,13 @@
             <span id="favCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-cinema-800 text-amber-400 font-bold">0</span>
           </button>
 
-          <button onclick="openTheaterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs sm:text-sm font-medium text-zinc-200 transition">
+          <button onclick="openTheaterModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs sm:text-sm font-medium text-zinc-200 transition">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             <span data-i18n="cinemas">Cinemas</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
           <div class="flex items-center gap-2">
             <label for="sortSelect" class="sr-only" data-i18n="sortLabel">Sort films by</label>
             <select id="sortSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer">
@@ -205,6 +206,10 @@
             <span id="resultSummary" class="text-xs text-zinc-400 font-medium hidden sm:inline"></span>
           </div>
           <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
+            <button data-view="now" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <span data-i18n="byTime">By Time</span>
+            </button>
             <button data-view="movie" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
               <span data-i18n="byFilm">By Film</span>
@@ -231,16 +236,30 @@
     <div id="loadingState" class="py-20 text-center text-sm text-zinc-400" data-i18n="loading">Loading cinemas and showtimes…</div>
 
     <!-- No location yet -->
-    <div id="setLocationHint" class="hidden mb-5 p-5 rounded-2xl bg-cinema-900 border border-cinema-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <h2 class="text-base font-bold text-white" data-i18n="whereTitle">Where are you watching?</h2>
-        <p class="text-sm text-zinc-400 mt-0.5" data-i18n="whereText">Enter your postcode or city above, or use your location, to see what's playing nearby.</p>
+    <div id="setLocationHint" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/25 shadow-lg">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight" data-i18n="whereTitle">What's on near you?</h2>
+      <p class="text-sm text-zinc-300 mt-1 max-w-2xl" data-i18n="whereText">Tap your city, use your location or type your postcode. You'll see straight away what starts next.</p>
+      <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
+        <button onclick="useMyLocation()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
+          <span data-i18n="useMyLocation">Use my location</span>
+        </button>
+        <button onclick="focusLocationInput()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-zinc-100 font-semibold text-sm transition" data-i18n="typePostcode">Type postcode or town</button>
       </div>
-      <button onclick="useMyLocation()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition shrink-0" data-i18n="useMyLocation">Use my location</button>
+      <p class="text-xs font-semibold uppercase tracking-wide text-zinc-500 mt-5 mb-2" data-i18n="orPickCity">Or pick a city</p>
+      <div id="cityChips" class="flex flex-wrap gap-2"></div>
     </div>
 
+    <!-- Active filter hint -->
+    <div id="activeFilterNotice" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+      <span id="activeFilterText"></span>
+      <button onclick="resetAllFilters()" class="underline hover:text-white font-semibold" data-i18n="resetFilters">Reset filters</button>
+    </div>
+
+    <div id="contentContainer" class="space-y-5"></div>
+
     <!-- Coverage notice -->
-    <details id="coverageNotice" class="hidden mb-5 rounded-xl bg-cinema-900/70 border border-cinema-800 text-xs text-zinc-300">
+    <details id="coverageNotice" class="hidden mt-6 rounded-xl bg-cinema-900/70 border border-cinema-800 text-xs text-zinc-300">
       <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between gap-2">
         <span class="flex items-center gap-2">
           <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -250,14 +269,6 @@
       </summary>
       <div id="coverageList" class="px-4 pb-3 pt-1 text-zinc-400 leading-relaxed"></div>
     </details>
-
-    <!-- Active filter hint -->
-    <div id="activeFilterNotice" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
-      <span id="activeFilterText"></span>
-      <button onclick="resetAllFilters()" class="underline hover:text-white font-semibold" data-i18n="resetFilters">Reset filters</button>
-    </div>
-
-    <div id="contentContainer" class="space-y-5"></div>
 
     <div id="emptyState" class="hidden py-20 text-center">
       <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cinema-900 border border-cinema-800 flex items-center justify-center text-3xl">🎬</div>
@@ -333,6 +344,19 @@
 
     const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
     const STORAGE_KEY_LOC = 'bioscoopradar_location_v1';
+    const STORAGE_KEY_VIEW = 'bioscoopradar_view_v1';
+
+    // One-tap shortcuts on the start card. Fixed centre points, so a tap needs no lookup
+    // and never asks the browser for the visitor's position.
+    const CITIES = [
+      ['Amsterdam', 52.3728, 4.8936], ['Rotterdam', 51.9225, 4.4792], ['Den Haag', 52.0786, 4.2887],
+      ['Utrecht', 52.0907, 5.1214], ['Eindhoven', 51.4416, 5.4697], ['Groningen', 53.2194, 6.5665],
+      ['Tilburg', 51.5555, 5.0913], ['Almere', 52.3508, 5.2647], ['Breda', 51.5719, 4.7683],
+      ['Nijmegen', 51.8126, 5.8372], ['Arnhem', 51.9851, 5.8987], ['Haarlem', 52.3874, 4.6462],
+      ['Enschede', 52.2215, 6.8937], ['Zwolle', 52.5168, 6.0830], ['Maastricht', 50.8514, 5.6910],
+      ['Leiden', 52.1601, 4.4970], ['Den Bosch', 51.6978, 5.3037], ['Amersfoort', 52.1561, 5.3878],
+      ['Apeldoorn', 52.2112, 5.9699], ['Leeuwarden', 53.2012, 5.7999],
+    ];
 
     // =========================================================================
     // HELPERS
@@ -454,9 +478,26 @@
         dismiss: 'Dismiss',
         loading: 'Loading cinemas and showtimes…',
         loadFailed: 'Sorry — the cinema list could not be loaded. Please refresh the page.',
-        whereTitle: 'Where are you watching?',
-        whereText: "Enter your postcode or city above, or use your location, to see what's playing nearby.",
+        whereTitle: "What's on near you?",
+        whereText: "Tap your city, use your location or type your postcode. You'll see straight away what starts next.",
         useMyLocation: 'Use my location',
+        typePostcode: 'Type postcode or town',
+        orPickCity: 'Or pick a city',
+        byTime: 'By Time',
+        byTimeNeedsLocation: 'Choose a place first to see screenings by start time',
+        upNext: 'Starting soon',
+        upNextText: v => `Every screening ${v.where}, from now on. Tap one for tickets.`,
+        dayByTime: v => `${v.day}, by start time`,
+        dayByTimeText: v => `Every screening ${v.where}. Tap one for tickets.`,
+        nearPlace: v => `within ${v.km} km of ${v.place}`,
+        startsNow: 'starting now',
+        inMinutes: v => v.n < 60 ? `in ${v.n} min` : `in ${Math.floor(v.n / 60)} h${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
+        tickets: 'Tickets',
+        website: 'Website',
+        showMore: v => `Show ${v.n} more`,
+        nShowtimes: v => `${v.n} showtime${v.n === 1 ? '' : 's'}`,
+        tomorrowFrom: 'Tomorrow',
+        nothingLeftToday: "That's it for today nearby. Here's tomorrow.",
         show: 'Show',
         resetFilters: 'Reset filters',
         searchWider: 'Search wider',
@@ -550,9 +591,26 @@
         dismiss: 'Sluiten',
         loading: 'Bioscopen en voorstellingen laden…',
         loadFailed: 'Sorry, de lijst met bioscopen kon niet worden geladen. Ververs de pagina.',
-        whereTitle: 'Waar wil je naar de film?',
-        whereText: 'Vul hierboven je postcode of plaats in, of gebruik je locatie, om te zien wat er bij jou in de buurt draait.',
+        whereTitle: 'Wat draait er bij jou in de buurt?',
+        whereText: 'Tik op je stad, gebruik je locatie of typ je postcode. Dan zie je meteen wat er straks begint.',
         useMyLocation: 'Gebruik mijn locatie',
+        typePostcode: 'Postcode of plaats typen',
+        orPickCity: 'Of kies een stad',
+        byTime: 'Op tijd',
+        byTimeNeedsLocation: 'Kies eerst een plaats om voorstellingen op begintijd te zien',
+        upNext: 'Straks te zien',
+        upNextText: v => `Alle voorstellingen ${v.where}, vanaf nu. Tik erop voor kaartjes.`,
+        dayByTime: v => `${v.day}, op begintijd`,
+        dayByTimeText: v => `Alle voorstellingen ${v.where}. Tik erop voor kaartjes.`,
+        nearPlace: v => `binnen ${v.km} km van ${v.place}`,
+        startsNow: 'begint nu',
+        inMinutes: v => v.n < 60 ? `over ${v.n} min` : `over ${Math.floor(v.n / 60)} u${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
+        tickets: 'Kaartjes',
+        website: 'Website',
+        showMore: v => `Nog ${v.n} tonen`,
+        nShowtimes: v => `${v.n} ${v.n === 1 ? 'voorstelling' : 'voorstellingen'}`,
+        tomorrowFrom: 'Morgen',
+        nothingLeftToday: 'Vandaag draait er in de buurt niets meer. Dit is morgen.',
         show: 'Toon',
         resetFilters: 'Filters wissen',
         searchWider: 'Zoek verder weg',
@@ -727,7 +785,7 @@
       language: 'ALL',
       favsOnly: false,
       sortBy: 'distance',
-      view: 'movie',
+      view: 'now',                    // 'now' (by start time), 'movie' or 'theater'; remembered once chosen
       location: null,                 // { label, lat, lon, source: 'search' | 'gps' }
       radiusKm: CONFIG.defaultRadiusKm,
     };
@@ -855,6 +913,8 @@
           }
         }
       } catch (e) { /* ignore */ }
+      const savedView = safeStorage.getItem(STORAGE_KEY_VIEW);
+      if (['now', 'movie', 'theater'].includes(savedView)) state.view = savedView;
       if (usingMemoryStorage) document.getElementById('storageFallbackBanner').classList.remove('hidden');
     }
 
@@ -926,6 +986,25 @@
     function clearLocation() {
       setLocation(null);
       document.getElementById('locationInput').focus();
+    }
+
+    function focusLocationInput() {
+      const input = document.getElementById('locationInput');
+      input.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      input.focus();
+    }
+
+    function chooseCity(name) {
+      const city = CITIES.find(c => c[0] === name);
+      if (!city) return;
+      setLocation({ label: city[0], lat: city[1], lon: city[2], source: 'city' });
+    }
+
+    function renderCityChips() {
+      document.getElementById('cityChips').innerHTML = CITIES.map(([name]) =>
+        `<button data-city="${esc(name)}" class="city-btn px-3.5 py-2 rounded-xl bg-cinema-950/80 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-sm font-semibold text-zinc-200 transition">${esc(name)}</button>`
+      ).join('');
+      document.querySelectorAll('.city-btn').forEach(btn => btn.addEventListener('click', () => chooseCity(btn.dataset.city)));
     }
 
     function useMyLocation() {
@@ -1168,7 +1247,7 @@
     // =========================================================================
     // FILTERING
     // =========================================================================
-    function getFilteredMovies() {
+    function getFilteredMovies(date = state.date) {
       const q = state.search.trim().toLowerCase();
 
       return movies.map(movie => {
@@ -1183,7 +1262,7 @@
 
         const byCinema = new Map();
         for (const s of movie.showtimes) {
-          if (s.day !== state.date || !versionMatches(s.version)) continue;
+          if (s.day !== date || !versionMatches(s.version)) continue;
           const cinema = getCinema(s.cinemaId);
           if (!cinema) continue;
           if (!isInRange(cinema.id)) continue;
@@ -1240,8 +1319,8 @@
         btn.className = `date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
       });
 
-      const toggleOn = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
-      const toggleOff = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
+      const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
+      const toggleOff = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
       document.getElementById('kidsToggle').className = state.kidsOnly ? toggleOn : toggleOff;
       document.getElementById('kidsStatusDot').className = `w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
       document.getElementById('favToggle').className = state.favsOnly ? toggleOn : toggleOff;
@@ -1249,14 +1328,19 @@
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === state.language;
-        btn.className = `lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+        btn.className = `lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
       });
+      const view = effectiveView();
       document.querySelectorAll('.view-btn').forEach(btn => {
-        const active = btn.dataset.view === state.view;
-        btn.className = `view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+        const active = btn.dataset.view === view;
+        const unavailable = btn.dataset.view === 'now' && !state.location;
+        btn.disabled = unavailable;
+        btn.title = unavailable ? t('byTimeNeedsLocation') : '';
+        btn.className = `view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : unavailable ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-white'}`;
       });
 
       const sortSelect = document.getElementById('sortSelect');
+      sortSelect.classList.toggle('hidden', view === 'now');
       sortSelect.querySelector('option[value="distance"]').disabled = !state.location;
       sortSelect.value = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
     }
@@ -1266,6 +1350,7 @@
       const hint = document.getElementById('setLocationHint');
       const coverage = document.getElementById('coverageNotice');
       hint.classList.toggle('hidden', !!state.location);
+      document.getElementById('filterBar').classList.toggle('max-sm:hidden', !state.location);
 
       const inRange = cinemas.filter(c => isInRange(c.id));
       const withData = inRange.filter(c => cinemasWithData.has(c.id));
@@ -1397,14 +1482,157 @@
       widen.classList.toggle('hidden', !canWiden);
     }
 
-    function render() {
+    // =========================================================================
+    // BY START TIME ("what starts next near me")
+    // =========================================================================
+    const TIMELINE_PAGE = 60;
+    const STARTED_GRACE_MS = 5 * 60 * 1000;   // trailers run first, so a film that "started" 5 minutes ago is still catchable
+    let timelineLimit = TIMELINE_PAGE;
+
+    // Needs a place: a by-time list of the whole country is no use to anyone.
+    function effectiveView() { return state.view === 'now' && !state.location ? 'movie' : state.view; }
+    function isToday(iso) { return iso === toLocalIsoDate(new Date()); }
+    function startMs(day, time) { return new Date(`${day}T${time}:00`).getTime(); }
+    function nextDayIso(iso) {
+      const d = new Date(`${iso}T12:00:00`);
+      d.setDate(d.getDate() + 1);
+      return toLocalIsoDate(d);
+    }
+
+    // Every screening of the filtered films on one day, earliest first, then favourites, then nearest.
+    function timelineRows(date, fromMs) {
+      const rows = [];
+      for (const movie of getFilteredMovies(date)) {
+        for (const [cid, slots] of movie.byCinema) {
+          for (const slot of slots) {
+            const at = startMs(date, slot.time);
+            if (fromMs != null && at < fromMs) continue;
+            rows.push({ movie, cinema: getCinema(cid), slot, at, km: distanceTo(cid), fav: favoriteTheaterIds.has(cid) });
+          }
+        }
+      }
+      return rows.sort((a, b) => a.at - b.at || (b.fav - a.fav) || ((a.km ?? Infinity) - (b.km ?? Infinity)) || a.movie.title.localeCompare(b.movie.title));
+    }
+
+    // Today: from now on, and tomorrow's too when the evening is nearly over. Other days: the whole day.
+    function buildTimeline() {
+      const today = isToday(state.date);
+      const rows = timelineRows(state.date, today ? Date.now() - STARTED_GRACE_MS : null);
+      const tomorrow = today && rows.length < 8 ? timelineRows(nextDayIso(state.date), null) : [];
+      return { today, rows, tomorrow };
+    }
+
+    function relativeLabel(at, now = Date.now()) {
+      const mins = Math.round((at - now) / 60000);
+      if (mins <= 0) return t('startsNow');
+      return mins > 180 ? '' : t('inMinutes', { n: mins });
+    }
+
+    function versionChip(version) {
+      if (version === 'NL') return `<span class="px-1.5 py-px rounded bg-sky-500/20 text-sky-300 border border-sky-500/35 text-[10px] font-bold" title="${esc(t('nlSpokenTitle'))}">NL</span>`;
+      if (version === 'OV') return `<span class="px-1.5 py-px rounded bg-zinc-800 text-zinc-300 border border-zinc-700 text-[10px] font-bold" title="${esc(t('ovSubtitledTitle'))}">OV</span>`;
+      return '';
+    }
+
+    function timelineRow(r, live) {
+      const s = r.slot;
+      const hasTicket = !!s.url && safeUrl(s.url) !== '#';
+      const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
+      const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
+      const flags = (s.flags || []).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(s.flags.join(' · '))}</span>` : '';
+      return `
+        <a href="${href}" target="_blank" rel="noopener" data-at="${r.at}" ${live ? 'data-live="1"' : ''}
+           title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}"
+           class="timeline-row group flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 hover:border-amber-400/70 hover:bg-cinema-850 transition">
+          <div class="w-[4.5rem] shrink-0">
+            <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
+            <div class="rel text-[11px] text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-bold text-white truncate">${esc(r.movie.title)}</span>
+              ${r.movie.isKids ? '<span class="shrink-0" aria-hidden="true">🧸</span>' : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
+              <span><span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
+              ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
+              ${versionChip(s.version)}
+              ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-500" title="${esc(t('kijkwijzer'))}">${esc(r.movie.kijkwijzer)}</span>` : ''}
+              ${flags}
+            </div>
+          </div>
+          <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
+          <svg class="sm:hidden w-4 h-4 text-zinc-500 group-hover:text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>`;
+    }
+
+    function renderTimeline({ today, rows, tomorrow }) {
+      const where = state.radiusKm ? t('nearPlace', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+      const dayLabel = (DATE_OPTIONS.find(o => o.iso === state.date) || {}).fullLabel || state.date;
+      const head = today
+        ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t('upNext'))}</h2><p class="text-sm text-zinc-400 mt-0.5">${esc(t('upNextText', { where }))}</p>`
+        : `<h2 class="text-xl font-extrabold text-white tracking-tight first-letter:uppercase">${esc(t('dayByTime', { day: dayLabel }))}</h2><p class="text-sm text-zinc-400 mt-0.5">${esc(t('dayByTimeText', { where }))}</p>`;
+
+      const divider = text => `<div class="pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-500">${esc(text)}</div>`;
+      const parts = [`<div class="mb-2">${head}</div>`];
+      let shown = 0;
+      let lastHour = null;
+      const add = (list, live) => {
+        for (const r of list) {
+          if (shown >= timelineLimit) return;
+          const hour = r.slot.time.slice(0, 2);
+          if (hour !== lastHour) { parts.push(divider(`${hour}:00`)); lastHour = hour; }
+          parts.push(timelineRow(r, live));
+          shown++;
+        }
+      };
+      add(rows, today);
+      if (tomorrow.length && shown < timelineLimit) {
+        parts.push(`<div class="pt-6 pb-1 border-t border-cinema-800 mt-4"><h3 class="text-base font-extrabold text-white">${esc(t('tomorrowFrom'))}</h3>${rows.length ? '' : `<p class="text-sm text-zinc-400 mt-0.5">${esc(t('nothingLeftToday'))}</p>`}</div>`);
+        lastHour = null;
+        add(tomorrow, false);
+      }
+      const total = rows.length + tomorrow.length;
+      if (total > shown) {
+        parts.push(`<div class="pt-4 text-center"><button onclick="showMoreTimeline()" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">${esc(t('showMore', { n: Math.min(TIMELINE_PAGE, total - shown) }))}</button></div>`);
+      }
+      return parts.join('');
+    }
+
+    function showMoreTimeline() {
+      timelineLimit += TIMELINE_PAGE;
+      render(true);
+    }
+
+    // Keeps "in 12 min" current, drops screenings that have started, and rolls over at midnight.
+    function tickTimeline() {
+      if (document.hidden || !document.getElementById('loadingState').classList.contains('hidden')) return;
+      const todayIso = toLocalIsoDate(new Date());
+      if (DATE_OPTIONS[0].iso !== todayIso) {
+        const wasToday = state.date === DATE_OPTIONS[0].iso;
+        DATE_OPTIONS = buildDateOptions();
+        if (wasToday || !DATE_OPTIONS.some(o => o.iso === state.date)) state.date = todayIso;
+        renderDateButtons();
+        render();
+        return;
+      }
+      if (effectiveView() !== 'now' || !isToday(state.date)) return;
+      const now = Date.now();
+      const live = [...document.querySelectorAll('.timeline-row[data-live]')];
+      if (live.some(el => Number(el.dataset.at) < now - STARTED_GRACE_MS)) { render(true); return; }
+      for (const el of live) el.querySelector('.rel').textContent = relativeLabel(Number(el.dataset.at), now);
+    }
+
+    function render(keepTimelineLimit = false) {
+      if (!keepTimelineLimit) timelineLimit = TIMELINE_PAGE;
       updateControlStyles();
       renderLocationSummary();
 
-      const filtered = getFilteredMovies();
       const container = document.getElementById('contentContainer');
       const emptyState = document.getElementById('emptyState');
       const summary = document.getElementById('resultSummary');
+      const view = effectiveView();
+      container.className = view === 'now' ? 'space-y-2' : 'space-y-5';
 
       const hints = [];
       if (state.kidsOnly) hints.push(t('hintKids'));
@@ -1414,16 +1642,28 @@
       document.getElementById('activeFilterNotice').classList.toggle('hidden', hints.length === 0);
       document.getElementById('activeFilterText').textContent = hints.length ? t('activeFilters', { list: hints.join(' · ') }) : '';
 
-      if (filtered.length === 0) {
+      const showEmpty = () => {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
         summary.textContent = t('zeroResults');
         renderEmptyState();
+      };
+
+      if (view === 'now') {
+        const timeline = buildTimeline();
+        const total = timeline.rows.length + timeline.tomorrow.length;
+        if (!total) { showEmpty(); return; }
+        emptyState.classList.add('hidden');
+        summary.textContent = t('nShowtimes', { n: total });
+        container.innerHTML = renderTimeline(timeline);
         return;
       }
+
+      const filtered = getFilteredMovies();
+      if (filtered.length === 0) { showEmpty(); return; }
       emptyState.classList.add('hidden');
 
-      if (state.view === 'movie') {
+      if (view === 'movie') {
         summary.textContent = t('nFilms', { n: filtered.length });
         container.innerHTML = filtered.map(renderMovieCard).join('');
       } else {
@@ -1565,7 +1805,14 @@
       document.getElementById('theaterSearchInput').addEventListener('input', renderTheaterModalList);
       document.getElementById('modalInRangeOnly').addEventListener('change', renderTheaterModalList);
       document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => { state.language = btn.dataset.lang; render(); }));
-      document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => { state.view = btn.dataset.view; render(); }));
+      document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        safeStorage.setItem(STORAGE_KEY_VIEW, state.view);
+        render();
+      }));
+      renderCityChips();
+      setInterval(tickTimeline, 30 * 1000);
+      document.addEventListener('visibilitychange', tickTimeline);
       document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheaterModal(); });
 
