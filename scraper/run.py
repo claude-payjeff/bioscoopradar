@@ -25,7 +25,7 @@ from pathlib import Path
 
 import requests
 
-from .adapters import cineville, interim, pathe, vue
+from .adapters import cineville, interim, pathe, rsb, vue
 from .common import TZ, SourceResult, haversine_km, slugify, title_keys, window
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,8 +34,9 @@ OUT = ROOT / "data" / "schedule.json"
 STATUS = ROOT / "data" / "status.json"
 
 # Priority order: earlier sources win a cinema.
-SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "interim": interim.fetch}
-DIRECT = {"vue", "pathe", "cineville"}
+SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch, "rsb": rsb.fetch,
+           "interim": interim.fetch}
+DIRECT = {"vue", "pathe", "cineville", "rsb"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
 
@@ -45,8 +46,11 @@ class Registry:
         self.cinemas = cinemas
         self.by_alias = {a: c["id"] for c in cinemas for a in c.get("aliases", [])}
         self.by_cineville = {c["cineville"]: c["id"] for c in cinemas if c.get("cineville")}
+        self.ids = {c["id"] for c in cinemas}
 
     def match(self, ref: str, info: dict) -> str | None:
+        if info.get("registryId"):  # adapters that list their cinemas by registry id
+            return info["registryId"] if info["registryId"] in self.ids else None
         if info.get("cineville"):  # exact only: arthouses often sit next to a chain cinema
             return self.by_cineville.get(info["cineville"])
         if info.get("legacyId") and info["legacyId"] in self.by_alias:
