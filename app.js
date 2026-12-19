@@ -142,7 +142,7 @@ const STRINGS = {
     locating: 'Locating…',
     within: 'Within',
     allOfNL: 'All of NL',
-    kidsOnly: 'Kids Films Only',
+    kidsOnly: 'Kids Films Only', kidsShort: 'Kids films',
     langAll: 'All',
     nlSpoken: 'NL Spoken',
     nlSpokenTitle: 'Dutch spoken: dubbed, or a Dutch film',
@@ -150,7 +150,7 @@ const STRINGS = {
     ovSubtitledTitle: 'Original version with Dutch subtitles',
     mixTitle: 'Both dubbed (NL) and original-version (OV) screenings',
     noDialogue: 'No Dialogue',
-    favsOnly: 'Favourites Only',
+    favsOnly: 'Favourites Only', favsShort: 'Favourites',
     cinemas: 'Cinemas',
     sortLabel: 'Sort films by',
     sortDistance: 'Sort: Nearest First',
@@ -258,7 +258,7 @@ const STRINGS = {
     locating: 'Locatie zoeken…',
     within: 'Binnen',
     allOfNL: 'Heel Nederland',
-    kidsOnly: 'Alleen kinderfilms',
+    kidsOnly: 'Alleen kinderfilms', kidsShort: 'Kinderfilms',
     langAll: 'Alle',
     nlSpoken: 'NL gesproken',
     nlSpokenTitle: 'Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film',
@@ -266,7 +266,7 @@ const STRINGS = {
     ovSubtitledTitle: 'Originele versie met Nederlandse ondertiteling',
     mixTitle: 'Zowel Nederlands gesproken (NL) als originele versie (OV)',
     noDialogue: 'Zonder dialoog',
-    favsOnly: 'Alleen favorieten',
+    favsOnly: 'Alleen favorieten', favsShort: 'Favorieten',
     cinemas: 'Bioscopen',
     sortLabel: 'Sorteer films op',
     sortDistance: 'Sorteer: dichtstbij',
@@ -1032,8 +1032,8 @@ function updateControlStyles() {
     btn.className = `date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
   });
 
-  const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
-  const toggleOff = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
+  const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
+  const toggleOff = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
   document.getElementById('kidsToggle').className = state.kidsOnly ? toggleOn : toggleOff;
   document.getElementById('kidsStatusDot').className = `w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
   document.getElementById('favToggle').className = state.favsOnly ? toggleOn : toggleOff;
@@ -1041,7 +1041,7 @@ function updateControlStyles() {
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const active = btn.dataset.lang === state.language;
-    btn.className = `lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+    btn.className = `lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
   });
   const view = effectiveView();
   document.querySelectorAll('.view-btn').forEach(btn => {
