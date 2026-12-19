@@ -83,12 +83,23 @@ def parse_venues(payload) -> dict:
     return out
 
 
+_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+_MD_EMPHASIS = re.compile(r"(?<!\w)(\*\*|__|\*|_)(?=\S)(.+?)(?<=\S)\1(?!\w)")
+
+
+def plain_text(markdown: str) -> str:
+    """Cineville writes descriptions in Markdown; the app shows plain text."""
+    text = _MD_LINK.sub(r"\1", markdown or "")
+    text = _MD_EMPHASIS.sub(r"\2", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def film_meta(p: dict) -> dict:
     attrs = p.get("attributes") or {}
     loc = p.get("localizableAttributes") or {}
     title, _ = film_title(p.get("title") or "")
     poster = ((p.get("assets") or {}).get("poster") or {}).get("url") or ""
-    synopsis = (loc.get("shortDescription") or "").strip() or (loc.get("description") or "").strip()[:300]
+    synopsis = plain_text(loc.get("shortDescription") or "") or plain_text(loc.get("description") or "")[:300]
     return {
         "title": title,
         "originalTitle": "",

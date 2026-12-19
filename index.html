@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="nl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -72,8 +72,12 @@
               <h1 class="text-xl font-extrabold tracking-tight text-white">
                 Bioscoop<span class="text-amber-400">radar</span>
               </h1>
-              <p class="text-xs text-zinc-400">Films playing near you, anywhere in the Netherlands</p>
+              <p class="text-xs text-zinc-400" data-i18n="tagline">Films playing near you, anywhere in the Netherlands</p>
             </div>
+          </div>
+          <div class="inline-flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1 ml-4" role="group" aria-label="Taal / Language">
+            <button data-ui-lang="nl" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="nl" title="Nederlands">NL</button>
+            <button data-ui-lang="en" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="en" title="English">EN</button>
           </div>
         </div>
 
@@ -83,14 +87,15 @@
             <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
             </svg>
-            <label for="searchInput" class="sr-only">Search films, cinemas, genres</label>
+            <label for="searchInput" class="sr-only" data-i18n="searchLabel">Search films, cinemas, genres</label>
             <input
               id="searchInput"
               type="text"
               placeholder="Search films, cinemas, genres..."
+              data-i18n-placeholder="searchPlaceholder"
               class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
             />
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Clear search">
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Clear search" data-i18n-aria="clearSearch">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
@@ -111,7 +116,7 @@
           <!-- Postcode / city input with suggestions -->
           <div class="relative flex-1 sm:max-w-sm">
             <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <label for="locationInput" class="sr-only">Postcode or city</label>
+            <label for="locationInput" class="sr-only" data-i18n="locationLabel">Postcode or city</label>
             <input
               id="locationInput"
               type="text"
@@ -121,9 +126,10 @@
               aria-expanded="false"
               aria-controls="locationSuggestions"
               placeholder="Postcode or city (e.g. 1381 or Weesp)"
+              data-i18n-placeholder="locationPlaceholder"
               class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-950 border border-cinema-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
             />
-            <button id="clearLocationBtn" onclick="clearLocation()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Clear location" title="Clear location">
+            <button id="clearLocationBtn" onclick="clearLocation()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Clear location" title="Clear location" data-i18n-aria="clearLocation" data-i18n-title="clearLocation">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
             <ul id="locationSuggestions" role="listbox" class="hidden absolute z-40 mt-1.5 w-full bg-cinema-900 border border-cinema-700 rounded-xl shadow-2xl overflow-hidden text-sm"></ul>
@@ -133,12 +139,12 @@
           <!-- My location -->
           <button id="gpsBtn" onclick="useMyLocation()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-sm font-semibold text-zinc-200 transition shrink-0">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
-            <span id="gpsBtnLabel">My location</span>
+            <span id="gpsBtnLabel" data-i18n="myLocation">My location</span>
           </button>
 
           <!-- Radius -->
           <div class="flex items-center gap-2 shrink-0">
-            <label for="radiusSelect" class="text-xs font-semibold text-zinc-400">Within</label>
+            <label for="radiusSelect" class="text-xs font-semibold text-zinc-400" data-i18n="within">Within</label>
             <select id="radiusSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-400 cursor-pointer">
               <option value="5">5 km</option>
               <option value="10">10 km</option>
@@ -146,7 +152,7 @@
               <option value="25">25 km</option>
               <option value="50">50 km</option>
               <option value="100">100 km</option>
-              <option value="0">All of NL</option>
+              <option value="0" data-i18n="allOfNL">All of NL</option>
             </select>
           </div>
           </div>
@@ -165,47 +171,47 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <button id="kidsToggle" onclick="toggleKidsFilter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none">
             <span class="text-base leading-none" aria-hidden="true">🧸</span>
-            <span>Kids Films Only</span>
+            <span data-i18n="kidsOnly">Kids Films Only</span>
             <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
           </button>
 
           <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
-            <button data-lang="ALL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
-            <button data-lang="NL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Dutch spoken: dubbed, or a Dutch film">NL Spoken</button>
-            <button data-lang="OV" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Original version with Dutch subtitles">OV Subtitled</button>
+            <button data-lang="ALL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="langAll">All</button>
+            <button data-lang="NL" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Dutch spoken: dubbed, or a Dutch film" data-i18n="nlSpoken" data-i18n-title="nlSpokenTitle">NL Spoken</button>
+            <button data-lang="OV" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="Original version with Dutch subtitles" data-i18n="ovSubtitled" data-i18n-title="ovSubtitledTitle">OV Subtitled</button>
           </div>
 
           <button id="favToggle" onclick="toggleFavFilter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer select-none">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span>Favourites Only</span>
+            <span data-i18n="favsOnly">Favourites Only</span>
             <span id="favCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-cinema-800 text-amber-400 font-bold">0</span>
           </button>
 
           <button onclick="openTheaterModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs sm:text-sm font-medium text-zinc-200 transition">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-            Cinemas
+            <span data-i18n="cinemas">Cinemas</span>
           </button>
         </div>
 
         <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
           <div class="flex items-center gap-2">
-            <label for="sortSelect" class="sr-only">Sort films by</label>
+            <label for="sortSelect" class="sr-only" data-i18n="sortLabel">Sort films by</label>
             <select id="sortSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer">
-              <option value="distance">Sort: Nearest First</option>
-              <option value="rating">Sort: Highest Rated</option>
-              <option value="showtimes">Sort: Most Showtimes</option>
-              <option value="title">Sort: Title (A–Z)</option>
+              <option value="distance" data-i18n="sortDistance">Sort: Nearest First</option>
+              <option value="rating" data-i18n="sortRating">Sort: Highest Rated</option>
+              <option value="showtimes" data-i18n="sortShowtimes">Sort: Most Showtimes</option>
+              <option value="title" data-i18n="sortTitle">Sort: Title (A–Z)</option>
             </select>
             <span id="resultSummary" class="text-xs text-zinc-400 font-medium hidden sm:inline"></span>
           </div>
           <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
             <button data-view="movie" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
-              By Film
+              <span data-i18n="byFilm">By Film</span>
             </button>
             <button data-view="theater" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-              By Cinema
+              <span data-i18n="byCinema">By Cinema</span>
             </button>
           </div>
         </div>
@@ -217,20 +223,20 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div id="storageFallbackBanner" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs text-amber-200">
-      <span><strong>Session-only mode:</strong> this browser blocks storage here, so your location and favourites last for this visit only.</span>
-      <button onclick="document.getElementById('storageFallbackBanner').classList.add('hidden')" class="px-2 py-1 rounded-lg hover:bg-amber-500/20 text-amber-300 font-semibold shrink-0 transition">Dismiss</button>
+      <span data-i18n-html="sessionOnly"><strong>Session-only mode:</strong> this browser blocks storage here, so your location and favourites last for this visit only.</span>
+      <button onclick="document.getElementById('storageFallbackBanner').classList.add('hidden')" class="px-2 py-1 rounded-lg hover:bg-amber-500/20 text-amber-300 font-semibold shrink-0 transition" data-i18n="dismiss">Dismiss</button>
     </div>
 
     <!-- Loading -->
-    <div id="loadingState" class="py-20 text-center text-sm text-zinc-400">Loading cinemas and showtimes…</div>
+    <div id="loadingState" class="py-20 text-center text-sm text-zinc-400" data-i18n="loading">Loading cinemas and showtimes…</div>
 
     <!-- No location yet -->
     <div id="setLocationHint" class="hidden mb-5 p-5 rounded-2xl bg-cinema-900 border border-cinema-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h2 class="text-base font-bold text-white">Where are you watching?</h2>
-        <p class="text-sm text-zinc-400 mt-0.5">Enter your postcode or city above, or use your location, to see what's playing nearby.</p>
+        <h2 class="text-base font-bold text-white" data-i18n="whereTitle">Where are you watching?</h2>
+        <p class="text-sm text-zinc-400 mt-0.5" data-i18n="whereText">Enter your postcode or city above, or use your location, to see what's playing nearby.</p>
       </div>
-      <button onclick="useMyLocation()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition shrink-0">Use my location</button>
+      <button onclick="useMyLocation()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition shrink-0" data-i18n="useMyLocation">Use my location</button>
     </div>
 
     <!-- Coverage notice -->
@@ -240,7 +246,7 @@
           <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span id="coverageText"></span>
         </span>
-        <span class="text-amber-400 font-semibold shrink-0">Show</span>
+        <span class="text-amber-400 font-semibold shrink-0" data-i18n="show">Show</span>
       </summary>
       <div id="coverageList" class="px-4 pb-3 pt-1 text-zinc-400 leading-relaxed"></div>
     </details>
@@ -248,18 +254,18 @@
     <!-- Active filter hint -->
     <div id="activeFilterNotice" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
       <span id="activeFilterText"></span>
-      <button onclick="resetAllFilters()" class="underline hover:text-white font-semibold">Reset filters</button>
+      <button onclick="resetAllFilters()" class="underline hover:text-white font-semibold" data-i18n="resetFilters">Reset filters</button>
     </div>
 
     <div id="contentContainer" class="space-y-5"></div>
 
     <div id="emptyState" class="hidden py-20 text-center">
       <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cinema-900 border border-cinema-800 flex items-center justify-center text-3xl">🎬</div>
-      <h3 id="emptyTitle" class="text-lg font-bold text-white mb-1">No showtimes match your filters</h3>
+      <h3 id="emptyTitle" class="text-lg font-bold text-white mb-1"></h3>
       <p id="emptyText" class="text-sm text-zinc-400 max-w-md mx-auto mb-5"></p>
       <div class="flex flex-wrap justify-center gap-2">
-        <button id="widenRadiusBtn" onclick="widenRadius()" class="hidden px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">Search wider</button>
-        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">Reset filters</button>
+        <button id="widenRadiusBtn" onclick="widenRadius()" class="hidden px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition" data-i18n="searchWider">Search wider</button>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="resetFilters">Reset filters</button>
       </div>
     </div>
   </main>
@@ -268,7 +274,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
       <div class="space-y-1">
         <p id="coverageFooter"></p>
-        <p>Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location stays in your browser.</p>
+        <p data-i18n-html="credits">Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location stays in your browser.</p>
       </div>
       <p id="dataUpdatedLabel" class="text-zinc-400 font-medium shrink-0"></p>
     </div>
@@ -281,10 +287,10 @@
       <div class="w-full max-w-2xl bg-cinema-900 border border-cinema-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         <div class="px-6 py-4 border-b border-cinema-800 flex items-center justify-between">
           <div>
-            <h2 id="theaterModalTitle" class="text-lg font-bold text-white">Cinemas</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Star the cinemas you visit most. Saved in this browser.</p>
+            <h2 id="theaterModalTitle" class="text-lg font-bold text-white" data-i18n="cinemas">Cinemas</h2>
+            <p class="text-xs text-zinc-400 mt-0.5" data-i18n="starHint">Star the cinemas you visit most. Saved in this browser.</p>
           </div>
-          <button onclick="closeTheaterModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800 transition" aria-label="Close">
+          <button onclick="closeTheaterModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800 transition" aria-label="Close" data-i18n-aria="close">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -292,21 +298,21 @@
         <div class="px-6 py-3 bg-cinema-950/60 border-b border-cinema-800 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-            <label for="theaterSearchInput" class="sr-only">Filter cinemas</label>
-            <input id="theaterSearchInput" type="text" placeholder="Filter by name or city..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-cinema-900 border border-cinema-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+            <label for="theaterSearchInput" class="sr-only" data-i18n="filterCinemas">Filter cinemas</label>
+            <input id="theaterSearchInput" type="text" placeholder="Filter by name or city..." data-i18n-placeholder="filterPlaceholder" class="w-full pl-9 pr-3 py-2 rounded-lg bg-cinema-900 border border-cinema-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
           </div>
           <label class="inline-flex items-center gap-2 text-xs text-zinc-300 font-medium cursor-pointer select-none">
             <input id="modalInRangeOnly" type="checkbox" class="accent-amber-500" checked>
-            Only within radius
+            <span data-i18n="onlyInRadius">Only within radius</span>
           </label>
-          <button onclick="clearAllTheaters()" class="px-3 py-2 rounded-lg bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs font-semibold text-zinc-400 hover:text-white transition">Clear stars</button>
+          <button onclick="clearAllTheaters()" class="px-3 py-2 rounded-lg bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs font-semibold text-zinc-400 hover:text-white transition" data-i18n="clearStars">Clear stars</button>
         </div>
 
         <div id="theaterModalList" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
         <div class="px-6 py-4 border-t border-cinema-800 bg-cinema-950/60 flex items-center justify-between">
           <span id="modalFavSummary" class="text-xs text-zinc-400 font-medium"></span>
-          <button onclick="closeTheaterModal()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">Done</button>
+          <button onclick="closeTheaterModal()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="done">Done</button>
         </div>
       </div>
     </div>
@@ -412,6 +418,272 @@
     };
 
     // =========================================================================
+    // LANGUAGE (Dutch / English)
+    // =========================================================================
+    // Strings are plain text unless used with data-i18n-html (our own markup only).
+    // Functions take an object of values; plurals are handled inside them.
+    const STRINGS = {
+      en: {
+        pageTitle: 'Bioscoopradar — Films playing near you',
+        pageDescription: 'Find films playing at cinemas near you anywhere in the Netherlands. Filter by distance, kids films, NL dubbed or original version.',
+        tagline: 'Films playing near you, anywhere in the Netherlands',
+        searchLabel: 'Search films, cinemas, genres',
+        searchPlaceholder: 'Search films, cinemas, genres...',
+        clearSearch: 'Clear search',
+        locationLabel: 'Postcode or city',
+        locationPlaceholder: 'Postcode or city (e.g. 1381 or Weesp)',
+        clearLocation: 'Clear location',
+        myLocation: 'My location',
+        myLocationSuffix: 'my location',
+        locating: 'Locating…',
+        within: 'Within',
+        allOfNL: 'All of NL',
+        kidsOnly: 'Kids Films Only',
+        langAll: 'All',
+        nlSpoken: 'NL Spoken',
+        nlSpokenTitle: 'Dutch spoken: dubbed, or a Dutch film',
+        ovSubtitled: 'OV Subtitled',
+        ovSubtitledTitle: 'Original version with Dutch subtitles',
+        mixTitle: 'Both dubbed (NL) and original-version (OV) screenings',
+        noDialogue: 'No Dialogue',
+        favsOnly: 'Favourites Only',
+        cinemas: 'Cinemas',
+        sortLabel: 'Sort films by',
+        sortDistance: 'Sort: Nearest First',
+        sortRating: 'Sort: Highest Rated',
+        sortShowtimes: 'Sort: Most Showtimes',
+        sortTitle: 'Sort: Title (A–Z)',
+        byFilm: 'By Film',
+        byCinema: 'By Cinema',
+        sessionOnly: '<strong>Session-only mode:</strong> this browser blocks storage here, so your location and favourites last for this visit only.',
+        dismiss: 'Dismiss',
+        loading: 'Loading cinemas and showtimes…',
+        loadFailed: 'Sorry — the cinema list could not be loaded. Please refresh the page.',
+        whereTitle: 'Where are you watching?',
+        whereText: "Enter your postcode or city above, or use your location, to see what's playing nearby.",
+        useMyLocation: 'Use my location',
+        show: 'Show',
+        resetFilters: 'Reset filters',
+        searchWider: 'Search wider',
+        credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location stays in your browser.',
+        starHint: 'Star the cinemas you visit most. Saved in this browser.',
+        close: 'Close',
+        filterCinemas: 'Filter cinemas',
+        filterPlaceholder: 'Filter by name or city...',
+        onlyInRadius: 'Only within radius',
+        clearStars: 'Clear stars',
+        done: 'Done',
+        today: 'Today',
+        tomorrow: 'Tomorrow',
+        place: 'place', municipality: 'municipality', postcode: 'postcode',
+        noGeolocation: 'Location is not available in this browser — type your postcode instead',
+        showingNear: v => `Showing cinemas near ${v.place}`,
+        permissionDenied: 'Location permission was denied — type your postcode or city instead',
+        noPosition: 'Could not get your location — type your postcode or city instead',
+        lookupFailed: 'Location lookup failed — please try again',
+        notFound: v => `Couldn't find "${v.q}" — try a postcode or town name`,
+        kijkwijzer: 'Kijkwijzer',
+        imdbRating: 'IMDb rating', audienceRating: 'Audience rating', moviemeterRating: 'MovieMeter rating',
+        addFav: 'Add to favourites', removeFav: 'Remove from favourites',
+        bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
+        cinemasNationwide: v => `${v.n} cinemas across the Netherlands`,
+        nCinemas: v => `${v.n} cinema${v.n === 1 ? '' : 's'}`,
+        withinOf: v => `within ${v.km} km of ${v.place}`,
+        inNL: 'in the Netherlands',
+        withShowtimes: v => `${v.n} with showtimes`,
+        notCovered: v => `${v.n} cinema${v.n === 1 ? '' : 's'} in this area ${v.n === 1 ? "isn't" : "aren't"} covered yet — check their own websites for now.`,
+        kids: 'Kids',
+        nearest: 'nearest',
+        minutes: v => `${v.n} min`,
+        noDataNear: v => `We don't have showtimes for cinemas near ${v.place} yet`,
+        noCinemasWithin: v => `No cinemas within ${v.km} km`,
+        stillAdding: v => `There ${v.n === 1 ? 'is 1 cinema' : `are ${v.n} cinemas`} within ${v.km} km, but we're still adding their programmes. Try a wider radius in the meantime.`,
+        tryWider: 'Try a wider radius.',
+        noMatch: 'No showtimes match your filters',
+        noMatchText: 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.',
+        hintKids: 'Kids films only', hintNL: 'NL spoken', hintOV: 'OV subtitled',
+        hintFavs: v => `Favourites (${v.n})`,
+        activeFilters: v => `Active filters: ${v.list}`,
+        zeroResults: '0 results',
+        nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
+        coverageFooter: v => `Showtimes currently available for ${v.covered} of ${v.total} cinemas in the Netherlands — more are being added.`,
+        updated: v => `Showtimes updated ${v.when}`,
+        cinemaFallback: 'cinema',
+        addedFav: v => `Added ${v.name} to favourites`,
+        removedFav: v => `Removed ${v.name} from favourites`,
+        hasShowtimes: '● Showtimes available', notCoveredYet: '○ Not covered yet',
+        nMore: v => `${v.n} more — type to filter.`,
+        noCinemasMatch: 'No cinemas match.',
+        nFavourites: v => `${v.n} favourite${v.n === 1 ? '' : 's'}`,
+        clearedFavs: 'Cleared favourite cinemas',
+        map: 'Map',
+        genres: {},
+      },
+      nl: {
+        pageTitle: 'Bioscoopradar — Films bij jou in de buurt',
+        pageDescription: 'Vind films in bioscopen bij jou in de buurt, overal in Nederland. Filter op afstand, kinderfilms, Nederlands gesproken of originele versie.',
+        tagline: 'Films bij jou in de buurt, overal in Nederland',
+        searchLabel: 'Zoek films, bioscopen, genres',
+        searchPlaceholder: 'Zoek films, bioscopen, genres...',
+        clearSearch: 'Zoekopdracht wissen',
+        locationLabel: 'Postcode of plaats',
+        locationPlaceholder: 'Postcode of plaats (bijv. 1381 of Weesp)',
+        clearLocation: 'Locatie wissen',
+        myLocation: 'Mijn locatie',
+        myLocationSuffix: 'mijn locatie',
+        locating: 'Locatie zoeken…',
+        within: 'Binnen',
+        allOfNL: 'Heel Nederland',
+        kidsOnly: 'Alleen kinderfilms',
+        langAll: 'Alle',
+        nlSpoken: 'NL gesproken',
+        nlSpokenTitle: 'Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film',
+        ovSubtitled: 'OV ondertiteld',
+        ovSubtitledTitle: 'Originele versie met Nederlandse ondertiteling',
+        mixTitle: 'Zowel Nederlands gesproken (NL) als originele versie (OV)',
+        noDialogue: 'Zonder dialoog',
+        favsOnly: 'Alleen favorieten',
+        cinemas: 'Bioscopen',
+        sortLabel: 'Sorteer films op',
+        sortDistance: 'Sorteer: dichtstbij',
+        sortRating: 'Sorteer: best beoordeeld',
+        sortShowtimes: 'Sorteer: meeste voorstellingen',
+        sortTitle: 'Sorteer: titel (A–Z)',
+        byFilm: 'Per film',
+        byCinema: 'Per bioscoop',
+        sessionOnly: '<strong>Alleen voor dit bezoek:</strong> deze browser blokkeert opslag hier, dus je locatie en favorieten worden niet bewaard.',
+        dismiss: 'Sluiten',
+        loading: 'Bioscopen en voorstellingen laden…',
+        loadFailed: 'Sorry, de lijst met bioscopen kon niet worden geladen. Ververs de pagina.',
+        whereTitle: 'Waar wil je naar de film?',
+        whereText: 'Vul hierboven je postcode of plaats in, of gebruik je locatie, om te zien wat er bij jou in de buurt draait.',
+        useMyLocation: 'Gebruik mijn locatie',
+        show: 'Toon',
+        resetFilters: 'Filters wissen',
+        searchWider: 'Zoek verder weg',
+        credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie blijft in je browser.',
+        starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
+        close: 'Sluiten',
+        filterCinemas: 'Filter bioscopen',
+        filterPlaceholder: 'Filter op naam of plaats...',
+        onlyInRadius: 'Alleen binnen de straal',
+        clearStars: 'Sterren wissen',
+        done: 'Klaar',
+        today: 'Vandaag',
+        tomorrow: 'Morgen',
+        place: 'plaats', municipality: 'gemeente', postcode: 'postcode',
+        noGeolocation: 'Locatie is niet beschikbaar in deze browser. Typ je postcode.',
+        showingNear: v => `Bioscopen bij ${v.place}`,
+        permissionDenied: 'Geen toestemming voor je locatie. Typ je postcode of plaats.',
+        noPosition: 'Je locatie kon niet worden bepaald. Typ je postcode of plaats.',
+        lookupFailed: 'Locatie opzoeken mislukt. Probeer het opnieuw.',
+        notFound: v => `"${v.q}" niet gevonden. Probeer een postcode of plaatsnaam.`,
+        kijkwijzer: 'Kijkwijzer',
+        imdbRating: 'IMDb-score', audienceRating: 'Publieksscore', moviemeterRating: 'MovieMeter-score',
+        addFav: 'Toevoegen aan favorieten', removeFav: 'Verwijderen uit favorieten',
+        bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
+        cinemasNationwide: v => `${v.n} bioscopen in heel Nederland`,
+        nCinemas: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'}`,
+        withinOf: v => `binnen ${v.km} km van ${v.place}`,
+        inNL: 'in Nederland',
+        withShowtimes: v => `${v.n} met voorstellingen`,
+        notCovered: v => `Van ${v.n === 1 ? '1 bioscoop' : `${v.n} bioscopen`} in deze buurt ${v.n === 1 ? 'hebben we het programma' : 'hebben we de programma’s'} nog niet. Kijk voorlopig op hun eigen website.`,
+        kids: 'Kinderfilm',
+        nearest: 'dichtstbij',
+        minutes: v => `${v.n} min`,
+        noDataNear: v => `We hebben nog geen voorstellingen van bioscopen bij ${v.place}`,
+        noCinemasWithin: v => `Geen bioscopen binnen ${v.km} km`,
+        stillAdding: v => `Er ${v.n === 1 ? 'is 1 bioscoop' : `zijn ${v.n} bioscopen`} binnen ${v.km} km, maar hun programma’s voegen we nog toe. Probeer intussen een grotere straal.`,
+        tryWider: 'Probeer een grotere straal.',
+        noMatch: 'Geen voorstellingen met deze filters',
+        noMatchText: 'Zet het kinder-, taal- of favorietenfilter uit, zoek verder weg, of kies een andere dag.',
+        hintKids: 'Alleen kinderfilms', hintNL: 'NL gesproken', hintOV: 'OV ondertiteld',
+        hintFavs: v => `Favorieten (${v.n})`,
+        activeFilters: v => `Actieve filters: ${v.list}`,
+        zeroResults: '0 resultaten',
+        nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
+        coverageFooter: v => `Voorstellingen nu beschikbaar voor ${v.covered} van de ${v.total} bioscopen in Nederland. Er komen er steeds meer bij.`,
+        updated: v => `Voorstellingen bijgewerkt ${v.when}`,
+        cinemaFallback: 'bioscoop',
+        addedFav: v => `${v.name} toegevoegd aan favorieten`,
+        removedFav: v => `${v.name} verwijderd uit favorieten`,
+        hasShowtimes: '● Voorstellingen beschikbaar', notCoveredYet: '○ Nog niet beschikbaar',
+        nMore: v => `Nog ${v.n}. Typ om te filteren.`,
+        noCinemasMatch: 'Geen bioscopen gevonden.',
+        nFavourites: v => `${v.n} ${v.n === 1 ? 'favoriet' : 'favorieten'}`,
+        clearedFavs: 'Favoriete bioscopen gewist',
+        map: 'Kaart',
+        genres: {
+          Action: 'Actie', Adventure: 'Avontuur', Animation: 'Animatie', Biography: 'Biografie', Comedy: 'Komedie',
+          Crime: 'Misdaad', Documentary: 'Documentaire', Drama: 'Drama', Family: 'Familie', Fantasy: 'Fantasy',
+          History: 'Geschiedenis', Horror: 'Horror', Music: 'Muziek', Musical: 'Musical', Mystery: 'Mysterie',
+          Romance: 'Romantiek', 'Sci-Fi': 'Sciencefiction', Sport: 'Sport', Thriller: 'Thriller', War: 'Oorlog',
+          Western: 'Western', Children: 'Kinderen', Kids: 'Kinderfilm',
+        },
+      },
+    };
+    const STORAGE_KEY_UI_LANG = 'bioscoopradar_lang_v1';
+    const LOCALES = { nl: 'nl-NL', en: 'en-GB' };
+
+    function initialUiLang() {
+      const fromUrl = new URLSearchParams(location.search).get('lang');
+      if (fromUrl === 'nl' || fromUrl === 'en') return fromUrl;
+      const saved = safeStorage.getItem(STORAGE_KEY_UI_LANG);
+      if (saved === 'nl' || saved === 'en') return saved;
+      // Dutch unless the browser prefers another language and lists no Dutch at all.
+      const prefs = navigator.languages || [navigator.language || 'nl'];
+      return prefs.some(l => String(l).toLowerCase().startsWith('nl')) || !prefs.length ? 'nl' : 'en';
+    }
+    let uiLang = initialUiLang();
+
+    function t(key, values) {
+      const entry = STRINGS[uiLang][key] ?? STRINGS.en[key] ?? key;
+      return typeof entry === 'function' ? entry(values || {}) : entry;
+    }
+    function genreLabel(g) { return STRINGS[uiLang].genres[g] || g; }
+    function locale() { return LOCALES[uiLang]; }
+
+    // "Weesp" or "Weesp (my location)"; a GPS fix without a place name is just "My location".
+    function placeName(loc) { return loc ? (loc.label || t('myLocation')) : ''; }
+    function displayLabel(loc) {
+      if (!loc) return '';
+      if (loc.source !== 'gps') return loc.label;
+      return loc.label ? `${loc.label} (${t('myLocationSuffix')})` : t('myLocation');
+    }
+
+    function applyStaticText() {
+      document.documentElement.lang = uiLang;
+      document.title = t('pageTitle');
+      document.querySelector('meta[name="description"]').setAttribute('content', t('pageDescription'));
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+      document.querySelectorAll('.ui-lang-btn').forEach(btn => {
+        const active = btn.dataset.uiLang === uiLang;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = `ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
+      });
+    }
+
+    function setUiLang(lang) {
+      if (lang === uiLang || !STRINGS[lang]) return;
+      uiLang = lang;
+      safeStorage.setItem(STORAGE_KEY_UI_LANG, lang);
+      const params = new URLSearchParams(location.search);
+      if (params.has('lang')) { params.set('lang', lang); history.replaceState(null, '', location.pathname + '?' + params + location.hash); }
+      applyStaticText();
+      DATE_OPTIONS = buildDateOptions();
+      renderDateButtons();
+      document.getElementById('locationInput').value = displayLabel(state.location);
+      if (!document.getElementById('loadingState').classList.contains('hidden')) return;
+      renderFooter();
+      render();
+      if (!document.getElementById('theaterModal').classList.contains('hidden')) renderTheaterModalList();
+    }
+
+    // =========================================================================
     // DATES
     // =========================================================================
     function buildDateOptions() {
@@ -422,14 +694,14 @@
         const d = new Date(base);
         d.setDate(base.getDate() + i);
         let label;
-        if (i === 0) label = 'Today';
-        else if (i === 1) label = 'Tomorrow';
-        else label = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
-        opts.push({ iso: toLocalIsoDate(d), label, fullLabel: d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) });
+        if (i === 0) label = t('today');
+        else if (i === 1) label = t('tomorrow');
+        else label = d.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric' });
+        opts.push({ iso: toLocalIsoDate(d), label, fullLabel: d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }) });
       }
       return opts;
     }
-    const DATE_OPTIONS = buildDateOptions();
+    let DATE_OPTIONS = buildDateOptions();
 
     function renderDateButtons() {
       const container = document.getElementById('dateSelector');
@@ -630,7 +902,10 @@
         if (savedLoc) {
           const loc = JSON.parse(savedLoc);
           if (CONFIG.radiusSteps.includes(Number(loc.radiusKm))) state.radiusKm = Number(loc.radiusKm);
-          if (loc.location && typeof loc.location.lat === 'number') state.location = loc.location;
+          if (loc.location && typeof loc.location.lat === 'number') {
+            state.location = loc.location;
+            if (state.location.source === 'gps') state.location.label = String(state.location.label || '').replace(/^My location$/, '').replace(/ \(my location\)$/, '');
+          }
         }
       } catch (e) { /* ignore */ }
       if (usingMemoryStorage) document.getElementById('storageFallbackBanner').classList.remove('hidden');
@@ -644,7 +919,7 @@
       safeStorage.setItem(STORAGE_KEY_LOC, JSON.stringify({ location: state.location, radiusKm: state.radiusKm }));
       // Shareable URL. GPS positions are shared only as the place name, never as coordinates.
       const params = new URLSearchParams(location.search);
-      if (state.location) params.set('plaats', state.location.label.replace(' (my location)', '')); else params.delete('plaats');
+      if (state.location && state.location.label) params.set('plaats', state.location.label); else params.delete('plaats');
       params.set('km', String(state.radiusKm));
       const qs = params.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
@@ -696,7 +971,7 @@
       nextLocationRequest();
       state.location = loc;
       distanceCache = new Map();
-      document.getElementById('locationInput').value = loc ? loc.label : '';
+      document.getElementById('locationInput').value = displayLabel(loc);
       saveLocation();
       render();
     }
@@ -709,27 +984,26 @@
     function useMyLocation() {
       const label = document.getElementById('gpsBtnLabel');
       if (!('geolocation' in navigator)) {
-        showToast('Location is not available in this browser — type your postcode instead');
+        showToast(t('noGeolocation'));
         return;
       }
-      label.textContent = 'Locating…';
+      label.textContent = t('locating');
       const seq = nextLocationRequest();
       navigator.geolocation.getCurrentPosition(async pos => {
         const { latitude: lat, longitude: lon } = pos.coords;
-        let placeLabel = 'My location';
+        let placeLabel = '';  // shown as "My location" when the place can't be named
         try {
           const docs = await pdok('reverse', { lat, lon, type: 'woonplaats', rows: 1, fl: 'weergavenaam,type' });
-          if (docs.length) placeLabel = `${shortPlaceLabel({ ...docs[0], type: 'woonplaats' })} (my location)`;
+          if (docs.length) placeLabel = shortPlaceLabel({ ...docs[0], type: 'woonplaats' });
         } catch (e) { /* keep generic label */ }
-        label.textContent = 'My location';
+        label.textContent = t('myLocation');
         if (!isLatestLocationRequest(seq)) return;
-        setLocation({ label: placeLabel, lat, lon, source: 'gps' });
-        showToast(`Showing cinemas near ${placeLabel.replace(' (my location)', '')}`);
+        const loc = { label: placeLabel, lat, lon, source: 'gps' };
+        setLocation(loc);
+        showToast(t('showingNear', { place: placeName(loc) }));
       }, err => {
-        label.textContent = 'My location';
-        const msg = err.code === err.PERMISSION_DENIED
-          ? 'Location permission was denied — type your postcode or city instead'
-          : 'Could not get your location — type your postcode or city instead';
+        label.textContent = t('myLocation');
+        const msg = err.code === err.PERMISSION_DENIED ? t('permissionDenied') : t('noPosition');
         showToast(msg);
       }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 });
     }
@@ -754,7 +1028,7 @@
         <li role="option" id="sugg-${i}" aria-selected="${i === activeSuggestion}" data-index="${i}"
             class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-3 ${i === activeSuggestion ? 'bg-amber-500 text-zinc-950' : 'text-zinc-200 hover:bg-cinema-800'}">
           <span class="truncate">${esc(s.weergavenaam)}</span>
-          <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-500'}">${s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode'}</span>
+          <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-500'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
         </li>`).join('');
       list.classList.remove('hidden');
       document.getElementById('locationInput').setAttribute('aria-expanded', 'true');
@@ -772,7 +1046,7 @@
         const loc = await geocodeSuggestion(s.id);
         if (loc && isLatestLocationRequest(seq)) setLocation(loc);
       } catch (e) {
-        showToast('Location lookup failed — please try again');
+        showToast(t('lookupFailed'));
       }
     }
 
@@ -786,9 +1060,9 @@
         const loc = await geocodeText(input.value);
         if (!isLatestLocationRequest(seq)) return;
         if (loc) setLocation(loc);
-        else showToast(`Couldn't find "${input.value.trim()}" — try a postcode or town name`);
+        else showToast(t('notFound', { q: input.value.trim() }));
       } catch (e) {
-        showToast('Location lookup failed — please try again');
+        showToast(t('lookupFailed'));
       }
     }
 
@@ -863,14 +1137,14 @@
         '18': 'bg-red-700/25 text-red-300 border-red-700/50',
       };
       const cls = styles[rating] || 'bg-zinc-700 text-zinc-200 border-zinc-600';
-      return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="Kijkwijzer: ${esc(rating)}">${esc(rating)}</span>`;
+      return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="${esc(t('kijkwijzer'))}: ${esc(rating)}">${esc(rating)}</span>`;
     }
 
     function getLanguageBadge(lang) {
-      if (lang === 'NL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/35" title="Dutch spoken: dubbed, or a Dutch film">NL Spoken</span>`;
-      if (lang === 'MIX') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35" title="Both dubbed (NL) and original-version (OV) screenings">NL + OV</span>`;
-      if (lang === 'AL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/35">No Dialogue</span>`;
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">OV Subtitled</span>`;
+      if (lang === 'NL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/35" title="${esc(t('nlSpokenTitle'))}">${esc(t('nlSpoken'))}</span>`;
+      if (lang === 'MIX') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35" title="${esc(t('mixTitle'))}">NL + OV</span>`;
+      if (lang === 'AL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/35">${esc(t('noDialogue'))}</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700" title="${esc(t('ovSubtitledTitle'))}">${esc(t('ovSubtitled'))}</span>`;
     }
 
     function getNormalizedScore(movie) {
@@ -894,9 +1168,9 @@
       if (!ratings) return '';
       const chip = (n, inner, title) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${ratingClasses(n)}" title="${title}">${inner}</span>`;
       const chips = [];
-      if (typeof ratings.imdb === 'number') chips.push(chip(ratings.imdb * 10, `★ ${ratings.imdb.toFixed(1)}<span class="opacity-65 font-medium">IMDb</span>`, 'IMDb rating'));
-      if (typeof ratings.audience === 'number') chips.push(chip(ratings.audience * 10, `★ ${ratings.audience.toFixed(1)}`, 'Audience rating'));
-      if (typeof ratings.moviemeter === 'number') chips.push(chip(ratings.moviemeter * 20, `MM ${ratings.moviemeter.toFixed(1)}<span class="opacity-65 font-medium">/5</span>`, 'MovieMeter rating'));
+      if (typeof ratings.imdb === 'number') chips.push(chip(ratings.imdb * 10, `★ ${ratings.imdb.toFixed(1)}<span class="opacity-65 font-medium">IMDb</span>`, esc(t('imdbRating'))));
+      if (typeof ratings.audience === 'number') chips.push(chip(ratings.audience * 10, `★ ${ratings.audience.toFixed(1)}`, esc(t('audienceRating'))));
+      if (typeof ratings.moviemeter === 'number') chips.push(chip(ratings.moviemeter * 20, `MM ${ratings.moviemeter.toFixed(1)}<span class="opacity-65 font-medium">/5</span>`, esc(t('moviemeterRating'))));
       if (!compact && typeof ratings.rt === 'number') chips.push(chip(ratings.rt, `🍅 ${ratings.rt}%`, 'Rotten Tomatoes'));
       if (!compact && typeof ratings.metacritic === 'number') chips.push(chip(ratings.metacritic, `MC ${ratings.metacritic}`, 'Metacritic'));
       return chips.join('');
@@ -909,7 +1183,7 @@
       const cls = big
         ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-200'}`
         : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-300'}`;
-      return `<button onclick="toggleFavorite('${esc(cinema.id)}')" class="${cls}" title="${isFav ? 'Remove from favourites' : 'Add to favourites'}" aria-pressed="${isFav}">
+      return `<button onclick="toggleFavorite('${esc(cinema.id)}')" class="${cls}" title="${esc(t(isFav ? 'removeFav' : 'addFav'))}" aria-pressed="${isFav}">
         <svg class="${big ? 'w-5 h-5' : 'w-4 h-4'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
       </button>`;
     }
@@ -932,7 +1206,7 @@
         if (showVersion && s.version && s.version !== 'AL') marks.push(s.version);
         marks.push(...(s.flags || []));
         const markHtml = marks.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(marks.join(' · '))}</span>` : '';
-        const title = s.url ? 'Book this screening' : 'Cinema website';
+        const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
         const href = s.url && safeUrl(s.url) !== '#' ? safeUrl(s.url) : fallback;
         return `<a href="${href}" target="_blank" rel="noopener" title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
       }).join('');
@@ -957,7 +1231,7 @@
 
         const movieMatch = !q ||
           movie.title.toLowerCase().includes(q) ||
-          movie.genres.some(g => g.toLowerCase().includes(q)) ||
+          movie.genres.some(g => g.toLowerCase().includes(q) || genreLabel(g).toLowerCase().includes(q)) ||
           movie.synopsis.toLowerCase().includes(q);
 
         const byCinema = new Map();
@@ -1051,16 +1325,15 @@
       const withoutData = inRange.filter(c => !cinemasWithData.has(c.id)).sort(compareCinemas);
 
       if (!state.location) {
-        summary.textContent = `${cinemas.length} cinemas across the Netherlands`;
+        summary.textContent = t('cinemasNationwide', { n: cinemas.length });
       } else {
-        const where = state.radiusKm ? `within ${state.radiusKm} km of ${state.location.label.replace(' (my location)', '')}` : 'in the Netherlands';
-        summary.innerHTML = `<span class="text-zinc-200 font-semibold">${inRange.length} cinema${inRange.length === 1 ? '' : 's'}</span> ${esc(where)} · ${withData.length} with showtimes`;
+        const where = state.radiusKm ? t('withinOf', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+        summary.innerHTML = `<span class="text-zinc-200 font-semibold">${esc(t('nCinemas', { n: inRange.length }))}</span> ${esc(where)} · ${esc(t('withShowtimes', { n: withData.length }))}`;
       }
 
       if (state.location && withoutData.length) {
         coverage.classList.remove('hidden');
-        document.getElementById('coverageText').textContent =
-          `${withoutData.length} cinema${withoutData.length === 1 ? '' : 's'} in this area ${withoutData.length === 1 ? "isn't" : "aren't"} covered yet — check their own websites for now.`;
+        document.getElementById('coverageText').textContent = t('notCovered', { n: withoutData.length });
         document.getElementById('coverageList').innerHTML = withoutData.map(c =>
           `<a href="${cinemaLink(c)}" target="_blank" rel="noopener" class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-500">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
         ).join('');
@@ -1071,9 +1344,9 @@
 
     function renderMovieCard(movie) {
       const genresHtml = movie.genres.map(g =>
-        `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-[11px] font-medium text-zinc-300">${esc(g)}</span>`
+        `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-[11px] font-medium text-zinc-300">${esc(genreLabel(g))}</span>`
       ).join('');
-      const durationHtml = movie.duration ? `<span class="text-xs text-zinc-400 font-medium">${movie.duration} min</span>` : '';
+      const durationHtml = movie.duration ? `<span class="text-xs text-zinc-400 font-medium">${esc(t('minutes', { n: movie.duration }))}</span>` : '';
       const ratingsHtml = getRatingBadgesHtml(movie.ratings);
 
       const rows = [...movie.byCinema.entries()]
@@ -1107,8 +1380,8 @@
                 </div>
               </div>
               <div class="flex flex-col items-end gap-1.5">
-                ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 Kids</span>` : ''}
-                ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">nearest <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}
+                ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
+                ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}
               </div>
             </div>
             ${movie.synopsis ? `<p class="text-sm text-zinc-400 leading-relaxed max-w-3xl">${esc(movie.synopsis)}</p>` : ''}
@@ -1120,8 +1393,8 @@
     function renderTheaterCard({ cinema, items }) {
       const rows = items.map(({ movie, times }) => {
         const meta = [];
-        if (movie.duration) meta.push(`${movie.duration} min`);
-        if (movie.genres.length) meta.push(movie.genres.join(', '));
+        if (movie.duration) meta.push(t('minutes', { n: movie.duration }));
+        if (movie.genres.length) meta.push(movie.genres.map(genreLabel).join(', '));
         return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-cinema-800/80 first:border-t-0">
             <div>
@@ -1137,7 +1410,7 @@
           </div>`;
       }).join('');
 
-      const host = (() => { try { return new URL(cinema.website).hostname.replace(/^www\./, ''); } catch (e) { return 'Map'; } })();
+      const host = (() => { try { return new URL(cinema.website).hostname.replace(/^www\./, ''); } catch (e) { return t('map'); } })();
       return `
         <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
           <div class="flex items-start justify-between gap-3 mb-4">
@@ -1167,14 +1440,12 @@
 
       if (state.location && state.radiusKm && coveredInRange.length === 0) {
         title.textContent = inRange.length
-          ? `We don't have showtimes for cinemas near ${state.location.label.replace(' (my location)', '')} yet`
-          : `No cinemas within ${state.radiusKm} km`;
-        text.textContent = inRange.length
-          ? `There ${inRange.length === 1 ? 'is 1 cinema' : `are ${inRange.length} cinemas`} within ${state.radiusKm} km, but we're still adding their programmes. Try a wider radius in the meantime.`
-          : 'Try a wider radius.';
+          ? t('noDataNear', { place: placeName(state.location) })
+          : t('noCinemasWithin', { km: state.radiusKm });
+        text.textContent = inRange.length ? t('stillAdding', { n: inRange.length, km: state.radiusKm }) : t('tryWider');
       } else {
-        title.textContent = 'No showtimes match your filters';
-        text.textContent = 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.';
+        title.textContent = t('noMatch');
+        text.textContent = t('noMatchText');
       }
       widen.classList.toggle('hidden', !canWiden);
     }
@@ -1189,24 +1460,24 @@
       const summary = document.getElementById('resultSummary');
 
       const hints = [];
-      if (state.kidsOnly) hints.push('Kids films only');
-      if (state.language !== 'ALL') hints.push(state.language === 'NL' ? 'NL spoken' : 'OV subtitled');
-      if (state.favsOnly) hints.push(`Favourites (${favoriteTheaterIds.size})`);
+      if (state.kidsOnly) hints.push(t('hintKids'));
+      if (state.language !== 'ALL') hints.push(t(state.language === 'NL' ? 'hintNL' : 'hintOV'));
+      if (state.favsOnly) hints.push(t('hintFavs', { n: favoriteTheaterIds.size }));
       if (state.search.trim()) hints.push(`"${state.search.trim()}"`);
       document.getElementById('activeFilterNotice').classList.toggle('hidden', hints.length === 0);
-      document.getElementById('activeFilterText').textContent = hints.length ? `Active filters: ${hints.join(' · ')}` : '';
+      document.getElementById('activeFilterText').textContent = hints.length ? t('activeFilters', { list: hints.join(' · ') }) : '';
 
       if (filtered.length === 0) {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
-        summary.textContent = '0 results';
+        summary.textContent = t('zeroResults');
         renderEmptyState();
         return;
       }
       emptyState.classList.add('hidden');
 
       if (state.view === 'movie') {
-        summary.textContent = `${filtered.length} film${filtered.length === 1 ? '' : 's'}`;
+        summary.textContent = t('nFilms', { n: filtered.length });
         container.innerHTML = filtered.map(renderMovieCard).join('');
       } else {
         const byCinema = new Map();
@@ -1217,19 +1488,18 @@
           }
         }
         const grouped = [...byCinema.values()].sort((a, b) => compareCinemas(a.cinema, b.cinema));
-        summary.textContent = `${grouped.length} cinema${grouped.length === 1 ? '' : 's'}`;
+        summary.textContent = t('nCinemas', { n: grouped.length });
         container.innerHTML = grouped.map(renderTheaterCard).join('');
       }
     }
 
     function renderFooter() {
       const covered = cinemas.filter(c => cinemasWithData.has(c.id)).length;
-      document.getElementById('coverageFooter').textContent =
-        `Showtimes currently available for ${covered} of ${cinemas.length} cinemas in the Netherlands — more are being added.`;
+      document.getElementById('coverageFooter').textContent = t('coverageFooter', { covered, total: cinemas.length });
       if (dataUpdatedAt) {
         const d = new Date(dataUpdatedAt);
         if (!isNaN(d)) document.getElementById('dataUpdatedLabel').textContent =
-          `Showtimes updated ${d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
+          t('updated', { when: d.toLocaleString(locale(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) });
       }
     }
 
@@ -1243,10 +1513,10 @@
       const cinema = getCinema(cinemaId);
       if (favoriteTheaterIds.has(cinemaId)) {
         favoriteTheaterIds.delete(cinemaId);
-        showToast(`Removed ${cinema ? cinema.name : 'cinema'} from favourites`);
+        showToast(t('removedFav', { name: cinema ? cinema.name : t('cinemaFallback') }));
       } else {
         favoriteTheaterIds.add(cinemaId);
-        showToast(`Added ${cinema ? cinema.name : 'cinema'} to favourites`);
+        showToast(t('addedFav', { name: cinema ? cinema.name : t('cinemaFallback') }));
       }
       saveFavorites();
       render();
@@ -1301,16 +1571,16 @@
             <div class="min-w-0">
               <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
               <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-500'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
-              <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-600'}">${hasData ? '● Showtimes available' : '○ Not covered yet'}</div>
+              <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-600'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
             </div>
             <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-600'}">
               <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
             </span>
           </button>`;
-      }).join('') + (list.length > shown.length ? `<p class="sm:col-span-2 text-xs text-zinc-500">${list.length - shown.length} more — type to filter.</p>` : '')
-        + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-500">No cinemas match.</p>` : '');
+      }).join('') + (list.length > shown.length ? `<p class="sm:col-span-2 text-xs text-zinc-500">${esc(t('nMore', { n: list.length - shown.length }))}</p>` : '')
+        + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-500">${esc(t('noCinemasMatch'))}</p>` : '');
 
-      document.getElementById('modalFavSummary').textContent = `${favoriteTheaterIds.size} favourite${favoriteTheaterIds.size === 1 ? '' : 's'}`;
+      document.getElementById('modalFavSummary').textContent = t('nFavourites', { n: favoriteTheaterIds.size });
     }
 
     function clearAllTheaters() {
@@ -1318,7 +1588,7 @@
       saveFavorites();
       renderTheaterModalList();
       render();
-      showToast('Cleared favourite cinemas');
+      showToast(t('clearedFavs'));
     }
 
     // =========================================================================
@@ -1329,7 +1599,7 @@
       const km = Number(params.get('km'));
       if (params.has('km') && CONFIG.radiusSteps.includes(km)) state.radiusKm = km;
       const place = params.get('plaats');
-      if (place && (!state.location || state.location.label.replace(' (my location)', '') !== place)) {
+      if (place && (!state.location || state.location.label !== place)) {
         try {
           const loc = await geocodeText(place);
           if (loc) { state.location = loc; distanceCache = new Map(); }
@@ -1338,8 +1608,10 @@
     }
 
     async function init() {
+      applyStaticText();
       loadPersistedState();
       renderDateButtons();
+      document.querySelectorAll('.ui-lang-btn').forEach(btn => btn.addEventListener('click', () => setUiLang(btn.dataset.uiLang)));
       initLocationInput();
 
       document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
@@ -1354,12 +1626,12 @@
         await Promise.all([loadCinemas(), applyUrlParams()]);
         await loadShowtimes();
       } catch (e) {
-        document.getElementById('loadingState').textContent = 'Sorry — the cinema list could not be loaded. Please refresh the page.';
+        document.getElementById('loadingState').textContent = t('loadFailed');
         console.error(e);
         return;
       }
       document.getElementById('loadingState').classList.add('hidden');
-      document.getElementById('locationInput').value = state.location ? state.location.label : '';
+      document.getElementById('locationInput').value = displayLabel(state.location);
       if (state.location) saveLocation();
       renderFooter();
       render();

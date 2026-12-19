@@ -71,3 +71,9 @@ def test_registry_matches_cineville_slug_only():
     assert reg.match("kino", {"cineville": "kino", "lat": 51.9101, "lon": 4.4701}) == "kino-rotterdam"
     # an unknown Cineville venue is left unmapped, not matched to the cinema next door
     assert reg.match("new", {"cineville": "new", "lat": 51.9101, "lon": 4.4701, "city": "Rotterdam"}) is None
+
+
+def test_markdown_is_stripped_from_descriptions():
+    md = "De grote doorbraak van Denis Villeneuve (_Arrival_, _Dune_), zie **[trailer](https://x.nl)**."
+    assert cineville.plain_text(md) == "De grote doorbraak van Denis Villeneuve (Arrival, Dune), zie trailer."
+    assert cineville.plain_text("film_titel_met_underscores") == "film_titel_met_underscores"
