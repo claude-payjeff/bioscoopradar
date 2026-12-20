@@ -109,3 +109,11 @@ def test_replay_serves_saved_responses(tmp_path):
     r = replay.get("https://x.nl/film", params={"d": "2026-12-20"})
     assert (r.status_code, r.text) == (200, "<p>Café</p>")
     assert replay.get("https://x.nl/other").status_code == 404
+
+
+def test_bot_check_pages_are_recognised():
+    aws = '<html><head><title></title><script>window.awsWafCookieDomainList = [];</script>' \
+          '<script src="https://x.token.awswaf.com/x/challenge.js"></script></head><body><div id="challenge-container">'
+    assert repair.BOT_CHECK.search(aws)
+    assert repair.BOT_CHECK.search("<title>Just a moment...</title>")
+    assert not repair.BOT_CHECK.search("<title>Film | Melkweg Amsterdam</title><h1>Your Name (2016)</h1>")

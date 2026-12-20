@@ -46,7 +46,8 @@ NAMES_BANNED = {"eval", "exec", "compile", "open", "__import__", "globals", "loc
 # Lines a repair adds to the test file may not do any of this.
 # Signs that a site answered with a bot check instead of its page.
 BOT_CHECK = re.compile(r"cf-chl|challenge-platform|just a moment\.\.\.|attention required|captcha|_incapsula_resource|"
-                       r"datadome|px-captcha|are you a robot|verify you are human|access denied", re.I)
+                       r"datadome|px-captcha|are you a robot|verify you are human|access denied|awswaf|challenge\.js|"
+                       r"challenge-container", re.I)
 TEST_LINE_BANNED = re.compile(r"^\s*(import|from)\s|\b(eval|exec|compile|open|getattr|setattr|globals|environ|"
                               r"subprocess|socket|os\.|sys\.|shutil|pathlib|urllib|requests|http\.)\b|__\w+__")
 
@@ -127,6 +128,7 @@ def record(cid: str) -> None:
         title = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
         # Challenge pages are small; a big page may mention "captcha" in a contact form.
         e["botCheck"] = e["status"] in (403, 429, 503) or (len(body) < 30_000 and bool(BOT_CHECK.search(body)))
+        e["botCheck"] = e["botCheck"] or (e["status"] == 202 and len(body) < 10_000)  # AWS WAF answers 202
         bot = bot or e["botCheck"]
         print(f"  {e['file']}: HTTP {e['status']}, {len(body)} chars, title {title.group(1).strip()[:80] if title else '-'!r}"
               f"{'  (bot check?)' if e['botCheck'] else ''}  {e['url'][:100]}")
