@@ -28,6 +28,9 @@ const CONFIG = {
   // Metacritic / IMDb / Rotten Tomatoes scores via OMDb (and TMDB), kept by tools/fetch_ratings.py.
   ratingsUrl: BASE + 'data/ratings.json',
   showImages: !(PAGE && PAGE.images === false),
+  // Anonymous visit counts (GoatCounter). Empty = off. When set, its host must also be in the
+  // Content-Security-Policy (connect-src) and the privacy page must say so.
+  statsUrl: '',
 };
 
 const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
@@ -1685,7 +1688,30 @@ async function applyUrlParams() {
   }
 }
 
+// One count per page view: the page's path only (no ?plaats=…), the website the visitor came from
+// (its address only), the page title and the screen size. No cookies, nothing stored in the browser.
+// Only on bioscoopradar.nl itself, and never for automated browsers (our own tests).
+function countVisit() {
+  const url = CONFIG.statsUrl;
+  if (!url || location.hostname !== 'bioscoopradar.nl' || navigator.webdriver) return;
+  const params = new URLSearchParams({
+    p: location.pathname,
+    t: document.title,
+    s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','),
+    rnd: Math.random().toString(36).slice(2),
+  });
+  try {
+    const ref = document.referrer && new URL(document.referrer);
+    if (ref && ref.origin !== location.origin) params.set('r', ref.origin + '/');
+  } catch (e) { /* no or odd referrer */ }
+  const hit = `${url}?${params}`;
+  try {
+    if (!(navigator.sendBeacon && navigator.sendBeacon(hit))) fetch(hit, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch (e) { /* counting must never break the page */ }
+}
+
 async function init() {
+  countVisit();
   applyStaticText();
   loadPersistedState();
   renderDateButtons();
