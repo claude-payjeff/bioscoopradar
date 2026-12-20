@@ -1,0 +1,82 @@
+{
+ "shows": [
+  {
+   "id": 58212,
+   "start": "2026-12-21T11:00:00",
+   "day": "2026-12-21",
+   "movie_sync_id": "2054",
+   "order_url": "https://tickets.cinecittatilburg.nl/shop/tickets.php?showid=08df59a5-982c-405f-81d8-1f57108a65b9",
+   "available_online": true,
+   "ticket_url": "https://admin.pauly.co/external/ticket/08df59a5-982c-405f-81d8-1f57108a65b9?pos=08de25f0-6252-49b4-8145-55f93853463d",
+   "source": "pauly"
+  },
+  {
+   "id": 58369,
+   "start": "2026-12-21T11:00:00",
+   "day": "2026-12-21",
+   "movie_sync_id": "2052",
+   "order_url": "https://tickets.cinecittatilburg.nl/shop/tickets.php?showid=08df59a5-982c-4099-85ea-a9ab740cfe96",
+   "available_online": true,
+   "ticket_url": "https://admin.pauly.co/external/ticket/08df59a5-982c-4099-85ea-a9ab740cfe96?pos=08de25f0-6252-49b4-8145-55f93853463d",
+   "source": "pauly"
+  },
+  {
+   "id": 58400,
+   "start": "2026-12-21T11:00:00",
+   "day": "2026-12-21",
+   "movie_sync_id": "2027",
+   "order_url": "https://tickets.cinecittatilburg.nl/shop/tickets.php?showid=08df59a5-982c-40ad-87c3-a575cdf2c26e",
+   "available_online": false,
+   "ticket_url": "https://admin.pauly.co/external/ticket/08df59a5-982c-40ad-87c3-a575cdf2c26e?pos=08de25f0-6252-49b4-8145-55f93853463d",
+   "source": "pauly"
+  },
+  {
+   "id": 1,
+   "start": "2026-12-21T11:00:00",
+   "day": "2026-12-21",
+   "movie_sync_id": "999999",
+   "order_url": "https://tickets.cinecittatilburg.nl/shop/tickets.php?showid=08df59a5-982c-405f-81d8-1f57108a65b9",
+   "available_online": true,
+   "ticket_url": "https://admin.pauly.co/external/ticket/08df59a5-982c-405f-81d8-1f57108a65b9?pos=08de25f0-6252-49b4-8145-55f93853463d",
+   "source": "pauly"
+  }
+ ],
+ "movies": {
+  "2027": {
+   "type": "feature_film",
+   "link": "https://cinecittatilburg.nl/movies/laatbloeier/",
+   "title": {
+    "rendered": "Laatbloeier"
+   },
+   "flyer_image": "https://cinecittatilburg.nl/wp-content/uploads/2026/11/Laatbloeier2027-1.jpg",
+   "short_description": "Laatbloeier is een nieuwe tragikomedie van de makers van de bioscoophit De Terugreis. Raymonde de Kuyper kruipt in de rol van 65plusser Joke, die na een totaal onverwachte scheiding moet uitvinden wie",
+   "language_subtitles": "",
+   "language_spoken": "NL",
+   "classification": "AL|GT"
+  },
+  "2052": {
+   "type": "feature_film",
+   "link": "https://cinecittatilburg.nl/movies/the-diary-of-a-chambermaid/",
+   "title": {
+    "rendered": "The Diary of a Chambermaid"
+   },
+   "flyer_image": "https://cinecittatilburg.nl/wp-content/uploads/2026/12/TheDiaryofaChambermaid2052-1.jpg",
+   "short_description": "<p>De heersende klasse en de dienende klasse – de Roemeense filmmaker Radu Jude buigt zich over dit beproefde thema in zijn adaptatie van Octave Mirbeau’s roman <i>Le journal d’une femme de chambre</i",
+   "language_subtitles": "NL",
+   "language_spoken": "FR, RO",
+   "classification": "12|D|GT"
+  },
+  "2054": {
+   "type": "feature_film",
+   "link": "https://cinecittatilburg.nl/movies/tin-castle/",
+   "title": {
+    "rendered": "Tin Castle"
+   },
+   "flyer_image": "https://cinecittatilburg.nl/wp-content/uploads/2026/12/TinCastle2054-1.jpg",
+   "short_description": "<p>Langs een vergeten weg woont de familie O’Reilly in een vervallen stacaravan. Patrick, Lisa en hun tien kinderen trotseren er de seizoenen in hun blikken kasteel, vastberaden aan een manier van lev",
+   "language_subtitles": "NL",
+   "language_spoken": "EN",
+   "classification": "AL|GT"
+  }
+ }
+}

@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (amphion, base, cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard,
+from scraper.adapters.indie import (amphion, base, cameo, castellum, cinecitta, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard,
                                     hetdoek, hofnar, itix, lingefilm, scagon, veur,
                                     meerpaal, melkweg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie,
                                     ventilator,
@@ -391,3 +391,15 @@ def test_oldenzaal_listing_without_year():
     assert shows[0].url == "https://www.stadstheaterdebond.nl/bestel/7375?_post_id=9806"
     assert shows[0].film_url == "https://filmhuisoldenzaal.nl/movies/youri/"
     assert shows[0].genres == ["Drama", "Muziek"]
+
+
+def test_cinecitta_feed():
+    feed = json.loads(page("cinecitta.json"))
+    shows = cinecitta.make_shows(feed["shows"], feed["movies"])
+    assert summary(shows) == [("2026-12-21T11:00", "Tin Castle", "OV"), ("2026-12-21T11:00", "The Diary of a Chambermaid", "OV"),
+                              ("2026-12-21T11:00", "Laatbloeier", "NL")]
+    assert shows[0].url.startswith("https://admin.pauly.co/external/ticket/")
+    assert shows[1].kijkwijzer == "12" and shows[0].kijkwijzer == "AL"
+    assert shows[2].url == shows[2].film_url == "https://cinecittatilburg.nl/movies/laatbloeier/"   # not sold online
+    assert shows[0].poster.startswith("https://cinecittatilburg.nl/wp-content/uploads/")
+

@@ -9,14 +9,14 @@ venues one per coming event, De Hofnar one per film playing this week). Theatres
 from __future__ import annotations
 
 from ...common import PoliteSession, Screening, SourceResult, slugify, today_nl, window
-from . import (amphion, cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard, hetdoek, hofnar, itix, lingefilm,
+from . import (amphion, cameo, castellum, cinecitta, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard, hetdoek, hofnar, itix, lingefilm,
                meerpaal, melkweg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, scagon, texel, ticketunie,
                ventilator, veur, zevenskoop, zwartedoos)
 from .base import HEADERS, Show
 
 SITES = [quatro, forumsittard, filmhuisgouda, lingefilm, zevenskoop, castellum, nieuwekolk, roden, decirkel, texel,
          demuze, rkzbios, meerpaal, omniversum, despiegel, oosterbeek,
-         nienoord, melkweg, zwartedoos, ventilator, cameo, hofnar, scagon, veur, eci, dieren, cpunt, hetdoek, amphion, oldenzaal,
+         nienoord, melkweg, zwartedoos, ventilator, cameo, hofnar, scagon, veur, eci, dieren, cpunt, hetdoek, amphion, oldenzaal, cinecitta,
          *ticketunie.VENUES, *peppered.VENUES, *itix.VENUES]
 
 

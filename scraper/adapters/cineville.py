@@ -115,9 +115,10 @@ def film_meta(p: dict) -> dict:
     }
 
 
-# Venues whose own site another adapter reads in full: Cineville lists only some of their
-# screenings, and the first source with screenings for a cinema would claim it.
-OWN_SITE = {"melkweg", "ventilator-cinema"}
+# Venues whose own site another adapter reads: Cineville lists only some of their screenings
+# (Melkweg, Ventilator) or has no ticket links for them (Cinecittà), and the first source with
+# screenings for a cinema would claim it.
+OWN_SITE = {"melkweg", "ventilator-cinema", "cinecitta"}
 
 
 def add_screenings(events: list, venues: dict, productions: dict, days: set, result: SourceResult):
@@ -140,7 +141,9 @@ def add_screenings(events: list, venues: dict, productions: dict, days: set, res
         version = screening_version(title_version, (prod.get("attributes") or {}).get("spokenLanguages"),
                                     attrs.get("subtitles"))
         flags = tuple(sorted({FLAGS[t] for t in attrs.get("tags") or [] if t in FLAGS}))
-        url = e.get("ticketingUrl") or result.films[film_ref]["url"]
+        # No ticket link: leave it empty, so the page links the cinema's own site and says "Website".
+        # (Cineville's film page has information only; you can't buy tickets there.)
+        url = e.get("ticketingUrl") or ""
         result.screenings.append(Screening(film_ref, ref, start, version, url, flags))
 
 
