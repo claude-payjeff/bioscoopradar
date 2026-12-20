@@ -40,7 +40,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 40,
+     "parsed": 38,
      "error": ""
     }
    ],
@@ -64,7 +64,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 3,
+     "parsed": 2,
      "error": ""
     }
    ],
@@ -100,7 +100,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 207,
+     "parsed": 200,
      "error": ""
     }
    ],
@@ -136,24 +136,24 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 43,
-     "error": ""
+     "parsed": 0,
+     "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/cameo.py"
   },
   "filmhuis-de-spiegel-royal-heerlen": {
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 30,
-     "error": ""
+     "parsed": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.plt.nl', port=443): Max retries exceeded with url: /filmhuisdespiegel (Caused by NewConnectionError(\"HTTPSConnection(host='www.plt.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/despiegel.py"
   },
   "filmhuis-de-zwarte-doos-eindhoven": {
@@ -172,7 +172,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 19,
+     "parsed": 18,
      "error": ""
     }
    ],
@@ -184,24 +184,24 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 89,
-     "error": ""
+     "parsed": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.filmhuisgouda.nl', port=443): Max retries exceeded with url: /agenda (Caused by NewConnectionError(\"HTTPSConnection(host='www.filmhuisgouda.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/filmhuisgouda.py"
   },
   "filmhuis-het-doek-lichtenvoorde": {
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 27,
-     "error": ""
+     "parsed": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/hetdoek.py"
   },
   "filmhuis-hoofddorp": {
@@ -244,12 +244,12 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 10,
-     "error": ""
+     "parsed": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/oosterbeek.py"
   },
   "forum-sittard": {
@@ -268,43 +268,43 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 1,
-     "error": ""
+     "parsed": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.hetveurtheater.nl', port=443): Max retries exceeded with url: /film/ (Caused by NewConnectionError(\"HTTPSConnection(host='www.hetveurtheater.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/veur.py"
   },
   "lingefilm-geldermalsen": {
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 25,
-     "error": ""
+     "parsed": 0,
+     "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/lingefilm.py"
   },
   "melkweg-cinema-amsterdam": {
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 0,
-     "error": "ValueError: no __NEXT_DATA__ on the film page"
+     "parsed": 10,
+     "error": ""
     }
    ],
-   "lastOk": null,
-   "problemSince": "2026-12-20",
+   "lastOk": "2026-12-20",
+   "problemSince": null,
    "module": "scraper/adapters/indie/melkweg.py"
   },
   "museon-omniversum-den-haag": {
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 66,
+     "parsed": 63,
      "error": ""
     }
    ],
@@ -316,12 +316,12 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 152,
-     "error": ""
+     "parsed": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/quatro.py"
   },
   "rkz-bios-groningen": {
@@ -352,7 +352,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 86,
+     "parsed": 84,
      "error": ""
     }
    ],
@@ -364,7 +364,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 11,
+     "parsed": 10,
      "error": ""
     }
    ],
@@ -400,24 +400,24 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 25,
-     "error": ""
+     "parsed": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/demuze.py"
   },
   "theater-en-filmhuis-de-cirkel-heemskerk": {
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 6,
-     "error": ""
+     "parsed": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.decirkelheemskerk.nl', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-20&end_date=2026-12-28+23%3A59%3A59 (Caused by NewConnectionError(\"HTTPSConnection(host='www.decirkelheemskerk.nl', po"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/decirkel.py"
   },
   "theater-het-kruispunt-barendrecht": {
@@ -472,7 +472,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 51,
+     "parsed": 48,
      "error": ""
     }
    ],
@@ -481,16 +481,6 @@
    "module": "scraper/adapters/indie/peppered.py"
   }
  },
- "problems": [
-  {
-   "site": "melkweg-cinema-amsterdam",
-   "kind": "changed",
-   "since": "2026-12-20",
-   "detail": "ValueError: no __NEXT_DATA__ on the film page",
-   "module": "scraper/adapters/indie/melkweg.py",
-   "lastOk": null,
-   "usual": 0
-  }
- ],
- "updatedAt": "2026-12-20T09:39:21+00:00"
+ "problems": [],
+ "updatedAt": "2026-12-20T12:37:57+00:00"
 }

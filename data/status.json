@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-20T09:39:21Z",
- "cinemasWithShowtimes": 190,
+ "updatedAt": "2026-12-20T12:37:57Z",
+ "cinemasWithShowtimes": 191,
  "cinemasInRegistry": 250,
  "films": 347,
- "screenings": 23939,
+ "screenings": 23430,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 4983,
+   "screenings": 4862,
    "carriedOver": 0,
    "films": 57,
    "requests": 22,
@@ -16,13 +16,13 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 27.2
+   "seconds": 33.2
   },
   "pathe": {
    "ok": false,
    "cinemas": 0,
    "screenings": 0,
-   "carriedOver": 8831,
+   "carriedOver": 8571,
    "films": 0,
    "requests": 0,
    "via": "direct",
@@ -36,7 +36,7 @@
   "cineville": {
    "ok": true,
    "cinemas": 78,
-   "screenings": 6346,
+   "screenings": 6347,
    "carriedOver": 0,
    "films": 273,
    "requests": 10,
@@ -46,7 +46,7 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.7
+   "seconds": 5.6
   },
   "kinepolis": {
    "ok": false,
@@ -66,7 +66,7 @@
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 523,
+   "screenings": 496,
    "carriedOver": 0,
    "films": 75,
    "requests": 5,
@@ -74,12 +74,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 4.6
+   "seconds": 7.3
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 473,
+   "screenings": 451,
    "carriedOver": 0,
    "films": 19,
    "requests": 1,
@@ -87,25 +87,25 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.3
+   "seconds": 4.5
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 287,
+   "screenings": 262,
    "carriedOver": 0,
    "films": 16,
-   "requests": 1,
+   "requests": 2,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.7
+   "seconds": 244.5
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 551,
+   "screenings": 533,
    "carriedOver": 0,
    "films": 37,
    "requests": 3,
@@ -113,7 +113,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.8
+   "seconds": 3.8
   },
   "tricket": {
    "ok": true,
@@ -139,25 +139,25 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.3
+   "seconds": 2.5
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 423,
+   "screenings": 414,
    "carriedOver": 0,
-   "films": 22,
+   "films": 21,
    "requests": 2,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.3
+   "seconds": 4.5
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 231,
+   "screenings": 222,
    "carriedOver": 0,
    "films": 30,
    "requests": 1,
@@ -165,27 +165,36 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.1
+   "seconds": 2.1
   },
   "indie": {
-   "ok": true,
-   "cinemas": 32,
-   "screenings": 683,
-   "carriedOver": 0,
-   "films": 217,
-   "requests": 91,
+   "ok": false,
+   "cinemas": 23,
+   "screenings": 504,
+   "carriedOver": 160,
+   "films": 161,
+   "requests": 101,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [
-    "melkweg-cinema-amsterdam: ValueError: no __NEXT_DATA__ on the film page"
+    "quatro-cinema-heerlen: HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/",
+    "filmhuis-gouda: ConnectionError: HTTPSConnectionPool(host='www.filmhuisgouda.nl', port=443): Max retries exceeded with url: /agenda (Caused by NewConnectionError(\"HTTPSConnection(host='www.filmhuisgouda.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+    "lingefilm-geldermalsen: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "theater-en-filmhuis-de-cirkel-heemskerk: ConnectionError: HTTPSConnectionPool(host='www.decirkelheemskerk.nl', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-20&end_date=2026-12-28+23%3A59%3A59 (Caused by NewConnectionError(\"HTTPSConnection(host='www.decirkelheemskerk.nl', po",
+    "theater-de-muze-noordwijk: HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/",
+    "filmhuis-de-spiegel-royal-heerlen: ConnectionError: HTTPSConnectionPool(host='www.plt.nl', port=443): Max retries exceeded with url: /filmhuisdespiegel (Caused by NewConnectionError(\"HTTPSConnection(host='www.plt.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+    "filmhuis-oosterbeek: HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/",
+    "filmhuis-cameo-zoetermeer: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "het-veur-theater-leidschendam: ConnectionError: HTTPSConnectionPool(host='www.hetveurtheater.nl', port=443): Max retries exceeded with url: /film/ (Caused by NewConnectionError(\"HTTPSConnection(host='www.hetveurtheater.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+    "filmhuis-het-doek-lichtenvoorde: HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/"
    ],
-   "errorCount": 1,
+   "errorCount": 10,
    "sites": {
     "quatro-cinema-heerlen": {
      "module": "scraper/adapters/indie/quatro.py",
-     "parsed": 152,
-     "inWindow": 104,
-     "error": "",
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/",
      "requests": 1
     },
     "forum-sittard": {
@@ -197,17 +206,17 @@
     },
     "filmhuis-gouda": {
      "module": "scraper/adapters/indie/filmhuisgouda.py",
-     "parsed": 89,
-     "inWindow": 23,
-     "error": "",
-     "requests": 1
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.filmhuisgouda.nl', port=443): Max retries exceeded with url: /agenda (Caused by NewConnectionError(\"HTTPSConnection(host='www.filmhuisgouda.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+     "requests": 3
     },
     "lingefilm-geldermalsen": {
      "module": "scraper/adapters/indie/lingefilm.py",
-     "parsed": 25,
-     "inWindow": 3,
-     "error": "",
-     "requests": 1
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+     "requests": 3
     },
     "cinema-zevenskoop-den-helder": {
      "module": "scraper/adapters/indie/zevenskoop.py",
@@ -218,15 +227,15 @@
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 86,
-     "inWindow": 86,
+     "parsed": 84,
+     "inWindow": 84,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 207,
-     "inWindow": 122,
+     "parsed": 200,
+     "inWindow": 117,
      "error": "",
      "requests": 1
     },
@@ -239,23 +248,23 @@
     },
     "theater-en-filmhuis-de-cirkel-heemskerk": {
      "module": "scraper/adapters/indie/decirkel.py",
-     "parsed": 6,
-     "inWindow": 6,
-     "error": "",
-     "requests": 1
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.decirkelheemskerk.nl', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-20&end_date=2026-12-28+23%3A59%3A59 (Caused by NewConnectionError(\"HTTPSConnection(host='www.decirkelheemskerk.nl', po",
+     "requests": 3
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 40,
-     "inWindow": 40,
+     "parsed": 38,
+     "inWindow": 38,
      "error": "",
      "requests": 1
     },
     "theater-de-muze-noordwijk": {
      "module": "scraper/adapters/indie/demuze.py",
-     "parsed": 25,
-     "inWindow": 15,
-     "error": "",
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/",
      "requests": 1
     },
     "rkz-bios-groningen": {
@@ -274,23 +283,23 @@
     },
     "museon-omniversum-den-haag": {
      "module": "scraper/adapters/indie/omniversum.py",
-     "parsed": 66,
-     "inWindow": 66,
+     "parsed": 63,
+     "inWindow": 63,
      "error": "",
      "requests": 8
     },
     "filmhuis-de-spiegel-royal-heerlen": {
      "module": "scraper/adapters/indie/despiegel.py",
-     "parsed": 30,
-     "inWindow": 3,
-     "error": "",
-     "requests": 1
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.plt.nl', port=443): Max retries exceeded with url: /filmhuisdespiegel (Caused by NewConnectionError(\"HTTPSConnection(host='www.plt.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+     "requests": 3
     },
     "filmhuis-oosterbeek": {
      "module": "scraper/adapters/indie/oosterbeek.py",
-     "parsed": 10,
-     "inWindow": 3,
-     "error": "",
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/",
      "requests": 1
     },
     "filmhuis-nienoord-leek": {
@@ -302,9 +311,9 @@
     },
     "melkweg-cinema-amsterdam": {
      "module": "scraper/adapters/indie/melkweg.py",
-     "parsed": 0,
+     "parsed": 10,
      "inWindow": 0,
-     "error": "ValueError: no __NEXT_DATA__ on the film page",
+     "error": "",
      "requests": 1
     },
     "filmhuis-de-zwarte-doos-eindhoven": {
@@ -323,10 +332,10 @@
     },
     "filmhuis-cameo-zoetermeer": {
      "module": "scraper/adapters/indie/cameo.py",
-     "parsed": 43,
-     "inWindow": 4,
-     "error": "",
-     "requests": 1
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+     "requests": 3
     },
     "theater-de-hofnar-valkenswaard": {
      "module": "scraper/adapters/indie/hofnar.py",
@@ -344,10 +353,10 @@
     },
     "het-veur-theater-leidschendam": {
      "module": "scraper/adapters/indie/veur.py",
-     "parsed": 1,
+     "parsed": 0,
      "inWindow": 0,
-     "error": "",
-     "requests": 1
+     "error": "ConnectionError: HTTPSConnectionPool(host='www.hetveurtheater.nl', port=443): Max retries exceeded with url: /film/ (Caused by NewConnectionError(\"HTTPSConnection(host='www.hetveurtheater.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+     "requests": 3
     },
     "eci-cultuurfabriek-roermond": {
      "module": "scraper/adapters/indie/eci.py",
@@ -358,7 +367,7 @@
     },
     "filmhuis-dieren": {
      "module": "scraper/adapters/indie/dieren.py",
-     "parsed": 19,
+     "parsed": 18,
      "inWindow": 3,
      "error": "",
      "requests": 1
@@ -372,9 +381,9 @@
     },
     "filmhuis-het-doek-lichtenvoorde": {
      "module": "scraper/adapters/indie/hetdoek.py",
-     "parsed": 27,
-     "inWindow": 1,
-     "error": "",
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/",
      "requests": 1
     },
     "amphion-doetinchem": {
@@ -393,10 +402,10 @@
     },
     "city-of-wesopa-weesp": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 3,
-     "inWindow": 3,
+     "parsed": 2,
+     "inWindow": 2,
      "error": "",
-     "requests": 6
+     "requests": 5
     },
     "bioscoop-calypso-theater-wijk-bij-duurstede": {
      "module": "scraper/adapters/indie/ticketunie.py",
@@ -407,10 +416,10 @@
     },
     "theater-de-fransche-school-culemborg": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 11,
-     "inWindow": 11,
+     "parsed": 10,
+     "inWindow": 10,
      "error": "",
-     "requests": 12
+     "requests": 11
     },
     "theater-de-leest-waalwijk": {
      "module": "scraper/adapters/indie/peppered.py",
@@ -421,8 +430,8 @@
     },
     "westland-theater-de-naald-naaldwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 51,
-     "inWindow": 51,
+     "parsed": 48,
+     "inWindow": 48,
      "error": "",
      "requests": 3
     },
@@ -462,7 +471,7 @@
      "requests": 1
     }
    },
-   "seconds": 102.7
+   "seconds": 249.8
   }
  }
 }
