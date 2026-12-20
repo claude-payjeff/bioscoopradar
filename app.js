@@ -211,6 +211,8 @@ const STRINGS = {
     lookupFailed: 'Location lookup failed — please try again',
     notFound: v => `Couldn't find "${v.q}" — try a postcode or town name`,
     kijkwijzer: 'Kijkwijzer',
+    allAges: 'All ages',
+    ageTitle: v => v.n ? `Kijkwijzer age rating: suitable from ${v.n} years` : 'Kijkwijzer age rating: suitable for all ages',
     imdbRating: 'IMDb rating', audienceRating: 'Audience rating', moviemeterRating: 'MovieMeter rating',
     addFav: 'Add to favourites', removeFav: 'Remove from favourites',
     bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
@@ -327,6 +329,8 @@ const STRINGS = {
     lookupFailed: 'Locatie opzoeken mislukt. Probeer het opnieuw.',
     notFound: v => `"${v.q}" niet gevonden. Probeer een postcode of plaatsnaam.`,
     kijkwijzer: 'Kijkwijzer',
+    allAges: 'Alle leeftijden',
+    ageTitle: v => v.n ? `Kijkwijzer-leeftijd: geschikt vanaf ${v.n} jaar` : 'Kijkwijzer-leeftijd: geschikt voor alle leeftijden',
     imdbRating: 'IMDb-score', audienceRating: 'Publieksscore', moviemeterRating: 'MovieMeter-score',
     addFav: 'Toevoegen aan favorieten', removeFav: 'Verwijderen uit favorieten',
     bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
@@ -880,6 +884,14 @@ function showToast(msg) {
   }, 2600);
 }
 
+// Age ratings read as "12+" or "Alle leeftijden", so nobody takes them for a review score.
+function ageLabel(rating) {
+  return rating === 'AL' ? t('allAges') : `${rating}+`;
+}
+function ageTitle(rating) {
+  return t('ageTitle', { n: rating === 'AL' ? 0 : rating });
+}
+
 function getKijkwijzerBadge(rating) {
   if (!rating) return '';
   const styles = {
@@ -892,7 +904,7 @@ function getKijkwijzerBadge(rating) {
     '18': 'bg-red-700/25 text-red-300 border-red-700/50',
   };
   const cls = styles[rating] || 'bg-zinc-700 text-zinc-200 border-zinc-600';
-  return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="${esc(t('kijkwijzer'))}: ${esc(rating)}">${esc(rating)}</span>`;
+  return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="${esc(ageTitle(rating))}">${esc(ageLabel(rating))}</span>`;
 }
 
 function getLanguageBadge(lang) {
@@ -1308,7 +1320,7 @@ function timelineRow(r, live) {
           <span><span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
           ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
           ${versionChip(s.version)}
-          ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-500" title="${esc(t('kijkwijzer'))}">${esc(r.movie.kijkwijzer)}</span>` : ''}
+          ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-500" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : ''}
           ${flags}
         </div>
       </div>
