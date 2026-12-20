@@ -1142,7 +1142,7 @@ function renderTheaterCard({ cinema, items }) {
     if (movie.genres.length) meta.push(movie.genres.map(genreLabel).join(', '));
     return `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-cinema-800/80 first:border-t-0">
-        <div>
+        <div class="sm:max-w-[45%] sm:shrink-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-sm font-bold text-white">${esc(movie.title)}</span>
             ${getRatingBadgesHtml(movie.ratings, true)}
@@ -1151,7 +1151,7 @@ function renderTheaterCard({ cinema, items }) {
           </div>
           ${meta.length ? `<p class="text-xs text-zinc-500 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">${timePills(cinema, times, movie.language === 'MIX')}</div>
+        <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, movie.language === 'MIX')}</div>
       </div>`;
   }).join('');
 
