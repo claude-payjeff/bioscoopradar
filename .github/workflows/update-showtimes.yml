@@ -78,6 +78,7 @@ jobs:
       - name: Ratings
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python tools/fetch_ratings.py || echo "::warning::Ratings could not be updated"
 
       # The site's CSS is built here (no Tailwind CDN), so new classes in pages never go unstyled.

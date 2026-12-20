@@ -220,6 +220,7 @@ const STRINGS = {
     imdbTitle: v => `IMDb rating ${v.n}/10: the average of IMDb users' votes`,
     rtTitle: v => `Rotten Tomatoes: ${v.n}% of critics' reviews are positive`,
     scoresCredit: 'Review scores (Metacritic, IMDb, Rotten Tomatoes) via',
+    tmdbCredit: 'This product uses the TMDB API but is not endorsed or certified by',
     addFav: 'Add to favourites', removeFav: 'Remove from favourites',
     bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
     cinemasNationwide: v => `${v.n} cinemas across the Netherlands`,
@@ -342,6 +343,7 @@ const STRINGS = {
     imdbTitle: v => `IMDb-score ${v.n}/10: het gemiddelde van stemmen door IMDb-gebruikers`,
     rtTitle: v => `Rotten Tomatoes: ${v.n}% van de recensies door critici is positief`,
     scoresCredit: 'Recensiescores (Metacritic, IMDb, Rotten Tomatoes) via',
+    tmdbCredit: 'Dit product gebruikt de TMDB-API maar is niet goedgekeurd of gecertificeerd door',
     addFav: 'Toevoegen aan favorieten', removeFav: 'Verwijderen uit favorieten',
     bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
     cinemasNationwide: v => `${v.n} bioscopen in heel Nederland`,
@@ -495,6 +497,7 @@ let cinemasWithData = new Set();  // registry ids we have the programme of (some
 let dataUpdatedAt = null;
 let posterByFilm = {};            // film id -> 'posters/<hash>.webp' (test page only)
 let ratingByFilm = {};            // film id -> { metacritic, imdb, rt } (test page only)
+let ratingsViaTmdb = false;       // some films were found through TMDB: its notice goes in the footer
 let favoriteTheaterIds = new Set();
 let distanceCache = new Map();    // cinemaId -> km for the current location
 
@@ -609,7 +612,9 @@ async function loadPosters() {
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return (await res.json()).films || {};
+      const data = await res.json();
+      if (url === CONFIG.ratingsUrl) ratingsViaTmdb = /TMDB/.test(data.source || '');
+      return data.films || {};
     } catch (e) {
       console.warn('Could not be loaded:', url, e);
       return {};
@@ -1551,7 +1556,8 @@ function renderFooter() {
   if (Object.keys(ratingByFilm).length && !document.getElementById('scoresCredit')) {
     const p = document.createElement('p');
     p.id = 'scoresCredit';
-    p.innerHTML = `${esc(t('scoresCredit'))} <a href="https://www.omdbapi.com/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OMDb API</a> (CC BY-NC 4.0).`;
+    p.innerHTML = `${esc(t('scoresCredit'))} <a href="https://www.omdbapi.com/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OMDb API</a> (CC BY-NC 4.0).`
+      + (ratingsViaTmdb ? ` ${esc(t('tmdbCredit'))} <a href="https://www.themoviedb.org/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">TMDB</a>.` : '');
     document.getElementById('coverageFooter').after(p);
   }
   if (dataUpdatedAt) {

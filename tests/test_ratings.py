@@ -5,6 +5,8 @@ from tools import fetch_ratings
 
 
 class FakeResponse:
+    status_code = 200
+
     def __init__(self, data):
         self.data = data
 
@@ -28,12 +30,26 @@ class FakeOmdb:
                       "Ratings": [{"Source": "Rotten Tomatoes", "Value": "91%"}]},
         "tt0120663": {"Response": "True", "imdbRating": "7.5", "Metascore": "68", "Ratings": []},
         "tt0000026": {"Response": "True", "imdbRating": "7.0", "Metascore": "72", "Ratings": []},
+        "tt0211915": {"Response": "True", "imdbRating": "8.3", "Metascore": "69",
+                      "Ratings": [{"Source": "Rotten Tomatoes", "Value": "89%"}]},
     }
+    # TMDB knows original and Dutch titles; OMDb only the English one ("Amélie").
+    TMDB_SEARCH = {
+        "Le fabuleux destin d'Amélie Poulain": [
+            {"id": 194, "title": "Amélie", "original_title": "Le Fabuleux Destin d'Amélie Poulain", "release_date": "2001-04-25"}],
+        "Violette": [{"id": 77, "title": "Violette", "original_title": "Violette", "release_date": "2013-11-06"}],
+    }
+    TMDB_IDS = {194: "tt0211915", 77: "tt2401097"}
 
     def __init__(self):
-        self.calls = []
+        self.calls, self.tmdb_calls = [], []
 
-    def get(self, url, params, timeout):
+    def get(self, url, params, timeout, headers=None):
+        if "themoviedb" in url:
+            self.tmdb_calls.append((url, headers))
+            if url.endswith("/search/movie"):
+                return FakeResponse({"results": self.TMDB_SEARCH.get(params["query"], [])})
+            return FakeResponse({"imdb_id": self.TMDB_IDS.get(int(url.split("/")[-2]))})
         self.calls.append({k: v for k, v in params.items() if k != "apikey"})
         if "s" in params:
             found = self.SEARCH.get((params["s"], params["y"]) if "y" in params else params["s"])
@@ -102,3 +118,27 @@ def test_failed_request_never_prints_the_key(tmp_path, monkeypatch, capsys):
     root = site(tmp_path, {"persona": {"title": "Persona", "year": 1966}})
     fetch_ratings.run(root, key="SECRET123", http=Broken(), today=date(2026, 12, 20))
     assert "SECRET123" not in capsys.readouterr().out
+
+
+def test_tmdb_finds_films_omdb_knows_only_by_their_english_title(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_ratings, "PAUSE", 0)
+    root = site(tmp_path, {
+        "amelie": {"title": "Le fabuleux destin d'Amélie Poulain", "year": 2001},
+        "violette": {"title": "Violette", "year": 2026},     # TMDB's Violette is from 2013: not this film
+    })
+    http = FakeOmdb()
+    out = fetch_ratings.run(root, key="k", tmdb_key="eyJtoken", http=http, today=date(2026, 12, 20), log=lambda *a: None)
+    assert out["films"] == {"amelie": {"imdbId": "tt0211915", "imdb": 8.3, "metacritic": 69, "rt": 89}}
+    assert "TMDB" in out["source"]
+    assert http.tmdb_calls[0][1] == {"Authorization": "Bearer eyJtoken"}   # a read token goes in a header
+
+
+def test_misses_are_retried_once_tmdb_is_added(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_ratings, "PAUSE", 0)
+    root = site(tmp_path, {"amelie": {"title": "Le fabuleux destin d'Amélie Poulain", "year": 2001}})
+    fetch_ratings.run(root, key="k", http=FakeOmdb(), today=date(2026, 12, 20), log=lambda *a: None)
+    out = fetch_ratings.run(root, key="k", tmdb_key="v3key", http=FakeOmdb(), today=date(2026, 12, 21), log=lambda *a: None)
+    assert out["films"]["amelie"]["metacritic"] == 69
+    # Without TMDB the next night, the match and its credit stay.
+    out = fetch_ratings.run(root, key="k", tmdb_key="", http=FakeOmdb(), today=date(2026, 12, 22), log=lambda *a: None)
+    assert "amelie" in out["films"] and "TMDB" in out["source"]
