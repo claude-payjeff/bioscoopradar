@@ -174,11 +174,27 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
             prev_films = previous.get("films") or {}
             keep = {cid for cid, src in prev_sources.items()
                     if src == name and cid not in cinema_source and (not cinemas_used or cid in res.failed)}
+            carried_ids = {}
             for row in previous.get("screenings") or []:
                 fid, cid, start = row[0], row[1], row[2]
                 if cid in keep and start >= now_local and start[:10] in days:
-                    rows.add(tuple(row[:6]) if len(row) >= 6 else tuple(row) + ("",) * (6 - len(row)))
-                    films.setdefault(fid, prev_films.get(fid, {"title": fid}))
+                    if fid not in carried_ids:
+                        # Recognised by title like any other film, so a later source's copy of the
+                        # same film merges into it instead of becoming a second entry ('home-alone-2').
+                        meta = prev_films.get(fid) or {"title": fid}
+                        keys = title_keys(meta.get("title", ""), meta.get("originalTitle", ""))
+                        new = next((key_index[k] for k in keys if k in key_index), None)
+                        if new is None:
+                            new = fid
+                            while new in films:
+                                new += "-2"
+                            films[new] = {}
+                        merge_film(films[new], meta)
+                        for k in keys:
+                            key_index.setdefault(k, new)
+                        carried_ids[fid] = new
+                    row = [carried_ids[fid], *row[1:6]]
+                    rows.add(tuple(row) + ("",) * (6 - len(row)))
                     carried += 1
             for cid in keep:
                 cinema_source[cid] = name

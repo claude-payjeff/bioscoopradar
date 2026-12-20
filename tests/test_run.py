@@ -47,6 +47,21 @@ def test_failed_source_carries_over_previous_future_screenings():
     assert sources == {"pathe-arena": "pathe"} and status["pathe"]["carriedOver"] == 1 and not status["pathe"]["ok"]
 
 
+def test_carried_over_film_merges_with_the_same_film_from_a_later_source():
+    day = window()[2]
+    previous = {"cinemaSources": {"pathe-arena": "pathe"},
+                "films": {"home-alone": {"title": "Home Alone", "kijkwijzer": "6", "runtime": 103}},
+                "screenings": [["home-alone", "pathe-arena", f"{day}T20:00", "NL", "", ""]]}
+    skipped = SourceResult("pathe", errors=["skipped this run"])
+    house = SourceResult("rsb", cinemas={"filmhuis-bussum": {"legacyId": "filmhuis-bussum"}},
+                         films={"ha": {"title": "Home Alone", "year": 1990}},
+                         screenings=[Screening("ha", "filmhuis-bussum", f"{day}T14:00", "", "", ())])
+    films, screenings, _, _ = run.build({"pathe": skipped, "rsb": house}, run.Registry(REG), previous)
+    assert list(films) == ["home-alone"]
+    assert films["home-alone"]["year"] == 1990 and films["home-alone"]["kijkwijzer"] == "6"
+    assert {s[0] for s in screenings} == {"home-alone"}
+
+
 def test_unknown_versions_are_filled_from_agreeing_sources():
     day = window()[1]
     vue_res = SourceResult("vue", cinemas={"1003": {"name": "Vue Hilversum", "city": "Hilversum", "chain": "Vue"}},
