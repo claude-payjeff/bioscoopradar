@@ -639,7 +639,9 @@ function applyRatings() {
 async function loadShowtimes() {
   const url = CONFIG.showtimesUrl;
   try {
-    const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+    // 'no-cache' keeps a copy but asks the server every time: an unchanged file comes back as
+    // "304 Not Modified" (no download), a new one straight away. Never older than the server's.
+    const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const raw = await res.json();
     if (raw.schemaVersion !== 2 || !Array.isArray(raw.screenings)) throw new Error('unexpected format');
