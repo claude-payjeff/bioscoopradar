@@ -1,0 +1,111 @@
+import json
+from datetime import date
+
+from scraper import health, repair
+
+
+def status(**sites):
+    return {"sources": {"indie": {"sites": {cid: {"module": f"scraper/adapters/indie/{cid}.py", **d}
+                                            for cid, d in sites.items()}}}}
+
+
+def run_days(days):
+    """days: list of (date, {cid: detail}); returns the health after the last day."""
+    h = {}
+    for day, sites in days:
+        h = health.update(status(**sites), h, day)
+    return h
+
+
+def test_error_kinds():
+    assert health.classify_error("RuntimeError: HTTP 403 Forbidden") == "blocked"
+    assert health.classify_error("HTTPError: 429 Client Error: Too Many Requests") == "blocked"
+    assert health.classify_error("ReadTimeout: HTTPSConnectionPool(host='x'): Read timed out.") == "down"
+    assert health.classify_error("HTTPError: 503 Server Error") == "down"
+    assert health.classify_error("ValueError: no __NEXT_DATA__ on the film page") == "changed"
+    assert health.classify_error("HTTPError: 404 Client Error: Not Found") == "changed"
+    assert health.classify_error("KeyError: 'events'") == "changed"
+
+
+def test_parser_error_is_reported_at_once():
+    good = {"parsed": 12, "error": ""}
+    h = run_days([("2026-12-01", {"a": good}), ("2026-12-02", {"a": good}),
+                  ("2026-12-03", {"a": {"parsed": 0, "error": "ValueError: no __NEXT_DATA__"}})])
+    assert [(p["site"], p["kind"]) for p in h["problems"]] == [("a", "changed")]
+    assert h["sites"]["a"]["lastOk"] == "2026-12-02"
+
+
+def test_empty_site_needs_a_second_day_and_a_usual_count():
+    good, empty = {"parsed": 10, "error": ""}, {"parsed": 0, "error": ""}
+    days = [(f"2026-12-0{i}", {"a": good}) for i in range(1, 5)]
+    h = run_days(days + [("2026-12-05", {"a": empty})])
+    assert h["problems"] == [] and h["sites"]["a"]["problemSince"] == "2026-12-05"
+    h = health.update(status(a=empty), h, "2026-12-06")
+    assert [(p["site"], p["kind"], p["since"]) for p in h["problems"]] == [("a", "changed", "2026-12-05")]
+    # A good night clears it.
+    h = health.update(status(a=good), h, "2026-12-07")
+    assert h["problems"] == [] and h["sites"]["a"]["problemSince"] is None
+
+
+def test_quiet_site_is_never_flagged():
+    counts = [0, 1, 0, 2, 0, 0, 1, 0]
+    h = run_days([(f"2026-12-{i + 1:02d}", {"veur": {"parsed": n, "error": ""}}) for i, n in enumerate(counts)])
+    assert h["problems"] == []
+
+
+def test_blocked_and_down_wait_a_day():
+    good = {"parsed": 10, "error": ""}
+    blocked = {"parsed": 0, "error": "RuntimeError: HTTP 403 (1011 bytes)"}
+    h = run_days([("2026-12-01", {"a": good}), ("2026-12-02", {"a": blocked})])
+    assert h["problems"] == []
+    h = health.update(status(a=blocked), h, "2026-12-03")
+    assert [(p["site"], p["kind"]) for p in h["problems"]] == [("a", "blocked")]
+
+
+def test_same_day_runs_replace_each_other():
+    h = run_days([("2026-12-01", {"a": {"parsed": 3, "error": ""}}), ("2026-12-01", {"a": {"parsed": 5, "error": ""}})])
+    assert h["sites"]["a"]["history"] == [{"date": "2026-12-01", "parsed": 5, "error": ""}]
+
+
+def test_repair_code_rules():
+    ok = "from __future__ import annotations\nimport re\nfrom datetime import date\nfrom .base import Show, text\n"
+    assert repair.check_module(ok) == []
+    bad = "import os\nimport subprocess\nx = getattr(object, 'y')\ny = ().__class__.__bases__\nopen('f')\n"
+    assert repair.check_module(bad) == ["imports os", "imports subprocess", "uses .__bases__", "uses .__class__",
+                                        "uses getattr", "uses open"]
+    assert repair.check_module("def f(:\n") and repair.check_module("def f(:\n")[0].startswith("syntax error")
+
+
+def test_repair_file_rules():
+    module = "scraper/adapters/indie/amphion.py"
+    assert repair.check_paths([module, "tests/test_indie.py", "tests/fixtures/indie/amphion_day.html"], module) == []
+    assert repair.check_paths(["scraper/adapters/indie/cameo.py", "tests/conftest.py", ".github/workflows/x.yml",
+                               "tests/fixtures/indie/x.py", "tests/fixtures/indie/sub/x.html"], module) == [
+        "not allowed to change scraper/adapters/indie/cameo.py", "not allowed to change tests/conftest.py",
+        "not allowed to change .github/workflows/x.yml", "not allowed to change tests/fixtures/indie/x.py",
+        "not allowed to change tests/fixtures/indie/sub/x.html"]
+
+
+def test_repair_live_sanity():
+    from scraper.adapters.indie.base import Show
+    today = date(2026, 12, 20)
+    good = [Show("Youri", "2026-12-22T20:00", "https://x.nl/bestel/1", "", "", ())]
+    assert repair.sane(good, today) == []
+    assert repair.sane([], today) == ["the live site gives no screenings"]
+    bad = [Show("<b>x</b>", "2031-01-01T20:00", "javascript:x", "", "", ())]
+    assert repair.sane(bad, today) == ["odd link 'javascript:x'", "odd title '<b>x</b>'", "start 2031-01-01T20:00 is far from today"]
+
+
+def test_replay_serves_saved_responses(tmp_path):
+    (tmp_path / "001.html").write_bytes("<p>Café</p>".encode())
+    session = repair.ReplaySession.__new__(repair.ReplaySession)
+    import requests
+    requests.Session.__init__(session)
+    prepared = session.prepare_request(requests.Request("GET", "https://x.nl/film", params={"d": "2026-12-20"}))
+    entry = {"key": repair._key(prepared), "file": "001.html", "method": "GET", "url": prepared.url, "status": 200,
+             "encoding": "utf-8", "headers": {"content-type": "text/html"}}
+    (tmp_path / "index.json").write_text(json.dumps({"responses": [entry]}))
+    replay = repair.ReplaySession(tmp_path)
+    r = replay.get("https://x.nl/film", params={"d": "2026-12-20"})
+    assert (r.status_code, r.text) == (200, "<p>Café</p>")
+    assert replay.get("https://x.nl/other").status_code == 404

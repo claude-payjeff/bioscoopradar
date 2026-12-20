@@ -178,6 +178,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None):
             "errors": res.errors[:15],
             "errorCount": len(res.errors),
         }
+        if res.sites:
+            status[name]["sites"] = res.sites
 
     # Fill unknown versions when every known screening of the film (at any cinema) agrees.
     known: dict[str, set] = {}

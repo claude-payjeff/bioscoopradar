@@ -9,9 +9,14 @@ on:
         description: "Sources to leave out this run, comma-separated (e.g. pathe). Their cinemas keep the previous times."
         required: false
         default: ""
+      repair:
+        description: "Test the automatic repair on one cinema id (e.g. amphion-doetinchem), broken or not."
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  issues: write   # one issue per broken cinema site (scraper/health.py)
 
 concurrency:
   group: update-showtimes
@@ -21,12 +26,17 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    outputs:
+      repair: ${{ steps.issues.outputs.repair }}
     steps:
       # The branch tip, not the commit the run was started from: a queued run must
-      # start from the data the previous run published.
+      # start from the data the previous run published. No stored git credentials:
+      # the scrapers run third-party pages through our code, so only the commit
+      # step gets the token.
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
 
       - uses: actions/setup-python@v6
         with:
@@ -50,6 +60,10 @@ jobs:
         # data for blocked sources and records the errors in data/status.json.
         run: |
           if ! python -m scraper.run --skip "$SKIP"; then echo "failed=1" >> "$GITHUB_OUTPUT"; fi
+
+      # Per-site history of the small-venue parsers; flags the ones that broke.
+      - name: Health
+        run: python -m scraper.health
 
       # Town pages list the films playing this week, so they follow the new data.
       - name: Build town pages
@@ -78,21 +92,37 @@ jobs:
           PY
 
       - name: Commit data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/schedule.json data/status.json index.html bioscoop sitemap.xml robots.txt assets/site.css
+          git config core.hooksPath /dev/null   # ignore any hook a scraper run might have left
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add data/schedule.json data/status.json data/health.json index.html bioscoop sitemap.xml robots.txt assets/site.css
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
           # If data changed upstream meanwhile, this run's data is the newest: on a
           # conflict keep ours ("theirs" is the commit being replayed in a rebase).
           for i in 1 2 3; do
-            if git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push; then exit 0; fi
+            if git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep 10
           done
           echo "::error::Could not push the new data"
           exit 1
+
+      # Opens an issue per broken site, closes it when the site works again, and
+      # hands parsers that need fixing to the repair job below.
+      - name: Issues
+        id: issues
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.repair }}
+        run: |
+          python -m scraper.health --issues --no-update
+          if [[ "$FORCE" =~ ^[a-z0-9-]+$ ]]; then echo "repair=[\"$FORCE\"]" >> "$GITHUB_OUTPUT"; fi
 
       # Runs after the commit, so the site still updates. A red run makes GitHub
       # email the repository owner: that is the alert that a source broke.
@@ -107,3 +137,102 @@ jobs:
                     f"First error: {(s[n]['errors'] or ['none'])[0]}")
           sys.exit(1 if broken else 0)
           PY
+
+  # Automatic parser repair: a cheap model first, stronger ones only if its fix fails.
+  # The model works offline on tonight's saved pages; scraper/repair.py decides
+  # whether a fix may be pushed (allowed files, allowed code, tests, a live check).
+  # Off until the ANTHROPIC_API_KEY secret exists.
+  repair:
+    needs: scrape
+    if: ${{ !cancelled() && needs.scrape.outputs.repair != '' && needs.scrape.outputs.repair != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.scrape.outputs.repair) }}
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          npm install -g @anthropic-ai/claude-code@2
+
+      - name: Save tonight's pages
+        run: python -m scraper.repair record "$SITE"
+
+      - name: Repair
+        id: fix
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -o pipefail
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::No ANTHROPIC_API_KEY secret, so automatic repair is off."
+            echo "result=off" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          python -m scraper.repair prompt "$SITE" > "$RUNNER_TEMP/prompt.txt"
+          # Model and the most one attempt may cost (US dollars).
+          for attempt in claude-haiku-5-5:0.25 claude-sonnet-5-5:1.50 claude-opus-5-5:3.00; do
+            model=${attempt%%:*} budget=${attempt#*:}
+            git checkout -q -- . && git clean -qfd
+            echo "::group::$model"
+            claude -p "$(cat "$RUNNER_TEMP/prompt.txt")" --model "$model" --max-budget-usd "$budget" --output-format json --no-session-persistence \
+              --allowedTools "Read,Grep,Glob,Edit(scraper/adapters/indie/**),Edit(tests/**),Write(tests/fixtures/indie/**),Bash(python -m scraper.repair parse:*),Bash(python -m pytest:*)" \
+              > "$RUNNER_TEMP/claude.json" || true
+            python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('result','')); print(f\"cost \${d.get('total_cost_usd',0):.3f}, {d.get('num_turns','?')} turns\")" "$RUNNER_TEMP/claude.json" \
+              | tee "$RUNNER_TEMP/answer.txt" || true
+            echo "::endgroup::"
+            if env -u ANTHROPIC_API_KEY python -m scraper.repair verify "$SITE" | tee "$RUNNER_TEMP/verify.txt"; then
+              echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "model=$model" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
+          echo "result=failed" >> "$GITHUB_OUTPUT"
+
+      - name: Push the fix
+        if: steps.fix.outputs.result == 'fixed'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ steps.fix.outputs.model }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.hooksPath /dev/null
+          git add -A -- scraper/adapters/indie tests
+          git commit -q -m "Repair the $SITE parser (automatic, $MODEL)" -m "$(head -c 1500 "$RUNNER_TEMP/answer.txt")"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then break; fi
+            git rebase --abort 2>/dev/null || true; sleep 10
+          done
+          n=$(gh issue list --label scraper-broken --state open --json number,title -q ".[] | select(.title == \"Scraper: $SITE\") | .number")
+          [ -n "$n" ] && gh issue comment "$n" --body "Repaired automatically ($MODEL), commit $(git rev-parse --short HEAD). Tonight's run will confirm it.
+
+          $(cat "$RUNNER_TEMP/answer.txt")"
+          true
+
+      - name: Hand over to a person
+        if: steps.fix.outputs.result == 'failed'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --label scraper-broken --state open --json number,title -q ".[] | select(.title == \"Scraper: $SITE\") | .number")
+          [ -n "$n" ] || exit 0
+          gh issue edit "$n" --add-label needs-human
+          gh issue comment "$n" --body "Automatic repair didn't work (Haiku, Sonnet and Opus tried). Last check:
+
+          \`\`\`
+          $(tail -c 3000 "$RUNNER_TEMP/verify.txt")
+          \`\`\`"

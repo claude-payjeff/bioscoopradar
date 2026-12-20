@@ -36,6 +36,7 @@ class SourceResult:
     via: str = "direct"  # or "relay" (fetched through the home relay)
     failed: set = field(default_factory=set)  # registry ids whose page could not be read this run
     checked: set = field(default_factory=set)  # cinema refs whose programme was read, even if empty this week
+    sites: dict = field(default_factory=dict)  # per-site detail for the health check (indie): see scraper/health.py
 
 
 @dataclass

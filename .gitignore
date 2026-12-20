@@ -7,3 +7,4 @@ relay/device/config.py
 relay/mailbox/config.php
 *.sqlite
 .venv/
+.repair/

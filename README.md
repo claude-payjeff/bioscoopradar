@@ -78,6 +78,27 @@ Kinepolis goes through the same relay (`scraper/adapters/kinepolis.py`). One req
 
 **Paused (20 Dec 2026):** the first relay run got `403` from Kinepolis, and so did plain requests from a home Mac, both to the API and to kinepolis.nl's own pages. A browser gets through, and kinepolis.nl no longer calls that API itself; its pages are built on the server. Getting in would mean passing a bot check, which this project doesn't do, A browser on the same home connection is let through, but the API then answers `{"sessions":[],"films":[]}` for both `KinepolisNetherlands` and `DORD`, and `api/Cinema/NL/NL/WWW` is a 404: the API looks retired for the Netherlands, so the adapter would need a new source anyway. `kinepolis` is in `PAUSED` in `scraper/run.py` until Kinepolis gives permission or a feed. `--only kinepolis` still runs it.
 
+### When a cinema site changes (self-healing)
+
+Each small-venue parser keeps a short history in `data/health.json`: how many screenings it usually finds and when it last worked (`scraper/health.py`, run every night). A site is a problem when:
+
+- **changed:** the page loads but the parser fails, finds nothing, or less than a quarter of its usual count. A parser error counts at once; an empty or thin result only once it lasts into a second day. A site that is quiet by nature (a film a month) has a low usual count and is never flagged.
+- **down:** timeouts, connection errors, 5xx. Reported only when it lasts into a second day.
+- **blocked:** 403/429 or a bot check. Labelled `needs-human`: we don't get past bot checks.
+
+The nightly run opens one GitHub issue per problem site (label `scraper-broken`, so GitHub emails the owner) and closes it when the site works again. Meanwhile the site's earlier screenings stay listed until they have passed.
+
+For **changed** sites (at most two a night) the `repair` job tries to fix the parser:
+
+1. `python -m scraper.repair record <id>` saves tonight's responses from the site in `.repair/<id>/`.
+2. Claude Code edits the parser offline, on those saved pages: Claude Haiku first, then Sonnet, then Opus if the cheaper model's fix isn't accepted. Each attempt has a spending cap ($0.25, $1.50, $3.00). It may only read files, edit the parser, its test and its fixture, and run `python -m scraper.repair parse <id>` (the parser on the saved pages) and the tests. It has no web access, no git and no other commands.
+3. `python -m scraper.repair verify <id>` decides, in code, whether the change may be pushed: only the parser, `tests/test_indie.py` and fixture files changed; the parser imports only text and date modules and uses no `open`, `eval`, `getattr` or `__dunder__` attributes; new test lines import nothing; all tests pass; and a live fetch finds sensible screenings (dates near today, plain titles, http links, at least 30% of the usual count; other venues on a shared module still work).
+4. An accepted fix is committed to `main` with the model's summary and noted on the issue; the next nightly run confirms it and closes the issue. If no model's fix is accepted, the issue gets `needs-human` and the last check's output, and isn't tried again.
+
+The scraper jobs check out the repository without stored git credentials; only the steps that push get the token, with git hooks switched off. The repair model's API key is in its own process only, so use a key with a low monthly spending limit.
+
+**Setup:** create an API key in the Claude Console (console.anthropic.com → API keys; billing is separate from a claude.ai plan), set a monthly spend limit on it (e.g. $10), and add it as the repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Without the secret, issues are still opened and closed; only the repair is off. To test the repair, run the workflow by hand with **repair** set to a cinema id.
+
 ## How location search works
 
 - **Postcode or town:** the Dutch government's free [PDOK Locatieserver](https://api.pdok.nl/bzk/locatieserver/search/v3_1/) turns what you type into coordinates. No API key is needed, and it's called straight from the browser.

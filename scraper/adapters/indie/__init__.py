@@ -54,17 +54,30 @@ def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult
     return count
 
 
+def module_path(site) -> str:
+    """The file that parses this site: its own module, or the shared platform module of a Venue."""
+    name = getattr(site, "__name__", None) or type(site).__module__
+    return name.replace(".", "/") + ".py"
+
+
 def fetch() -> SourceResult:
     result = SourceResult("indie")
     http = PoliteSession(min_interval=1.0, headers=HEADERS)
     days, today = set(window()), today_nl()
     for site in SITES:
+        before = http.count
+        detail = {"module": module_path(site), "parsed": 0, "inWindow": 0, "error": ""}
         try:
-            add_shows(site.CINEMA_ID, site.fetch(http, today), days, result)
+            shows = site.fetch(http, today)
+            detail["parsed"] = len(shows)
+            detail["inWindow"] = add_shows(site.CINEMA_ID, shows, days, result)
             result.cinemas.setdefault(site.CINEMA_ID, {"name": site.CINEMA_ID, "registryId": site.CINEMA_ID})
             result.checked.add(site.CINEMA_ID)
         except Exception as e:  # noqa: BLE001
             result.failed.add(site.CINEMA_ID)
-            result.errors.append(f"{site.CINEMA_ID}: {type(e).__name__}: {e}")
+            detail["error"] = f"{type(e).__name__}: {e}"[:300]
+            result.errors.append(f"{site.CINEMA_ID}: {detail['error']}")
+        detail["requests"] = http.count - before
+        result.sites[site.CINEMA_ID] = detail
     result.requests = http.count
     return result
