@@ -141,12 +141,20 @@ jobs:
   # Automatic parser repair: a cheap model first, stronger ones only if its fix fails.
   # The model works offline on tonight's saved pages; scraper/repair.py decides
   # whether a fix may be pushed (allowed files, allowed code, tests, a live check).
-  # Off until the ANTHROPIC_API_KEY secret exists.
+  # Signs in to the Claude API with Workload Identity Federation (repository
+  # variables ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID and
+  # optionally ANTHROPIC_SERVICE_ACCOUNT_ID / ANTHROPIC_WORKSPACE_ID): GitHub's
+  # OIDC token is exchanged for a short-lived one, no key is stored. An
+  # ANTHROPIC_API_KEY secret works too. Off until one of the two is set up.
   repair:
     needs: scrape
     if: ${{ !cancelled() && needs.scrape.outputs.repair != '' && needs.scrape.outputs.repair != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
+      issues: write
+      id-token: write   # lets the job ask GitHub for an OIDC token (Workload Identity Federation)
     strategy:
       max-parallel: 1
       fail-fast: false
@@ -185,12 +193,31 @@ jobs:
         id: fix
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: |
           set -o pipefail
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::notice::No ANTHROPIC_API_KEY secret, so automatic repair is off."
+          # Empty variables would still count as set: drop the ones not in use.
+          for v in ANTHROPIC_API_KEY ANTHROPIC_SERVICE_ACCOUNT_ID ANTHROPIC_WORKSPACE_ID; do [ -n "${!v}" ] || unset "$v"; done
+          federated=""
+          if [ -n "$ANTHROPIC_FEDERATION_RULE_ID" ] && [ -n "$ANTHROPIC_ORGANIZATION_ID" ]; then
+            federated=1; unset ANTHROPIC_API_KEY
+            export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/oidc-token"
+          else
+            unset ANTHROPIC_FEDERATION_RULE_ID ANTHROPIC_ORGANIZATION_ID
+          fi
+          if [ -z "$federated" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "::notice::No Claude API sign-in set up (federation variables or ANTHROPIC_API_KEY), so automatic repair is off."
             echo "result=off" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          # A fresh GitHub token for each attempt: each one can be exchanged only once.
+          fresh_token() {
+            [ -n "$federated" ] || return 0
+            curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          }
           if python -m scraper.repair botcheck "$SITE"; then
             echo "The site answered with a bot check: a person decides." | tee "$RUNNER_TEMP/verify.txt"
             echo "result=failed" >> "$GITHUB_OUTPUT"; exit 0
@@ -200,6 +227,7 @@ jobs:
           for attempt in claude-haiku-5-5:0.25 claude-sonnet-5-5:1.50 claude-opus-5-5:3.00; do
             model=${attempt%%:*} budget=${attempt#*:}
             git checkout -q -- . && git clean -qfd
+            fresh_token
             echo "::group::$model"
             claude -p "$(cat "$RUNNER_TEMP/prompt.txt")" --model "$model" --max-budget-usd "$budget" --output-format json --no-session-persistence \
               --allowedTools "Read,Grep,Glob,Edit(scraper/adapters/indie/**),Edit(tests/**),Write(tests/fixtures/indie/**),Bash(python -m scraper.repair parse:*),Bash(python -m pytest:*)" \
@@ -207,7 +235,8 @@ jobs:
             python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('result','')); print(f\"cost \${d.get('total_cost_usd',0):.3f}, {d.get('num_turns','?')} turns\")" "$RUNNER_TEMP/claude.json" \
               | tee "$RUNNER_TEMP/answer.txt" || true
             echo "::endgroup::"
-            if env -u ANTHROPIC_API_KEY python -m scraper.repair verify "$SITE" | tee "$RUNNER_TEMP/verify.txt"; then
+            rm -f "$RUNNER_TEMP/oidc-token"
+            if env -u ANTHROPIC_API_KEY -u ANTHROPIC_IDENTITY_TOKEN_FILE python -m scraper.repair verify "$SITE" | tee "$RUNNER_TEMP/verify.txt"; then
               echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "model=$model" >> "$GITHUB_OUTPUT"; exit 0
             fi
           done
