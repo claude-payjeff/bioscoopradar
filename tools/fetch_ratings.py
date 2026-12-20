@@ -4,7 +4,9 @@ Needs the environment variable OMDB_API_KEY (a GitHub secret in the daily workfl
 this does nothing. Run after the scrape: python tools/fetch_ratings.py
 
 A film is matched only when it is safe: OMDb has a film with exactly the same title (original title
-first, then the listed title) whose year is within one year of ours. A film without a year, or
+first, then the listed title) whose year is within one year of ours. OMDb's search gives only ten
+results, so a common title ('Mouse', 'The Debut') is searched in the film's own year first, then
+without a year, then the year before (festival premieres). A film without a year, or
 with no such match (most Dutch, kids' and event screenings), simply gets no score. That costs
 coverage but never shows the score of a different film with the same name.
 
@@ -33,6 +35,7 @@ MAX_REQUESTS = 700
 REFRESH = timedelta(days=14)
 RETRY = timedelta(days=7)
 PAUSE = 0.2
+SEARCH_VERSION = 2   # misses found by an older way of searching are tried again at once
 
 
 def norm(title: str) -> str:
@@ -89,17 +92,18 @@ class Omdb:
         """{"imdbId", "title", "year"} for a safe match, None if there is none. Raises LookupError if out of requests."""
         year = film.get("year")
         for q in queries(film):
-            data = self.get(s=q, type="movie")
-            if data is None:
-                raise LookupError("no requests left")
-            best = None
-            for c in data.get("Search") or []:
-                cy = number(c.get("Year", "")[:4], int)
-                if norm(c.get("Title")) == norm(q) and cy and abs(cy - year) <= 1:
-                    if best is None or abs(cy - year) < abs(best[0] - year):
-                        best = (cy, c)
-            if best:
-                return {"imdbId": best[1]["imdbID"], "title": best[1]["Title"], "year": best[0]}
+            for y in (year, None, year - 1):
+                data = self.get(s=q, type="movie", **({"y": y} if y else {}))
+                if data is None:
+                    raise LookupError("no requests left")
+                best = None
+                for c in data.get("Search") or []:
+                    cy = number(c.get("Year", "")[:4], int)
+                    if norm(c.get("Title")) == norm(q) and cy and abs(cy - year) <= 1:
+                        if best is None or abs(cy - year) < abs(best[0] - year):
+                            best = (cy, c)
+                if best:
+                    return {"imdbId": best[1]["imdbID"], "title": best[1]["Title"], "year": best[0]}
         return None
 
     def scores(self, imdb_id: str) -> dict | None:
@@ -144,12 +148,14 @@ def run(root: Path = ROOT, key: str | None = None, http=None, today: date | None
         k = f"{norm(film.get('originalTitle') or film['title'])}|{film['year']}"
         wanted.add(k)
         entry = lookups.get(k)
-        due = entry is None or date.fromisoformat(entry["checked"]) <= today - (REFRESH if entry.get("match") else RETRY)
+        due = (entry is None
+               or date.fromisoformat(entry["checked"]) <= today - (REFRESH if entry.get("match") else RETRY)
+               or (not entry.get("match") and entry.get("search", 1) < SEARCH_VERSION))
         if due and omdb.left > 0:
             try:
                 found = omdb.match(film) if not (entry and entry.get("match")) else {"imdbId": entry["match"]["imdbId"]}
                 scores = omdb.scores(found["imdbId"]) if found else None
-                entry = {"match": scores, "checked": today.isoformat()}
+                entry = {"match": scores, "checked": today.isoformat(), "search": SEARCH_VERSION}
                 lookups[k] = entry
                 checked += 1
             except LookupError:
