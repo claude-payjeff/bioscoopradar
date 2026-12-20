@@ -185,6 +185,10 @@ python tools/build_registry.py      # again, to pick up the feed info
 
 **Missing or wrong cinema?** The best fix is in OpenStreetMap itself, which helps everyone. For a quick fix, add an entry to `registry/overrides.json`.
 
+## Visitor counts (GoatCounter)
+
+`countVisit()` in `app.js` sends one count per page view to https://bioscoopradar.goatcounter.com (the dashboard, behind the account's login): the page's path without its query (so never the place someone searched), the page title, the screen size and the referring site's address only. There's no outside script (the few lines are our own) and no cookies; GoatCounter keeps only totals. It counts only on bioscoopradar.nl itself and never in automated browsers, so tests and local copies don't count. To switch it off, empty `statsUrl` in `CONFIG`, take its host out of the CSP and update the privacy page.
+
 ## Running locally
 
 ```bash
@@ -196,8 +200,8 @@ Then open http://localhost:8000. Opening the file directly (`file://`) won't wor
 ## Styling, security and privacy
 
 - **CSS is built, not loaded from a CDN.** `assets/site.css` comes from `assets/tailwind.in.css` and `tailwind.config.js`. After adding or changing Tailwind classes in `index.html`, `app.js`, `privacy/` or `tools/build_pages.py`, run `python tools/build_css.py` (needs Node; the daily workflow runs it too). The Inter font is served from `assets/fonts/` (SIL Open Font License).
-- **Content-Security-Policy.** Every page carries a CSP meta tag: scripts, styles and fonts only from this site, and network requests only to this site and PDOK. So: no inline `<script>` code, no `onclick=` attributes and no `style=` attributes. Buttons use `data-action="name"` (handled by `ACTIONS` at the end of `app.js`), and town pages pass their settings as a JSON block (`<script type="application/json" id="br-page">`). If you add an outside service, add its host to the CSP in `index.html` and mention it on the privacy page.
-- **Privacy page** (`privacy/`, Dutch and English): no cookies, no tracking, settings kept in the browser's localStorage, location only on click, lookups through PDOK, hosting on GitHub Pages. Keep it accurate when anything changes. It gives info@bioscoopradar.nl as the contact address.
+- **Content-Security-Policy.** Every page carries a CSP meta tag: scripts, styles and fonts only from this site, and network requests only to this site, PDOK and GoatCounter. So: no inline `<script>` code, no `onclick=` attributes and no `style=` attributes. Buttons use `data-action="name"` (handled by `ACTIONS` at the end of `app.js`), and town pages pass their settings as a JSON block (`<script type="application/json" id="br-page">`). If you add an outside service, add its host to the CSP in `index.html` and mention it on the privacy page.
+- **Privacy page** (`privacy/`, Dutch and English): no cookies, no tracking, anonymous visit counts through GoatCounter, settings kept in the browser's localStorage, location only on click, lookups through PDOK, hosting on GitHub Pages. Keep it accurate when anything changes. It gives info@bioscoopradar.nl as the contact address.
 - **Language:** the site is in Dutch for everyone until a visitor picks English, which is remembered. `?lang=en` also works.
 
 ## Data and licences

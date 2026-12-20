@@ -30,7 +30,7 @@ const CONFIG = {
   showImages: !(PAGE && PAGE.images === false),
   // Anonymous visit counts (GoatCounter). Empty = off. When set, its host must also be in the
   // Content-Security-Policy (connect-src) and the privacy page must say so.
-  statsUrl: '',
+  statsUrl: 'https://bioscoopradar.goatcounter.com/count',
 };
 
 const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
