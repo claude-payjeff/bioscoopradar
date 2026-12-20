@@ -40,7 +40,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 32,
+     "parsed": 81,
      "error": ""
     }
    ],
@@ -196,12 +196,12 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 27,
-     "error": ""
+     "parsed": 0,
+     "error": "ReadTimeout: HTTPSConnectionPool(host='www.hetdoek.nl', port=443): Read timed out. (read timeout=30)"
     }
    ],
    "lastOk": "2026-12-20",
-   "problemSince": null,
+   "problemSince": "2026-12-20",
    "module": "scraper/adapters/indie/hetdoek.py"
   },
   "filmhuis-hoofddorp": {
@@ -256,7 +256,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 62,
+     "parsed": 61,
      "error": ""
     }
    ],
@@ -304,7 +304,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 60,
+     "parsed": 59,
      "error": ""
     }
    ],
@@ -494,5 +494,5 @@
   }
  },
  "problems": [],
- "updatedAt": "2026-12-20T18:52:18+00:00"
+ "updatedAt": "2026-12-20T19:51:37+00:00"
 }
