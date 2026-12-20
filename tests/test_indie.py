@@ -4,9 +4,10 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (base, cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard,
+from scraper.adapters.indie import (amphion, base, cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard,
                                     hetdoek, hofnar, itix, lingefilm, scagon, veur,
-                                    meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie, ventilator,
+                                    meerpaal, melkweg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie,
+                                    ventilator,
                                     zevenskoop, zwartedoos)
 from scraper.common import SourceResult
 
@@ -372,3 +373,21 @@ def test_hetdoek_reservation_links():
     assert summary(shows, 3) == [("2026-12-23T14:00", "Mission Santa: Yoyo redt Kerst", ""), ("2027-01-07T20:00", "The Cycle Of Love", ""),
                                  ("2027-01-08T20:00", "The Cycle Of Love", "")]
     assert shows[0].kijkwijzer == "6" and shows[0].url == "https://www.hetdoek.nl/index.php?page=reserveren&idn=2598"
+
+
+def test_amphion_day_page():
+    shows = amphion.parse(page("amphion_day.html"))
+    assert summary(shows) == [("2026-12-20T10:30", "Dikkie Dik 3: Dikkie Dik krijgt bezoek", ""), ("2026-12-20T10:45", "The Debut", ""),
+                              ("2026-12-20T13:00", "Magische Jungle", ""), ("2026-12-20T13:30", "Laatbloeier", "")]
+    assert shows[1].url == "https://www.amphion.nl/bestel?sid=23398"
+    assert shows[1].film_url == "https://www.amphion.nl/film/the-debut-jesse-eisenberg/20-12-2026-10-45/"
+    assert shows[1].poster.startswith("https://www.amphion.nl/site/assets/files/")
+
+
+def test_oldenzaal_listing_without_year():
+    shows = oldenzaal.parse(page("oldenzaal.html"), TODAY)
+    assert summary(shows) == [("2026-12-22T20:00", "Youri", ""), ("2026-12-29T20:00", "500 Miles", ""),
+                              ("2027-01-05T20:00", "The Cycle of Love", "")]
+    assert shows[0].url == "https://www.stadstheaterdebond.nl/bestel/7375?_post_id=9806"
+    assert shows[0].film_url == "https://filmhuisoldenzaal.nl/movies/youri/"
+    assert shows[0].genres == ["Drama", "Muziek"]

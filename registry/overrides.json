@@ -13,7 +13,9 @@
     "node/795679634": "Movie Unlimited Zevenaar: closed (listed as closed; its domain now serves an unrelated site)",
     "node/7127121619": "Filmhuis Cano Rotterdam: closed (domain for sale, no programme anywhere)",
     "node/2019769058": "Filmhuis De Filmfabriek Bunne: closed (website gone, no programme anywhere)",
-    "node/812611694": "CineSneek: closed for good after its last day on 31 May (BiosAgenda: sluit definitief na ruim 100 jaar)"
+    "node/812611694": "CineSneek: closed for good after its last day on 31 May (BiosAgenda: sluit definitief na ruim 100 jaar)",
+    "node/11124438153": "Bijlmerbios: film programme stopped until the OBA library atrium can be blacked out (bijlmerbios.com/filmhuis, Dec 2026); check again later",
+    "cineville/bijlmerbios": "Bijlmerbios: film programme stopped until the OBA library atrium can be blacked out (bijlmerbios.com/filmhuis, Dec 2026); check again later"
   },
   "patch": {
     "node/2514443226": {

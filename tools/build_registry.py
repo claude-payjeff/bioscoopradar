@@ -150,6 +150,8 @@ def main():
 
     # Merge Cineville: a shared name word within 2.5 km, or the very same spot (<25 m).
     for t in cineville:
+        if overrides["exclude"].get(f"cineville/{t['slug']}"):
+            continue  # excluded together with its OpenStreetMap record (e.g. a paused programme)
         point = {"lat": t.get("latitude"), "lon": t.get("longitude")}
         best = None
         if in_nl(point):

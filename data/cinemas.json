@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-20T00:31:52Z",
+ "generatedAt": "2026-12-20T00:34:32Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
- "count": 251,
+ "count": 250,
  "cinemas": [
   {
    "id": "kinepolis-s-hertogenbosch",
@@ -241,23 +241,6 @@
    "kind": "filmtheater",
    "osm": "node/295935309",
    "cineville": "cinema-amstelveen",
-   "sources": [
-    "osm",
-    "cineville"
-   ]
-  },
-  {
-   "id": "bijlmerbios-film-t-huis-amsterdam",
-   "name": "Bijlmerbios film(t)huis",
-   "city": "Amsterdam",
-   "address": "Bijlmerplein 8888",
-   "postcode": "1102MG",
-   "lat": 52.313686,
-   "lon": 4.952281,
-   "website": "https://bijlmerbios.com/",
-   "kind": "filmtheater",
-   "osm": "node/11124438153",
-   "cineville": "bijlmerbios",
    "sources": [
     "osm",
     "cineville"

@@ -3,20 +3,20 @@
 One parser per site (see the modules in this package), all reported as one source so a
 week without films at one small venue does not mark the whole source as broken. A site
 that fails is listed in result.failed, and the runner keeps its previous screenings.
-About 75 requests a night in all, a second apart (Castellum and Omniversum need one per day; TicketUnie
+About 85 requests a night in all, a second apart (Castellum, Omniversum and Amphion need one per day; TicketUnie
 venues one per coming event, De Hofnar one per film playing this week). Theatres on a shared platform (TicketUnie, Peppered, itix) are one module each.
 """
 from __future__ import annotations
 
 from ...common import PoliteSession, Screening, SourceResult, slugify, today_nl, window
-from . import (cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard, hetdoek, hofnar, itix, lingefilm,
-               meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, scagon, texel, ticketunie,
+from . import (amphion, cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard, hetdoek, hofnar, itix, lingefilm,
+               meerpaal, melkweg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, scagon, texel, ticketunie,
                ventilator, veur, zevenskoop, zwartedoos)
 from .base import HEADERS, Show
 
 SITES = [quatro, forumsittard, filmhuisgouda, lingefilm, zevenskoop, castellum, nieuwekolk, roden, decirkel, texel,
          demuze, rkzbios, meerpaal, omniversum, despiegel, oosterbeek,
-         nienoord, melkweg, zwartedoos, ventilator, cameo, hofnar, scagon, veur, eci, dieren, cpunt, hetdoek,
+         nienoord, melkweg, zwartedoos, ventilator, cameo, hofnar, scagon, veur, eci, dieren, cpunt, hetdoek, amphion, oldenzaal,
          *ticketunie.VENUES, *peppered.VENUES, *itix.VENUES]
 
 

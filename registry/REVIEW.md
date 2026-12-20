@@ -1,10 +1,10 @@
 # Cinema registry review
 
-Generated 2026-12-20 00:31 UTC by `tools/build_registry.py`.
+Generated 2026-12-20 00:34 UTC by `tools/build_registry.py`.
 
-**251 cinemas**: 67 chain, 83 independent, 101 film theatres. 78 have a known data source (scraper or feed).
+**250 cinemas**: 67 chain, 83 independent, 100 film theatres. 78 have a known data source (scraper or feed).
 
-## Excluded from OpenStreetMap (41)
+## Excluded from OpenStreetMap (42)
 
 | Name | Place | OSM | Reason |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Generated 2026-12-20 00:31 UTC by `tools/build_registry.py`.
 | Sexbios Zwolle | Zwolle | node/2498670609 | Adult venue |
 | Sexcinema Marilyn | Hilversum | node/2878862348 | Adult venue |
 | Sexshop Pussycat | Geleen | node/2830194709 | Adult venue |
+| Bijlmerbios film(t)huis | Amsterdam | node/11124438153 | Bijlmerbios: film programme stopped until the OBA library atrium can be blacked out (bijlmerbios.com/filmhuis, Dec 2026); check again later |
 | Cinesneek | Sneek | node/812611694 | CineSneek: closed for good after its last day on 31 May (BiosAgenda: sluit definitief na ruim 100 jaar) |
 | Club Acapella | Helvoirt | node/12084667011 | Club venue, not a public cinema |
 | Fabula | Kaatsheuvel | way/279667983 | Efteling attraction |
@@ -114,12 +115,11 @@ Generated 2026-12-20 00:31 UTC by `tools/build_registry.py`.
 | Westland Theater De Naald | Naaldwijk | manual |
 | fiZi | Zierikzee | Cineville |
 
-## Cineville theatres matched to OSM (63)
+## Cineville theatres matched to OSM (62)
 
 | Cineville | Registry | Distance |
 |---|---|---|
 | AnnexCinema | AnnexCinema | 0 m |
-| Bijlmerbios | Bijlmerbios film(t)huis | 1894 m |
 | Botanique | Filmhuis Botanique | 57 m |
 | Chassé Cinema | Chassé Cinema | 10 m |
 | Cinebergen | Filmtheater Cinebergen | 8 m |
