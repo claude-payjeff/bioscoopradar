@@ -41,6 +41,9 @@ SOURCES = {"vue": vue.fetch, "pathe": pathe.fetch, "cineville": cineville.fetch,
            "vista": vista.fetch, "cinemagouda": cinemagouda.fetch,
            "indie": indie.fetch}
 DIRECT = {"vue", "pathe", "cineville", "kinepolis", "rsb", "luxor", "ccinema", "jsonld", "tricket", "pauly", "vista", "cinemagouda", "indie"}
+# Sources left out of every run (unless named with --only), with the reason.
+PAUSED = {"kinepolis": "Kinepolis' firewall refuses plain requests to its API and its web pages, from home "
+                       "connections too (Dec 2026); waiting for permission from Kinepolis"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
 
@@ -205,15 +208,16 @@ def main(argv=None):
     skip = {x.strip() for x in args.skip.split(",") if x.strip()}
     if skip - set(SOURCES):
         ap.error(f"--skip: unknown source(s) {', '.join(sorted(skip - set(SOURCES)))}")
+    skip |= {name for name in PAUSED if not (args.only and name in args.only)}
     registry = Registry(json.loads(CINEMAS.read_text(encoding="utf-8"))["cinemas"])
     results, timings = {}, {}
     for name, fetch in SOURCES.items():
         if args.only and name not in args.only:
             continue
         if name in skip:
-            print(f"[{name}] skipped this run", flush=True)
+            print(f"[{name}] skipped this run" + (f": {PAUSED[name]}" if name in PAUSED else ""), flush=True)
             if name in DIRECT:  # an empty result makes build() carry the previous screenings over
-                results[name] = SourceResult(name, errors=["skipped this run"])
+                results[name] = SourceResult(name, errors=[PAUSED.get(name, "skipped this run")])
             continue
         t0 = time.monotonic()
         print(f"[{name}] fetching…", flush=True)

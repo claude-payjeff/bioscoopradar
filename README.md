@@ -13,7 +13,7 @@ Once a place is chosen, the default view is **Op tijd** (By time): every screeni
 | Phase | What | State |
 |---|---|---|
 | 1 | Registry of every NL cinema with coordinates; postcode / town / GPS search with radius | **Done** |
-| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas), Pathé live through the [home relay](relay/README.md) (31; first complete run 19 Dec). Kinepolis adapter ready, waiting for relay 1.3 on the board (see below) |
+| 2 | Own scrapers for the chains (Pathé, Vue, Kinepolis), daily workflow | **Partly done:** Vue live (20 cinemas), Pathé live through the [home relay](relay/README.md) (31; first complete run 19 Dec). Kinepolis paused: its firewall refuses plain requests even from a home connection (see below) |
 | 3 | Film theatres: Cineville members, then the shared film-theatre feed (`/fk-feed/agenda`), GraphQL / WordPress sources | **Cineville live** (78 theatres) |
 | 4 | Film details from TMDB (real Kijkwijzer, runtime, genres) and OMDb (IMDb / RT / Metacritic) | |
 | 5 | Long tail of independent cinemas, busiest first | **Started:** 17 independents on six shared platforms, 22 more with a parser of their own |
@@ -75,6 +75,8 @@ Pathé and Kinepolis refuse requests from cloud networks: Pathé answers GitHub'
 2. Fetch through a home connection. This is what [`relay/`](relay/README.md) does: an ESP32-C3 at home relays allow-listed Pathé requests through a small mailbox on a website, and the GitHub workflow does all the processing. (Ordinary web hosting is blocked too; it was tested.)
 
 Kinepolis goes through the same relay (`scraper/adapters/kinepolis.py`). One request a night, `…/api/Programmation/NL/NL/WWW/Cinema/KinepolisNetherlands`, returns the programme of every Dutch Kinepolis; each screening carries the cinema's code (`DORD` is Dordrecht) and links to its booking page. Codes not yet in the adapter's `CODES` table are matched to a cinema only when they uniquely match its town or name; any other code is listed in `data/status.json` to be added by hand.
+
+**Paused (20 Dec 2026):** the first relay run got `403` from Kinepolis, and so did plain requests from a home Mac, both to the API and to kinepolis.nl's own pages. A browser gets through, and kinepolis.nl no longer calls that API itself; its pages are built on the server. Getting in would mean passing a bot check, which this project doesn't do, so `kinepolis` is in `PAUSED` in `scraper/run.py` until Kinepolis gives permission or a feed. `--only kinepolis` still runs it.
 
 ## How location search works
 
