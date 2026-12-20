@@ -4,6 +4,7 @@
     python -m scraper.repair parse <cinema-id>    # run the parser on the saved responses (offline)
     python -m scraper.repair prompt <cinema-id>   # the instructions for the model
     python -m scraper.repair verify <cinema-id>   # may this change be pushed? (exit 0 = yes)
+    python -m scraper.repair botcheck <cinema-id> # exit 0 if the saved responses look like a bot check
 
 The model works offline: it reads the saved pages, edits the parser, its fixture and
 its test, and runs `parse` and the tests. Everything it is allowed to change is checked
@@ -43,6 +44,9 @@ MODULES_OK = {"__future__", "re", "html", "json", "datetime", "zoneinfo", "urlli
 NAMES_BANNED = {"eval", "exec", "compile", "open", "__import__", "globals", "locals", "vars", "getattr", "setattr",
                 "delattr", "input", "breakpoint", "memoryview", "help", "exit", "quit"}
 # Lines a repair adds to the test file may not do any of this.
+# Signs that a site answered with a bot check instead of its page.
+BOT_CHECK = re.compile(r"cf-chl|challenge-platform|just a moment\.\.\.|attention required|captcha|_incapsula_resource|"
+                       r"datadome|px-captcha|are you a robot|verify you are human|access denied", re.I)
 TEST_LINE_BANNED = re.compile(r"^\s*(import|from)\s|\b(eval|exec|compile|open|getattr|setattr|globals|environ|"
                               r"subprocess|socket|os\.|sys\.|shutil|pathlib|urllib|requests|http\.)\b|__\w+__")
 
@@ -117,9 +121,20 @@ def record(cid: str) -> None:
         outcome = f"{len(site.fetch(http, today))} screenings parsed"
     except Exception as e:  # noqa: BLE001
         outcome = f"{type(e).__name__}: {e}"
+    bot = False
+    for e in http.index:
+        body = (folder / e["file"]).read_bytes()[:200_000].decode("utf-8", "replace")
+        title = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
+        # Challenge pages are small; a big page may mention "captcha" in a contact form.
+        e["botCheck"] = e["status"] in (403, 429, 503) or (len(body) < 30_000 and bool(BOT_CHECK.search(body)))
+        bot = bot or e["botCheck"]
+        print(f"  {e['file']}: HTTP {e['status']}, {len(body)} chars, title {title.group(1).strip()[:80] if title else '-'!r}"
+              f"{'  (bot check?)' if e['botCheck'] else ''}  {e['url'][:100]}")
     (folder / "index.json").write_text(json.dumps({"cinema": cid, "module": module_path(site), "today": today.isoformat(),
-                                                   "outcome": outcome, "responses": http.index}, indent=1))
+                                                   "outcome": outcome, "botCheck": bot, "responses": http.index}, indent=1))
     print(f"{cid}: {len(http.index)} responses saved in {folder.relative_to(ROOT)}; current parser: {outcome}")
+    if bot:
+        print("Looks like a bot check: not something to repair.")
 
 
 def parse(cid: str, limit: int = 20) -> list:
@@ -270,7 +285,7 @@ def verify(cid: str, live: bool = True) -> list[str]:
 
 def main(argv=None):
     args = argv if argv is not None else sys.argv[1:]
-    if len(args) < 2 or args[0] not in {"record", "parse", "prompt", "verify"}:
+    if len(args) < 2 or args[0] not in {"record", "parse", "prompt", "verify", "botcheck"}:
         sys.exit(__doc__)
     cmd, cid = args[0], args[1]
     if cmd == "record":
@@ -279,6 +294,8 @@ def main(argv=None):
         parse(cid)
     elif cmd == "prompt":
         print(prompt(cid))
+    elif cmd == "botcheck":  # exit 0 when tonight's saved responses look like a bot check
+        sys.exit(0 if json.loads((WORK / cid / "index.json").read_text()).get("botCheck") else 1)
     else:
         problems = verify(cid, live="--offline" not in args)
         for p in problems:
