@@ -40,7 +40,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 81,
+     "parsed": 80,
      "error": ""
     }
    ],
@@ -100,7 +100,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 187,
+     "parsed": 182,
      "error": ""
     }
    ],
@@ -197,7 +197,7 @@
     {
      "date": "2026-12-20",
      "parsed": 0,
-     "error": "ReadTimeout: HTTPSConnectionPool(host='www.hetdoek.nl', port=443): Read timed out. (read timeout=30)"
+     "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
     }
    ],
    "lastOk": "2026-12-20",
@@ -316,7 +316,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 144,
+     "parsed": 140,
      "error": ""
     }
    ],
@@ -352,7 +352,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 77,
+     "parsed": 75,
      "error": ""
     }
    ],
@@ -364,7 +364,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 10,
+     "parsed": 9,
      "error": ""
     }
    ],
@@ -494,5 +494,5 @@
   }
  },
  "problems": [],
- "updatedAt": "2026-12-20T19:51:37+00:00"
+ "updatedAt": "2026-12-20T21:39:55+00:00"
 }

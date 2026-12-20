@@ -1,6 +1,12 @@
 {
- "source": "OMDb API (omdbapi.com)",
+ "source": "OMDb API (omdbapi.com), TMDB (themoviedb.org)",
  "films": {
+  "101-dalmatiers": {
+   "imdbId": "tt0055254",
+   "imdb": 7.3,
+   "metacritic": 83,
+   "rt": 98
+  },
   "12-angry-men": {
    "imdbId": "tt0050083",
    "imdb": 9.0,
@@ -46,6 +52,12 @@
    "metacritic": 87,
    "rt": 90
   },
+  "amarga-navidad": {
+   "imdbId": "tt28088049",
+   "imdb": 6.3,
+   "metacritic": 69,
+   "rt": 76
+  },
   "amour": {
    "imdbId": "tt1602620",
    "imdb": 7.9,
@@ -84,6 +96,10 @@
    "imdbId": "tt6109168",
    "imdb": 7.4,
    "rt": 100
+  },
+  "billy-preston-that-s-the-way-god-planned-it": {
+   "imdbId": "tt15845614",
+   "rt": 90
   },
   "bless-their-little-hearts": {
    "imdbId": "tt0086977",
@@ -128,6 +144,10 @@
    "metacritic": 80,
    "rt": 91
   },
+  "cadaveri-eccellenti": {
+   "imdbId": "tt0074262",
+   "imdb": 7.3
+  },
   "carol": {
    "imdbId": "tt2402927",
    "imdb": 7.3,
@@ -146,6 +166,11 @@
    "metacritic": 65,
    "rt": 62
   },
+  "conte-d-hiver": {
+   "imdbId": "tt0104008",
+   "imdb": 7.2,
+   "rt": 95
+  },
   "coward": {
    "imdbId": "tt39328391",
    "imdb": 6.9,
@@ -163,6 +188,10 @@
    "imdb": 6.6,
    "metacritic": 81,
    "rt": 94
+  },
+  "de-avonden": {
+   "imdbId": "tt0096862",
+   "imdb": 6.7
   },
   "de-gaulle-liberte": {
    "imdbId": "tt35856133",
@@ -345,6 +374,12 @@
   "i-play-rocky": {
    "imdbId": "tt11995650",
    "rt": 88
+  },
+  "im-keller": {
+   "imdbId": "tt3962828",
+   "imdb": 6.7,
+   "metacritic": 68,
+   "rt": 87
   },
   "incendies": {
    "imdbId": "tt1255953",
@@ -970,9 +1005,15 @@
  },
  "lookups": {
   "101dalmatiers|1961": {
-   "match": null,
+   "match": {
+    "imdbId": "tt0055254",
+    "imdb": 7.3,
+    "metacritic": 83,
+    "rt": 98
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "12angrymen|1957": {
    "match": {
@@ -984,9 +1025,12 @@
    "checked": "2026-12-20"
   },
   "2ailearasnda|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt43350807"
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "abouttime|2013": {
    "match": {
@@ -1018,12 +1062,12 @@
   "ailearasnda2|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "alkmaaropfilm|2025": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "allofasudden|2026": {
    "match": {
@@ -1058,9 +1102,15 @@
    "search": 2
   },
   "amarganavidad|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt28088049",
+    "imdb": 6.3,
+    "metacritic": 69,
+    "rt": 76
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "amour|2012": {
    "match": {
@@ -1074,7 +1124,7 @@
   "amsterdamwildlifebynight|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "andrerieus2026christmasconcertletitsnow|2026": {
    "match": {
@@ -1109,7 +1159,7 @@
   "arrietty|2010": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "asitisinheaven|2004": {
    "match": {
@@ -1120,14 +1170,17 @@
    "checked": "2026-12-20"
   },
   "asterixleroyaumedenubie|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt32243339"
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "atelierpoppenfilms|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "athimanoharam|2026": {
    "match": {
@@ -1151,14 +1204,18 @@
    "checked": "2026-12-20"
   },
   "avonden|1989": {
-   "match": null,
+   "match": {
+    "imdbId": "tt0096862",
+    "imdb": 6.7
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "becoming|2025": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "behemoth|2026": {
    "match": {
@@ -1183,9 +1240,13 @@
    "checked": "2026-12-20"
   },
   "billyprestonthatsthewaygodplannedit|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt15845614",
+    "rt": 90
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "blesstheirlittlehearts|1984": {
    "match": {
@@ -1216,7 +1277,7 @@
   "bridgetjonesdiary|2001": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "bridgetjonesmadabouttheboy|2025": {
    "match": {
@@ -1272,12 +1333,12 @@
   "burgemeesterhalsemaendehoofdstad|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "bushmama|1975": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "cabaret|1972": {
    "match": {
@@ -1289,9 +1350,13 @@
    "checked": "2026-12-20"
   },
   "cadaverieccellenti|1977": {
-   "match": null,
+   "match": {
+    "imdbId": "tt0074262",
+    "imdb": 7.3
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "camembert|2026": {
    "match": {
@@ -1302,7 +1367,7 @@
   "caminospecial|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "carnaval|2026": {
    "match": {
@@ -1332,17 +1397,17 @@
   "chateaumoordland|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "cineminikareltjekat|2023": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "cineminimannetjetak|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "clubkid|2026": {
    "match": {
@@ -1363,9 +1428,14 @@
    "checked": "2026-12-20"
   },
   "contedhiver|1992": {
-   "match": null,
+   "match": {
+    "imdbId": "tt0104008",
+    "imdb": 7.2,
+    "rt": 95
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "cordilleraofdreams|2019": {
    "match": {
@@ -1413,17 +1483,17 @@
   "dagvandekortefilm2026europeeskinderprogramma|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "dagvandekortefilm2026nederlandskinderprogramma|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "dagvandekortefilm2026|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "daughtersofthedust|1991": {
    "match": {
@@ -1474,9 +1544,12 @@
    "search": 2
   },
   "dierenvierenkerst|2025": {
-   "match": null,
+   "match": {
+    "imdbId": "tt33077003"
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "digger|2026": {
    "match": {
@@ -1495,12 +1568,12 @@
   "dikkiedik3dikkiedikkrijgtbezoek|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "disneyhexed|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "donniedarko|2001": {
    "match": {
@@ -1554,9 +1627,12 @@
    "checked": "2026-12-20"
   },
   "eerstezone|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt39902040"
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "eightdiagrampolefighter|1983": {
    "match": {
@@ -1615,12 +1691,12 @@
   "fannyochalexander|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "fantasia2000|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "fantasticmrfox|2009": {
    "match": {
@@ -1687,7 +1763,7 @@
   "geheimvanhotelnewyork|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "georgemichaelthefaithtour|2026": {
    "match": {
@@ -1734,7 +1810,7 @@
   "goodnews|1990": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "goodthebadandtheugly|1966": {
    "match": {
@@ -1849,7 +1925,7 @@
   "homealone2lostinnewyork|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "homealone|1990": {
    "match": {
@@ -1902,7 +1978,7 @@
   "hungergamessotr|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "hungergamessunriseonthereaping|2026": {
    "match": {
@@ -1928,9 +2004,15 @@
    "checked": "2026-12-20"
   },
   "imkeller|2014": {
-   "match": null,
+   "match": {
+    "imdbId": "tt3962828",
+    "imdb": 6.7,
+    "metacritic": 68,
+    "rt": 87
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "incendies|2010": {
    "match": {
@@ -1977,7 +2059,7 @@
   "iwantherdead|2025": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "joyeuxnoel|2005": {
    "match": {
@@ -1991,12 +2073,12 @@
   "jufbraakselenhetmeesterbrein|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "julyrhapsody|2022": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "jumanjiopenworld|2026": {
    "match": {
@@ -2007,12 +2089,15 @@
   "kaboomshortspeuterbios|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "kerstvanernestandcelestine|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt52071006"
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "kidsareallright|2010": {
    "match": {
@@ -2035,12 +2120,12 @@
   "king|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "klimaatgeneraalendejongeren|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "laatbloeier|2026": {
    "match": {
@@ -2079,9 +2164,12 @@
    "search": 2
   },
   "littlegraywolfwillcome|2026": {
-   "match": null,
+   "match": {
+    "imdbId": "tt5678022"
+   },
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3,
+   "via": "tmdb"
   },
   "littlewomen|2019": {
    "match": {
@@ -2874,7 +2962,7 @@
   "waardevanhetwarenhuis|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "wenermaaraan|2026": {
    "match": {
@@ -2885,7 +2973,7 @@
   "wereldineindhoven|2026": {
    "match": null,
    "checked": "2026-12-20",
-   "search": 2
+   "search": 3
   },
   "whenharrymetsally|1989": {
    "match": {
