@@ -123,19 +123,25 @@ Film and cinema pages open on the first day with screenings when today has none.
 
 The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitHub Pages; DNS is at mijn.host). `SITE_URL` in `tools/build_pages.py` must match it. The sitemap is submitted in Google Search Console and Bing Webmaster Tools.
 
-## Film posters and the test page (`proef/`)
+## Film posters
 
-The sources give a poster URL for about two-thirds of the films (those cover 99% of the screenings). The site loads nothing from other servers (see the privacy page), so `python tools/fetch_posters.py` keeps small copies on our own site: each poster is downloaded once, shrunk to 360 px wide WebP (about 25 kB, sharp at the larger computer size) and saved as `posters/<hash>.webp`; `data/posters.json` maps film ids to those files. Posters of films that are no longer listed are deleted, and a failed download is retried after a week. The daily workflow runs it after the scrape.
+The sources give a poster URL for about two-thirds of the films (those cover 99% of the screenings). The site loads nothing from other servers (see the privacy page), so `python tools/fetch_posters.py` keeps small copies on our own site:
+- every night, after the scrape, it looks at the poster URL of each film that is playing;
+- a poster it hasn't got yet is downloaded once, shrunk to 360 px wide WebP (about 25 kB) and saved as `posters/<hash>.webp`; `data/posters.json` maps film ids to those files;
+- the file name comes from the poster's URL, so when a source switches to new artwork, the new poster is fetched the next night;
+- posters of films that are no longer listed are deleted, and a failed download is retried after a week.
 
-For now only the test page https://bioscoopradar.nl/proef/ shows them: the full app with a poster next to every film (in all three views), a placeholder tile where there is none, and a note asking for feedback. `tools/build_pages.py` writes it from `index.html`, so it always matches the home page; it is marked `noindex` and is not in the sitemap. To put posters on every page, set `showImages` in `CONFIG` in `app.js` to `true`.
+So a new film gets its poster the night after it first appears in a cinema's programme, usually when presale opens, a week or more before release. A film whose sources give no poster gets a plain tile with a film icon.
 
-On a computer the test page uses a larger card per film: a big poster on the left, a softly blurred copy of it as the card's background, the title, scores and a three-line summary beside it, and the times below. Phones keep the compact layout.
+Every page shows the posters: a large poster card per film on computers, a smaller one beside the title on phones, and thumbnails in the "by time" and "by cinema" views. (`showImages` in `CONFIG` in `app.js` can turn them off.) The former test page https://bioscoopradar.nl/proef/ now forwards to the home page.
+
+On a computer each film gets a large card: the poster on the left, a softly blurred copy of it as the card's background, the title, scores and a three-line summary beside it, and the times below. Phones keep a compact layout.
 
 ## Review scores (OMDb)
 
 `python tools/fetch_ratings.py` looks up each film on [OMDb](https://www.omdbapi.com/) and writes `data/ratings.json` (Metascore, IMDb rating and Rotten Tomatoes). It needs the free API key in the `OMDB_API_KEY` repository secret (1,000 requests a day; the script stops at 700); without a key it does nothing. A film only gets scores when OMDb has a film with exactly the same title, from the same year or one year off (the year comes from Cineville's `releaseYear`), so a new film is never given the scores of an older one with the same name. Scores are refreshed every 14 days; a film that wasn't found is tried again after 7 days. OMDb's data is licensed CC BY-NC 4.0, so the footer credits it whenever scores are shown. OMDb's search returns only ten results, so a common title is searched in the film's own year first.
 
-OMDb only knows a film by its English title, so foreign films at film houses ('Le fabuleux destin d'Amélie Poulain') aren't found there. With a free [TMDB](https://www.themoviedb.org/settings/api) key in the `TMDB_API_KEY` secret (the "API Key" or the longer "API Read Access Token", either works), a film OMDb misses is looked up on TMDB by its original or Dutch title, under the same title-and-year rule, and TMDB's IMDb number is used to get the scores from OMDb. Films found this way add TMDB's required notice to the footer. Without the key this step is skipped. Like the posters, the scores appear only when `showImages` is on (the test page).
+OMDb only knows a film by its English title, so foreign films at film houses ('Le fabuleux destin d'Amélie Poulain') aren't found there. With a free [TMDB](https://www.themoviedb.org/settings/api) key in the `TMDB_API_KEY` secret (the "API Key" or the longer "API Read Access Token", either works), a film OMDb misses is looked up on TMDB by its original or Dutch title, under the same title-and-year rule, and TMDB's IMDb number is used to get the scores from OMDb. Films found this way add TMDB's required notice to the footer. Without the key this step is skipped. Like the posters, the scores appear on every page.
 
 ## The cinema registry (`data/cinemas.json`)
 

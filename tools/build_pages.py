@@ -31,7 +31,7 @@ SITE_URL = "https://bioscoopradar.nl/"
 PAGES_DIR = "bioscoop"
 FILM_DIR = "film"
 SAFE_ID = re.compile(r"[a-z0-9][a-z0-9-]*")   # film and cinema ids become folder names
-TEST_DIR = "proef"         # test version with film posters; not in the sitemap, not indexed
+TEST_DIR = "proef"         # the former test version: now forwards to the home page
 RADIUS_KM = 15          # the app's default radius: the page's film list matches what the app shows
 NEARBY_TOWNS_KM = 35
 MAX_FILMS = 40
@@ -467,37 +467,23 @@ def cinema_page(template, c, town, schedule, covered):
                     preset={"cinema": c["id"]}, ld=cinema_ld(c, url))
 
 
-TEST_INTRO = {
-    "nl": {"title": "Proefversie: met filmposters",
-           "text": "Dezelfde agenda als op de gewone site, nu met de poster van elke film. "
-                   "Wat vind je ervan? Laat het weten via info@bioscoopradar.nl."},
-    "en": {"title": "Test version: with film posters",
-           "text": "The same listings as the regular site, now with each film's poster. "
-                   "What do you think? Let us know at info@bioscoopradar.nl."},
-}
-
-
-def test_page(template):
-    """proef/index.html: the home page with posters (data/posters.json), for trying out a design."""
-    page = template
-    page = re.sub(r"<title>.*?</title>", f"<title>{esc(TEST_INTRO['nl']['title'])} — Bioscoopradar</title>", page, count=1)
-    page = replace_once(page, "</head>", '  <meta name="robots" content="noindex" />\n</head>')
-    page = replace_once(page, '<a href="./" class="flex items-center gap-3"', '<a href="../" class="flex items-center gap-3"')
-    page = replace_once(page, '<h1 class="text-xl font-extrabold tracking-tight text-white">',
-                        '<div class="text-xl font-extrabold tracking-tight text-white">')
-    page = replace_once(page, "</h1>", "</div>")
-    intro = TEST_INTRO["nl"]
-    page = replace_marked(page, "PAGE_INTRO",
-                          f'    <div class="mb-3 sm:mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">'
-                          f'<h1 id="pageIntroTitle" class="text-base sm:text-lg font-extrabold text-amber-200">{esc(intro["title"])}</h1>'
-                          f'<p id="pageIntroText" class="text-sm text-zinc-300 mt-0.5">{esc(intro["text"])}</p></div>')
-    page = replace_marked(page, "TOWNS", "")
-    preset_json = json.dumps({"base": "../", "images": True, "intro": TEST_INTRO}, ensure_ascii=False).replace("</", "<\\/")
-    page = replace_once(page, '<script src="app.js"></script>',
-                        f'<script type="application/json" id="br-page">{preset_json}</script>\n  <script src="../app.js"></script>')
-    page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />', '<link rel="stylesheet" href="../assets/site.css" />')
-    page = replace_once(page, '<a href="privacy/"', '<a href="../privacy/"')
-    return page
+def test_page():
+    """proef/ was the test version with posters; posters are now on every page, so it sends
+    visitors who still have the link to the home page."""
+    return """<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0; url=../" />
+  <link rel="canonical" href="https://bioscoopradar.nl/" />
+  <title>Bioscoopradar</title>
+</head>
+<body>
+  <p>De filmposters staan nu op de gewone site: <a href="../">bioscoopradar.nl</a>.</p>
+</body>
+</html>
+"""
 
 
 _ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css))(?:\?v=[0-9a-f]+)?"')
@@ -579,7 +565,7 @@ def build(root=ROOT):
 
     test_target = root / TEST_DIR / "index.html"
     test_target.parent.mkdir(exist_ok=True)
-    test_target.write_text(versioned(test_page(template), versions))
+    test_target.write_text(test_page())
     privacy = root / "privacy" / "index.html"
     if privacy.exists():
         privacy.write_text(versioned(privacy.read_text(), versions))

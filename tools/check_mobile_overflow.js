@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright');
 
 const DEVICES = ['iPhone SE', 'iPhone 13', 'iPhone 14 Pro Max', 'iPhone 13 landscape', 'iPad Mini'];
 // Film and cinema pages change with the programme: the test passes one of each after the URL.
-const PAGES = ['/', '/proef/', '/bioscoop/heerlen/', '/privacy/', ...process.argv.slice(3)];
+const PAGES = ['/', '/bioscoop/heerlen/', '/privacy/', ...process.argv.slice(3)];
 
 (async () => {
   const base = process.argv[2] || 'http://localhost:8000';
@@ -16,7 +16,7 @@ const PAGES = ['/', '/proef/', '/bioscoop/heerlen/', '/privacy/', ...process.arg
     const page = await context.newPage();
     for (const path of PAGES) {
       await page.goto(base + path, { waitUntil: 'networkidle' });
-      if (path === '/' || path === '/proef/') {  // the filter bar shows once a place is chosen
+      if (path === '/') {  // the filter bar shows once a place is chosen
         await page.click('#cityChips a[data-city="Utrecht"]').catch(() => {});
         await page.waitForTimeout(500);
       }

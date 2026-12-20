@@ -3,7 +3,7 @@
 // =========================================================================
 // Town pages (bioscoop/<town>/, written by tools/build_pages.py) carry a JSON block
 // <script type="application/json" id="br-page">: { base: '../../', slug, place: { label, lat, lon }, intro: { nl, en } }.
-// The test page proef/ (also written by build_pages.py) carries { base: '../', images: true, intro } and shows posters.
+// Posters and review scores show on every page; a page with { images: false } would leave them out.
 // Film pages (film/<id>/) carry { film: id } and show only that film; cinema pages
 // (bioscoop/<town>/<cinema>/) carry { cinema: id } and show only that cinema, whatever the radius.
 // It is data, not code, so the Content-Security-Policy can forbid inline scripts.
@@ -23,11 +23,11 @@ const CONFIG = {
   pdok: 'https://api.pdok.nl/bzk/locatieserver/search/v3_1',
   defaultRadiusKm: 15,
   radiusSteps: [1, 3, 5, 10, 15, 25, 50, 100, 0],
-  // Small poster copies on our own site, kept by tools/fetch_posters.py. Only the test page shows them for now.
+  // Small poster copies on our own site, kept by tools/fetch_posters.py.
   postersUrl: BASE + 'data/posters.json',
-  // Metacritic / IMDb / Rotten Tomatoes scores via OMDb, kept by tools/fetch_ratings.py. Test page only for now.
+  // Metacritic / IMDb / Rotten Tomatoes scores via OMDb (and TMDB), kept by tools/fetch_ratings.py.
   ratingsUrl: BASE + 'data/ratings.json',
-  showImages: !!(PAGE && PAGE.images),
+  showImages: !(PAGE && PAGE.images === false),
 };
 
 const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
@@ -1263,7 +1263,7 @@ function renderMovieCard(movie) {
     </article>`;
 }
 
-// Test page (proef/): a poster-led card. Phones: small poster beside the title, times full width below.
+// A poster-led card. Phones: small poster beside the title, times full width below.
 // Computers: a large poster in its own column beside details and times, over a soft blurred copy of
 // the same poster, as streaming and cinema apps do.
 function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows }) {
