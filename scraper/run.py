@@ -45,7 +45,7 @@ DIRECT = {"vue", "pathe", "cineville", "kinepolis", "rsb", "luxor", "ccinema", "
 PAUSED = {"kinepolis": "Kinepolis' firewall refuses plain requests to its API and its web pages, from home "
                        "connections too (Dec 2026); waiting for permission from Kinepolis"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
-FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url")
+FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "isKids", "ratings", "url", "year")
 
 
 class Registry:
@@ -77,10 +77,28 @@ class Registry:
         return None
 
 
+def film_year(meta: dict) -> int | None:
+    """The film's year: a source's production year, else the year of its (Dutch) release date."""
+    for v in (meta.get("year"), (meta.get("releaseDate") or "")[:4]):
+        try:
+            y = int(v)
+        except (TypeError, ValueError):
+            continue
+        if 1890 <= y <= 2100:
+            return y
+    return None
+
+
 def merge_film(target: dict, meta: dict):
     for k in FILM_FIELDS:
         v = meta.get(k)
-        if k == "isKids":
+        if k == "year":
+            # The earliest year wins: a re-release or a late Dutch release keeps the original year,
+            # which is what film databases list (and what ratings are matched on).
+            y = film_year(meta)
+            if y and (not target.get("year") or y < target["year"]):
+                target["year"] = y
+        elif k == "isKids":
             target["isKids"] = bool(target.get("isKids")) or bool(v)
         elif k == "ratings":
             if v:

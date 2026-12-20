@@ -3,7 +3,7 @@
 The cinemas' sources give a poster URL for most films (data/schedule.json, films[*].poster).
 The site loads nothing from other servers (see the privacy page and the Content-Security-Policy),
 so instead of linking to those images, this script downloads each poster once, shrinks it to
-240 px wide and saves it as WebP (about 10 kB). Posters of films that are no longer listed are deleted.
+360 px wide and saves it as WebP (about 25 kB). Posters of films that are no longer listed are deleted.
 
 data/posters.json:
   films:   film id -> "posters/<hash>.webp" (what the page reads)
@@ -25,8 +25,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTER_DIR = "posters"
-WIDTH = 240                    # shown at up to 120 CSS px, so sharp on 2x screens
-MAX_HEIGHT = 400
+WIDTH = 360                    # shown at up to 180 CSS px (computers), so sharp on 2x screens
+MAX_HEIGHT = 600
 MAX_BYTES = 10 * 1024 * 1024
 MAX_NEW = 400                  # downloads per run, so a first run or a bad night stays bounded
 RETRY_AFTER = timedelta(days=7)
@@ -38,7 +38,8 @@ Image.MAX_IMAGE_PIXELS = 40_000_000   # refuse decompression bombs
 
 
 def file_for(src: str) -> str:
-    return f"{POSTER_DIR}/{hashlib.sha1(src.encode()).hexdigest()[:16]}.webp"
+    # The size is part of the name, so changing WIDTH replaces every poster (and browsers fetch the new ones).
+    return f"{POSTER_DIR}/{hashlib.sha1(f'{src}|{WIDTH}'.encode()).hexdigest()[:16]}.webp"
 
 
 def shrink(data: bytes) -> bytes:
@@ -52,7 +53,7 @@ def shrink(data: bytes) -> bytes:
         im = im.convert("RGB")
         im.thumbnail((WIDTH, MAX_HEIGHT), Image.LANCZOS)
         out = io.BytesIO()
-        im.save(out, "WEBP", quality=72, method=6)
+        im.save(out, "WEBP", quality=70, method=6)
         return out.getvalue()
 
 

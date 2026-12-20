@@ -107,9 +107,10 @@ def film_meta(p: dict) -> dict:
         "runtime": attrs.get("duration") or None,
         "genres": [],
         "synopsis": synopsis,
-        "poster": poster + "?w=342&auto=format" if poster.startswith("https://culturekit-assets.imgix.net/") else poster,
+        "poster": poster + "?w=480&auto=format" if poster.startswith("https://culturekit-assets.imgix.net/") else poster,
         "director": ", ".join(attrs.get("directors") or []),
         "releaseDate": (attrs.get("premiereDate") or "")[:10],
+        "year": attrs.get("releaseYear") or None,   # production year; premiereDate is the Dutch (re-)release
         "isKids": False,  # Cineville has no genres or age ratings; chains fill this in when they show the film too
         "url": f"{SITE}/films/{p['slug']}" if p.get("slug") else "",
     }

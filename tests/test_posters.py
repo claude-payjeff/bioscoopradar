@@ -66,7 +66,7 @@ def test_downloads_shrinks_and_cleans_up(tmp_path, monkeypatch):
     assert list(m["films"]) == ["a"]
     path = root / m["films"]["a"]
     with Image.open(path) as im:
-        assert im.format == "WEBP" and im.size == (240, 360)
+        assert im.format == "WEBP" and im.size == (360, 540)
     assert not (root / "posters" / "stale.webp").exists()
     assert set(m["failed"]) == {"https://img.example/b.jpg", "https://img.example/d.html"}
     assert "https://img.example/c.jpg" not in http.calls

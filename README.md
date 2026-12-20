@@ -126,9 +126,15 @@ The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitH
 
 ## Film posters and the test page (`proef/`)
 
-The sources give a poster URL for about two-thirds of the films (those cover 99% of the screenings). The site loads nothing from other servers (see the privacy page), so `python tools/fetch_posters.py` keeps small copies on our own site: each poster is downloaded once, shrunk to 240 px wide WebP (about 13 kB) and saved as `posters/<hash>.webp`; `data/posters.json` maps film ids to those files. Posters of films that are no longer listed are deleted, and a failed download is retried after a week. The daily workflow runs it after the scrape.
+The sources give a poster URL for about two-thirds of the films (those cover 99% of the screenings). The site loads nothing from other servers (see the privacy page), so `python tools/fetch_posters.py` keeps small copies on our own site: each poster is downloaded once, shrunk to 360 px wide WebP (about 25 kB, sharp at the larger computer size) and saved as `posters/<hash>.webp`; `data/posters.json` maps film ids to those files. Posters of films that are no longer listed are deleted, and a failed download is retried after a week. The daily workflow runs it after the scrape.
 
 For now only the test page https://bioscoopradar.nl/proef/ shows them: the full app with a poster next to every film (in all three views), a placeholder tile where there is none, and a note asking for feedback. `tools/build_pages.py` writes it from `index.html`, so it always matches the home page; it is marked `noindex` and is not in the sitemap. To put posters on every page, set `showImages` in `CONFIG` in `app.js` to `true`.
+
+On a computer the test page uses a larger card per film: a big poster on the left, a softly blurred copy of it as the card's background, the title, scores and a three-line summary beside it, and the times below. Phones keep the compact layout.
+
+## Review scores (OMDb)
+
+`python tools/fetch_ratings.py` looks up each film on [OMDb](https://www.omdbapi.com/) and writes `data/ratings.json` (Metascore, IMDb rating and Rotten Tomatoes). It needs the free API key in the `OMDB_API_KEY` repository secret (1,000 requests a day; the script stops at 700); without a key it does nothing. A film only gets scores when OMDb has a film with exactly the same title, from the same year or one year off (the year comes from Cineville's `releaseYear`), so a new film is never given the scores of an older one with the same name. Scores are refreshed every 14 days; a film that wasn't found is tried again after 7 days. OMDb's data is licensed CC BY-NC 4.0, so the footer credits it whenever scores are shown. Like the posters, the scores appear only when `showImages` is on (the test page).
 
 ## The cinema registry (`data/cinemas.json`)
 

@@ -39,7 +39,7 @@ def test_film_metadata():
     r = parsed()
     dune = next(f for f in r.films.values() if f["title"] == "Dune: Part Three")
     assert dune["url"] == "https://cineville.nl/nl-NL/films/dune-part-three"
-    assert dune["runtime"] and dune["poster"].endswith("?w=342&auto=format")
+    assert dune["runtime"] and dune["poster"].endswith("?w=480&auto=format")
     assert dune["isKids"] is False and dune["genres"] == []
 
 

@@ -21,6 +21,8 @@ const CONFIG = {
   radiusSteps: [1, 3, 5, 10, 15, 25, 50, 100, 0],
   // Small poster copies on our own site, kept by tools/fetch_posters.py. Only the test page shows them for now.
   postersUrl: BASE + 'data/posters.json',
+  // Metacritic / IMDb / Rotten Tomatoes scores via OMDb, kept by tools/fetch_ratings.py. Test page only for now.
+  ratingsUrl: BASE + 'data/ratings.json',
   showImages: !!(PAGE && PAGE.images),
 };
 
@@ -214,6 +216,10 @@ const STRINGS = {
     allAges: 'All ages',
     ageTitle: v => v.n ? `Kijkwijzer age rating: suitable from ${v.n} years` : 'Kijkwijzer age rating: suitable for all ages',
     imdbRating: 'IMDb rating', audienceRating: 'Audience rating', moviemeterRating: 'MovieMeter rating',
+    metascoreTitle: v => `Metascore ${v.n}/100: the average of critics' reviews (Metacritic)`,
+    imdbTitle: v => `IMDb rating ${v.n}/10: the average of IMDb users' votes`,
+    rtTitle: v => `Rotten Tomatoes: ${v.n}% of critics' reviews are positive`,
+    scoresCredit: 'Review scores (Metacritic, IMDb, Rotten Tomatoes) via',
     addFav: 'Add to favourites', removeFav: 'Remove from favourites',
     bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
     cinemasNationwide: v => `${v.n} cinemas across the Netherlands`,
@@ -332,6 +338,10 @@ const STRINGS = {
     allAges: 'Alle leeftijden',
     ageTitle: v => v.n ? `Kijkwijzer-leeftijd: geschikt vanaf ${v.n} jaar` : 'Kijkwijzer-leeftijd: geschikt voor alle leeftijden',
     imdbRating: 'IMDb-score', audienceRating: 'Publieksscore', moviemeterRating: 'MovieMeter-score',
+    metascoreTitle: v => `Metascore ${v.n}/100: het gemiddelde van recensies door critici (Metacritic)`,
+    imdbTitle: v => `IMDb-score ${v.n}/10: het gemiddelde van stemmen door IMDb-gebruikers`,
+    rtTitle: v => `Rotten Tomatoes: ${v.n}% van de recensies door critici is positief`,
+    scoresCredit: 'Recensiescores (Metacritic, IMDb, Rotten Tomatoes) via',
     addFav: 'Toevoegen aan favorieten', removeFav: 'Verwijderen uit favorieten',
     bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
     cinemasNationwide: v => `${v.n} bioscopen in heel Nederland`,
@@ -484,6 +494,7 @@ let movies = [];                  // normalized showtime data
 let cinemasWithData = new Set();  // registry ids we have the programme of (some may have nothing on this week)
 let dataUpdatedAt = null;
 let posterByFilm = {};            // film id -> 'posters/<hash>.webp' (test page only)
+let ratingByFilm = {};            // film id -> { metacritic, imdb, rt } (test page only)
 let favoriteTheaterIds = new Set();
 let distanceCache = new Map();    // cinemaId -> km for the current location
 
@@ -594,12 +605,29 @@ async function loadCinemas() {
 
 async function loadPosters() {
   if (!CONFIG.showImages) return;
-  try {
-    const res = await fetch(CONFIG.postersUrl, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    posterByFilm = (await res.json()).films || {};
-  } catch (e) {
-    console.warn('Posters could not be loaded:', e);
+  const get = async url => {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return (await res.json()).films || {};
+    } catch (e) {
+      console.warn('Could not be loaded:', url, e);
+      return {};
+    }
+  };
+  [posterByFilm, ratingByFilm] = await Promise.all([get(CONFIG.postersUrl), get(CONFIG.ratingsUrl)]);
+}
+
+// Only whole, plausible numbers from the ratings file reach the page.
+function applyRatings() {
+  for (const m of movies) {
+    const r = ratingByFilm[m.id];
+    if (!r) continue;
+    const clean = {};
+    if (Number.isInteger(r.metacritic) && r.metacritic >= 0 && r.metacritic <= 100) clean.metacritic = r.metacritic;
+    if (typeof r.imdb === 'number' && r.imdb >= 0 && r.imdb <= 10) clean.imdb = r.imdb;
+    if (Number.isInteger(r.rt) && r.rt >= 0 && r.rt <= 100) clean.rt = r.rt;
+    m.ratings = { ...m.ratings, ...clean };
   }
 }
 
@@ -931,7 +959,34 @@ function ratingClasses(n) {
   return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
 }
 
+// Metacritic's own colour bands: 61+ green, 40-60 yellow, 0-39 red.
+function metascoreClasses(n) {
+  if (n >= 61) return 'bg-[#00ce7a] text-zinc-950';
+  if (n >= 40) return 'bg-[#ffbd3f] text-zinc-950';
+  return 'bg-[#ff6874] text-zinc-950';
+}
+
+// Scores on the test page: Metascore first (critics), then IMDb (audience) and Rotten Tomatoes.
+// Compact rows show one: the Metascore, else IMDb.
+function scoreBadgesHtml(r, compact = false) {
+  if (!r) return '';
+  const out = [];
+  if (typeof r.metacritic === 'number') {
+    out.push(compact
+      ? `<span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1 rounded-md text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${esc(t('metascoreTitle', { n: r.metacritic }))}">${r.metacritic}</span>`
+      : `<span class="inline-flex items-center gap-2" title="${esc(t('metascoreTitle', { n: r.metacritic }))}"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-base font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}">${r.metacritic}</span><span class="text-[11px] font-semibold leading-tight text-zinc-400">Meta-<br>score</span></span>`);
+  }
+  if (typeof r.imdb === 'number' && !(compact && out.length)) {
+    out.push(`<span class="inline-flex items-center gap-1.5 ${compact ? 'h-6' : 'h-9'} px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-1 rounded-[3px] bg-[#f5c518] text-zinc-950 text-[10px] font-black leading-4">IMDb</span><span class="${compact ? 'text-[11px]' : 'text-sm'} font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
+  }
+  if (!compact && typeof r.rt === 'number') {
+    out.push(`<span class="inline-flex items-center gap-1.5 h-9 px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80 text-sm font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
+  }
+  return out.join('');
+}
+
 function getRatingBadgesHtml(ratings, compact = false) {
+  if (CONFIG.showImages) return scoreBadgesHtml(ratings, compact);
   if (!ratings) return '';
   const chip = (n, inner, title) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${ratingClasses(n)}" title="${title}">${inner}</span>`;
   const chips = [];
@@ -1116,15 +1171,24 @@ function renderLocationSummary() {
 }
 
 // A poster, or an even placeholder tile so rows line up. Decorative: the title is right next to it.
+function posterFile(movie) {
+  const file = posterByFilm[movie.id];
+  return file && /^posters\/[0-9a-f]+\.webp$/.test(file) ? BASE + file : '';
+}
+
+// sizes: 'card' fills its grid column (80 px on phones, up to 176 px on computers);
+// 'row' is a thumbnail in the time list and the cinema view (40 px on phones, 56 px on computers).
 function posterHtml(movie, size) {
   if (!CONFIG.showImages) return '';
-  const cls = size === 'card' ? 'w-20 sm:w-28 self-start' : 'w-10 sm:w-11';
-  const file = posterByFilm[movie.id];
-  if (file && /^posters\/[0-9a-f]+\.webp$/.test(file)) {
-    return `<img src="${esc(BASE + file)}" alt="" loading="lazy" decoding="async" width="240" height="360" class="${cls} h-auto aspect-[2/3] shrink-0 rounded-lg object-cover bg-cinema-800 border border-cinema-700/60">`;
+  const cls = size === 'card'
+    ? 'w-full rounded-xl shadow-xl shadow-black/40 ring-1 ring-white/10'
+    : 'w-10 sm:w-12 lg:w-14 rounded-lg ring-1 ring-white/10';
+  const src = posterFile(movie);
+  if (src) {
+    return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="360" height="540" class="${cls} h-auto aspect-[2/3] shrink-0 object-cover bg-cinema-800">`;
   }
-  return `<div class="${cls} aspect-[2/3] shrink-0 rounded-lg bg-gradient-to-br from-cinema-800 to-cinema-950 border border-cinema-700/60 flex items-center justify-center text-zinc-600" aria-hidden="true">
-      <svg class="${size === 'card' ? 'w-7 h-7' : 'w-4 h-4'}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+  return `<div class="${cls} aspect-[2/3] shrink-0 bg-gradient-to-br from-cinema-800 to-cinema-950 flex items-center justify-center text-zinc-600" aria-hidden="true">
+      <svg class="${size === 'card' ? 'w-8 h-8 sm:w-10 sm:h-10' : 'w-4 h-4'}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
     </div>`;
 }
 
@@ -1151,32 +1215,70 @@ function renderMovieCard(movie) {
         <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX')}</div>
       </div>`).join('');
 
-  return `
-    <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
-      <div class="flex flex-col gap-3">
-        <div class="flex gap-4 sm:gap-5">
-        ${posterHtml(movie, 'card')}
-        <div class="min-w-0 flex-1 flex flex-col gap-3">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-bold text-white tracking-tight">${movie.url ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>` : esc(movie.title)}</h2>
-            ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2 mt-2">${ratingsHtml}</div>` : ''}
+  const titleHtml = movie.url
+    ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
+    : esc(movie.title);
+  const metaHtml = `
             <div class="flex flex-wrap items-center gap-2 mt-2">
               ${getKijkwijzerBadge(movie.kijkwijzer)}
               ${getLanguageBadge(movie.language)}
               ${durationHtml}
               <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
-            </div>
-          </div>
-          <div class="flex flex-col items-end gap-1.5">
+            </div>`;
+  const sideHtml = `
             ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
-            ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}
+            ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}`;
+  if (CONFIG.showImages) return renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows });
+
+  return `
+    <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-tight">${titleHtml}</h2>
+            ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2 mt-2">${ratingsHtml}</div>` : ''}
+            ${metaHtml}
+          </div>
+          <div class="flex flex-col items-end gap-1.5">${sideHtml}
           </div>
         </div>
         ${movie.synopsis ? `<p class="text-sm text-zinc-400 leading-relaxed max-w-3xl">${esc(movie.synopsis)}</p>` : ''}
-        </div>
-        </div>
         <div class="mt-2 bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+      </div>
+    </article>`;
+}
+
+// Test page (proef/): a poster-led card. Phones: small poster beside the title, times full width below.
+// Computers: a large poster in its own column beside details and times, over a soft blurred copy of
+// the same poster, as streaming and cinema apps do.
+function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows }) {
+  const src = posterFile(movie);
+  const backdrop = src ? `
+      <div class="hidden sm:block absolute inset-0 pointer-events-none" aria-hidden="true">
+        <img src="${esc(src)}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover scale-125 blur-3xl opacity-30">
+        <div class="absolute inset-0 bg-gradient-to-r from-cinema-900/30 via-cinema-900/85 to-cinema-900"></div>
+      </div>` : '';
+  const poster = movie.url
+    ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="block transition duration-300 group-hover/card:-translate-y-1">${posterHtml(movie, 'card')}</a>`
+    : posterHtml(movie, 'card');
+  return `
+    <article class="group/card relative overflow-hidden bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl transition shadow-lg">${backdrop}
+      <div class="relative grid grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)] gap-x-4 sm:gap-x-7 gap-y-4 p-5 sm:p-6 lg:p-7">
+        <div class="self-start sm:row-span-2">${poster}</div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight min-w-0">${titleHtml}</h2>
+            <div class="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1.5">${sideHtml}
+            </div>
+          </div>
+          ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2.5 mt-3">${ratingsHtml}</div>` : ''}
+          ${metaHtml}
+          ${movie.synopsis ? `<p class="hidden sm:block text-sm text-zinc-300/90 leading-relaxed max-w-3xl mt-3 line-clamp-3">${esc(movie.synopsis)}</p>` : ''}
+        </div>
+        <div class="col-span-2 sm:col-span-1 sm:col-start-2 min-w-0">
+          ${movie.synopsis ? `<p class="sm:hidden text-sm text-zinc-400 leading-relaxed mb-3">${esc(movie.synopsis)}</p>` : ''}
+          <div class="bg-cinema-950/60 backdrop-blur-sm border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+        </div>
       </div>
     </article>`;
 }
@@ -1446,6 +1548,12 @@ function render(keepTimelineLimit = false) {
 function renderFooter() {
   const covered = cinemas.filter(c => cinemasWithData.has(c.id)).length;
   document.getElementById('coverageFooter').textContent = t('coverageFooter', { covered, total: cinemas.length });
+  if (Object.keys(ratingByFilm).length && !document.getElementById('scoresCredit')) {
+    const p = document.createElement('p');
+    p.id = 'scoresCredit';
+    p.innerHTML = `${esc(t('scoresCredit'))} <a href="https://www.omdbapi.com/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OMDb API</a> (CC BY-NC 4.0).`;
+    document.getElementById('coverageFooter').after(p);
+  }
   if (dataUpdatedAt) {
     const d = new Date(dataUpdatedAt);
     if (!isNaN(d)) document.getElementById('dataUpdatedLabel').textContent =
@@ -1587,6 +1695,7 @@ async function init() {
   try {
     await Promise.all([loadCinemas(), applyUrlParams()]);
     await Promise.all([loadShowtimes(), loadPosters()]);
+    applyRatings();
   } catch (e) {
     document.getElementById('loadingState').textContent = t('loadFailed');
     console.error(e);
