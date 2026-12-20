@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T23:16:53Z",
+ "generatedAt": "2026-12-20T00:31:52Z",
  "license": "Cinema locations © OpenStreetMap contributors (ODbL 1.0), supplemented with Cineville's public theatre list.",
  "count": 251,
  "cinemas": [
@@ -2932,6 +2932,7 @@
    "postcode": "7573BJ",
    "lat": 52.315864,
    "lon": 6.931977,
+   "website": "https://filmhuisoldenzaal.nl/",
    "kind": "filmtheater",
    "sources": [
     "manual"

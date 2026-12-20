@@ -1,6 +1,6 @@
 # Cinema registry review
 
-Generated 2026-12-19 23:16 UTC by `tools/build_registry.py`.
+Generated 2026-12-20 00:31 UTC by `tools/build_registry.py`.
 
 **251 cinemas**: 67 chain, 83 independent, 101 film theatres. 78 have a known data source (scraper or feed).
 
