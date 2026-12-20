@@ -1,9 +1,14 @@
-"""Build the town pages: bioscoop/<town>/index.html, one per town with a cinema.
+"""Build the town, film and cinema pages.
 
-Each page is the full app (index.html + app.js) opened on that town, plus plain HTML
-that search engines read without running scripts: a Dutch title and description,
-the town's cinemas with addresses, the films playing nearby this week, and links
-to nearby towns. Also writes the "Bioscopen per plaats" list on the home page,
+  bioscoop/<town>/index.html           one per town with a cinema
+  bioscoop/<town>/<cinema>/index.html  one per cinema we have times for
+  film/<film>/index.html               one per film playing this week
+
+Each page is the full app (index.html + app.js) opened on that town, film or cinema, plus
+plain HTML that search engines read without running scripts: a Dutch title and description,
+and the facts (the town's cinemas and films; where a film plays; a cinema's address and
+programme), with links between them. The times themselves come from the app, live, so a page
+is never out of date. Also writes the "Bioscopen per plaats" list on the home page,
 sitemap.xml and robots.txt.
 
 The output depends only on the inputs (no dates), so a run that changes nothing
@@ -24,6 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://bioscoopradar.nl/"
 PAGES_DIR = "bioscoop"
+FILM_DIR = "film"
+SAFE_ID = re.compile(r"[a-z0-9][a-z0-9-]*")   # film and cinema ids become folder names
 TEST_DIR = "proef"         # test version with film posters; not in the sitemap, not indexed
 RADIUS_KM = 15          # the app's default radius: the page's film list matches what the app shows
 NEARBY_TOWNS_KM = 35
@@ -78,14 +85,12 @@ def build_towns(cinemas, centres):
 
 
 def films_near(town, cinemas, schedule):
+    """[(film id, title)], most screenings first."""
     near = {c["id"] for c in cinemas if km_between(town["lat"], town["lon"], c["lat"], c["lon"]) <= RADIUS_KM}
     counts = Counter(row[0] for row in schedule.get("screenings", []) if row[1] in near)
     films = schedule.get("films", {})
-    titles = Counter()
-    for fid, n in counts.items():
-        if fid in films:
-            titles[films[fid].get("title") or fid] += n
-    return [t for t, _ in sorted(titles.items(), key=lambda kv: (-kv[1], kv[0].lower()))][:MAX_FILMS]
+    found = [(fid, films[fid].get("title") or fid, n) for fid, n in counts.items() if fid in films]
+    return [(fid, title) for fid, title, _ in sorted(found, key=lambda x: (-x[2], x[1].lower(), x[0]))][:MAX_FILMS]
 
 
 def cinema_names_phrase(names):
@@ -129,10 +134,8 @@ def json_ld(town, url):
         if web_url(c):
             theater["url"] = web_url(c)
         items.append({"@type": "ListItem", "position": i, "item": theater})
-    data = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Bioscopen in {town['name']}",
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": f"Bioscopen in {town['name']}",
             "url": url, "itemListElement": items}
-    # "</" can't appear inside a script element.
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def web_url(cinema):
@@ -150,9 +153,13 @@ def town_section(town, towns, films, covered):
         status = ('<div class="text-[11px] mt-1 font-semibold text-emerald-400">Filmtijden op Bioscoopradar</div>'
                   if c["id"] in covered else
                   '<div class="text-[11px] mt-1 font-semibold text-zinc-500">Programma op de eigen website</div>')
-        title = (f'<a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="font-semibold text-white hover:text-amber-400">{esc(c["name"])}</a>'
-                 if web_url(c) else f'<span class="font-semibold text-white">{esc(c["name"])}</span>')
-        cards.append(f'          <li class="p-3.5 rounded-xl bg-cinema-900 border border-cinema-800">{title}'
+        if c["id"] in covered:
+            title = f'<a href="{esc(c["id"])}/" class="font-semibold text-white hover:text-amber-400">{esc(c["name"])}</a>'
+        else:
+            title = f'<span class="font-semibold text-white">{esc(c["name"])}</span>'
+        site = (f' <a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="text-xs text-zinc-500 hover:text-amber-400">website</a>'
+                if web_url(c) else "")
+        cards.append(f'          <li class="p-3.5 rounded-xl bg-cinema-900 border border-cinema-800">{title}{site}'
                      f'<div class="text-xs text-zinc-400 mt-0.5">{esc(where)}</div>{status}</li>')
     nearby = sorted(((km_between(town["lat"], town["lon"], o["lat"], o["lon"]), o) for o in towns if o is not town),
                     key=lambda x: (x[0], x[1]["slug"]))
@@ -161,7 +168,7 @@ def town_section(town, towns, films, covered):
         f'          <li><a href="../{o["slug"]}/" class="text-zinc-200 hover:text-amber-400">Bioscoop {esc(o["name"])}</a> '
         f'<span class="text-zinc-500 text-xs">{fmt_km(d)}</span></li>' for d, o in nearby)
     films_html = (f'        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in en rond {name}</h2>\n'
-                  f'        <p class="text-zinc-400 leading-relaxed">{" · ".join(esc(f) for f in films)}</p>\n') if films else ""
+                  f'        <p class="text-zinc-400 leading-relaxed">{film_links(films, "../../")}</p>\n') if films else ""
     return f"""  <section id="plaats-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
       <div class="lg:col-span-2">
@@ -207,36 +214,256 @@ def replace_once(page, old, new):
     return page.replace(old, new)
 
 
-def town_page(template, town, towns, cinemas, schedule, covered):
-    url = f"{SITE_URL}{PAGES_DIR}/{town['slug']}/"
-    texts = town_texts(town, covered)
+def film_links(films, base):
+    return " · ".join(f'<a href="{base}{FILM_DIR}/{esc(fid)}/" class="text-zinc-300 hover:text-amber-400">{esc(title)}</a>'
+                      for fid, title in films)
+
+
+def app_page(template, *, base, url, title, description, intro, section, preset, ld=None, image=None):
+    """The app (index.html) as a page of its own: its title and description, an h1 intro, a section of
+    plain HTML in place of the home page's town list, and a preset that opens the app on this page."""
     page = template
-    page = re.sub(r"<title>.*?</title>", f"<title>{esc(texts['title'])}</title>", page, count=1)
-    for attr, value in (('name="description"', texts["description"]), ('property="og:title"', texts["title"]),
-                        ('property="og:description"', texts["description"]), ('property="og:url"', url)):
+    page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1)
+    for attr, value in (('name="description"', description), ('property="og:title"', title),
+                        ('property="og:description"', description), ('property="og:url"', url)):
         page = re.sub(rf'<meta {attr} content="[^"]*" />', f'<meta {attr} content="{esc(value)}" />', page, count=1)
+    if image:
+        page = re.sub(r'<meta property="og:image" content="[^"]*" />', f'<meta property="og:image" content="{esc(image)}" />', page, count=1)
     page = re.sub(r'<link rel="canonical" href="[^"]*" />', f'<link rel="canonical" href="{url}" />', page, count=1)
-    page = replace_once(page, "</head>", f'  <script type="application/ld+json">{json_ld(town, url)}</script>\n</head>')
-    # The town heading is this page's h1; the logo links home.
-    page = replace_once(page, '<a href="./" class="flex items-center gap-3"', '<a href="../../" class="flex items-center gap-3"')
+    if ld:
+        # "</" can't appear inside a script element.
+        ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        page = replace_once(page, "</head>", f'  <script type="application/ld+json">{ld_json}</script>\n</head>')
+    # The page's own heading is its h1; the logo links home.
+    page = replace_once(page, '<a href="./" class="flex items-center gap-3"', f'<a href="{base}" class="flex items-center gap-3"')
     page = replace_once(page, '<h1 class="text-xl font-extrabold tracking-tight text-white">',
                         '<div class="text-xl font-extrabold tracking-tight text-white">')
     page = replace_once(page, "</h1>", "</div>")
-    intro = texts["intro"]["nl"]
+    nl = intro["nl"]
     page = replace_marked(page, "PAGE_INTRO",
-                          f'    <div class="mb-3 sm:mb-5"><h1 id="pageIntroTitle" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">{esc(intro["title"])}</h1>'
-                          f'<p id="pageIntroText" class="hidden sm:block text-sm text-zinc-400 mt-1 max-w-3xl">{esc(intro["text"])}</p></div>')
-    page = replace_marked(page, "TOWNS", town_section(town, towns, films_near(town, cinemas, schedule), covered))
-    preset = {"base": "../../", "slug": town["slug"],
-              "place": {"label": town["name"], "lat": town["lat"], "lon": town["lon"]}, "intro": texts["intro"]}
+                          f'    <div class="mb-3 sm:mb-5"><h1 id="pageIntroTitle" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">{esc(nl["title"])}</h1>'
+                          f'<p id="pageIntroText" class="hidden sm:block text-sm text-zinc-400 mt-1 max-w-3xl">{esc(nl["text"])}</p></div>')
+    page = replace_marked(page, "TOWNS", section)
     # A JSON data block, not a script: the Content-Security-Policy allows no inline code.
-    preset_json = json.dumps(preset, ensure_ascii=False).replace("</", "<\\/")
+    preset_json = json.dumps({"base": base, **preset, "intro": intro}, ensure_ascii=False).replace("</", "<\\/")
     page = replace_once(page, '<script src="app.js"></script>',
-                        f'<script type="application/json" id="br-page">{preset_json}</script>\n  <script src="../../app.js"></script>')
+                        f'<script type="application/json" id="br-page">{preset_json}</script>\n  <script src="{base}app.js"></script>')
     page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
-                        '<link rel="stylesheet" href="../../assets/site.css" />')
-    page = replace_once(page, '<a href="privacy/"', '<a href="../../privacy/"')
+                        f'<link rel="stylesheet" href="{base}assets/site.css" />')
+    page = replace_once(page, '<a href="privacy/"', f'<a href="{base}privacy/"')
     return page
+
+
+def town_page(template, town, towns, cinemas, schedule, covered):
+    url = f"{SITE_URL}{PAGES_DIR}/{town['slug']}/"
+    texts = town_texts(town, covered)
+    return app_page(template, base="../../", url=url, title=texts["title"], description=texts["description"],
+                    intro=texts["intro"], section=town_section(town, towns, films_near(town, cinemas, schedule), covered),
+                    preset={"slug": town["slug"], "place": {"label": town["name"], "lat": town["lat"], "lon": town["lon"]}},
+                    ld=json_ld(town, url))
+
+
+# ---------------------------------------------------------------- films
+
+KIJKWIJZER_NL = {"AL": "Alle leeftijden"}
+
+
+def film_facts(film):
+    facts = []
+    if film.get("year"):
+        facts.append(str(film["year"]))
+    if film.get("runtime"):
+        facts.append(f'{film["runtime"]} min')
+    if film.get("kijkwijzer"):
+        facts.append(KIJKWIJZER_NL.get(film["kijkwijzer"], f'{film["kijkwijzer"]}+'))
+    facts += [GENRES_NL.get(g, g) for g in film.get("genres") or []][:4]
+    return facts
+
+
+GENRES_NL = {"Action": "Actie", "Adventure": "Avontuur", "Animation": "Animatie", "Comedy": "Komedie",
+             "Crime": "Misdaad", "Documentary": "Documentaire", "Drama": "Drama", "Family": "Familie",
+             "Fantasy": "Fantasy", "History": "Geschiedenis", "Horror": "Horror", "Music": "Muziek",
+             "Mystery": "Mysterie", "Romance": "Romantiek", "Science Fiction": "Sciencefiction",
+             "Thriller": "Thriller", "War": "Oorlog", "Western": "Western", "Kids": "Kinderen"}
+
+
+def film_places(fid, schedule, cinema_by_id):
+    """[(town name, town slug, [cinemas])] where the film plays this week, biggest towns first."""
+    ids = {row[1] for row in schedule.get("screenings", []) if row[0] == fid}
+    by_town = defaultdict(list)
+    for cid in ids:
+        c = cinema_by_id.get(cid)
+        if c and c.get("city"):
+            by_town[TOWN_ALIASES.get(c["city"], c["city"])].append(c)
+    places = [(name, slugify(name), sorted(cs, key=lambda c: c["name"].lower())) for name, cs in by_town.items()]
+    return sorted(places, key=lambda p: (-len(p[2]), p[0].lower()))
+
+
+def scores_html(r):
+    parts = []
+    if r.get("metacritic") is not None:
+        parts.append(f'Metascore {r["metacritic"]}')
+    if r.get("imdb") is not None:
+        parts.append(f'IMDb {str(r["imdb"]).replace(".", ",")}')
+    if r.get("rt") is not None:
+        parts.append(f'Rotten Tomatoes {r["rt"]}%')
+    if not parts:
+        return ""
+    return (f'        <p class="mt-3 text-zinc-300">{" · ".join(esc(x) for x in parts)} '
+            f'<span class="text-zinc-500 text-xs">(via OMDb)</span></p>\n')
+
+
+def film_texts(film, places):
+    title = film.get("title") or ""
+    towns = [p[0] for p in places]
+    where = (f" in {cinema_names_phrase(towns[:3] + ([f'{len(towns) - 3} andere plaatsen'] if len(towns) > 3 else []))}"
+             if towns else "")
+    n = sum(len(p[2]) for p in places)
+    description = (f"Waar draait {title}? Filmtijden in {n} {'bioscoop' if n == 1 else 'bioscopen'}{where}, "
+                   f"vandaag en deze week, met directe links naar kaartjes.")
+    return {
+        "title": f"{title} in de bioscoop: waar draait het? | Bioscoopradar",
+        "description": description,
+        "intro": {
+            "nl": {"title": f"{title} in de bioscoop",
+                   "text": f"Alle voorstellingen van {title}, de dichtstbijzijnde bioscoop eerst. Kies je plaats voor de bioscopen bij jou in de buurt."},
+            "en": {"title": f"{title} in cinemas",
+                   "text": f"Every screening of {title}, nearest cinema first. Choose your town to see the cinemas near you."},
+        },
+    }
+
+
+def film_ld(film, url, image):
+    data = {"@context": "https://schema.org", "@type": "Movie", "name": film.get("title"), "url": url}
+    if film.get("originalTitle") and film["originalTitle"] != film.get("title"):
+        data["alternateName"] = film["originalTitle"]
+    if film.get("synopsis"):
+        data["description"] = film["synopsis"]
+    if film.get("runtime"):
+        data["duration"] = f'PT{int(film["runtime"])}M'
+    if film.get("genres"):
+        data["genre"] = film["genres"]
+    if film.get("year"):
+        data["dateCreated"] = str(film["year"])
+    if image:
+        data["image"] = image
+    return data
+
+
+def film_section(film, places, rating, poster):
+    title = esc(film.get("title") or "")
+    facts = film_facts(film)
+    poster_html = (f'<img src="../../{esc(poster)}" alt="Poster van {title}" width="360" height="540" loading="lazy" '
+                   f'class="w-32 sm:w-40 rounded-xl ring-1 ring-white/10 shrink-0" />' if poster else "")
+    about = "".join([
+        f'        <p class="text-zinc-400">{esc(" · ".join(facts))}</p>\n' if facts else "",
+        f'        <p class="mt-1 text-zinc-500 text-xs">Originele titel: {esc(film["originalTitle"])}</p>\n'
+        if film.get("originalTitle") and film["originalTitle"] != film.get("title") else "",
+        scores_html(rating) if rating else "",
+        f'        <p class="mt-3 text-zinc-300 leading-relaxed max-w-2xl">{esc(film["synopsis"])}</p>\n' if film.get("synopsis") else "",
+    ])
+    rows = "\n".join(
+        f'          <li><a href="../../{PAGES_DIR}/{slug}/" class="font-semibold text-zinc-200 hover:text-amber-400">{esc(name)}</a>: '
+        + ", ".join(f'<a href="../../{PAGES_DIR}/{slug}/{esc(c["id"])}/" class="text-zinc-400 hover:text-amber-400">{esc(c["name"])}</a>' for c in cs)
+        + "</li>" for name, slug, cs in places)
+    return f"""  <section id="film-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
+      <div class="lg:col-span-2 flex gap-5 items-start">
+        {poster_html}
+        <div>
+        <h2 class="text-lg font-bold text-white mb-2">Over {title}</h2>
+{about}        </div>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-white mb-3">Waar draait {title}?</h2>
+        <ul class="space-y-1.5">
+{rows}
+        </ul>
+        <p class="mt-5"><a href="../../" class="text-amber-400 hover:underline font-semibold">Alle films</a></p>
+      </div>
+    </div>
+  </section>"""
+
+
+def film_page(template, fid, film, schedule, cinema_by_id, rating, poster):
+    url = f"{SITE_URL}{FILM_DIR}/{fid}/"
+    places = film_places(fid, schedule, cinema_by_id)
+    texts = film_texts(film, places)
+    image = f"{SITE_URL}{poster}" if poster else None
+    return app_page(template, base="../../", url=url, title=texts["title"], description=texts["description"],
+                    intro=texts["intro"], section=film_section(film, places, rating, poster),
+                    preset={"film": fid}, ld=film_ld(film, url, image), image=image)
+
+
+# ---------------------------------------------------------------- cinemas
+
+def cinema_texts(c, town_name):
+    name = c["name"]
+    label = name if town_name.lower() in name.lower() else f"{name} {town_name}"
+    return {
+        "title": f"{label}: filmagenda en filmtijden | Bioscoopradar",
+        "description": f"Wat draait er in {name} in {town_name}? Het programma van vandaag en deze week, "
+                       f"met filmtijden en directe links naar kaartjes.",
+        "intro": {
+            "nl": {"title": f"{name}: filmagenda",
+                   "text": f"Het programma van {name} in {town_name}, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."},
+            "en": {"title": f"{name}: what's on",
+                   "text": f"The programme of {name} in {town_name}, today and the coming days. Tap a screening for tickets."},
+        },
+    }
+
+
+def cinema_ld(c, url):
+    theater = {"@context": "https://schema.org", "@type": "MovieTheater", "name": c["name"], "url": url,
+               "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]},
+               "address": {"@type": "PostalAddress", "addressLocality": c["city"], "addressCountry": "NL"}}
+    if c.get("address"):
+        theater["address"]["streetAddress"] = c["address"]
+    if c.get("postcode"):
+        theater["address"]["postalCode"] = c["postcode"]
+    if web_url(c):
+        theater["sameAs"] = web_url(c)
+    return theater
+
+
+def cinema_section(c, town, films, others):
+    name = esc(c["name"])
+    where = ", ".join(x for x in (c.get("address"), " ".join(x for x in (c.get("postcode"), c.get("city")) if x)) if x)
+    site = (f'        <p class="mt-1"><a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="text-amber-400 hover:underline">'
+            f'Website van {name}</a></p>\n' if web_url(c) else "")
+    films_html = (f'        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in {name}</h2>\n'
+                  f'        <p class="text-zinc-400 leading-relaxed">{film_links(films, "../../../")}</p>\n'
+                  if films else f'        <p class="text-zinc-400 mt-6">Deze week staan er geen voorstellingen op het programma.</p>\n')
+    others_html = "\n".join(
+        f'          <li><a href="../{esc(o["id"])}/" class="text-zinc-200 hover:text-amber-400">{esc(o["name"])}</a></li>' for o in others)
+    return f"""  <section id="bioscoop-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
+      <div class="lg:col-span-2">
+        <h2 class="text-lg font-bold text-white mb-2">{name}</h2>
+        <p class="text-zinc-400">{esc(where)}</p>
+{site}{films_html}      </div>
+      <div>
+        <h2 class="text-lg font-bold text-white mb-3">{"Andere bioscopen in " + esc(town["name"]) if others else "Bioscopen in de buurt"}</h2>
+        <ul class="space-y-1.5">
+{others_html}
+        </ul>
+        <p class="mt-5"><a href="../" class="text-amber-400 hover:underline font-semibold">Alle bioscopen en films in {esc(town["name"])}</a></p>
+      </div>
+    </div>
+  </section>"""
+
+
+def cinema_page(template, c, town, schedule, covered):
+    url = f"{SITE_URL}{PAGES_DIR}/{town['slug']}/{c['id']}/"
+    texts = cinema_texts(c, town["name"])
+    films_by_id = schedule.get("films", {})
+    fids = {row[0] for row in schedule.get("screenings", []) if row[1] == c["id"]}
+    films = sorted(((fid, films_by_id[fid].get("title") or fid) for fid in fids if fid in films_by_id and SAFE_ID.fullmatch(fid)),
+                   key=lambda x: (x[1].lower(), x[0]))
+    others = [o for o in town["cinemas"] if o["id"] != c["id"] and o["id"] in covered]
+    return app_page(template, base="../../../", url=url, title=texts["title"], description=texts["description"],
+                    intro=texts["intro"], section=cinema_section(c, town, films, others),
+                    preset={"cinema": c["id"]}, ld=cinema_ld(c, url))
 
 
 TEST_INTRO = {
@@ -290,30 +517,64 @@ def versioned(page, versions):
     return _ASSET.sub(lambda m: f'{m.group(1)}?v={versions[m.group(2)]}"' if m.group(2) in versions else m.group(0), page)
 
 
+def write_if_changed(target, text):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not target.exists() or target.read_text() != text:
+        target.write_text(text)
+
+
+def remove_dirs_except(folder, keep):
+    if folder.exists():
+        for d in folder.iterdir():
+            if d.is_dir() and d.name not in keep:
+                shutil.rmtree(d)
+
+
+def read_json(path, default):
+    try:
+        return json.loads(Path(path).read_text())
+    except (FileNotFoundError, ValueError):
+        return default
+
+
 def build(root=ROOT):
     root = Path(root)
     cinemas = json.loads((root / "data" / "cinemas.json").read_text())["cinemas"]
     schedule = json.loads((root / "data" / "schedule.json").read_text())
     covered = {row[1] for row in schedule.get("screenings", [])} | set(schedule.get("cinemaSources") or {})
     towns = build_towns(cinemas, app_city_centres((root / "app.js").read_text()))
+    cinema_by_id = {c["id"]: c for c in cinemas}
+    posters = read_json(root / "data" / "posters.json", {}).get("films") or {}
+    ratings = read_json(root / "data" / "ratings.json", {}).get("films") or {}
 
     versions = asset_versions(root)
     index_path = root / "index.html"
     template = replace_marked(unversioned(index_path.read_text()), "TOWNS", home_section(towns))
     index_path.write_text(versioned(template, versions))
 
+    urls = [SITE_URL]
     out = root / PAGES_DIR
-    wanted = {t["slug"] for t in towns}
-    if out.exists():
-        for d in out.iterdir():
-            if d.is_dir() and d.name not in wanted:
-                shutil.rmtree(d)
+    remove_dirs_except(out, {t["slug"] for t in towns})
     for town in towns:
-        target = out / town["slug"] / "index.html"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        page = versioned(town_page(template, town, towns, cinemas, schedule, covered), versions)
-        if not target.exists() or target.read_text() != page:
-            target.write_text(page)
+        write_if_changed(out / town["slug"] / "index.html",
+                         versioned(town_page(template, town, towns, cinemas, schedule, covered), versions))
+        urls.append(f"{SITE_URL}{PAGES_DIR}/{town['slug']}/")
+        mine = [c for c in town["cinemas"] if c["id"] in covered and SAFE_ID.fullmatch(c["id"])]
+        remove_dirs_except(out / town["slug"], {c["id"] for c in mine})
+        for c in mine:
+            write_if_changed(out / town["slug"] / c["id"] / "index.html",
+                             versioned(cinema_page(template, c, town, schedule, covered), versions))
+            urls.append(f"{SITE_URL}{PAGES_DIR}/{town['slug']}/{c['id']}/")
+
+    playing = sorted({row[0] for row in schedule.get("screenings", [])} & set(schedule.get("films") or {}))
+    playing = [fid for fid in playing if SAFE_ID.fullmatch(fid)]
+    remove_dirs_except(root / FILM_DIR, set(playing))
+    for fid in playing:
+        poster = posters.get(fid) if re.fullmatch(r"posters/[0-9a-f]+\.webp", posters.get(fid) or "") else None
+        write_if_changed(root / FILM_DIR / fid / "index.html",
+                         versioned(film_page(template, fid, schedule["films"][fid], schedule, cinema_by_id,
+                                             ratings.get(fid), poster), versions))
+        urls.append(f"{SITE_URL}{FILM_DIR}/{fid}/")
 
     test_target = root / TEST_DIR / "index.html"
     test_target.parent.mkdir(exist_ok=True)
@@ -322,14 +583,13 @@ def build(root=ROOT):
     if privacy.exists():
         privacy.write_text(versioned(privacy.read_text(), versions))
 
-    urls = [SITE_URL] + [f"{SITE_URL}{PAGES_DIR}/{t['slug']}/" for t in towns]
     (root / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
-    return towns
+    return {"towns": len(towns), "cinemas": sum(1 for u in urls if u.count("/") == 6), "films": len(playing)}
 
 
 if __name__ == "__main__":
-    towns = build()
-    print(f"{len(towns)} town pages in {PAGES_DIR}/")
+    n = build()
+    print(f"{n['towns']} town pages, {n['cinemas']} cinema pages in {PAGES_DIR}/; {n['films']} film pages in {FILM_DIR}/")

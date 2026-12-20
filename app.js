@@ -4,6 +4,8 @@
 // Town pages (bioscoop/<town>/, written by tools/build_pages.py) carry a JSON block
 // <script type="application/json" id="br-page">: { base: '../../', slug, place: { label, lat, lon }, intro: { nl, en } }.
 // The test page proef/ (also written by build_pages.py) carries { base: '../', images: true, intro } and shows posters.
+// Film pages (film/<id>/) carry { film: id } and show only that film; cinema pages
+// (bioscoop/<town>/<cinema>/) carry { cinema: id } and show only that cinema, whatever the radius.
 // It is data, not code, so the Content-Security-Policy can forbid inline scripts.
 const PAGE = (() => {
   const el = document.getElementById('br-page');
@@ -11,6 +13,8 @@ const PAGE = (() => {
   try { return JSON.parse(el.textContent); } catch (e) { console.error(e); return null; }
 })();
 const BASE = (PAGE && PAGE.base) || './';
+const FOCUS_FILM = (PAGE && PAGE.film) || null;
+const FOCUS_CINEMA = (PAGE && PAGE.cinema) || null;
 
 const CONFIG = {
   cinemasUrl: BASE + 'data/cinemas.json',
@@ -677,6 +681,9 @@ function loadPersistedState() {
   if (PAGE && PAGE.place) state.location = { ...PAGE.place, source: 'town' };
   const savedView = safeStorage.getItem(STORAGE_KEY_VIEW);
   if (['now', 'movie', 'theater'].includes(savedView)) state.view = savedView;
+  // A film page lists its cinemas, a cinema page its programme (not saved as the visitor's choice).
+  if (FOCUS_FILM) state.view = 'movie';
+  if (FOCUS_CINEMA) state.view = 'theater';
   if (usingMemoryStorage) document.getElementById('storageFallbackBanner').classList.remove('hidden');
 }
 
@@ -1054,6 +1061,7 @@ function getFilteredMovies(date = state.date) {
   const q = state.search.trim().toLowerCase();
 
   return movies.map(movie => {
+    if (FOCUS_FILM && movie.id !== FOCUS_FILM) return null;
     const isKidsRating = ['AL', '6', '9'].includes(String(movie.kijkwijzer));
     const isKidsGenre = movie.genres.some(g => ['family', 'kids', 'animation'].includes(g.toLowerCase()));
     if (state.kidsOnly && !(movie.isKids || (isKidsRating && isKidsGenre))) return null;
@@ -1068,7 +1076,7 @@ function getFilteredMovies(date = state.date) {
       if (s.day !== date || !versionMatches(s.version)) continue;
       const cinema = getCinema(s.cinemaId);
       if (!cinema) continue;
-      if (!isInRange(cinema.id)) continue;
+      if (FOCUS_CINEMA ? cinema.id !== FOCUS_CINEMA : !isInRange(cinema.id)) continue;
       if (state.favsOnly && !favoriteTheaterIds.has(cinema.id)) continue;
       if (!movieMatch) {
         const cinemaMatch = cinema.name.toLowerCase().includes(q) || (cinema.city || '').toLowerCase().includes(q);
@@ -1712,8 +1720,16 @@ async function init() {
   document.getElementById('loadingState').classList.add('hidden');
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (state.location) saveLocation();
+  if (FOCUS_FILM || FOCUS_CINEMA) openOnFirstDayWithShows();
   renderFooter();
   render();
+}
+
+// A film or cinema page opens on the first day it has screenings (near the visitor), not on an empty today.
+function openOnFirstDayWithShows() {
+  if (getFilteredMovies(state.date).length) return;
+  const day = DATE_OPTIONS.find(o => getFilteredMovies(o.iso).length);
+  if (day) { state.date = day.iso; renderDateButtons(); }
 }
 
 // Buttons say what they do with data-action="name" (and data-id where needed) instead of
