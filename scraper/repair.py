@@ -5,6 +5,7 @@
     python -m scraper.repair prompt <cinema-id>   # the instructions for the model
     python -m scraper.repair verify <cinema-id>   # may this change be pushed? (exit 0 = yes)
     python -m scraper.repair botcheck <cinema-id> # exit 0 if the saved responses look like a bot check
+    python -m scraper.repair sabotage <cinema-id> # test runs only: break the parser on purpose
 
 The model works offline: it reads the saved pages, edits the parser, its fixture and
 its test, and runs `parse` and the tests. Everything it is allowed to change is checked
@@ -107,6 +108,18 @@ class ReplaySession(requests.Session):
         r.status_code, r._content, r.encoding = e["status"], (self.folder / e["file"]).read_bytes(), e["encoding"]
         r.headers = CaseInsensitiveDict(e["headers"])
         return r
+
+
+def sabotage(cid: str) -> None:
+    """For a test run: make the parser miss the site's markup, as if the site had renamed its HTML classes."""
+    from .adapters.indie import module_path
+    path = ROOT / module_path(site_by_id(cid))
+    source = path.read_text(encoding="utf-8")
+    broken = source.replace('class="', 'class="renamed-')
+    if broken == source:
+        sys.exit(f"{path.relative_to(ROOT)} has no class=\"...\" patterns to break; pick another site for the test")
+    path.write_text(broken, encoding="utf-8")
+    print(f"{path.relative_to(ROOT)}: {source.count('class=\"')} class names renamed in the parser's patterns")
 
 
 def record(cid: str) -> None:
@@ -287,11 +300,13 @@ def verify(cid: str, live: bool = True) -> list[str]:
 
 def main(argv=None):
     args = argv if argv is not None else sys.argv[1:]
-    if len(args) < 2 or args[0] not in {"record", "parse", "prompt", "verify", "botcheck"}:
+    if len(args) < 2 or args[0] not in {"record", "parse", "prompt", "verify", "botcheck", "sabotage"}:
         sys.exit(__doc__)
     cmd, cid = args[0], args[1]
     if cmd == "record":
         record(cid)
+    elif cmd == "sabotage":
+        sabotage(cid)
     elif cmd == "parse":
         parse(cid)
     elif cmd == "prompt":

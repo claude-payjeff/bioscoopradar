@@ -10,7 +10,11 @@ on:
         required: false
         default: ""
       repair:
-        description: "Test the automatic repair on one cinema id (e.g. amphion-doetinchem), broken or not."
+        description: "Run the automatic repair on one cinema id (e.g. amphion-doetinchem), broken or not."
+        required: false
+        default: ""
+      repair_test:
+        description: "Test the repair on one cinema id: its parser is broken inside the job only, nothing is pushed."
         required: false
         default: ""
 
@@ -119,7 +123,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ inputs.repair }}
+          FORCE: ${{ inputs.repair || inputs.repair_test }}
         run: |
           python -m scraper.health --issues --no-update
           if [[ "$FORCE" =~ ^[a-z0-9-]+$ ]]; then echo "repair=[\"$FORCE\"]" >> "$GITHUB_OUTPUT"; fi
@@ -141,11 +145,10 @@ jobs:
   # Automatic parser repair: a cheap model first, stronger ones only if its fix fails.
   # The model works offline on tonight's saved pages; scraper/repair.py decides
   # whether a fix may be pushed (allowed files, allowed code, tests, a live check).
-  # Signs in to the Claude API with Workload Identity Federation (repository
-  # variables ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID and
-  # optionally ANTHROPIC_SERVICE_ACCOUNT_ID / ANTHROPIC_WORKSPACE_ID): GitHub's
-  # OIDC token is exchanged for a short-lived one, no key is stored. An
-  # ANTHROPIC_API_KEY secret works too. Off until one of the two is set up.
+  # Signs in to the Claude API with Workload Identity Federation: GitHub's OIDC
+  # token for this repository's main branch is exchanged for a short-lived Claude
+  # API token (rule set up in the Claude Console; the ids below are not secrets).
+  # No key is stored. An ANTHROPIC_API_KEY secret is used instead if it exists.
   repair:
     needs: scrape
     if: ${{ !cancelled() && needs.scrape.outputs.repair != '' && needs.scrape.outputs.repair != '[]' }}
@@ -162,6 +165,11 @@ jobs:
         site: ${{ fromJSON(needs.scrape.outputs.repair) }}
     env:
       SITE: ${{ matrix.site }}
+      TEST_RUN: ${{ inputs.repair_test }}
+      FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID || 'fdrl_01RNNWY3ioFnxcyQyTVbe7Eb' }}
+      ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID || '8d1a28ab-e212-8094-8000-044c9c127480' }}
+      SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID || 'svac_01KToYhrJC27ZM83BHfNBoAb' }}
+      WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || 'wrkspc_011ssFkny633978HwAki2QG1' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -178,6 +186,13 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
           npm install -g @anthropic-ai/claude-code@2
 
+      # Test run: break the parser in this job's copy only (a local commit, never pushed).
+      - name: Break the parser (test run)
+        if: env.TEST_RUN == matrix.site
+        run: |
+          python -m scraper.repair sabotage "$SITE"
+          git -c user.name=test -c user.email=test@example.invalid commit -qam "Test: parser broken on purpose"
+
       - name: Save tonight's pages
         run: python -m scraper.repair record "$SITE"
 
@@ -193,41 +208,37 @@ jobs:
         id: fix
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: |
           set -o pipefail
-          # Empty variables would still count as set: drop the ones not in use.
-          for v in ANTHROPIC_API_KEY ANTHROPIC_SERVICE_ACCOUNT_ID ANTHROPIC_WORKSPACE_ID; do [ -n "${!v}" ] || unset "$v"; done
-          federated=""
-          if [ -n "$ANTHROPIC_FEDERATION_RULE_ID" ] && [ -n "$ANTHROPIC_ORGANIZATION_ID" ]; then
-            federated=1; unset ANTHROPIC_API_KEY
-            export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/oidc-token"
-          else
-            unset ANTHROPIC_FEDERATION_RULE_ID ANTHROPIC_ORGANIZATION_ID
-          fi
-          if [ -z "$federated" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-            echo "::notice::No Claude API sign-in set up (federation variables or ANTHROPIC_API_KEY), so automatic repair is off."
-            echo "result=off" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          # A fresh GitHub token for each attempt: each one can be exchanged only once.
-          fresh_token() {
-            [ -n "$federated" ] || return 0
-            curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
-          }
+          [ -n "$ANTHROPIC_API_KEY" ] || unset ANTHROPIC_API_KEY
           if python -m scraper.repair botcheck "$SITE"; then
             echo "The site answered with a bot check: a person decides." | tee "$RUNNER_TEMP/verify.txt"
             echo "result=failed" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          # Workload Identity Federation: GitHub's OIDC token for this run, exchanged for a
+          # short-lived Claude API token. Done before each attempt (each GitHub token can be
+          # exchanged once, and the Claude token expires).
+          sign_in() {
+            [ -z "${ANTHROPIC_API_KEY:-}" ] || return 0
+            local jwt
+            jwt=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value)
+            echo "::add-mask::$jwt"
+            ANTHROPIC_AUTH_TOKEN=$(jq -n --arg jwt "$jwt" --arg rule "$FEDERATION_RULE_ID" --arg org "$ORGANIZATION_ID" \
+                --arg sa "$SERVICE_ACCOUNT_ID" --arg ws "$WORKSPACE_ID" \
+                '{grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: $jwt, federation_rule_id: $rule,
+                  organization_id: $org, service_account_id: $sa, workspace_id: $ws}' \
+              | curl -sS https://api.anthropic.com/v1/oauth/token -H "content-type: application/json" --data @- \
+              | jq -er '.access_token // error(tojson)')
+            echo "::add-mask::$ANTHROPIC_AUTH_TOKEN"
+            export ANTHROPIC_AUTH_TOKEN
+          }
           python -m scraper.repair prompt "$SITE" > "$RUNNER_TEMP/prompt.txt"
           # Model and the most one attempt may cost (US dollars).
           for attempt in claude-haiku-5-5:0.25 claude-sonnet-5-5:1.50 claude-opus-5-5:3.00; do
             model=${attempt%%:*} budget=${attempt#*:}
             git checkout -q -- . && git clean -qfd
-            fresh_token
+            sign_in
             echo "::group::$model"
             claude -p "$(cat "$RUNNER_TEMP/prompt.txt")" --model "$model" --max-budget-usd "$budget" --output-format json --no-session-persistence \
               --allowedTools "Read,Grep,Glob,Edit(scraper/adapters/indie/**),Edit(tests/**),Write(tests/fixtures/indie/**),Bash(python -m scraper.repair parse:*),Bash(python -m pytest:*)" \
@@ -235,15 +246,25 @@ jobs:
             python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('result','')); print(f\"cost \${d.get('total_cost_usd',0):.3f}, {d.get('num_turns','?')} turns\")" "$RUNNER_TEMP/claude.json" \
               | tee "$RUNNER_TEMP/answer.txt" || true
             echo "::endgroup::"
-            rm -f "$RUNNER_TEMP/oidc-token"
-            if env -u ANTHROPIC_API_KEY -u ANTHROPIC_IDENTITY_TOKEN_FILE python -m scraper.repair verify "$SITE" | tee "$RUNNER_TEMP/verify.txt"; then
+            unset ANTHROPIC_AUTH_TOKEN
+            if env -u ANTHROPIC_API_KEY python -m scraper.repair verify "$SITE" | tee "$RUNNER_TEMP/verify.txt"; then
               echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "model=$model" >> "$GITHUB_OUTPUT"; exit 0
             fi
           done
           echo "result=failed" >> "$GITHUB_OUTPUT"
 
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo "### Repair of \`$SITE\`: ${{ steps.fix.outputs.result || 'not run' }} ${{ steps.fix.outputs.model }}"
+            [ -z "$TEST_RUN" ] || echo "(test run: the parser was broken on purpose and nothing is pushed)"
+            echo; echo '```'; cat "$RUNNER_TEMP/answer.txt" "$RUNNER_TEMP/verify.txt" 2>/dev/null; echo '```'
+            echo; echo '```diff'; git diff HEAD | head -150; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Push the fix
-        if: steps.fix.outputs.result == 'fixed'
+        if: steps.fix.outputs.result == 'fixed' && env.TEST_RUN == ''
         env:
           GH_TOKEN: ${{ github.token }}
           MODEL: ${{ steps.fix.outputs.model }}
@@ -265,7 +286,7 @@ jobs:
           true
 
       - name: Hand over to a person
-        if: steps.fix.outputs.result == 'failed'
+        if: steps.fix.outputs.result == 'failed' && env.TEST_RUN == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
