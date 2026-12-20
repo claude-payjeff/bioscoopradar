@@ -3,6 +3,7 @@
 // =========================================================================
 // Town pages (bioscoop/<town>/, written by tools/build_pages.py) carry a JSON block
 // <script type="application/json" id="br-page">: { base: '../../', slug, place: { label, lat, lon }, intro: { nl, en } }.
+// The test page proef/ (also written by build_pages.py) carries { base: '../', images: true, intro } and shows posters.
 // It is data, not code, so the Content-Security-Policy can forbid inline scripts.
 const PAGE = (() => {
   const el = document.getElementById('br-page');
@@ -17,7 +18,10 @@ const CONFIG = {
   showtimesUrl: BASE + 'data/schedule.json',
   pdok: 'https://api.pdok.nl/bzk/locatieserver/search/v3_1',
   defaultRadiusKm: 15,
-  radiusSteps: [5, 10, 15, 25, 50, 100, 0],
+  radiusSteps: [1, 3, 5, 10, 15, 25, 50, 100, 0],
+  // Small poster copies on our own site, kept by tools/fetch_posters.py. Only the test page shows them for now.
+  postersUrl: BASE + 'data/posters.json',
+  showImages: !!(PAGE && PAGE.images),
 };
 
 const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
@@ -475,6 +479,7 @@ const aliasToCinemaId = new Map(); // legacy / feed ids -> registry id
 let movies = [];                  // normalized showtime data
 let cinemasWithData = new Set();  // registry ids we have the programme of (some may have nothing on this week)
 let dataUpdatedAt = null;
+let posterByFilm = {};            // film id -> 'posters/<hash>.webp' (test page only)
 let favoriteTheaterIds = new Set();
 let distanceCache = new Map();    // cinemaId -> km for the current location
 
@@ -580,6 +585,17 @@ async function loadCinemas() {
   for (const c of cinemas) {
     cinemaById.set(c.id, c);
     for (const alias of c.aliases || []) aliasToCinemaId.set(alias, c.id);
+  }
+}
+
+async function loadPosters() {
+  if (!CONFIG.showImages) return;
+  try {
+    const res = await fetch(CONFIG.postersUrl, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    posterByFilm = (await res.json()).films || {};
+  } catch (e) {
+    console.warn('Posters could not be loaded:', e);
   }
 }
 
@@ -1087,6 +1103,19 @@ function renderLocationSummary() {
   }
 }
 
+// A poster, or an even placeholder tile so rows line up. Decorative: the title is right next to it.
+function posterHtml(movie, size) {
+  if (!CONFIG.showImages) return '';
+  const cls = size === 'card' ? 'w-20 sm:w-28 self-start' : 'w-10 sm:w-11';
+  const file = posterByFilm[movie.id];
+  if (file && /^posters\/[0-9a-f]+\.webp$/.test(file)) {
+    return `<img src="${esc(BASE + file)}" alt="" loading="lazy" decoding="async" width="240" height="360" class="${cls} h-auto aspect-[2/3] shrink-0 rounded-lg object-cover bg-cinema-800 border border-cinema-700/60">`;
+  }
+  return `<div class="${cls} aspect-[2/3] shrink-0 rounded-lg bg-gradient-to-br from-cinema-800 to-cinema-950 border border-cinema-700/60 flex items-center justify-center text-zinc-600" aria-hidden="true">
+      <svg class="${size === 'card' ? 'w-7 h-7' : 'w-4 h-4'}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+    </div>`;
+}
+
 function renderMovieCard(movie) {
   const genresHtml = movie.genres.map(g =>
     `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-[11px] font-medium text-zinc-300">${esc(genreLabel(g))}</span>`
@@ -1113,6 +1142,9 @@ function renderMovieCard(movie) {
   return `
     <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
       <div class="flex flex-col gap-3">
+        <div class="flex gap-4 sm:gap-5">
+        ${posterHtml(movie, 'card')}
+        <div class="min-w-0 flex-1 flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold text-white tracking-tight">${movie.url ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>` : esc(movie.title)}</h2>
@@ -1130,6 +1162,8 @@ function renderMovieCard(movie) {
           </div>
         </div>
         ${movie.synopsis ? `<p class="text-sm text-zinc-400 leading-relaxed max-w-3xl">${esc(movie.synopsis)}</p>` : ''}
+        </div>
+        </div>
         <div class="mt-2 bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
       </div>
     </article>`;
@@ -1142,7 +1176,9 @@ function renderTheaterCard({ cinema, items }) {
     if (movie.genres.length) meta.push(movie.genres.map(genreLabel).join(', '));
     return `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-cinema-800/80 first:border-t-0">
-        <div class="sm:max-w-[45%] sm:shrink-0">
+        <div class="sm:max-w-[45%] sm:shrink-0 flex items-center gap-3">
+          ${posterHtml(movie, 'row')}
+          <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-sm font-bold text-white">${esc(movie.title)}</span>
             ${getRatingBadgesHtml(movie.ratings, true)}
@@ -1150,6 +1186,7 @@ function renderTheaterCard({ cinema, items }) {
             ${getLanguageBadge(movie.language)}
           </div>
           ${meta.length ? `<p class="text-xs text-zinc-500 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, movie.language === 'MIX')}</div>
       </div>`;
@@ -1261,6 +1298,7 @@ function timelineRow(r, live) {
         <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
         <div class="rel text-[11px] text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
       </div>
+      ${posterHtml(r.movie, 'row')}
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0">
           <span class="font-bold text-white truncate">${esc(r.movie.title)}</span>
@@ -1536,7 +1574,7 @@ async function init() {
 
   try {
     await Promise.all([loadCinemas(), applyUrlParams()]);
-    await loadShowtimes();
+    await Promise.all([loadShowtimes(), loadPosters()]);
   } catch (e) {
     document.getElementById('loadingState').textContent = t('loadFailed');
     console.error(e);

@@ -105,7 +105,7 @@ The scraper jobs check out the repository without stored git credentials; only t
 
 - **Postcode or town:** the Dutch government's free [PDOK Locatieserver](https://api.pdok.nl/bzk/locatieserver/search/v3_1/) turns what you type into coordinates. No API key is needed, and it's called straight from the browser.
 - **My location:** the browser's own geolocation. Only the town name is looked up (PDOK reverse geocoding). Coordinates are never put in the URL.
-- **Distance:** straight-line distance (haversine), calculated in the browser. The radius can be 5, 10, 15, 25, 50 or 100 km, or all of NL.
+- **Distance:** straight-line distance (haversine), calculated in the browser. The radius can be 1, 3, 5, 10, 15, 25, 50 or 100 km, or all of NL (1 and 3 km are for people in a city).
 - The chosen place and radius are remembered in `localStorage` and kept in the URL (`?plaats=Weesp&km=25`), so a link can be shared.
 - The location is only asked for when someone taps "Gebruik mijn locatie". The city buttons on the start card use fixed centre points, so they need no lookup.
 
@@ -121,6 +121,12 @@ The scraper jobs check out the repository without stored git credentials; only t
 It also writes the "Bioscopen per plaats" list at the bottom of the home page, `sitemap.xml` and `robots.txt`. The daily workflow runs it after the scrape. The output contains no dates, so pages only change when their content does.
 
 The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitHub Pages; DNS is at mijn.host). `SITE_URL` in `tools/build_pages.py` must match it. Submit https://bioscoopradar.nl/sitemap.xml in Google Search Console.
+
+## Film posters and the test page (`proef/`)
+
+The sources give a poster URL for about two-thirds of the films (those cover 99% of the screenings). The site loads nothing from other servers (see the privacy page), so `python tools/fetch_posters.py` keeps small copies on our own site: each poster is downloaded once, shrunk to 240 px wide WebP (about 13 kB) and saved as `posters/<hash>.webp`; `data/posters.json` maps film ids to those files. Posters of films that are no longer listed are deleted, and a failed download is retried after a week. The daily workflow runs it after the scrape.
+
+For now only the test page https://bioscoopradar.nl/proef/ shows them: the full app with a poster next to every film (in all three views), a placeholder tile where there is none, and a note asking for feedback. `tools/build_pages.py` writes it from `index.html`, so it always matches the home page; it is marked `noindex` and is not in the sitemap. To put posters on every page, set `showImages` in `CONFIG` in `app.js` to `true`.
 
 ## The cinema registry (`data/cinemas.json`)
 
