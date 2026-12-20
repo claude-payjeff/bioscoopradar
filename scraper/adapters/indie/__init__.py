@@ -65,7 +65,7 @@ def fetch() -> SourceResult:
     http = PoliteSession(min_interval=1.0, headers=HEADERS)
     days, today = set(window()), today_nl()
     for site in SITES:
-        before = http.count
+        before, bot_before = http.count, http.bot_checks
         detail = {"module": module_path(site), "parsed": 0, "inWindow": 0, "error": ""}
         try:
             shows = site.fetch(http, today)
@@ -76,6 +76,8 @@ def fetch() -> SourceResult:
         except Exception as e:  # noqa: BLE001
             result.failed.add(site.CINEMA_ID)
             detail["error"] = f"{type(e).__name__}: {e}"[:300]
+            if http.bot_checks > bot_before:  # say so, so the health check files it as blocked, not changed
+                detail["error"] = ("bot check: the site answered with a challenge page; " + detail["error"])[:300]
             result.errors.append(f"{site.CINEMA_ID}: {detail['error']}")
         detail["requests"] = http.count - before
         result.sites[site.CINEMA_ID] = detail

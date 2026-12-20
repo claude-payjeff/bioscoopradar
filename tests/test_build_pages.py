@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def make_site(tmp_path):
     shutil.copy(ROOT / "index.html", tmp_path / "index.html")
     shutil.copy(ROOT / "app.js", tmp_path / "app.js")
+    (tmp_path / "assets").mkdir()
+    shutil.copy(ROOT / "assets" / "site.css", tmp_path / "assets" / "site.css")
     (tmp_path / "data").mkdir()
     cinemas = [
         {"id": "vue-den-bosch", "name": "Vue Den Bosch", "city": "'s-Hertogenbosch", "address": "Jan Heinsstraat 4B",
@@ -49,9 +51,9 @@ def test_town_pages(tmp_path):
     description = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
     assert "Verkadefabriek" in description and "Kinepolis" not in description   # only cinemas we have times for
     assert page.count("<h1") == 1 and "Bioscoop Den Bosch: films en filmtijden</h1>" in page
-    assert '<script src="../../app.js"></script>' in page and '"base": "../../"' in page
+    assert re.search(r'<script src="\.\./\.\./app\.js\?v=[0-9a-f]{10}"></script>', page) and '"base": "../../"' in page
     assert '<script type="application/json" id="br-page">' in page and "window.BR_PAGE" not in page
-    assert 'href="../../assets/site.css"' in page and 'href="../../privacy/"' in page
+    assert re.search(r'href="\.\./\.\./assets/site\.css\?v=[0-9a-f]{10}"', page) and 'href="../../privacy/"' in page
     assert "Content-Security-Policy" in page
     assert '"place": {"label": "Den Bosch", "lat": 51.6978, "lon": 5.3037}' in page   # the app's city centre
     assert "Film A · Film B &amp; co" in page

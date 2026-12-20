@@ -151,6 +151,19 @@ def haversine_km(lat1, lon1, lat2, lon2) -> float:
     return 2 * 6371 * math.asin(math.sqrt(h))
 
 
+# Signs that a site answered with a bot check instead of its page.
+BOT_CHECK = re.compile(r"cf-chl|challenge-platform|just a moment\.\.\.|attention required|captcha|_incapsula_resource|"
+                       r"datadome|px-captcha|are you a robot|verify you are human|access denied|awswaf|challenge\.js|"
+                       r"challenge-container", re.I)
+
+
+def looks_like_bot_check(status: int, body: str) -> bool:
+    """403/429/503, a small page with challenge markers (a big page may mention "captcha" in a
+    contact form), or AWS WAF's small HTTP 202 challenge."""
+    return (status in (403, 429, 503) or (len(body) < 30_000 and bool(BOT_CHECK.search(body)))
+            or (status == 202 and len(body) < 10_000))
+
+
 class PoliteSession(requests.Session):
     """A requests session with browser headers, retries and a minimum gap between requests."""
 
@@ -161,6 +174,7 @@ class PoliteSession(requests.Session):
         self._last = 0.0
         self._lock = threading.Lock()
         self.count = 0
+        self.bot_checks = 0   # responses that looked like a bot check (see looks_like_bot_check)
 
     def request(self, method, url, **kwargs):
         kwargs.setdefault("timeout", 30)
@@ -181,5 +195,7 @@ class PoliteSession(requests.Session):
             if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
                 time.sleep(2 * (attempt + 1))
                 continue
+            if not kwargs.get("stream") and looks_like_bot_check(r.status_code, r.content[:200_000].decode("utf-8", "replace")):
+                self.bot_checks += 1
             return r
         raise last_exc

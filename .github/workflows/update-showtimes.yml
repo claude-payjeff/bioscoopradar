@@ -74,13 +74,14 @@ jobs:
       - name: Posters
         run: python tools/fetch_posters.py || echo "::warning::Posters could not be updated"
 
-      # Town pages list the films playing this week, so they follow the new data.
-      - name: Build town pages
-        run: python tools/build_pages.py
-
       # The site's CSS is built here (no Tailwind CDN), so new classes in pages never go unstyled.
       - name: Build CSS
         run: python tools/build_css.py
+
+      # Town pages list the films playing this week, so they follow the new data. After the CSS:
+      # every page links app.js and site.css with a hash of their contents (?v=...).
+      - name: Build town pages
+        run: python tools/build_pages.py
 
       - name: Summary
         if: always()
@@ -108,7 +109,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config core.hooksPath /dev/null   # ignore any hook a scraper run might have left
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add data/schedule.json data/status.json data/health.json data/posters.json posters index.html bioscoop proef sitemap.xml robots.txt assets/site.css
+          git add data/schedule.json data/status.json data/health.json data/posters.json posters index.html bioscoop proef privacy/index.html sitemap.xml robots.txt assets/site.css
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
           # If data changed upstream meanwhile, this run's data is the newest: on a
@@ -264,12 +265,12 @@ jobs:
           {
             echo "### Repair of \`$SITE\`: ${{ steps.fix.outputs.result || 'not run' }} ${{ steps.fix.outputs.model }}"
             [ -z "$TEST_RUN" ] || echo "(test run: the parser was broken on purpose and nothing is pushed)"
-            echo; echo '```'; cat "$RUNNER_TEMP/answer.txt" "$RUNNER_TEMP/verify.txt" 2>/dev/null; echo '```'
+            echo; echo '```'; cat "$RUNNER_TEMP/answer.txt" "$RUNNER_TEMP/verify.txt" 2>/dev/null || true; echo '```'
             echo; echo '```diff'; git diff HEAD | head -150; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Push the fix
-        if: steps.fix.outputs.result == 'fixed' && env.TEST_RUN == ''
+        if: ${{ !cancelled() && steps.fix.outputs.result == 'fixed' && env.TEST_RUN == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           MODEL: ${{ steps.fix.outputs.model }}
@@ -291,7 +292,7 @@ jobs:
           true
 
       - name: Hand over to a person
-        if: steps.fix.outputs.result == 'failed' && env.TEST_RUN == ''
+        if: ${{ !cancelled() && steps.fix.outputs.result == 'failed' && env.TEST_RUN == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

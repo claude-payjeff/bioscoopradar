@@ -12,6 +12,7 @@ leaves git clean.
 Run:  python tools/build_pages.py
 """
 import html
+import hashlib
 import json
 import math
 import re
@@ -271,6 +272,24 @@ def test_page(template):
     return page
 
 
+_ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css))(?:\?v=[0-9a-f]+)?"')
+
+
+def asset_versions(root):
+    """A short hash of app.js and assets/site.css, so a changed file gets a new URL and browsers
+    fetch it at once instead of using the copy they keep (GitHub Pages lets them keep it 10 minutes)."""
+    return {name: hashlib.sha1((Path(root) / name).read_bytes()).hexdigest()[:10]
+            for name in ("app.js", "assets/site.css") if (Path(root) / name).exists()}
+
+
+def unversioned(page):
+    return _ASSET.sub(r'\1"', page)
+
+
+def versioned(page, versions):
+    return _ASSET.sub(lambda m: f'{m.group(1)}?v={versions[m.group(2)]}"' if m.group(2) in versions else m.group(0), page)
+
+
 def build(root=ROOT):
     root = Path(root)
     cinemas = json.loads((root / "data" / "cinemas.json").read_text())["cinemas"]
@@ -278,9 +297,10 @@ def build(root=ROOT):
     covered = {row[1] for row in schedule.get("screenings", [])} | set(schedule.get("cinemaSources") or {})
     towns = build_towns(cinemas, app_city_centres((root / "app.js").read_text()))
 
+    versions = asset_versions(root)
     index_path = root / "index.html"
-    template = replace_marked(index_path.read_text(), "TOWNS", home_section(towns))
-    index_path.write_text(template)
+    template = replace_marked(unversioned(index_path.read_text()), "TOWNS", home_section(towns))
+    index_path.write_text(versioned(template, versions))
 
     out = root / PAGES_DIR
     wanted = {t["slug"] for t in towns}
@@ -291,13 +311,16 @@ def build(root=ROOT):
     for town in towns:
         target = out / town["slug"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        page = town_page(template, town, towns, cinemas, schedule, covered)
+        page = versioned(town_page(template, town, towns, cinemas, schedule, covered), versions)
         if not target.exists() or target.read_text() != page:
             target.write_text(page)
 
     test_target = root / TEST_DIR / "index.html"
     test_target.parent.mkdir(exist_ok=True)
-    test_target.write_text(test_page(template))
+    test_target.write_text(versioned(test_page(template), versions))
+    privacy = root / "privacy" / "index.html"
+    if privacy.exists():
+        privacy.write_text(versioned(privacy.read_text(), versions))
 
     urls = [SITE_URL] + [f"{SITE_URL}{PAGES_DIR}/{t['slug']}/" for t in towns]
     (root / "sitemap.xml").write_text(

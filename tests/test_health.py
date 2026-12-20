@@ -2,6 +2,7 @@ import json
 from datetime import date
 
 from scraper import health, repair
+from scraper.common import BOT_CHECK
 
 
 def status(**sites):
@@ -114,6 +115,18 @@ def test_replay_serves_saved_responses(tmp_path):
 def test_bot_check_pages_are_recognised():
     aws = '<html><head><title></title><script>window.awsWafCookieDomainList = [];</script>' \
           '<script src="https://x.token.awswaf.com/x/challenge.js"></script></head><body><div id="challenge-container">'
-    assert repair.BOT_CHECK.search(aws)
-    assert repair.BOT_CHECK.search("<title>Just a moment...</title>")
-    assert not repair.BOT_CHECK.search("<title>Film | Melkweg Amsterdam</title><h1>Your Name (2016)</h1>")
+    assert BOT_CHECK.search(aws)
+    assert BOT_CHECK.search("<title>Just a moment...</title>")
+    assert not BOT_CHECK.search("<title>Film | Melkweg Amsterdam</title><h1>Your Name (2016)</h1>")
+
+
+def test_bot_check_pages_are_blocked_not_changed():
+    from scraper.common import looks_like_bot_check
+    waf = '<html><head><script src="https://abc.token.awswaf.com/abc/challenge.js"></script></head></html>'
+    assert looks_like_bot_check(202, waf)
+    assert looks_like_bot_check(403, "")
+    assert not looks_like_bot_check(200, "<html>" + "x" * 40_000 + "captcha in a contact form</html>")
+    assert not looks_like_bot_check(200, "<html><body>De film begint om 20:00</body></html>")
+    # The small-venue runner puts this in front of the error when a response looked like a bot check.
+    error = "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
+    assert health.classify_error(error) == "blocked"
