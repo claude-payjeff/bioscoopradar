@@ -40,7 +40,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 34,
+     "parsed": 32,
      "error": ""
     }
    ],
@@ -64,7 +64,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 2,
+     "parsed": 1,
      "error": ""
     }
    ],
@@ -100,7 +100,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 194,
+     "parsed": 187,
      "error": ""
     }
    ],
@@ -208,7 +208,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 6,
+     "parsed": 5,
      "error": ""
     }
    ],
@@ -293,7 +293,7 @@
     {
      "date": "2026-12-20",
      "parsed": 0,
-     "error": "ValueError: no __NEXT_DATA__ on the film page"
+     "error": "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
     }
    ],
    "lastOk": "2026-12-20",
@@ -316,7 +316,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 148,
+     "parsed": 144,
      "error": ""
     }
    ],
@@ -352,7 +352,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 80,
+     "parsed": 77,
      "error": ""
     }
    ],
@@ -472,7 +472,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 46,
+     "parsed": 44,
      "error": ""
     }
    ],
@@ -484,7 +484,7 @@
    "history": [
     {
      "date": "2026-12-20",
-     "parsed": 99,
+     "parsed": 92,
      "error": ""
     }
    ],
@@ -493,16 +493,6 @@
    "module": "scraper/adapters/indie/cinecitta.py"
   }
  },
- "problems": [
-  {
-   "site": "melkweg-cinema-amsterdam",
-   "kind": "changed",
-   "since": "2026-12-20",
-   "detail": "ValueError: no __NEXT_DATA__ on the film page",
-   "module": "scraper/adapters/indie/melkweg.py",
-   "lastOk": "2026-12-20",
-   "usual": 0
-  }
- ],
- "updatedAt": "2026-12-20T16:20:01+00:00"
+ "problems": [],
+ "updatedAt": "2026-12-20T18:52:18+00:00"
 }

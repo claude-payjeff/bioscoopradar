@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-20T16:20:01Z",
+ "updatedAt": "2026-12-20T18:52:18Z",
  "cinemasWithShowtimes": 191,
  "cinemasInRegistry": 250,
  "films": 347,
- "screenings": 22796,
+ "screenings": 22385,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 4701,
+   "screenings": 4590,
    "carriedOver": 0,
    "films": 57,
    "requests": 22,
@@ -16,13 +16,13 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 33.2
+   "seconds": 49.2
   },
   "pathe": {
    "ok": false,
    "cinemas": 0,
    "screenings": 0,
-   "carriedOver": 8242,
+   "carriedOver": 8030,
    "films": 0,
    "requests": 0,
    "via": "direct",
@@ -36,7 +36,7 @@
   "cineville": {
    "ok": true,
    "cinemas": 77,
-   "screenings": 6234,
+   "screenings": 6241,
    "carriedOver": 0,
    "films": 273,
    "requests": 10,
@@ -46,7 +46,7 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.3
+   "seconds": 5.0
   },
   "kinepolis": {
    "ok": false,
@@ -66,7 +66,7 @@
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 458,
+   "screenings": 434,
    "carriedOver": 0,
    "films": 75,
    "requests": 5,
@@ -74,12 +74,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 8.6
+   "seconds": 4.8
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 433,
+   "screenings": 421,
    "carriedOver": 0,
    "films": 19,
    "requests": 1,
@@ -87,25 +87,25 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.7
+   "seconds": 2.2
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 239,
+   "screenings": 230,
    "carriedOver": 0,
    "films": 16,
-   "requests": 2,
+   "requests": 1,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 184.4
+   "seconds": 121.8
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 529,
+   "screenings": 523,
    "carriedOver": 0,
    "films": 37,
    "requests": 3,
@@ -113,7 +113,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.5
+   "seconds": 2.9
   },
   "tricket": {
    "ok": true,
@@ -139,12 +139,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.5
+   "seconds": 2.3
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 397,
+   "screenings": 385,
    "carriedOver": 0,
    "films": 21,
    "requests": 2,
@@ -152,12 +152,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 4.5
+   "seconds": 3.8
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 214,
+   "screenings": 208,
    "carriedOver": 0,
    "films": 30,
    "requests": 1,
@@ -165,26 +165,26 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.6
+   "seconds": 1.1
   },
   "indie": {
    "ok": true,
-   "cinemas": 33,
-   "screenings": 741,
+   "cinemas": 32,
+   "screenings": 715,
    "carriedOver": 0,
-   "films": 238,
-   "requests": 120,
+   "films": 234,
+   "requests": 118,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [
-    "melkweg-cinema-amsterdam: ValueError: no __NEXT_DATA__ on the film page"
+    "melkweg-cinema-amsterdam: bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
    ],
    "errorCount": 1,
    "sites": {
     "quatro-cinema-heerlen": {
      "module": "scraper/adapters/indie/quatro.py",
-     "parsed": 148,
-     "inWindow": 100,
+     "parsed": 144,
+     "inWindow": 96,
      "error": "",
      "requests": 1
     },
@@ -218,15 +218,15 @@
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 80,
-     "inWindow": 80,
+     "parsed": 77,
+     "inWindow": 77,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 194,
-     "inWindow": 112,
+     "parsed": 187,
+     "inWindow": 107,
      "error": "",
      "requests": 1
     },
@@ -246,8 +246,8 @@
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 34,
-     "inWindow": 34,
+     "parsed": 32,
+     "inWindow": 32,
      "error": "",
      "requests": 1
     },
@@ -268,7 +268,7 @@
     "de-meerpaal-dronten": {
      "module": "scraper/adapters/indie/meerpaal.py",
      "parsed": 23,
-     "inWindow": 22,
+     "inWindow": 21,
      "error": "",
      "requests": 3
     },
@@ -304,7 +304,7 @@
      "module": "scraper/adapters/indie/melkweg.py",
      "parsed": 0,
      "inWindow": 0,
-     "error": "ValueError: no __NEXT_DATA__ on the film page",
+     "error": "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page",
      "requests": 1
     },
     "filmhuis-de-zwarte-doos-eindhoven": {
@@ -365,8 +365,8 @@
     },
     "filmhuis-hoofddorp": {
      "module": "scraper/adapters/indie/cpunt.py",
-     "parsed": 6,
-     "inWindow": 1,
+     "parsed": 5,
+     "inWindow": 0,
      "error": "",
      "requests": 1
     },
@@ -393,17 +393,17 @@
     },
     "cinecitta-tilburg": {
      "module": "scraper/adapters/indie/cinecitta.py",
-     "parsed": 99,
-     "inWindow": 99,
+     "parsed": 92,
+     "inWindow": 92,
      "error": "",
-     "requests": 31
+     "requests": 30
     },
     "city-of-wesopa-weesp": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 2,
-     "inWindow": 2,
+     "parsed": 1,
+     "inWindow": 1,
      "error": "",
-     "requests": 5
+     "requests": 4
     },
     "bioscoop-calypso-theater-wijk-bij-duurstede": {
      "module": "scraper/adapters/indie/ticketunie.py",
@@ -428,8 +428,8 @@
     },
     "westland-theater-de-naald-naaldwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 46,
-     "inWindow": 46,
+     "parsed": 44,
+     "inWindow": 44,
      "error": "",
      "requests": 3
     },
@@ -469,7 +469,7 @@
      "requests": 1
     }
    },
-   "seconds": 140.5
+   "seconds": 142.1
   }
  }
 }
