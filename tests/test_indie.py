@@ -4,7 +4,8 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (base, castellum, decirkel, demuze, despiegel, filmhuisgouda, forumsittard, itix, lingefilm,
+from scraper.adapters.indie import (base, cameo, castellum, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard,
+                                    hetdoek, hofnar, itix, lingefilm, scagon, veur,
                                     meerpaal, melkweg, nieuwekolk, nienoord, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie, ventilator,
                                     zevenskoop, zwartedoos)
 from scraper.common import SourceResult
@@ -315,3 +316,59 @@ def test_itix_title_or_subtitle():
     assert len(regge) == 14
     assert summary(regge, 2) == [("2026-12-22T19:30", "The Cycle of Love", ""), ("2026-12-29T19:30", "EPiC: Elvis Presley in Concert", "")]
     assert regge[0].poster == "https://www.reggehof.nl/resolve/image/2357/400x240"
+
+
+def test_cameo_modals():
+    shows = cameo.parse(page("cameo.html"), TODAY)
+    assert summary(shows, 2) == [("2026-12-22T15:00", "Laatbloeier", ""), ("2026-12-22T19:30", "Amélie", "")]  # "– 25th anniversary" dropped
+    assert shows[0].url == "http://ckc-zoetermeerticketverkoop.weticket.io/laatbloeier-dinsdag-22-december-15-00-uur"
+    assert shows[-1].kids and "Familiefilm" in shows[-1].genres
+
+
+def test_hofnar_feed_and_film_page():
+    feed = json.loads(page("hofnar_movies.json"))
+    playing = hofnar.films_in_window(feed, TODAY)
+    assert playing and all(any("2026-12-19" <= d <= "2026-12-26" for d in f["filters"]["date"]) for f in playing)
+    film = next(f for f in feed if f["title"] == "Sense and Sensibility")
+    shows = hofnar.parse_film(page("hofnar_film.html"), film, TODAY)
+    assert summary(shows) == [("2026-12-21T11:00", "Sense and Sensibility", ""), ("2026-12-28T20:00", "Sense and Sensibility", "")]
+    assert shows[0].url.startswith("https://bestellen.hofnar.nl/widgets/hofnar/addtickets") and "event=21779" in shows[0].url
+
+
+def test_scagon_agenda():
+    shows = scagon.parse(page("scagon_film.html"))
+    assert summary(shows, 2) == [("2027-01-07T14:00", "La vie d'une femme", ""), ("2027-01-07T20:00", "Queen at Sea", "")]
+    assert shows[0].url.startswith("https://tickets.scagondeluxe.nl/nl-NL/Show/Details/")
+
+
+def test_veur_monthly_film():
+    assert summary(veur.parse(page("veur_film.html"))) == [("2027-01-14T20:00", "Wen er maar aan", "")]
+
+
+def test_eci_cards():
+    shows = eci.parse(page("eci_film.html"))
+    assert len(shows) == 5
+    assert summary(shows, 2) == [("2026-12-20T11:00", "Shall We Dance? (30th Anniversary)", ""), ("2026-12-20T11:15", "Wild Horse Nine", "")]
+    assert shows[1].url == "https://ecicultuurfabriek.nl/voorstelling/wild-horse-nine/"
+
+
+def test_dieren_agenda():
+    shows = dieren.parse(page("dieren_agenda.html"), TODAY)
+    assert summary(shows, 3) == [("2026-12-20T14:30", "Sense and Sensibility", ""), ("2026-12-22T20:00", "Human Nature", ""),
+                                 ("2026-12-27T14:30", "Primavera", "")]
+    assert shows[0].kijkwijzer == "9"
+    assert shows[4].title == "Yugli" and shows[4].kids
+    assert dieren.smart_case("THE CYCLE OF LOVE") == "The Cycle of Love" and dieren.smart_case("Yugli") == "Yugli"
+
+
+def test_cpunt_hoofddorp_only():
+    shows = cpunt.parse(page("cpunt_film.html"), TODAY)
+    assert shows and all(s.url.startswith("https://www.cpunt.nl/agenda/filmhuis-hoofddorp-") for s in shows)
+    assert summary(shows, 2) == [("2026-12-20T16:00", "Ebenezer: A Christmas Carol", ""), ("2027-01-03T16:00", "Laatbloeier", "")]
+
+
+def test_hetdoek_reservation_links():
+    shows = hetdoek.parse(page("hetdoek.html"), TODAY)
+    assert summary(shows, 3) == [("2026-12-23T14:00", "Mission Santa: Yoyo redt Kerst", ""), ("2027-01-07T20:00", "The Cycle Of Love", ""),
+                                 ("2027-01-08T20:00", "The Cycle Of Love", "")]
+    assert shows[0].kijkwijzer == "6" and shows[0].url == "https://www.hetdoek.nl/index.php?page=reserveren&idn=2598"

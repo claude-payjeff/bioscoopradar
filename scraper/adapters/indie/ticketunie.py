@@ -14,7 +14,7 @@ handful of requests per venue a night.
 
 Venues (server, venue id and theme come from the tww('Create', server, venue, ...) and
 tww('SetTheme', ...) calls in the venue's page): City of Wesopa Weesp, Calypso Theater
-Wijk bij Duurstede.
+Wijk bij Duurstede, Theater De Fransche School Culemborg.
 """
 from __future__ import annotations
 
@@ -109,4 +109,5 @@ class Venue:
 
 WESOPA = Venue("city-of-wesopa-weesp", 408, 357, "Wesopa")
 CALYPSO = Venue("bioscoop-calypso-theater-wijk-bij-duurstede", 408, 420, "Calypso")
-VENUES = [WESOPA, CALYPSO]
+FRANSCHE = Venue("theater-de-fransche-school-culemborg", 408, 84, "Franscheschool")
+VENUES = [WESOPA, CALYPSO, FRANSCHE]
