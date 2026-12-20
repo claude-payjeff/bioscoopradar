@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="nl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnnexCinema Woerden: filmagenda en filmtijden | Bioscoopradar</title>
+  <meta name="description" content="Wat draait er in AnnexCinema in Woerden? Het programma van vandaag en deze week, met filmtijden en directe links naar kaartjes." />
+  <link rel="canonical" href="https://bioscoopradar.nl/bioscoop/woerden/annexcinema-woerden/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bioscoopradar" />
+  <meta property="og:title" content="AnnexCinema Woerden: filmagenda en filmtijden | Bioscoopradar" />
+  <meta property="og:description" content="Wat draait er in AnnexCinema in Woerden? Het programma van vandaag en deze week, met filmtijden en directe links naar kaartjes." />
+  <meta property="og:url" content="https://bioscoopradar.nl/bioscoop/woerden/annexcinema-woerden/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Cpath d='M10 7v18M22 7v18M6 11h4m12 0h4M6 16h20M6 21h4m12 0h4' stroke='%2309090b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="stylesheet" href="../../../assets/site.css?v=376507f52c" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"AnnexCinema","url":"https://bioscoopradar.nl/bioscoop/woerden/annexcinema-woerden/","geo":{"@type":"GeoCoordinates","latitude":52.075805,"longitude":4.884019},"address":{"@type":"PostalAddress","addressLocality":"Woerden","addressCountry":"NL","streetAddress":"Rosmolenlaan 1","postalCode":"3447GL"},"sameAs":"https://www.annexcinema.nl/"}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0" role="status" aria-live="polite">
+    <div class="bg-amber-500 text-zinc-950 font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="lg:sticky lg:top-0 z-30 bg-cinema-950/85 backdrop-blur-md border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Logo & Title -->
+        <div class="flex items-center justify-between shrink-0">
+          <a href="../../../" class="flex items-center gap-3" aria-label="Bioscoopradar">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
+              <svg class="w-6 h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xl font-extrabold tracking-tight text-white">
+                Bioscoop<span class="text-amber-400">radar</span>
+              </div>
+              <p class="hidden sm:block text-xs text-zinc-400" data-i18n="tagline">Films bij jou in de buurt, overal in Nederland</p>
+            </div>
+          </a>
+          <div class="inline-flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1 ml-4" role="group" aria-label="Taal / Language">
+            <button data-ui-lang="nl" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="nl" title="Nederlands">NL</button>
+            <button data-ui-lang="en" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="en" title="English">EN</button>
+          </div>
+        </div>
+
+        <!-- Search & 7-Day Date Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 lg:max-w-4xl lg:justify-end">
+          <div class="relative flex-1 min-w-[180px]">
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <label for="searchInput" class="sr-only" data-i18n="searchLabel">Zoek films, bioscopen, genres</label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Zoek films, bioscopen, genres..."
+              data-i18n-placeholder="searchPlaceholder"
+              class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+            />
+            <button id="clearSearchBtn" data-action="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Zoekopdracht wissen" data-i18n-aria="clearSearch">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div id="dateSelector" class="flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5"></div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Location Bar -->
+  <section class="bg-gradient-to-r from-amber-500/10 via-cinema-900/70 to-cinema-900/70 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+
+          <!-- Postcode / city input with suggestions -->
+          <div class="relative flex-1 sm:max-w-sm">
+            <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <label for="locationInput" class="sr-only" data-i18n="locationLabel">Postcode of plaats</label>
+            <input
+              id="locationInput"
+              type="text"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="locationSuggestions"
+              placeholder="Postcode of plaats (bijv. 1381 of Weesp)"
+              data-i18n-placeholder="locationPlaceholder"
+              class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-950 border border-cinema-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+            />
+            <button id="clearLocationBtn" data-action="clearLocation" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white p-1" aria-label="Locatie wissen" title="Locatie wissen" data-i18n-aria="clearLocation" data-i18n-title="clearLocation">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <ul id="locationSuggestions" role="listbox" class="hidden absolute z-40 mt-1.5 w-full bg-cinema-900 border border-cinema-700 rounded-xl shadow-2xl overflow-hidden text-sm"></ul>
+          </div>
+
+          <div class="flex items-center gap-2.5 min-w-0">
+          <!-- My location -->
+          <button id="gpsBtn" data-action="useMyLocation" class="flex-1 sm:flex-none min-w-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-sm font-semibold text-zinc-200 transition">
+            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
+            <span id="gpsBtnLabel" class="truncate" data-i18n="myLocation">Mijn locatie</span>
+          </button>
+
+          <!-- Radius -->
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="radiusSelect" class="text-xs font-semibold text-zinc-400" data-i18n="within">Binnen</label>
+            <select id="radiusSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="1">1 km</option>
+              <option value="3">3 km</option>
+              <option value="5">5 km</option>
+              <option value="10">10 km</option>
+              <option value="15">15 km</option>
+              <option value="25">25 km</option>
+              <option value="50">50 km</option>
+              <option value="100">100 km</option>
+              <option value="0" data-i18n="allOfNL">Heel Nederland</option>
+            </select>
+          </div>
+          </div>
+        </div>
+
+        <p id="locationSummary" class="text-xs text-zinc-400 font-medium md:text-right md:max-w-xs"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar (hidden on phones until a place is chosen, so the start card comes first) -->
+  <section id="filterBar" class="bg-cinema-900/70 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+
+        <!-- Wraps onto a second line on narrow screens: never wider than the page -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+          <button id="kidsToggle" data-action="toggleKidsFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
+            <span class="text-base leading-none" aria-hidden="true">🧸</span>
+            <span class="sm:hidden" data-i18n="kidsShort">Kinderfilms</span><span class="hidden sm:inline" data-i18n="kidsOnly">Alleen kinderfilms</span>
+            <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
+          </button>
+
+          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0">
+            <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
+            <button data-lang="NL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film" data-i18n="nlSpoken" data-i18n-title="nlSpokenTitle">NL gesproken</button>
+            <button data-lang="OV" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Originele versie met Nederlandse ondertiteling" data-i18n="ovSubtitled" data-i18n-title="ovSubtitledTitle">OV ondertiteld</button>
+          </div>
+
+          <button id="favToggle" data-action="toggleFavFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="sm:hidden" data-i18n="favsShort">Favorieten</span><span class="hidden sm:inline" data-i18n="favsOnly">Alleen favorieten</span>
+            <span id="favCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-cinema-800 text-amber-400 font-bold">0</span>
+          </button>
+
+          <button data-action="openTheaterModal" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs sm:text-sm font-medium text-zinc-200 transition">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <span data-i18n="cinemas">Bioscopen</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="sr-only" data-i18n="sortLabel">Sorteer films op</label>
+            <select id="sortSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="distance" data-i18n="sortDistance">Sorteer: dichtstbij</option>
+              <option value="rating" data-i18n="sortRating">Sorteer: best beoordeeld</option>
+              <option value="showtimes" data-i18n="sortShowtimes">Sorteer: meeste voorstellingen</option>
+              <option value="title" data-i18n="sortTitle">Sorteer: titel (A–Z)</option>
+            </select>
+            <span id="resultSummary" class="text-xs text-zinc-400 font-medium hidden sm:inline"></span>
+          </div>
+          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
+            <button data-view="now" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <span data-i18n="byTime">Op tijd</span>
+            </button>
+            <button data-view="movie" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
+              <span data-i18n="byFilm">Per film</span>
+            </button>
+            <button data-view="theater" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <span data-i18n="byCinema">Per bioscoop</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!--PAGE_INTRO-->
+    <div class="mb-3 sm:mb-5"><h1 id="pageIntroTitle" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">AnnexCinema: filmagenda</h1><p id="pageIntroText" class="hidden sm:block text-sm text-zinc-400 mt-1 max-w-3xl">Het programma van AnnexCinema in Woerden, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes.</p></div>
+  <!--/PAGE_INTRO-->
+
+    <div id="storageFallbackBanner" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs text-amber-200">
+      <span data-i18n-html="sessionOnly"><strong>Alleen voor dit bezoek:</strong> deze browser blokkeert opslag hier, dus je locatie en favorieten worden niet bewaard.</span>
+      <button data-action="dismissStorageBanner" class="px-2 py-1 rounded-lg hover:bg-amber-500/20 text-amber-300 font-semibold shrink-0 transition" data-i18n="dismiss">Sluiten</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingState" class="py-20 text-center text-sm text-zinc-400" data-i18n="loading">Bioscopen en voorstellingen laden…</div>
+
+    <!-- No location yet -->
+    <div id="setLocationHint" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/25 shadow-lg">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight" data-i18n="whereTitle">Wat draait er bij jou in de buurt?</h2>
+      <p class="text-sm text-zinc-300 mt-1 max-w-2xl" data-i18n="whereText">Tik op je stad, gebruik je locatie of typ je postcode. Dan zie je meteen wat er straks begint.</p>
+      <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
+        <button data-action="useMyLocation" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
+          <span data-i18n="useMyLocation">Gebruik mijn locatie</span>
+        </button>
+        <button data-action="focusLocationInput" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-zinc-100 font-semibold text-sm transition" data-i18n="typePostcode">Postcode of plaats typen</button>
+      </div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-zinc-500 mt-5 mb-2" data-i18n="orPickCity">Of kies een stad</p>
+      <div id="cityChips" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Active filter hint -->
+    <div id="activeFilterNotice" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+      <span id="activeFilterText"></span>
+      <button data-action="resetAllFilters" class="underline hover:text-white font-semibold" data-i18n="resetFilters">Filters wissen</button>
+    </div>
+
+    <div id="contentContainer" class="space-y-5"></div>
+
+    <!-- Coverage notice -->
+    <details id="coverageNotice" class="hidden mt-6 rounded-xl bg-cinema-900/70 border border-cinema-800 text-xs text-zinc-300">
+      <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between gap-2">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="coverageText"></span>
+        </span>
+        <span class="text-amber-400 font-semibold shrink-0" data-i18n="show">Toon</span>
+      </summary>
+      <div id="coverageList" class="px-4 pb-3 pt-1 text-zinc-400 leading-relaxed"></div>
+    </details>
+
+    <div id="emptyState" class="hidden py-20 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cinema-900 border border-cinema-800 flex items-center justify-center text-3xl">🎬</div>
+      <h3 id="emptyTitle" class="text-lg font-bold text-white mb-1"></h3>
+      <p id="emptyText" class="text-sm text-zinc-400 max-w-md mx-auto mb-5"></p>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="widenRadiusBtn" data-action="widenRadius" class="hidden px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition" data-i18n="searchWider">Zoek verder weg</button>
+        <button data-action="resetAllFilters" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="resetFilters">Filters wissen</button>
+      </div>
+    </div>
+  </main>
+
+  <!--TOWNS-->
+  <section id="bioscoop-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
+      <div class="lg:col-span-2">
+        <h2 class="text-lg font-bold text-white mb-2">AnnexCinema</h2>
+        <p class="text-zinc-400">Rosmolenlaan 1, 3447GL Woerden</p>
+        <p class="mt-1"><a href="https://www.annexcinema.nl/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Website van AnnexCinema</a></p>
+        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in AnnexCinema</h2>
+        <p class="text-zinc-400 leading-relaxed"><a href="../../../film/a-talent-for-murder/" class="text-zinc-300 hover:text-amber-400">A Talent for Murder</a> · <a href="../../../film/angry-birds-3/" class="text-zinc-300 hover:text-amber-400">Angry Birds 3</a> · <a href="../../../film/avengers-doomsday/" class="text-zinc-300 hover:text-amber-400">Avengers: Doomsday</a> · <a href="../../../film/behemoth/" class="text-zinc-300 hover:text-amber-400">Behemoth!</a> · <a href="../../../film/buddha-s-lost-children/" class="text-zinc-300 hover:text-amber-400">Buddha&#x27;s Lost Children</a> · <a href="../../../film/camembert-family-quiz/" class="text-zinc-300 hover:text-amber-400">Camembert (Family Quiz)</a> · <a href="../../../film/chateau-moordland/" class="text-zinc-300 hover:text-amber-400">Chateau Moordland</a> · <a href="../../../film/dikkie-dik-3-dikkie-dik-krijgt-bezoek/" class="text-zinc-300 hover:text-amber-400">Dikkie Dik 3: Dikkie Dik krijgt bezoek</a> · <a href="../../../film/disney-s-hexed/" class="text-zinc-300 hover:text-amber-400">Disney&#x27;s Hexed</a> · <a href="../../../film/dune-part-three/" class="text-zinc-300 hover:text-amber-400">Dune: Part Three</a> · <a href="../../../film/ebenezer/" class="text-zinc-300 hover:text-amber-400">Ebenezer</a> · <a href="../../../film/fatherland/" class="text-zinc-300 hover:text-amber-400">Fatherland</a> · <a href="../../../film/ink/" class="text-zinc-300 hover:text-amber-400">Ink</a> · <a href="../../../film/juf-braaksel-en-het-meesterbrein/" class="text-zinc-300 hover:text-amber-400">Juf Braaksel en het Meesterbrein</a> · <a href="../../../film/la-la-land/" class="text-zinc-300 hover:text-amber-400">La La Land</a> · <a href="../../../film/laatbloeier/" class="text-zinc-300 hover:text-amber-400">Laatbloeier</a> · <a href="../../../film/le-fabuleux-destin-d-amelie-poulain/" class="text-zinc-300 hover:text-amber-400">Le fabuleux destin d&#x27;Amélie Poulain</a> · <a href="../../../film/racing-johnny/" class="text-zinc-300 hover:text-amber-400">Racing Johnny</a> · <a href="../../../film/royal-ballet-opera-de-notenkraker/" class="text-zinc-300 hover:text-amber-400">Royal Ballet &amp; Opera: De Notenkraker</a> · <a href="../../../film/the-cat-in-the-hat/" class="text-zinc-300 hover:text-amber-400">The Cat in the Hat</a> · <a href="../../../film/the-cycle-of-love/" class="text-zinc-300 hover:text-amber-400">The Cycle of Love</a> · <a href="../../../film/the-debut/" class="text-zinc-300 hover:text-amber-400">The Debut</a> · <a href="../../../film/the-hunger-games-sunrise-on-the-reaping/" class="text-zinc-300 hover:text-amber-400">The Hunger Games: Sunrise on the Reaping</a> · <a href="../../../film/violette/" class="text-zinc-300 hover:text-amber-400">Violette</a></p>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-white mb-3">Bioscopen in de buurt</h2>
+        <ul class="space-y-1.5">
+
+        </ul>
+        <p class="mt-5"><a href="../" class="text-amber-400 hover:underline font-semibold">Alle bioscopen en films in Woerden</a></p>
+      </div>
+    </div>
+  </section>
+  <!--/TOWNS-->
+
+  <footer class="border-t border-cinema-800/80 py-6 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+      <div class="space-y-1">
+        <p id="coverageFooter"></p>
+        <p data-i18n-html="credits">Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie wordt niet door ons opgeslagen.</p>
+      </div>
+      <div class="shrink-0 sm:text-right space-y-1">
+        <p id="dataUpdatedLabel" class="text-zinc-400 font-medium"></p>
+        <p><a href="../../../privacy/" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="privacyLink">Privacy en cookies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cinema list / favourites modal -->
+  <div id="theaterModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="theaterModalTitle">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" data-action="closeTheaterModal"></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl bg-cinema-900 border border-cinema-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div class="px-6 py-4 border-b border-cinema-800 flex items-center justify-between">
+          <div>
+            <h2 id="theaterModalTitle" class="text-lg font-bold text-white" data-i18n="cinemas">Bioscopen</h2>
+            <p class="text-xs text-zinc-400 mt-0.5" data-i18n="starHint">Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.</p>
+          </div>
+          <button data-action="closeTheaterModal" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800 transition" aria-label="Sluiten" data-i18n-aria="close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="px-6 py-3 bg-cinema-950/60 border-b border-cinema-800 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <label for="theaterSearchInput" class="sr-only" data-i18n="filterCinemas">Filter bioscopen</label>
+            <input id="theaterSearchInput" type="text" placeholder="Filter op naam of plaats..." data-i18n-placeholder="filterPlaceholder" class="w-full pl-9 pr-3 py-2 rounded-lg bg-cinema-900 border border-cinema-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-300 font-medium cursor-pointer select-none">
+            <input id="modalInRangeOnly" type="checkbox" class="accent-amber-500" checked>
+            <span data-i18n="onlyInRadius">Alleen binnen de straal</span>
+          </label>
+          <button data-action="clearAllTheaters" class="px-3 py-2 rounded-lg bg-cinema-850 hover:bg-cinema-800 border border-cinema-700 text-xs font-semibold text-zinc-400 hover:text-white transition" data-i18n="clearStars">Sterren wissen</button>
+        </div>
+
+        <div id="theaterModalList" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="px-6 py-4 border-t border-cinema-800 bg-cinema-950/60 flex items-center justify-between">
+          <span id="modalFavSummary" class="text-xs text-zinc-400 font-medium"></span>
+          <button data-action="closeTheaterModal" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="done">Klaar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="br-page">{"base": "../../../", "cinema": "annexcinema-woerden", "intro": {"nl": {"title": "AnnexCinema: filmagenda", "text": "Het programma van AnnexCinema in Woerden, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "AnnexCinema: what's on", "text": "The programme of AnnexCinema in Woerden, today and the coming days. Tap a screening for tickets."}}}</script>
+  <script src="../../../app.js?v=bb4fa154c6"></script>
+</body>
+</html>

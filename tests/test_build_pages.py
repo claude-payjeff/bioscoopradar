@@ -24,12 +24,17 @@ def make_site(tmp_path):
         {"id": "fc-oss", "name": "Filmtheater <Oss>", "city": "Oss", "lat": 51.765, "lon": 5.518},
     ]
     (tmp_path / "data" / "cinemas.json").write_text(json.dumps({"cinemas": cinemas}))
-    schedule = {"schemaVersion": 2, "films": {"a": {"title": "Film A"}, "b": {"title": "Film B & co"}},
+    schedule = {"schemaVersion": 2,
+                "films": {"a": {"title": "Film A", "originalTitle": "Film A original", "year": 2025, "runtime": 101,
+                                "kijkwijzer": "12", "genres": ["Drama"], "synopsis": "Een <spannend> verhaal."},
+                          "b": {"title": "Film B & co"}},
                 "screenings": [["a", "vue-den-bosch", "2026-12-19T20:00", "OV", "", ""],
                                ["a", "verkadefabriek", "2026-12-19T21:00", "OV", "", ""],
                                ["b", "verkadefabriek", "2026-12-20T21:00", "NL", "", ""],
                                ["b", "fc-oss", "2026-12-20T21:00", "NL", "", ""]]}
     (tmp_path / "data" / "schedule.json").write_text(json.dumps(schedule))
+    (tmp_path / "data" / "posters.json").write_text(json.dumps({"films": {"a": "posters/abc123.webp", "b": "../evil.webp"}}))
+    (tmp_path / "data" / "ratings.json").write_text(json.dumps({"films": {"a": {"metacritic": 71, "imdb": 7.4}}}))
     return tmp_path
 
 
@@ -42,8 +47,9 @@ def test_slug_matches_the_app_rule():
 
 def test_town_pages(tmp_path):
     site = make_site(tmp_path)
-    towns = build_pages.build(site)
-    assert [t["slug"] for t in towns] == ["den-bosch", "oss"]   # 's-Hertogenbosch merged into Den Bosch
+    counts = build_pages.build(site)
+    assert counts == {"towns": 2, "cinemas": 3, "films": 2}
+    assert sorted(p.name for p in (site / "bioscoop").iterdir()) == ["den-bosch", "oss"]   # 's-Hertogenbosch merged into Den Bosch
 
     page = (site / "bioscoop" / "den-bosch" / "index.html").read_text()
     assert "<title>Bioscoop Den Bosch: films en filmtijden vandaag | Bioscoopradar</title>" in page
@@ -56,7 +62,10 @@ def test_town_pages(tmp_path):
     assert re.search(r'href="\.\./\.\./assets/site\.css\?v=[0-9a-f]{10}"', page) and 'href="../../privacy/"' in page
     assert "Content-Security-Policy" in page
     assert '"place": {"label": "Den Bosch", "lat": 51.6978, "lon": 5.3037}' in page   # the app's city centre
-    assert "Film A · Film B &amp; co" in page
+    assert ('<a href="../../film/a/" class="text-zinc-300 hover:text-amber-400">Film A</a> · '
+            '<a href="../../film/b/" class="text-zinc-300 hover:text-amber-400">Film B &amp; co</a>') in page
+    assert '<a href="verkadefabriek/"' in page                    # a cinema with times links to its page
+    assert '<a href="kinepolis-den-bosch/"' not in page           # one without has no page
     assert '<a href="../oss/"' in page
     assert '"@type":"MovieTheater"' in page
 
@@ -68,13 +77,57 @@ def test_town_pages(tmp_path):
     assert "bioscoop/oss/" in (site / "sitemap.xml").read_text()
 
 
-def test_rebuild_is_stable_and_removes_gone_towns(tmp_path):
+def test_film_pages(tmp_path):
     site = make_site(tmp_path)
     build_pages.build(site)
-    (site / "bioscoop" / "vanished").mkdir()
+    page = (site / "film" / "a" / "index.html").read_text()
+    assert "<title>Film A in de bioscoop: waar draait het? | Bioscoopradar</title>" in page
+    assert '<link rel="canonical" href="https://bioscoopradar.nl/film/a/" />' in page
+    assert page.count("<h1") == 1 and "Film A in de bioscoop</h1>" in page
+    assert '"film": "a"' in page and '"base": "../../"' in page
+    assert re.search(r'<script src="\.\./\.\./app\.js\?v=[0-9a-f]{10}"></script>', page)
+    description = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
+    assert "2 bioscopen in Den Bosch" in description
+    # Facts, synopsis (escaped), scores with their source, poster, and where it plays, linked.
+    assert "2025 · 101 min · 12+ · Drama" in page and "Een &lt;spannend&gt; verhaal." in page
+    assert "Metascore 71 · IMDb 7,4" in page and "via OMDb" in page
+    assert 'src="../../posters/abc123.webp"' in page
+    assert 'content="https://bioscoopradar.nl/posters/abc123.webp"' in page        # share preview image
+    assert '<a href="../../bioscoop/den-bosch/vue-den-bosch/"' in page
+    assert '"@type":"Movie"' in page and '"duration":"PT101M"' in page and "aggregateRating" not in page
+    other = (site / "film" / "b" / "index.html").read_text()
+    assert "evil" not in other and "Metascore" not in other           # only safe poster paths
+
+
+def test_cinema_pages(tmp_path):
+    site = make_site(tmp_path)
+    build_pages.build(site)
+    page = (site / "bioscoop" / "den-bosch" / "verkadefabriek" / "index.html").read_text()
+    assert "<title>Verkadefabriek Den Bosch: filmagenda en filmtijden | Bioscoopradar</title>" in page
+    assert '<link rel="canonical" href="https://bioscoopradar.nl/bioscoop/den-bosch/verkadefabriek/" />' in page
+    assert '"cinema": "verkadefabriek"' in page and '"base": "../../../"' in page
+    assert 'href="../../../assets/site.css?v=' in page and 'href="../../../privacy/"' in page
+    assert "Boschdijkstraat 45, 5211VD Den Bosch" in page and 'href="https://example.org/verkade"' in page
+    assert '<a href="../../../film/a/"' in page and '<a href="../../../film/b/"' in page
+    assert '<a href="../vue-den-bosch/"' in page                      # the town's other cinemas with times
+    assert '"@type":"MovieTheater"' in page
+    # A name that already holds the town isn't doubled in the title.
+    vue = (site / "bioscoop" / "den-bosch" / "vue-den-bosch" / "index.html").read_text()
+    assert "<title>Vue Den Bosch: filmagenda" in vue
+    sitemap = (site / "sitemap.xml").read_text()
+    assert "bioscoop/den-bosch/verkadefabriek/" in sitemap and "film/b/" in sitemap
+    assert "kinepolis-den-bosch" not in sitemap
+
+
+def test_rebuild_is_stable_and_removes_gone_pages(tmp_path):
+    site = make_site(tmp_path)
+    build_pages.build(site)
+    for gone in ("bioscoop/vanished", "bioscoop/den-bosch/closed-cinema", "film/old-film"):
+        (site / gone).mkdir(parents=True)
     before = {p: p.read_text() for p in site.rglob("*.html")}
     build_pages.build(site)
-    assert not (site / "bioscoop" / "vanished").exists()
+    for gone in ("bioscoop/vanished", "bioscoop/den-bosch/closed-cinema", "film/old-film"):
+        assert not (site / gone).exists()
     assert {p: p.read_text() for p in site.rglob("*.html")} == before
 
 

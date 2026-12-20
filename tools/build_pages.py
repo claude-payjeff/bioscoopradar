@@ -227,8 +227,9 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     for attr, value in (('name="description"', description), ('property="og:title"', title),
                         ('property="og:description"', description), ('property="og:url"', url)):
         page = re.sub(rf'<meta {attr} content="[^"]*" />', f'<meta {attr} content="{esc(value)}" />', page, count=1)
-    if image:
-        page = re.sub(r'<meta property="og:image" content="[^"]*" />', f'<meta property="og:image" content="{esc(image)}" />', page, count=1)
+    if image:   # the preview picture when the link is shared (WhatsApp, social media)
+        page = replace_once(page, f'<meta property="og:url" content="{esc(url)}" />',
+                            f'<meta property="og:url" content="{esc(url)}" />\n  <meta property="og:image" content="{esc(image)}" />')
     page = re.sub(r'<link rel="canonical" href="[^"]*" />', f'<link rel="canonical" href="{url}" />', page, count=1)
     if ld:
         # "</" can't appear inside a script element.
@@ -354,7 +355,7 @@ def film_section(film, places, rating, poster):
     title = esc(film.get("title") or "")
     facts = film_facts(film)
     poster_html = (f'<img src="../../{esc(poster)}" alt="Poster van {title}" width="360" height="540" loading="lazy" '
-                   f'class="w-32 sm:w-40 rounded-xl ring-1 ring-white/10 shrink-0" />' if poster else "")
+                   f'class="w-24 sm:w-40 rounded-xl ring-1 ring-white/10 shrink-0" />' if poster else "")
     about = "".join([
         f'        <p class="text-zinc-400">{esc(" · ".join(facts))}</p>\n' if facts else "",
         f'        <p class="mt-1 text-zinc-500 text-xs">Originele titel: {esc(film["originalTitle"])}</p>\n'
@@ -368,9 +369,9 @@ def film_section(film, places, rating, poster):
         + "</li>" for name, slug, cs in places)
     return f"""  <section id="film-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
-      <div class="lg:col-span-2 flex gap-5 items-start">
+      <div class="lg:col-span-2 flex gap-4 sm:gap-5 items-start min-w-0">
         {poster_html}
-        <div>
+        <div class="min-w-0 break-words">
         <h2 class="text-lg font-bold text-white mb-2">Over {title}</h2>
 {about}        </div>
       </div>

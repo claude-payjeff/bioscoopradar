@@ -25,7 +25,11 @@ def test_no_sideways_scrolling_on_phones():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
-        run = subprocess.run(["node", str(ROOT / "tools" / "check_mobile_overflow.js"), f"http://127.0.0.1:{server.server_port}"],
+        # The film and cinema pages with the longest names: the likeliest to be too wide.
+        films = sorted((ROOT / "film").glob("*/index.html"), key=lambda p: (-len(p.parent.name), p.parent.name))[:1]
+        cinemas = sorted((ROOT / "bioscoop").glob("*/*/index.html"), key=lambda p: (-len(p.parent.name), p.parent.name))[:1]
+        extra = [f"/{p.parent.relative_to(ROOT).as_posix()}/" for p in films + cinemas]
+        run = subprocess.run(["node", str(ROOT / "tools" / "check_mobile_overflow.js"), f"http://127.0.0.1:{server.server_port}", *extra],
                              capture_output=True, text=True, timeout=300)
     finally:
         server.shutdown()

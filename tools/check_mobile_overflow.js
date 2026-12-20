@@ -1,10 +1,11 @@
 // Fails if a page is wider than the screen on phones (sideways scrolling).
-// Usage: node tools/check_mobile_overflow.js http://localhost:8000
+// Usage: node tools/check_mobile_overflow.js http://localhost:8000 [/film/<id>/ /bioscoop/<town>/<cinema>/ ...]
 // Needs Playwright with Chromium. tests/test_mobile_layout.py runs it when they are available.
 const { chromium, devices } = require('playwright');
 
 const DEVICES = ['iPhone SE', 'iPhone 13', 'iPhone 14 Pro Max', 'iPhone 13 landscape', 'iPad Mini'];
-const PAGES = ['/', '/proef/', '/bioscoop/heerlen/', '/privacy/'];
+// Film and cinema pages change with the programme: the test passes one of each after the URL.
+const PAGES = ['/', '/proef/', '/bioscoop/heerlen/', '/privacy/', ...process.argv.slice(3)];
 
 (async () => {
   const base = process.argv[2] || 'http://localhost:8000';

@@ -111,18 +111,17 @@ The scraper jobs check out the repository without stored git credentials; only t
 - The chosen place and radius are remembered in `localStorage` and kept in the URL (`?plaats=Weesp&km=25`), so a link can be shared.
 - The location is only asked for when someone taps "Gebruik mijn locatie". The city buttons on the start card use fixed centre points, so they need no lookup.
 
-## Town pages (`bioscoop/<town>/`)
+## Town, cinema and film pages
 
-`python tools/build_pages.py` writes one page per town that has a cinema (116 now), for example `bioscoop/utrecht/`. Each is the full app opened on that town, plus plain HTML that search engines read without running scripts:
-- a Dutch title and description, naming only cinemas we have times for;
-- a canonical link and `MovieTheater` structured data;
-- the town's cinemas with addresses;
-- the films playing within 15 km this week;
-- links to nearby towns.
+`python tools/build_pages.py` writes three kinds of page. Each is the full app opened on that town, cinema or film, plus plain HTML that search engines read without running scripts (a Dutch title and description, a canonical link, structured data, and the facts with links between the pages). The times themselves come from the app, live, so a page is never out of date.
 
-It also writes the "Bioscopen per plaats" list at the bottom of the home page, `sitemap.xml` and `robots.txt`. The daily workflow runs it after the scrape. The output contains no dates, so pages only change when their content does.
+- **Town pages**, one per town with a cinema (142 now), for example `bioscoop/utrecht/`: the town's cinemas with addresses, the films playing within 15 km this week, and nearby towns.
+- **Cinema pages**, one per cinema we have times for (191 now), for example `bioscoop/utrecht/louis-hartloopercomplex-utrecht/`: the app shows only that cinema's programme, whatever the visitor's place or radius (`{ cinema: id }` in the page's preset). The HTML gives the address, the cinema's own website, this week's films and the town's other cinemas.
+- **Film pages**, one per film playing this week (about 330), for example `film/avengers-doomsday/`: the app shows only that film, nearest cinema first (`{ film: id }`). The HTML gives the film's details, poster, scores and every town and cinema where it plays this week. The poster is also the link preview when the page is shared. These answer searches like "waar draait …".
 
-The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitHub Pages; DNS is at mijn.host). `SITE_URL` in `tools/build_pages.py` must match it. Submit https://bioscoopradar.nl/sitemap.xml in Google Search Console.
+Film and cinema pages open on the first day with screenings when today has none. Pages for films that stopped playing, and cinemas without times, are removed. The script also writes the "Bioscopen per plaats" list at the bottom of the home page, `sitemap.xml` and `robots.txt`. The daily workflow runs it after the scrape. The output contains no dates, so pages only change when their content does.
+
+The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitHub Pages; DNS is at mijn.host). `SITE_URL` in `tools/build_pages.py` must match it. The sitemap is submitted in Google Search Console and Bing Webmaster Tools.
 
 ## Film posters and the test page (`proef/`)
 
