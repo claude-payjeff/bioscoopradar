@@ -214,6 +214,7 @@ const STRINGS = {
     credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location is not stored by us.',
     starHint: 'Star the cinemas you visit most. Saved in this browser.',
     close: 'Close',
+    enlargePoster: v => `Larger poster of ${v.title}`, aboutFilm: 'More about this film',
     filterCinemas: 'Filter cinemas',
     filterPlaceholder: 'Filter by name or city...',
     onlyInRadius: 'Only within radius',
@@ -352,6 +353,7 @@ const STRINGS = {
     credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie wordt niet door ons opgeslagen.',
     starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
     close: 'Sluiten',
+    enlargePoster: v => `Grotere poster van ${v.title}`, aboutFilm: 'Meer over deze film',
     filterCinemas: 'Filter bioscopen',
     filterPlaceholder: 'Filter op naam of plaats...',
     onlyInRadius: 'Alleen binnen de straal',
@@ -1406,20 +1408,22 @@ function renderMovieCard(movie) {
         <button data-action="expandCinemas" data-id="${esc(movie.id)}" aria-label="${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }) + ': ' + movie.title)}" class="text-sm font-semibold text-amber-400 hover:text-amber-300 transition">${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }))} ›</button>
       </div>` : '');
 
-  // The title opens this site's page for the film; on that page itself, the film's page on a cinema site.
+  // The title opens this site's page for the film. On that page itself it is plain text (it never
+  // leads to a cinema's site, where it would land among ticket buttons), with a link to the
+  // information further down the page.
   const page = FOCUS_FILM ? '' : filmPageHref(movie);
   const titleHtml = page
     ? `<a href="${esc(page)}" title="${esc(t('filmPageLink', { title: movie.title }))}" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
-    : movie.url
-      ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
-      : esc(movie.title);
+    : esc(movie.title);
+  const about = FOCUS_FILM === movie.id && document.getElementById('film-info')
+    ? `<a href="#film-info" class="inline-block mt-2 text-sm font-semibold text-amber-400 hover:text-amber-300">${esc(t('aboutFilm'))} ↓</a>` : '';
   const metaHtml = `
             <div class="flex flex-wrap items-center gap-2 mt-2">
               ${getKijkwijzerBadge(movie.kijkwijzer)}
               ${getLanguageBadge(movie.language)}
               ${durationHtml}
               <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
-            </div>`;
+            </div>${about}`;
   const sideHtml = `
             ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
             ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}`;
@@ -1454,10 +1458,12 @@ function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, r
         <div class="absolute inset-0 bg-gradient-to-r from-cinema-900/30 via-cinema-900/85 to-cinema-900"></div>
       </div>` : '';
   const page = FOCUS_FILM ? '' : filmPageHref(movie);
-  const posterLink = page ? `href="${esc(page)}"` : movie.url ? `href="${safeUrl(movie.url)}" target="_blank" rel="noopener"` : '';
-  const poster = posterLink
-    ? `<a ${posterLink} tabindex="-1" aria-hidden="true" class="block transition duration-300 group-hover/card:-translate-y-1">${posterHtml(movie, 'card')}</a>`
-    : posterHtml(movie, 'card');
+  // Elsewhere the poster opens the film's page; on that page, a larger copy of itself.
+  const poster = page
+    ? `<a href="${esc(page)}" tabindex="-1" aria-hidden="true" class="block transition duration-300 group-hover/card:-translate-y-1">${posterHtml(movie, 'card')}</a>`
+    : src
+      ? `<button data-action="openPoster" data-id="${esc(movie.id)}" aria-label="${esc(t('enlargePoster', { title: movie.title }))}" class="block w-full rounded-xl cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">${posterHtml(movie, 'card')}</button>`
+      : posterHtml(movie, 'card');
   return `
     <article data-film-card="${esc(movie.id)}" class="group/card relative overflow-hidden bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl transition shadow-lg">${backdrop}
       <div class="relative grid grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)] gap-x-4 sm:gap-x-7 gap-y-4 p-5 sm:p-6 lg:p-7">
@@ -2426,6 +2432,30 @@ function countVisit() {
   } catch (e) { /* counting must never break the page */ }
 }
 
+// The poster at its full size (360 px wide), over the page. A native <dialog>: Escape closes it
+// and focus goes back to the poster.
+function openPoster(id) {
+  const movie = movies.find(m => m.id === id);
+  const src = movie && posterFile(movie);
+  if (!src) return;
+  let dialog = document.getElementById('posterDialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'posterDialog';
+    dialog.className = 'p-0 bg-transparent border-0 max-w-none overflow-visible backdrop:bg-black/80';
+    dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('[data-close]')) dialog.close(); });
+    document.body.append(dialog);
+  }
+  dialog.setAttribute('aria-label', movie.title);
+  dialog.innerHTML = `
+    <figure class="relative">
+      <img src="${esc(src)}" alt="${esc(t('enlargePoster', { title: movie.title }))}" width="360" height="540" class="block w-[min(360px,82vw)] max-h-[85vh] h-auto object-contain rounded-xl shadow-2xl ring-1 ring-white/10">
+      <figcaption class="mt-3 text-center text-sm font-semibold text-zinc-200">${esc(movie.title)}</figcaption>
+      <button data-close autofocus aria-label="${esc(t('close'))}" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-cinema-900 border border-cinema-700 text-zinc-200 hover:text-white text-lg leading-none">×</button>
+    </figure>`;
+  dialog.showModal();
+}
+
 // Bioscoopradar never asks to be installed. Chrome on Android can offer it by itself in a bar at
 // the bottom of the page; this keeps that bar away. The browser's own menu still has the option.
 window.addEventListener('beforeinstallprompt', e => e.preventDefault());
@@ -2460,6 +2490,7 @@ async function init() {
   }));
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    if (document.querySelector('#posterDialog[open]')) return;   // the dialog closes itself
     if (showing) closeShowing();
     else if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
     else if (filterSheetOpen) setFilterSheet(false);
@@ -2514,6 +2545,7 @@ const ACTIONS = {
   focusLocationInput: () => focusLocationInput(),
   openFilterSheet: () => setFilterSheet(true),
   openShowing: el => openShowing(el),
+  openPoster: el => openPoster(el.dataset.id),
   openTheaterModal: () => openTheaterModal(),
   pickShowingTime: el => pickShowingTime(el),
   removeFilter: el => removeFilter(el.dataset.id),
