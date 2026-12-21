@@ -23,7 +23,9 @@ Once a place is chosen, the default view is **Op tijd** (By time): every screeni
 
 ## Showtimes (`scraper/`)
 
-A GitHub Actions workflow ([`update-showtimes.yml`](.github/workflows/update-showtimes.yml)) runs daily at about 05:00. It runs the parser tests, scrapes, and commits `data/schedule.json` and `data/status.json`. You can also start it by hand from the Actions tab.
+A GitHub Actions workflow ([`update-showtimes.yml`](.github/workflows/update-showtimes.yml)) runs every night at about 05:20 Dutch time. It runs the parser tests, scrapes, and commits `data/schedule.json` and `data/status.json`. You can also start it by hand from the Actions tab.
+
+The nightly start comes from `.github/workflows/nightly.yml`, a few lines that only start `update-showtimes.yml`. The repository owner created it in GitHub's web editor, and automated pushes (Claude's included) must never change it: GitHub never fired the schedule while it sat in `update-showtimes.yml`, whose every change comes from the Claude app's pushes. A schedule seems to need a person as the last one to change it.
 
 ```bash
 pip install -r requirements.txt

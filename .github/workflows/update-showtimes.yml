@@ -1,8 +1,9 @@
 name: Update showtimes
 
+# Started every night by .github/workflows/nightly.yml, a small file created in GitHub's web
+# editor by the repository owner and never changed by automated pushes: GitHub never fired the
+# schedule that used to be here, which was always last changed by the Claude app's pushes.
 on:
-  schedule:
-    - cron: "19 4 * * *"   # daily, ~05:17/06:17 Amsterdam time
   workflow_dispatch:
     inputs:
       skip:
