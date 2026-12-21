@@ -94,3 +94,23 @@ def test_refuses_huge_images(tmp_path, monkeypatch):
     m = fetch_posters.run(root, http=FakeHttp({"https://img.example/a.jpg": (200, jpeg())}),
                           today=date(2026, 12, 20), log=lambda *a: None)
     assert m["films"] == {}
+
+
+def test_still_becomes_poster_shaped_and_poster_wins(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_posters, "PAUSE", 0)
+    wide = io.BytesIO()
+    Image.new("RGB", (720, 405), (40, 200, 40)).save(wide, "JPEG")
+    films = {"s": {"title": "S", "still": "https://img.example/s.jpg"},
+             "p": {"title": "P", "poster": "https://img.example/p.jpg", "still": "https://img.example/x.jpg"}}
+    root = site(tmp_path, films, [[f, "x", "2026-12-20T20:00", "", "", ""] for f in "sp"])
+    http = FakeHttp({"https://img.example/s.jpg": (200, wide.getvalue()),
+                     "https://img.example/p.jpg": (200, jpeg())})
+    m = fetch_posters.run(root, http=http, today=date(2026, 12, 20), log=lambda *a: None)
+
+    assert "https://img.example/x.jpg" not in http.calls          # a real poster beats a still
+    assert m["sources"][m["films"]["s"]] == "https://img.example/s.jpg"
+    assert m["films"]["s"] != fetch_posters.file_for("https://img.example/s.jpg")
+    with Image.open(root / m["films"]["s"]) as im:
+        assert im.size == (360, 540)
+        middle, top = im.convert("RGB").getpixel((180, 270)), im.convert("RGB").getpixel((180, 10))
+        assert middle[1] > 150 and top[1] < middle[1] * 0.6      # the still in the middle, darker around it

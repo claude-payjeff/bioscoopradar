@@ -77,3 +77,12 @@ def test_markdown_is_stripped_from_descriptions():
     md = "De grote doorbraak van Denis Villeneuve (_Arrival_, _Dune_), zie **[trailer](https://x.nl)**."
     assert cineville.plain_text(md) == "De grote doorbraak van Denis Villeneuve (Arrival, Dune), zie trailer."
     assert cineville.plain_text("film_titel_met_underscores") == "film_titel_met_underscores"
+
+
+def test_cover_still_when_there_is_no_poster():
+    base = "https://culturekit-assets.imgix.net/1/assets/"
+    meta = cineville.film_meta({"title": "12 Angry Men", "slug": "12-angry-men",
+                                "assets": {"poster": None, "cover": {"url": base + "c.jpg"}}})
+    assert meta["poster"] == ""
+    assert meta["still"] == base + "c.jpg?w=720&auto=format"
+    assert cineville.film_meta({"title": "X", "assets": None})["still"] == ""

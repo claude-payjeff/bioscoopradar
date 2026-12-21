@@ -4,6 +4,8 @@ The cinemas' sources give a poster URL for most films (data/schedule.json, films
 The site loads nothing from other servers (see the privacy page and the Content-Security-Policy),
 so instead of linking to those images, this script downloads each poster once, shrinks it to
 360 px wide and saves it as WebP (about 25 kB). Posters of films that are no longer listed are deleted.
+Films with no poster anywhere may have a still (films[*].still, a wide picture from the film): it is
+fitted into the same poster shape, on a blurred and darkened copy of itself.
 Next to each one, posters/<hash>.jpg is the same poster as JPEG: the preview picture when a film page
 is shared (WhatsApp and some other apps show no WebP previews).
 
@@ -23,7 +25,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import requests
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTER_DIR = "posters"
@@ -39,24 +41,51 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; bioscoopradar/0.2; +https://b
 Image.MAX_IMAGE_PIXELS = 40_000_000   # refuse decompression bombs
 
 
-def file_for(src: str) -> str:
+def file_for(src: str, still: bool = False) -> str:
     # The size is part of the name, so changing WIDTH replaces every poster (and browsers fetch the new ones).
-    return f"{POSTER_DIR}/{hashlib.sha1(f'{src}|{WIDTH}'.encode()).hexdigest()[:16]}.webp"
+    key = f"{src}|{WIDTH}" + ("|still" if still else "")
+    return f"{POSTER_DIR}/{hashlib.sha1(key.encode()).hexdigest()[:16]}.webp"
 
 
-def shrink(data: bytes) -> bytes:
-    """Decode an image (JPEG, PNG or WebP only), resize it and encode it as WebP without metadata."""
+def _open(data: bytes) -> Image.Image:
+    """Decode an image (JPEG, PNG or WebP only) as RGB."""
     with Image.open(io.BytesIO(data)) as im:
         if im.format not in ("JPEG", "PNG", "WEBP"):
             raise ValueError(f"not a JPEG, PNG or WebP image ({im.format})")
         im.load()
         if im.width < 60 or im.height < 60:
             raise ValueError(f"too small ({im.width}x{im.height})")
-        im = im.convert("RGB")
-        im.thumbnail((WIDTH, MAX_HEIGHT), Image.LANCZOS)
-        out = io.BytesIO()
-        im.save(out, "WEBP", quality=70, method=6)
-        return out.getvalue()
+        return im.convert("RGB")
+
+
+def _webp(im: Image.Image) -> bytes:
+    out = io.BytesIO()
+    im.save(out, "WEBP", quality=70, method=6)   # no metadata
+    return out.getvalue()
+
+
+def shrink(data: bytes) -> bytes:
+    """Resize a poster and encode it as WebP."""
+    im = _open(data)
+    im.thumbnail((WIDTH, MAX_HEIGHT), Image.LANCZOS)
+    return _webp(im)
+
+
+def from_still(data: bytes) -> bytes:
+    """A wide still as a 2:3 picture: the still across the middle (its sides trimmed to 4:3 at most,
+    so it stays large in small thumbnails), on a blurred, darkened copy of itself. Cropping all the
+    way to 2:3 would cut people off. Stills that are already tall are simply cropped to 2:3."""
+    im = _open(data)
+    height = WIDTH * 3 // 2
+    if im.width * 3 <= im.height * 2:
+        return _webp(ImageOps.fit(im, (WIDTH, height), Image.LANCZOS))
+    back = ImageOps.fit(im, (WIDTH // 4, height // 4), Image.LANCZOS).filter(ImageFilter.GaussianBlur(4))
+    back = ImageEnhance.Brightness(back.resize((WIDTH, height), Image.BILINEAR)).enhance(0.45)
+    if im.width * 3 > im.height * 4:
+        im = ImageOps.fit(im, (im.height * 4 // 3, im.height), Image.LANCZOS)
+    front = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
+    back.paste(front, (0, (height - front.height) // 2))
+    return _webp(back)
 
 
 def preview_for(name: str) -> str:
@@ -84,14 +113,22 @@ def download(http: requests.Session, url: str) -> bytes:
         return data
 
 
+def _url(value) -> str:
+    value = (value or "").strip()
+    return value if value.startswith(("https://", "http://")) else ""
+
+
 def wanted_posters(schedule: dict) -> dict:
-    """Film id -> poster URL, for films that have a screening."""
+    """Film id -> (picture URL, is it a still), for films that have a screening. A poster wins."""
     listed = {row[0] for row in schedule.get("screenings", []) if row}
     out = {}
     for fid, film in (schedule.get("films") or {}).items():
-        src = (film.get("poster") or "").strip()
-        if fid in listed and src.startswith(("https://", "http://")):
-            out[fid] = src
+        if fid not in listed:
+            continue
+        if poster := _url(film.get("poster")):
+            out[fid] = (poster, False)
+        elif still := _url(film.get("still")):
+            out[fid] = (still, True)
     return out
 
 
@@ -111,14 +148,15 @@ def run(root: Path = ROOT, http=None, today: date = None, log=print) -> dict:
     (root / POSTER_DIR).mkdir(exist_ok=True)
 
     films, sources, new, errors = {}, {}, 0, 0
-    for fid, src in sorted(wanted_posters(schedule).items()):
-        name = file_for(src)
+    for fid, (src, still) in sorted(wanted_posters(schedule).items()):
+        name = file_for(src, still)
         if not (root / name).exists():
             if src in failed or new >= MAX_NEW:
                 continue
             new += 1
             try:
-                (root / name).write_bytes(shrink(download(http, src)))
+                data = download(http, src)
+                (root / name).write_bytes(from_still(data) if still else shrink(data))
             except Exception as e:  # one bad image never stops the rest
                 errors += 1
                 failed[src] = today.isoformat()

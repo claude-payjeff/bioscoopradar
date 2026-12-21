@@ -95,11 +95,20 @@ def plain_text(markdown: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def imgix(url: str, width: int) -> str:
+    """Ask Cineville's image service for a smaller copy."""
+    return f"{url}?w={width}&auto=format" if url.startswith("https://culturekit-assets.imgix.net/") else url
+
+
 def film_meta(p: dict) -> dict:
     attrs = p.get("attributes") or {}
     loc = p.get("localizableAttributes") or {}
     title, _ = film_title(p.get("title") or "")
-    poster = ((p.get("assets") or {}).get("poster") or {}).get("url") or ""
+    assets = p.get("assets") or {}
+    poster = (assets.get("poster") or {}).get("url") or ""
+    # Older films often have no poster at Cineville, only a cover: a wide still from the film.
+    # fetch_posters turns it into a poster-shaped picture when no source has a real poster.
+    still = (assets.get("cover") or {}).get("url") or ""
     synopsis = plain_text(loc.get("shortDescription") or "") or plain_text(loc.get("description") or "")[:300]
     return {
         "title": title,
@@ -108,7 +117,8 @@ def film_meta(p: dict) -> dict:
         "runtime": attrs.get("duration") or None,
         "genres": [],
         "synopsis": synopsis,
-        "poster": poster + "?w=480&auto=format" if poster.startswith("https://culturekit-assets.imgix.net/") else poster,
+        "poster": imgix(poster, 480),
+        "still": imgix(still, 720),
         "director": ", ".join(attrs.get("directors") or []),
         "releaseDate": (attrs.get("premiereDate") or "")[:10],
         "year": attrs.get("releaseYear") or None,   # production year; premiereDate is the Dutch (re-)release
