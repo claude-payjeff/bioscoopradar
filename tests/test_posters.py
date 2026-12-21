@@ -58,6 +58,7 @@ def test_downloads_shrinks_and_cleans_up(tmp_path, monkeypatch):
     root = site(tmp_path, films, rows)
     (root / "posters").mkdir()
     (root / "posters" / "stale.webp").write_bytes(b"old")
+    (root / "posters" / "stale.jpg").write_bytes(b"old")
     http = FakeHttp({"https://img.example/a.jpg": (200, jpeg()),
                      "https://img.example/b.jpg": (500, b""),
                      "https://img.example/d.html": (200, b"<html>hi</html>")})
@@ -68,6 +69,10 @@ def test_downloads_shrinks_and_cleans_up(tmp_path, monkeypatch):
     with Image.open(path) as im:
         assert im.format == "WEBP" and im.size == (360, 540)
     assert not (root / "posters" / "stale.webp").exists()
+    # The JPEG copy for link previews sits next to it; stale copies go with their posters.
+    with Image.open(path.with_suffix(".jpg")) as im:
+        assert im.format == "JPEG" and im.size == (360, 540)
+    assert not (root / "posters" / "stale.jpg").exists()
     assert set(m["failed"]) == {"https://img.example/b.jpg", "https://img.example/d.html"}
     assert "https://img.example/c.jpg" not in http.calls
     assert json.loads((root / "data" / "posters.json").read_text()) == m

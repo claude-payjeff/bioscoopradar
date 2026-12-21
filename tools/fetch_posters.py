@@ -4,6 +4,8 @@ The cinemas' sources give a poster URL for most films (data/schedule.json, films
 The site loads nothing from other servers (see the privacy page and the Content-Security-Policy),
 so instead of linking to those images, this script downloads each poster once, shrinks it to
 360 px wide and saves it as WebP (about 25 kB). Posters of films that are no longer listed are deleted.
+Next to each one, posters/<hash>.jpg is the same poster as JPEG: the preview picture when a film page
+is shared (WhatsApp and some other apps show no WebP previews).
 
 data/posters.json:
   films:   film id -> "posters/<hash>.webp" (what the page reads)
@@ -55,6 +57,20 @@ def shrink(data: bytes) -> bytes:
         out = io.BytesIO()
         im.save(out, "WEBP", quality=70, method=6)
         return out.getvalue()
+
+
+def preview_for(name: str) -> str:
+    """posters/<hash>.webp -> posters/<hash>.jpg"""
+    return name[:-len(".webp")] + ".jpg"
+
+
+def make_preview(webp: Path) -> None:
+    """Write the JPEG copy of a poster (for link previews), unless it is already there."""
+    target = webp.with_suffix(".jpg")
+    if target.exists():
+        return
+    with Image.open(webp) as im:
+        im.convert("RGB").save(target, "JPEG", quality=80, optimize=True, progressive=True)
 
 
 def download(http: requests.Session, url: str) -> bytes:
@@ -113,9 +129,16 @@ def run(root: Path = ROOT, http=None, today: date = None, log=print) -> dict:
         films[fid] = name
         sources[name] = src
 
+    for name in sources:
+        try:
+            make_preview(root / name)
+        except Exception as e:  # a missing preview only means a plainer link preview
+            log(f"  preview {name}: {type(e).__name__}: {str(e)[:120]}")
+
     removed = 0
-    for path in (root / POSTER_DIR).glob("*.webp"):
-        if f"{POSTER_DIR}/{path.name}" not in sources:
+    keep = set(sources) | {preview_for(name) for name in sources}
+    for path in [*(root / POSTER_DIR).glob("*.webp"), *(root / POSTER_DIR).glob("*.jpg")]:
+        if f"{POSTER_DIR}/{path.name}" not in keep:
             path.unlink()
             removed += 1
 

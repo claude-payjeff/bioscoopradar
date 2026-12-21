@@ -386,11 +386,12 @@ def film_section(film, places, rating, poster):
   </section>"""
 
 
-def film_page(template, fid, film, schedule, cinema_by_id, rating, poster):
+def film_page(template, fid, film, schedule, cinema_by_id, rating, poster, preview=None):
     url = f"{SITE_URL}{FILM_DIR}/{fid}/"
     places = film_places(fid, schedule, cinema_by_id)
     texts = film_texts(film, places)
-    image = f"{SITE_URL}{poster}" if poster else None
+    # The link preview: the poster's JPEG copy when there is one (WhatsApp shows no WebP).
+    image = f"{SITE_URL}{preview or poster}" if poster else None
     return app_page(template, base="../../", url=url, title=texts["title"], description=texts["description"],
                     intro=texts["intro"], section=film_section(film, places, rating, poster),
                     preset={"film": fid}, ld=film_ld(film, url, image), image=image)
@@ -558,9 +559,11 @@ def build(root=ROOT):
     remove_dirs_except(root / FILM_DIR, set(playing))
     for fid in playing:
         poster = posters.get(fid) if re.fullmatch(r"posters/[0-9a-f]+\.webp", posters.get(fid) or "") else None
+        preview = poster[:-len(".webp")] + ".jpg" if poster else None
+        preview = preview if preview and (root / preview).exists() else None
         write_if_changed(root / FILM_DIR / fid / "index.html",
                          versioned(film_page(template, fid, schedule["films"][fid], schedule, cinema_by_id,
-                                             ratings.get(fid), poster), versions))
+                                             ratings.get(fid), poster, preview), versions))
         urls.append(f"{SITE_URL}{FILM_DIR}/{fid}/")
 
     test_target = root / TEST_DIR / "index.html"

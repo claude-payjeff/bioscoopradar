@@ -261,6 +261,13 @@ const STRINGS = {
     passHint: 'Only show cinemas where your pass works. Saved in this browser.',
     formatLabel: 'Screen format', formatAll: 'All formats',
     filmPageLink: v => `All showtimes of ${v.title}`,
+    yourCinemas: 'Your cinemas', alsoNearby: 'Also nearby',
+    favTip: "Star the cinemas you go to most: they'll be shown first from now on.", favTipBtn: 'Choose cinemas',
+    shareShowing: v => `Share or add to calendar: ${v.title} ${v.time}`, share: 'Share', addToCalendar: 'Calendar',
+    linkCopied: 'Link copied', pickTime: 'Time',
+    shareText: v => `Fancy ${v.title}? ${v.day} at ${v.time}, ${v.cinema}.`,
+    sharedShowing: 'Shared with you', sharedGone: 'This screening is no longer listed. Other times are below.',
+    calendarTickets: 'Tickets', calendarVia: 'Via bioscoopradar.nl. The film starts after about 15 minutes of ads and trailers.',
     filters: 'Filters', change: 'Change', searchToggle: 'Search', filmLanguage: 'Film language',
     showResults: v => `Show ${v.what}`, removeFilter: v => `Remove filter: ${v.name}`,
     zeroResults: '0 results',
@@ -390,6 +397,13 @@ const STRINGS = {
     passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
     formatLabel: 'Zaalformaat', formatAll: 'Alle formaten',
     filmPageLink: v => `Alle voorstellingen van ${v.title}`,
+    yourCinemas: 'Jouw bioscopen', alsoNearby: 'Ook in de buurt',
+    favTip: 'Geef de bioscopen waar je vaak komt een ster: dan staan ze voortaan bovenaan.', favTipBtn: 'Kies bioscopen',
+    shareShowing: v => `Delen of in je agenda zetten: ${v.title} ${v.time}`, share: 'Delen', addToCalendar: 'In agenda',
+    linkCopied: 'Link gekopieerd', pickTime: 'Tijd',
+    shareText: v => `Zin in ${v.title}? ${v.day} om ${v.time} in ${v.cinema}.`,
+    sharedShowing: 'Doorgestuurd', sharedGone: 'Deze voorstelling staat niet meer in de agenda. Hieronder zie je wanneer de film nog draait.',
+    calendarTickets: 'Kaartjes', calendarVia: 'Via bioscoopradar.nl. De film begint na zo’n 15 minuten reclame en trailers.',
     filters: 'Filters', change: 'Wijzigen', searchToggle: 'Zoeken', filmLanguage: 'Taal van de film',
     showResults: v => `Toon ${v.what}`, removeFilter: v => `Filter weghalen: ${v.name}`,
     zeroResults: '0 resultaten',
@@ -1095,7 +1109,7 @@ function cinemaLink(cinema) {
 
 // slots: [{ time, version, url, flags }]. The version is marked on a pill only
 // when the film shows in both versions, so single-version films stay clean.
-function timePills(cinema, slots, showVersion = false) {
+function timePills(cinema, slots, showVersion = false, movie = null) {
   const fallback = cinemaLink(cinema);
   return slots.map(s => {
     const marks = [];
@@ -1105,7 +1119,7 @@ function timePills(cinema, slots, showVersion = false) {
     const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
     const href = s.url && safeUrl(s.url) !== '#' ? safeUrl(s.url) : fallback;
     return `<a href="${href}" target="_blank" rel="noopener" title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
-  }).join('');
+  }).join('') + (movie ? shareButton(movie, cinema, state.date, '', '-my-1') : '');
 }
 
 // An unknown version counts as OV: almost every film without a marker is.
@@ -1321,7 +1335,7 @@ function renderMovieCard(movie) {
             ${distanceBadge(cinema.id)}
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX')}</div>
+        <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX', movie)}</div>
       </div>`).join('');
 
   // The title opens this site's page for the film; on that page itself, the film's page on a cinema site.
@@ -1425,7 +1439,7 @@ function renderTheaterCard({ cinema, items }) {
           ${meta.length ? `<p class="text-xs text-zinc-500 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, movie.language === 'MIX')}</div>
+        <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, movie.language === 'MIX', movie)}</div>
       </div>`;
   }).join('');
 
@@ -1521,6 +1535,17 @@ function versionChip(version) {
   return '';
 }
 
+const SHARE_ICON = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+const SMALL_STAR = '<svg class="inline w-3 h-3 -mt-0.5 mr-0.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+
+// The button that opens the share / calendar panel for one screening (or for a cinema's times that day).
+function shareButton(movie, cinema, day, time, extraClass = '') {
+  return `<button data-action="openShowing" data-film="${esc(movie.id)}" data-cinema="${esc(cinema.id)}" data-day="${esc(day)}" data-time="${esc(time || '')}"
+    class="shrink-0 p-2 rounded-lg text-zinc-400 hover:text-amber-300 hover:bg-cinema-800 transition ${extraClass}"
+    title="${esc(t('share'))} / ${esc(t('addToCalendar'))}" aria-label="${esc(t('shareShowing', { title: movie.title, time: time || '' }).trim())}">${SHARE_ICON}</button>`;
+}
+
+// The whole row opens tickets (the title link stretches over it); the share button sits on top at the end.
 function timelineRow(r, live) {
   const s = r.slot;
   const hasTicket = !!s.url && safeUrl(s.url) !== '#';
@@ -1528,10 +1553,10 @@ function timelineRow(r, live) {
   const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
   const flags = (s.flags || []).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(s.flags.join(' · '))}</span>` : '';
   const scores = scoreChipsHtml(r.movie.ratings);
+  const label = `${r.movie.title}, ${s.time}, ${r.cinema.name}: ${t(hasTicket ? 'tickets' : 'website')}`;
   return `
-    <a href="${href}" target="_blank" rel="noopener" data-at="${r.at}" ${live ? 'data-live="1"' : ''}
-       title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}"
-       class="timeline-row group flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 hover:border-amber-400/70 hover:bg-cinema-850 transition">
+    <div data-at="${r.at}" ${live ? 'data-live="1"' : ''}
+       class="timeline-row group relative flex items-center gap-3 sm:gap-4 pl-3 sm:pl-4 pr-1.5 sm:pr-2 py-3 rounded-xl bg-cinema-900 border ${r.fav ? 'border-amber-500/30' : 'border-cinema-800'} hover:border-amber-400/70 hover:bg-cinema-850 transition">
       <div class="w-[4.5rem] shrink-0">
         <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
         <div class="rel text-[11px] text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
@@ -1539,21 +1564,22 @@ function timelineRow(r, live) {
       ${posterHtml(r.movie, 'row')}
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="font-bold text-white truncate">${esc(r.movie.title)}</span>
+          <a href="${href}" target="_blank" rel="noopener" title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}" aria-label="${esc(label)}"
+             class="font-bold text-white truncate focus:outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-amber-400">${esc(r.movie.title)}</a>
           ${r.movie.isKids ? '<span class="shrink-0" aria-hidden="true">🧸</span>' : ''}
         </div>
         ${scores || r.movie.duration ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">${scores}${r.movie.duration ? `<span class="text-xs text-zinc-400 font-medium tabular-nums">${esc(t('minutes', { n: r.movie.duration }))}</span>` : ''}</div>` : ''}
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
-          <span><span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
+          <span>${r.fav ? SMALL_STAR : ''}<span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
           ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
           ${versionChip(s.version)}
           ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-500" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : ''}
           ${flags}
         </div>
       </div>
-      <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
-      <svg class="sm:hidden w-4 h-4 text-zinc-500 group-hover:text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-    </a>`;
+      <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}" aria-hidden="true">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
+      ${shareButton(r.movie, r.cinema, toLocalIsoDate(new Date(r.at)), s.time, 'relative z-10')}
+    </div>`;
 }
 
 function renderTimeline({ today, rows, tomorrow }) {
@@ -1576,7 +1602,20 @@ function renderTimeline({ today, rows, tomorrow }) {
       shown++;
     }
   };
-  add(rows, today);
+  // Starred cinemas first, each part in time order. Only when there is something in both parts.
+  const favRows = rows.filter(r => r.fav);
+  if (favRows.length && favRows.length < rows.length) {
+    const section = text => `<h3 class="pt-4 text-base font-extrabold text-white">${esc(text)}</h3>`;
+    parts.push(section(t('yourCinemas')));
+    add(favRows, today);
+    if (shown < timelineLimit) {
+      parts.push(`<div class="mt-4 border-t border-cinema-800"></div>`, section(t('alsoNearby')));
+      lastHour = null;
+      add(rows.filter(r => !r.fav), today);
+    }
+  } else {
+    add(rows, today);
+  }
   if (tomorrow.length && shown < timelineLimit) {
     parts.push(`<div class="pt-6 pb-1 border-t border-cinema-800 mt-4"><h3 class="text-base font-extrabold text-white">${esc(t('tomorrowFrom'))}</h3>${rows.length ? '' : `<p class="text-sm text-zinc-400 mt-0.5">${esc(t('nothingLeftToday'))}</p>`}</div>`);
     lastHour = null;
@@ -1615,6 +1654,8 @@ function tickTimeline() {
 
 function render(keepTimelineLimit = false) {
   renderResults(keepTimelineLimit);
+  renderSharedShowing();
+  updateFavTip();
   // The phone filter sheet closes with a button that says how much there is to see.
   document.getElementById('showResultsBtn').textContent =
     t('showResults', { what: document.getElementById('resultSummary').textContent || t('zeroResults') });
@@ -1678,7 +1719,13 @@ function renderResults(keepTimelineLimit) {
     }
     const grouped = [...byCinema.values()].sort((a, b) => compareCinemas(a.cinema, b.cinema));
     summary.textContent = t('nCinemas', { n: grouped.length });
-    container.innerHTML = grouped.map(renderTheaterCard).join('');
+    // Starred cinemas come first (compareCinemas); name both parts when there are both.
+    const nFav = grouped.filter(g => favoriteTheaterIds.has(g.cinema.id)).length;
+    const split = nFav > 0 && nFav < grouped.length;
+    const heading = text => `<h2 class="text-lg font-extrabold text-white tracking-tight">${esc(text)}</h2>`;
+    container.innerHTML = grouped.map((g, i) =>
+      (split && i === 0 ? heading(t('yourCinemas')) : '') + (split && i === nFav ? heading(t('alsoNearby')) : '') + renderTheaterCard(g)
+    ).join('');
   }
 }
 
@@ -1869,6 +1916,271 @@ function clearAllTheaters() {
 }
 
 // =========================================================================
+// FAVOURITES TIP
+// =========================================================================
+const STORAGE_KEY_FAVTIP = 'bioscoopradar_favtip_v1';
+
+function updateFavTip() {
+  const show = !!state.location && !FOCUS_CINEMA && favoriteTheaterIds.size === 0
+    && safeStorage.getItem(STORAGE_KEY_FAVTIP) !== 'hidden';
+  document.getElementById('favTip').classList.toggle('hidden', !show);
+}
+
+function dismissFavTip() {
+  safeStorage.setItem(STORAGE_KEY_FAVTIP, 'hidden');
+  updateFavTip();
+}
+
+// =========================================================================
+// SHARING A SCREENING AND ADDING IT TO A CALENDAR
+// =========================================================================
+// A shared link opens the film's page with the screening on top:
+//   /film/<film>/?bioscoop=<cinema>&dag=<yyyy-mm-dd>&tijd=<hh:mm>
+let showing = null;          // what the share panel shows: { movie, cinema, day, slots, time }
+let sharedParams = null;     // the screening a shared link points to, on a film page
+
+function slotsFor(movie, cinemaId, day) {
+  const seen = new Map();
+  for (const s of movie.showtimes) {
+    if (s.cinemaId !== cinemaId || s.day !== day) continue;
+    if (!seen.has(s.time)) seen.set(s.time, s);
+  }
+  return [...seen.values()].sort((a, b) => a.time.localeCompare(b.time));
+}
+
+function dayLong(iso) {
+  const opt = DATE_OPTIONS.find(o => o.iso === iso);
+  if (opt && opt.fullLabel) return opt.fullLabel;
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function showingUrl(movie, cinema, day, time) {
+  const url = new URL(`${BASE}film/${movie.id}/`, location.href);
+  url.search = `?bioscoop=${encodeURIComponent(cinema.id)}&dag=${encodeURIComponent(day)}&tijd=${encodeURIComponent(time).replace('%3A', ':')}`;
+  return url.toString();
+}
+
+function ticketHref(slot, cinema) {
+  return slot && slot.url && safeUrl(slot.url) !== '#' ? safeUrl(slot.url) : cinemaLink(cinema);
+}
+
+function openShowing(el) {
+  const movie = movies.find(m => m.id === el.dataset.film);
+  const cinema = getCinema(el.dataset.cinema);
+  if (!movie || !cinema) return;
+  const day = el.dataset.day;
+  const slots = slotsFor(movie, cinema.id, day);
+  if (!slots.length) return;
+  // From a card: the next screening that hasn't started yet, else the first.
+  let time = el.dataset.time;
+  if (!slots.some(s => s.time === time)) {
+    const now = Date.now();
+    time = (slots.find(s => startMs(day, s.time) > now - STARTED_GRACE_MS) || slots[0]).time;
+  }
+  showing = { movie, cinema, day, slots, time, opener: el };
+  renderShowing();
+  document.getElementById('showingModal').classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  document.querySelector('#showingBody [data-action="shareShowing"]').focus();
+}
+
+function closeShowing() {
+  if (!showing) return;
+  const opener = showing.opener;
+  showing = null;
+  document.getElementById('showingModal').classList.add('hidden');
+  if (!filterSheetOpen) document.body.classList.remove('overflow-hidden');
+  if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+}
+
+function pickShowingTime(el) {
+  if (!showing) return;
+  showing.time = el.dataset.time;
+  renderShowing();
+  const again = document.querySelector(`#showingBody [data-action="pickShowingTime"][data-time="${CSS.escape(showing.time)}"]`);
+  if (again) again.focus();
+}
+
+function actionButtons(slot, cinema, primaryShare) {
+  const base = 'inline-flex items-center justify-center gap-1.5 px-2 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition [&>svg]:shrink-0 max-[379px]:[&>svg]:hidden';
+  const quiet = `${base} bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-zinc-100`;
+  const loud = `${base} bg-amber-500 hover:bg-amber-400 text-zinc-950`;
+  const calIcon = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M3 10h18M8 3v4m8-4v4"/></svg>';
+  const hasTicket = !!slot.url && safeUrl(slot.url) !== '#';
+  return `
+    <button data-action="shareShowing" class="${primaryShare ? loud : quiet}">${SHARE_ICON}<span>${esc(t('share'))}</span></button>
+    <button data-action="calendarShowing" class="${quiet}">${calIcon}<span>${esc(t('addToCalendar'))}</span></button>
+    <a href="${ticketHref(slot, cinema)}" target="_blank" rel="noopener" class="${primaryShare ? quiet : loud}">${esc(t(hasTicket ? 'tickets' : 'website'))}</a>`;
+}
+
+function renderShowing() {
+  const { movie, cinema, day, slots, time } = showing;
+  const slot = slots.find(s => s.time === time) || slots[0];
+  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...(slot.flags || [])].filter(Boolean).join(' · ');
+  const timeChips = slots.length > 1 ? `
+    <div class="mt-4">
+      <p class="text-xs font-semibold text-zinc-400 mb-1.5">${esc(t('pickTime'))}</p>
+      <div class="flex flex-wrap gap-2">${slots.map(s => {
+        const on = s.time === slot.time;
+        return `<button data-action="pickShowingTime" data-time="${esc(s.time)}" aria-pressed="${on}" class="px-3 py-1.5 rounded-lg border text-sm font-semibold tabular-nums transition ${on ? 'bg-amber-500 border-amber-400 text-zinc-950' : 'bg-cinema-950 border-cinema-700 text-amber-300 hover:border-amber-400'}">${esc(s.time)}</button>`;
+      }).join('')}</div>
+    </div>` : '';
+  document.getElementById('showingBody').innerHTML = `
+    <div class="flex items-start gap-3">
+      ${posterHtml(movie, 'row')}
+      <div class="min-w-0 flex-1">
+        <h2 id="showingTitle" class="text-lg font-bold text-white leading-tight">${esc(movie.title)}</h2>
+        <p class="text-sm text-zinc-300 mt-1"><span class="first-letter:uppercase inline-block">${esc(dayLong(day))}</span> · <span class="font-bold text-amber-300 tabular-nums">${esc(slot.time)}</span>${marks ? ` <span class="text-xs font-bold text-zinc-400">${esc(marks)}</span>` : ''}</p>
+        <p class="text-sm text-zinc-400">${esc(cinema.name)}${cinema.city && !cinema.name.includes(cinema.city) ? `, ${esc(cinema.city)}` : ''}</p>
+      </div>
+      <button data-action="closeShowing" class="-mr-2 -mt-1 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="${esc(t('close'))}">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    ${timeChips}
+    <div class="grid grid-cols-3 gap-2 mt-5">${actionButtons(slot, cinema, true)}</div>`;
+}
+
+function currentShowing() {
+  if (showing) return showing;
+  if (sharedParams && sharedParams.found) return sharedParams.found;
+  return null;
+}
+
+async function shareShowing() {
+  const sh = currentShowing();
+  if (!sh) return;
+  const url = showingUrl(sh.movie, sh.cinema, sh.day, sh.time);
+  const day = dayLong(sh.day);
+  const text = t('shareText', { title: sh.movie.title, day: day.charAt(0).toUpperCase() + day.slice(1), time: sh.time, cinema: sh.cinema.name });
+  if (navigator.share) {
+    try { await navigator.share({ title: sh.movie.title, text, url }); } catch (e) { /* cancelled */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    showToast(t('linkCopied'));
+  } catch (e) {
+    window.prompt(t('share'), url);
+  }
+}
+
+// ---- iCalendar (.ics), made in the browser: nothing is sent anywhere.
+const ICS_TZ = [
+  'BEGIN:VTIMEZONE', 'TZID:Europe/Amsterdam',
+  'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+  'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+  'END:VTIMEZONE',
+];
+
+function icsText(value) {
+  return String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+
+// Lines longer than 75 bytes continue on the next line after a space (RFC 5545), never inside a character.
+function icsFold(line) {
+  const enc = new TextEncoder();
+  const out = [];
+  let cur = '';
+  let bytes = 0;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    if (bytes + n > (out.length ? 74 : 75)) { out.push(cur); cur = ''; bytes = 0; }
+    cur += ch;
+    bytes += n;
+  }
+  out.push(cur);
+  return out.join('\r\n ');
+}
+
+// Local wall-clock time in Amsterdam, as YYYYMMDDTHHMMSS, minutes after day + time.
+function icsLocal(day, time, plusMinutes = 0) {
+  const [y, m, d] = day.split('-').map(Number);
+  const [h, mi] = time.split(':').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d, h, mi) + plusMinutes * 60000);
+  const pad = n => String(n).padStart(2, '0');
+  return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00`;
+}
+
+function buildIcs(sh) {
+  const slot = sh.slots.find(s => s.time === sh.time) || sh.slots[0];
+  const minutes = (sh.movie.duration || 120) + 15;   // ads and trailers first
+  const where = [sh.cinema.name, sh.cinema.address, sh.cinema.city].filter(Boolean).join(', ');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const url = showingUrl(sh.movie, sh.cinema, sh.day, sh.time);
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bioscoopradar//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    ...ICS_TZ,
+    'BEGIN:VEVENT',
+    `UID:${sh.movie.id}-${sh.cinema.id}-${sh.day}-${sh.time.replace(':', '')}@bioscoopradar.nl`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;TZID=Europe/Amsterdam:${icsLocal(sh.day, sh.time)}`,
+    `DTEND;TZID=Europe/Amsterdam:${icsLocal(sh.day, sh.time, minutes)}`,
+    `SUMMARY:${icsText(`${sh.movie.title} (${sh.cinema.name})`)}`,
+    `LOCATION:${icsText(where)}`,
+    `DESCRIPTION:${icsText(`${t('calendarTickets')}: ${ticketHref(slot, sh.cinema)}\n${t('calendarVia')}`)}`,
+    `URL:${icsText(url)}`,
+    'END:VEVENT', 'END:VCALENDAR',
+  ];
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+
+function calendarShowing() {
+  const sh = currentShowing();
+  if (!sh) return;
+  const blob = new Blob([buildIcs(sh)], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${sh.movie.id}-${sh.day}-${sh.time.replace(':', '')}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
+// ---- The card on top of a film page opened from a shared link.
+function readSharedParams() {
+  if (!FOCUS_FILM) return;
+  const params = new URLSearchParams(location.search);
+  const cinemaId = params.get('bioscoop');
+  const day = params.get('dag');
+  const time = params.get('tijd');
+  if (!cinemaId || !/^\d{4}-\d{2}-\d{2}$/.test(day || '') || !/^\d{2}:\d{2}$/.test(time || '')) return;
+  sharedParams = { cinemaId: aliasToCinemaId.get(cinemaId) || cinemaId, day, time, found: null };
+  if (DATE_OPTIONS.some(o => o.iso === day)) { state.date = day; renderDateButtons(); }
+}
+
+function renderSharedShowing() {
+  const box = document.getElementById('sharedShowing');
+  if (!sharedParams) { box.classList.add('hidden'); return; }
+  const movie = movies.find(m => m.id === FOCUS_FILM);
+  const cinema = getCinema(sharedParams.cinemaId);
+  const slots = movie && cinema ? slotsFor(movie, cinema.id, sharedParams.day) : [];
+  const slot = slots.find(s => s.time === sharedParams.time);
+  box.classList.remove('hidden');
+  if (!slot || startMs(sharedParams.day, slot.time) < Date.now() - STARTED_GRACE_MS) {
+    sharedParams.found = null;
+    box.innerHTML = `<p class="px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 text-sm text-zinc-300">${esc(t('sharedGone'))}</p>`;
+    return;
+  }
+  sharedParams.found = { movie, cinema, day: sharedParams.day, slots, time: slot.time };
+  const km = distanceTo(cinema.id);
+  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...(slot.flags || [])].filter(Boolean).join(' · ');
+  box.innerHTML = `
+    <section class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/30 shadow-lg" aria-labelledby="sharedTitle">
+      <p class="text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2">${esc(t('sharedShowing'))}</p>
+      <div class="flex items-start gap-3 sm:gap-4">
+        ${posterHtml(movie, 'row')}
+        <div class="min-w-0 flex-1">
+          <h2 id="sharedTitle" class="text-lg sm:text-xl font-extrabold text-white leading-tight">${esc(movie.title)}</h2>
+          <p class="text-sm text-zinc-200 mt-1"><span class="first-letter:uppercase inline-block">${esc(dayLong(sharedParams.day))}</span> · <span class="font-bold text-amber-300 tabular-nums">${esc(slot.time)}</span>${marks ? ` <span class="text-xs font-bold text-zinc-400">${esc(marks)}</span>` : ''}</p>
+          <p class="text-sm text-zinc-400">${esc([cinema.name, cinema.address, cinema.city].filter(Boolean).join(', '))}${km != null ? ` · <span class="text-amber-300/90 font-semibold">${formatKm(km)}</span>` : ''}</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 mt-4 sm:max-w-md">${actionButtons(slot, cinema, false)}</div>
+    </section>`;
+}
+
+// =========================================================================
 // INIT
 // =========================================================================
 async function applyUrlParams() {
@@ -1957,7 +2269,8 @@ async function init() {
   }));
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
+    if (showing) closeShowing();
+    else if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
     else if (filterSheetOpen) setFilterSheet(false);
   });
   // Turning a phone sideways can make the screen wide enough for the normal filter row.
@@ -1977,7 +2290,8 @@ async function init() {
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (state.location) saveLocation();
   renderFormatOptions();
-  if (FOCUS_FILM || FOCUS_CINEMA) openOnFirstDayWithShows();
+  readSharedParams();
+  if ((FOCUS_FILM || FOCUS_CINEMA) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
   renderFooter();
   render();
 }
@@ -1996,13 +2310,19 @@ const ACTIONS = {
   clearLocation: () => clearLocation(),
   clearSearch: () => clearSearch(),
   closeTheaterModal: () => closeTheaterModal(),
+  calendarShowing: () => calendarShowing(),
   closeFilterSheet: () => setFilterSheet(false),
+  closeShowing: () => closeShowing(),
+  dismissFavTip: () => dismissFavTip(),
   dismissStorageBanner: () => document.getElementById('storageFallbackBanner').classList.add('hidden'),
   focusLocationInput: () => focusLocationInput(),
   openFilterSheet: () => setFilterSheet(true),
+  openShowing: el => openShowing(el),
   openTheaterModal: () => openTheaterModal(),
+  pickShowingTime: el => pickShowingTime(el),
   removeFilter: el => removeFilter(el.dataset.id),
   resetAllFilters: () => resetAllFilters(),
+  shareShowing: () => shareShowing(),
   showMoreTimeline: () => showMoreTimeline(),
   toggleFavFilter: () => toggleFavFilter(),
   toggleFavorite: el => toggleFavorite(el.dataset.id),
