@@ -16,7 +16,8 @@ from __future__ import annotations
 import re
 from datetime import datetime, time, timedelta, timezone
 
-from ..common import TZ, PoliteSession, Screening, SourceResult, clean_title, window
+from ..common import TZ, PoliteSession, Screening, SourceResult, clean_title, today_nl, window
+from . import ticketlinks
 
 API = "https://api.cineville.nl"
 SITE = "https://cineville.nl/nl-NL"
@@ -189,6 +190,8 @@ def fetch() -> SourceResult:
         if missing:
             result.errors.append(f"{missing} films not found")
         add_screenings(events, venues, productions, set(days), result)
+        # A few cinemas' own booking links, where Cineville has none (see ticketlinks.py).
+        ticketlinks.fill(result, http, today_nl())
     except Exception as e:  # noqa: BLE001
         result.errors.append(f"{type(e).__name__}: {e}")
     result.requests = http.count
