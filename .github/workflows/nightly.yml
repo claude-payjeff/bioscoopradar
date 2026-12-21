@@ -1,1 +1,21 @@
+name: Nightly start
+
+# Starts "Update showtimes" every night at 04:19 UTC (05:19 Dutch winter time).
+# Made by hand in GitHub's editor on purpose: please don't let automated pushes change this file.
+on:
+  schedule:
+    - cron: "19 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the showtimes update
+        run: gh workflow run update-showtimes.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
