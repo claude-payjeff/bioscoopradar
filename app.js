@@ -713,6 +713,23 @@ async function loadFilms() {
   }
 }
 
+// TicketUnie's event pages (City of Wesopa, Calypso, De Fransche School) only open with a
+// session number, which the theatre's own site makes up in the visitor's browser. Without one
+// TicketUnie shows an error page, so we do the same: one random number per visit, made here and
+// sent only to TicketUnie, and only when the visitor opens the link.
+const TICKETUNIE = /^https:\/\/secure\.ticketunie\.com\/Widgets\/\d+\/\d+\/TicketShop\/\d+\/\?/;
+let ticketUnieSession = '';
+function withShopSession(url) {
+  if (!TICKETUNIE.test(url) || /[?&]syncID=/.test(url)) return url;
+  if (!ticketUnieSession) {
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    ticketUnieSession = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+  }
+  return url + '&syncID=' + ticketUnieSession;
+}
+
 function addDay(day, data) {
   if (!data || data.schemaVersion !== 3 || data.day !== day || !data.shows || typeof data.shows !== 'object') {
     throw new Error('unexpected format');
@@ -730,7 +747,7 @@ function addDay(day, data) {
       const movie = movieFor(row[0]);
       if (!movie) continue;
       const [, time, version, url, flags] = row;
-      movie.showtimes.push({ cinemaId: cid, day, time, version: version || '', url: typeof url === 'string' ? prefix + url : '',
+      movie.showtimes.push({ cinemaId: cid, day, time, version: version || '', url: typeof url === 'string' ? withShopSession(prefix + url) : '',
                              flags: flags ? String(flags).split(',').filter(Boolean) : [] });
     }
   }

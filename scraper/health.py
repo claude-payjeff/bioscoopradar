@@ -3,6 +3,9 @@
     python -m scraper.health               # update data/health.json from data/status.json
     python -m scraper.health --issues      # also open/close GitHub issues (needs `gh` and GH_TOKEN)
 
+--issues also keeps two list issues up to date: "Possible duplicate films" (from
+data/status.json) and "Broken ticket links" (from data/linkcheck.json, scraper/linkcheck.py).
+
 Each site's history (one entry per day: screenings parsed, error) says what is normal
 for it. A problem is one of:
 
@@ -29,6 +32,7 @@ from statistics import median
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = ROOT / "data" / "status.json"
 HEALTH = ROOT / "data" / "health.json"
+LINKCHECK = ROOT / "data" / "linkcheck.json"
 KEEP = 21            # days of history per site
 LABEL = "scraper-broken"
 HUMAN = "needs-human"
@@ -165,6 +169,39 @@ def sync_duplicates(status: dict):
         gh("issue", "close", str(issue["number"]), "--comment", "No look-alike film titles in tonight's listings.")
 
 
+LINK_LABEL = "broken-ticket-links"
+LINK_TITLE = "Broken ticket links"
+
+
+def links_body(report: dict) -> str:
+    rows = "\n".join(
+        f"| {ref} | {f.get('status', '-')} | [ticket link]({f['url']}) | {('<' + f['final'] + '>') if f.get('final') else '-'} "
+        f"| {f['since']} |" for ref, f in sorted(report.get("failing", {}).items()) if ref in report.get("broken", []))
+    return ("These cinemas' ticket links (the next screening's) open an error page, and did so last night too:\n\n"
+            "| Cinema | HTTP | Link | Ended up at | Since |\n|---|---|---|---|---|\n" + rows + "\n\n"
+            "Usually the shop changed its addresses, or a link only works inside the cinema's own page. Fix the "
+            "cinema's parser (`scraper/adapters/`) so it links to a page that opens, or to the cinema's programme page.\n\n"
+            "Checked nightly by `scraper/linkcheck.py`. This issue updates itself and closes when every link opens again.")
+
+
+def sync_links():
+    """One issue listing the cinemas in data/linkcheck.json's "broken"; closed when there are none."""
+    if not LINKCHECK.exists():
+        return
+    report = json.loads(LINKCHECK.read_text(encoding="utf-8"))
+    broken = report.get("broken") or []
+    gh("label", "create", LINK_LABEL, "--color", "d93f0b", "--description", "Ticket links that open an error page", "--force")
+    open_issues = json.loads(gh("issue", "list", "--label", LINK_LABEL, "--state", "open", "--limit", "5",
+                                "--json", "number,title,body"))
+    issue = next((i for i in open_issues if i["title"] == LINK_TITLE), None)
+    if broken and not issue:
+        gh("issue", "create", "--title", LINK_TITLE, "--body", links_body(report), "--label", LINK_LABEL)
+    elif broken and issue["body"].strip() != links_body(report).strip():
+        gh("issue", "edit", str(issue["number"]), "--body", links_body(report))
+    elif not broken and issue:
+        gh("issue", "close", str(issue["number"]), "--comment", "Every checked ticket link opens again.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--issues", action="store_true", help="open/close GitHub issues and print the sites to repair")
@@ -183,6 +220,10 @@ def main(argv=None):
             sync_duplicates(status)
         except (subprocess.CalledProcessError, ValueError) as e:  # never let this stop the repair hand-off
             print(f"duplicate films issue not updated: {e}")
+        try:
+            sync_links()
+        except (subprocess.CalledProcessError, ValueError, KeyError) as e:
+            print(f"ticket links issue not updated: {e}")
         repair = sync_issues(health)
         print(f"repair: {repair}")
         if os.environ.get("GITHUB_OUTPUT"):

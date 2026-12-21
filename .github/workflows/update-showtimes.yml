@@ -92,6 +92,11 @@ jobs:
       - name: Build browser data
         run: python tools/build_web_data.py
 
+      # Opens each cinema's next ticket link, as a visitor would, and notes the ones that end on an
+      # error page (scraper/linkcheck.py). Never stops the publish.
+      - name: Check ticket links
+        run: python -m scraper.linkcheck || echo "::warning::Ticket links could not be checked"
+
       # The site's CSS is built here (no Tailwind CDN), so new classes in pages never go unstyled.
       - name: Build CSS
         run: python tools/build_css.py
@@ -127,7 +132,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config core.hooksPath /dev/null   # ignore any hook a scraper run might have left
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add data/schedule.json data/status.json data/health.json data/posters.json data/ratings.json data/trailers.json data/films.json data/days data/film_redirects.json posters index.html bioscoop film proef privacy/index.html sitemap.xml robots.txt assets/site.css
+          git add data/schedule.json data/status.json data/health.json data/linkcheck.json data/posters.json data/ratings.json data/trailers.json data/films.json data/days data/film_redirects.json posters index.html bioscoop film proef privacy/index.html sitemap.xml robots.txt assets/site.css
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
           # If data changed upstream meanwhile, this run's data is the newest: on a
