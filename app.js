@@ -1791,9 +1791,27 @@ async function applyUrlParams() {
 // One count per page view: the page's path only (no ?plaats=…), the website the visitor came from
 // (its address only), the page title and the screen size. No cookies, nothing stored in the browser.
 // Only on bioscoopradar.nl itself, and never for automated browsers (our own tests).
+// The site owner's own visits: open any page with #toggle-goatcounter at the end of the address to stop
+// counting this browser (and again to start). Same switch and storage key as GoatCounter's own script.
+function storedSkip() {
+  try { return localStorage.getItem('skipgc') === 't'; } catch (e) { return false; }
+}
+function ownerSwitch() {
+  if (location.hash !== '#toggle-goatcounter') return false;
+  try {
+    const wasOff = storedSkip();
+    if (wasOff) localStorage.removeItem('skipgc'); else localStorage.setItem('skipgc', 't');
+    history.replaceState(null, '', location.pathname + location.search);
+    alert(wasOff ? 'GoatCounter telt deze browser weer mee.' : 'GoatCounter telt deze browser niet meer mee.');
+  } catch (e) { /* no storage */ }
+  return true;   // the switching visit itself is never counted
+}
+window.addEventListener('hashchange', ownerSwitch);
+
 function countVisit() {
   const url = CONFIG.statsUrl;
   if (!url || location.hostname !== 'bioscoopradar.nl' || navigator.webdriver) return;
+  if (ownerSwitch() || storedSkip()) return;
   const params = new URLSearchParams({
     p: location.pathname,
     t: document.title,

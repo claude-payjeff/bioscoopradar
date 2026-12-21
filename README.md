@@ -189,7 +189,7 @@ python tools/build_registry.py      # again, to pick up the feed info
 
 ## Visitor counts (GoatCounter)
 
-`countVisit()` in `app.js` sends one count per page view to https://bioscoopradar.goatcounter.com (the dashboard, behind the account's login): the page's path without its query (so never the place someone searched), the page title, the screen size and the referring site's address only. There's no outside script (the few lines are our own) and no cookies; GoatCounter keeps only totals. It counts only on bioscoopradar.nl itself and never in automated browsers, so tests and local copies don't count. To switch it off, empty `statsUrl` in `CONFIG`, take its host out of the CSP and update the privacy page.
+`countVisit()` in `app.js` sends one count per page view to https://bioscoopradar.goatcounter.com (the dashboard, behind the account's login): the page's path without its query (so never the place someone searched), the page title, the screen size and the referring site's address only. There's no outside script (the few lines are our own) and no cookies; GoatCounter keeps only totals. It counts only on bioscoopradar.nl itself and never in automated browsers, so tests and local copies don't count. To leave your own browser out, open https://bioscoopradar.nl/#toggle-goatcounter once in it (on each device); it stores `skipgc` in that browser's localStorage, like GoatCounter's own script. The same link switches it back on. This works whatever the IP address, unlike GoatCounter's "Ignore IPs" setting, which needs exact matches and IPv6 addresses change often. To switch it off, empty `statsUrl` in `CONFIG`, take its host out of the CSP and update the privacy page.
 
 ## Running locally
 
