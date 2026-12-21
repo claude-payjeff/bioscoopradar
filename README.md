@@ -208,9 +208,11 @@ Then open http://localhost:8000. Opening the file directly (`file://`) won't wor
 
 ## Data and licences
 
-- Code: GPL-3.0 (see `LICENSE`).
+- Code: AGPL-3.0 (see `LICENSE`). Anyone may reuse and change it; whoever runs a changed version as a public website must offer its visitors the source code of that version, as this site does with the "Broncode" link in its footer. (Until 21 Dec 2026 the code was GPL-3.0.) The licence covers the code only, not the data and images below.
 - Cinema locations: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, with gaps filled from Cineville's public theatre list. `data/cinemas.json` is a derived database and is likewise available under the ODbL.
 - Postcode and place lookup: [PDOK](https://www.pdok.nl), CC BY 4.0.
 - Showtimes and film details are © the cinemas. They're shown with a link back to each cinema's own booking page.
+- Film posters are © their studios and distributors. The site keeps small copies (`posters/`) only to show which film is meant, next to the film's showtimes; they are not covered by this repository's licence.
+- Scores: Metascore, IMDb rating and Rotten Tomatoes come through the [OMDb API](https://www.omdbapi.com/) under CC BY-NC 4.0, which allows **non-commercial** use only. Some films are found through [TMDB](https://www.themoviedb.org/) ("This product uses the TMDB API but is not endorsed or certified by TMDB."). Both are credited in the site's footer. Check OMDb's terms again before the site earns money in any way (ads, sponsors, paid features); donations to cover costs are worth checking too.
 - Pathé API notes and test fixtures come from [pathe-cli](https://github.com/o-x-e-y/pathe-cli) (MIT).
 - No data from filmladder.nl or other listing sites is used. (An early test version borrowed the original Mijn FilmLadder feed; it was removed on 19 Dec 2026.)
