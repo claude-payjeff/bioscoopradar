@@ -4,15 +4,16 @@ data/schedule.json (written by the scraper) has every screening of the week in o
 the tools keep using it. The browser only needs the day it shows, so this writes:
 
   data/films.json        every film with a screening: title, runtime, synopsis, poster, scores,
-                         language over the whole week; plus the days, the cinemas we have the
-                         programme of, and the screen formats (for the dropdown)
+                         language over the whole week, and the days it plays ("on": places in
+                         "days"); plus the days, the days each cinema has screenings
+                         ("cinemaDays"), the cinemas we have the programme of, and the screen formats
   data/days/<day>.json   that day's screenings, by cinema:
                          {"urlPrefix": {cinema: prefix}, "shows": {cinema: [[film, "HH:MM", version, url, flags]]}}
                          url is the part after the cinema's prefix (null: no ticket link);
                          empty fields at the end of a row are left out
 
 A page loads films.json and the day it shows, then the other days in the background, so the
-first screen needs a sixth of the data. Day files of days that are gone are removed.
+first screen needs a sixth of the data. A film or cinema page loads the days of its film or cinema. Day files of days that are gone are removed.
 
 Run after fetch_posters and fetch_ratings: python tools/build_web_data.py
 """
@@ -94,7 +95,16 @@ def build(root: Path = ROOT, log=print) -> dict:
         films[fid] = out
 
     days = sorted(by_day)
+    film_days, cinema_days = defaultdict(set), defaultdict(set)
+    for i, day in enumerate(days):
+        for cinema, rows in by_day[day].items():
+            cinema_days[cinema].add(i)
+            for x in rows:
+                film_days[x[0]].add(i)
+    for fid, film in films.items():
+        film["on"] = sorted(film_days[fid])
     meta = {"schemaVersion": SCHEMA, "updatedAt": schedule.get("updatedAt"), "days": days,
+            "cinemaDays": {c: sorted(v) for c, v in sorted(cinema_days.items())},
             "covered": sorted(schedule.get("cinemaSources") or {}), "formats": sorted(formats),
             "ratingsSource": ratings_file.get("source") or "", "films": films}
     written = write_if_changed(root / "data" / "films.json", compact(meta))

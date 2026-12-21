@@ -36,8 +36,9 @@ def test_films_and_day_files(tmp_path):
     assert set(meta["films"]) == {"a", "b"}
     a, b = meta["films"]["a"], meta["films"]["b"]
     assert a == {"title": "A", "runtime": 100, "synopsis": "S", "poster": "0123456789abcdef",
-                 "ratings": {"imdb": 7.4, "rt": 90}, "language": "OV"}     # no source URLs, no IMDb id
-    assert b == {"title": "B", "isKids": True, "language": "NL"}           # bad poster path dropped
+                 "ratings": {"imdb": 7.4, "rt": 90}, "language": "OV", "on": [0]}   # no source URLs, no IMDb id
+    assert b == {"title": "B", "isKids": True, "language": "NL", "on": [1]}       # bad poster path dropped
+    assert meta["cinemaDays"] == {"kino": [0, 1], "lab": [1]}
 
     d1 = json.loads((tmp_path / "data" / "days" / "2026-12-21.json").read_text())
     assert d1["day"] == "2026-12-21" and d1["urlPrefix"] == {"kino": "https://tickets.example/kino/12"}

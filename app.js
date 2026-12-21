@@ -612,6 +612,7 @@ function compareCinemas(a, b) {
 let filmMeta = {};                // film id -> its entry in films.json
 let scheduleDays = [];            // days that have a day file
 let knownFormats = [];            // screen formats this week (for the dropdown)
+let cinemaDays = {};              // cinema (as the day files name it) -> places in scheduleDays
 const movieById = new Map();
 const dayLoads = new Map();       // day -> Promise, once asked for
 const dayStatus = new Map();      // day -> 'loading' | 'loaded' | 'failed'
@@ -673,6 +674,7 @@ async function loadFilms() {
   filmMeta = data.films;
   scheduleDays = Array.isArray(data.days) ? data.days.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
   knownFormats = Array.isArray(data.formats) ? data.formats.filter(f => typeof f === 'string' && f) : [];
+  cinemaDays = data.cinemaDays && typeof data.cinemaDays === 'object' ? data.cinemaDays : {};
   dataUpdatedAt = data.updatedAt || null;
   ratingsViaTmdb = /TMDB/.test(data.ratingsSource || '');
   for (const [fid, f] of Object.entries(filmMeta)) {
@@ -733,6 +735,17 @@ function loadDay(day) {
   })();
   dayLoads.set(day, load);
   return load;
+}
+
+// The days a film or cinema page needs first: those of its film or cinema (and a shared showing's).
+function focusDays() {
+  const places = new Set();
+  const add = list => { if (Array.isArray(list)) list.forEach(i => places.add(i)); };
+  if (FOCUS_FILM) add((filmMeta[FOCUS_FILM] || {}).on);
+  if (FOCUS_CINEMA) for (const [ref, list] of Object.entries(cinemaDays)) if (cinemaIdFor(ref) === FOCUS_CINEMA) add(list);
+  const days = [...places].map(i => scheduleDays[i]).filter(d => DATE_OPTIONS.some(o => o.iso === d));
+  if (sharedParams && !days.includes(sharedParams.day)) days.push(sharedParams.day);
+  return days;
 }
 
 function dayLoaded(day) { return dayStatus.get(day) === 'loaded' || (scheduleDays.length > 0 && !scheduleDays.includes(day)); }
@@ -2350,7 +2363,7 @@ async function init() {
     const films = loadFilms();
     await Promise.all([cinemasLoaded, films, applyUrlParams()]);
     readSharedParams();
-    const first = FOCUS_FILM || FOCUS_CINEMA ? DATE_OPTIONS.map(o => o.iso) : [state.date];
+    const first = FOCUS_FILM || FOCUS_CINEMA ? focusDays() : [state.date];
     await Promise.all(first.map(loadDay));
     if (first.some(d => dayStatus.get(d) === 'failed')) throw new Error('showtimes could not be loaded');
   } catch (e) {
