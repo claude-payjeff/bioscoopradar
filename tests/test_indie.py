@@ -4,7 +4,9 @@ from datetime import date
 from pathlib import Path
 
 from scraper.adapters import indie
-from scraper.adapters.indie import (amphion, base, cameo, castellum, cinecitta, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard,
+from scraper.adapters.indie import (activetickets, amphion, base, cameo, castellum, cinecitta, cpunt, decirkel, demuze, denekamp, depul, despiegel,
+                                    deweijer, dieren, dru, eci, filmhuisgouda, forumsittard, fulco, kappen, kattendans, koornbeurs, molenberg,
+                                    postkantoor, ruchte, stager,
                                     hetdoek, hofnar, itix, lingefilm, scagon, veur,
                                     meerpaal, melkweg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, texel, ticketunie,
                                     ventilator,
@@ -403,3 +405,177 @@ def test_cinecitta_feed():
     assert shows[2].url == shows[2].film_url == "https://cinecittatilburg.nl/movies/laatbloeier/"   # not sold online
     assert shows[0].poster.startswith("https://cinecittatilburg.nl/wp-content/uploads/")
 
+
+
+# Venues added from MovieMeter's list: pages from 21 Dec 2026.
+DEC21 = date(2026, 12, 21)
+
+
+class FakeHttp:
+    """Answers get(url) from a dict of fixture names, and records what was asked."""
+
+    def __init__(self, pages):
+        self.pages, self.asked = pages, []
+
+    def get(self, url):
+        self.asked.append(url)
+
+        class R:
+            text = page(self.pages[url])
+
+            def raise_for_status(self):
+                pass
+        return R()
+
+
+def test_stager_venues():
+    venues = {v.CINEMA_ID: v for v in stager.VENUES}
+    doesburg = venues["filmhuis-doesburg"]
+    shows = stager.parse(page("stager_doesburg.html"), doesburg.film, doesburg.strip)
+    assert summary(shows, 3) == [("2026-12-23T20:00", "Sense and Sensibility", ""), ("2026-12-27T14:00", "De Notenkraker", ""),
+                                 ("2026-12-27T20:00", "The Portuguese House", "")]
+    assert shows[0].url == "https://filmhuisdoesburg.stager.co/shop/default/events/111714154"
+    assert shows[0].still.startswith("https://stager-prod.s3.eu-west-1.amazonaws.com/") and not shows[0].poster
+    assert shows[0].synopsis.startswith("Romantisch en geestig") and shows[1].synopsis == ""   # the shop's filler is dropped
+    vera = venues["vera-zienema-groningen"]
+    shows = stager.parse(page("stager_vera.html"), vera.film, vera.strip)
+    assert summary(shows) == [("2027-01-05T20:30", "Vampire's Kiss", ""), ("2027-01-11T20:30", "Sleepaway Camp", ""),
+                              ("2027-01-19T20:30", "Evil Does not Exist", ""), ("2027-01-26T20:30", "Robocop", "")]   # concerts left out
+    islemunda = venues["islemunda-rotterdam"]
+    shows = stager.parse(page("stager_islemunda.html"), islemunda.film, islemunda.strip)
+    assert len(shows) == 9 and shows[0].title == "Los Domingos"
+    ernest = next(s for s in shows if "Ernest" in s.title)
+    assert ernest.title == "Winteravonturen met Ernest & Célestine" and ernest.kijkwijzer == "AL" and ernest.kids
+    assert not any(s.still for s in shows)   # the shop's logo is no picture of the film
+
+
+def test_active_tickets_films_only():
+    shows = activetickets.parse(page("at_bemmel.html"), "https://tickets.theaterkerk.nl")
+    assert [s.title for s in shows] == ["Laatbloeier", "Queen at Sea", "Fjord", "The Debut"]
+    assert shows[1].url == "https://tickets.theaterkerk.nl/nl-NL/Show/Details/Queen-at-Sea-14-jan-690"
+    shows = activetickets.parse(page("at_arto.html"), "https://tickets.artotheater.nl")
+    assert summary(shows, 4) == [("2026-12-27T14:00", "Buurman & Buurman - Experimenteren Er Op Los", ""),
+                                 ("2027-01-07T20:15", "Silent Friend", ""), ("2027-01-21T20:15", "Un Anno Di Scuola", ""),
+                                 ("2027-02-04T20:15", "Calle Málaga", "")]   # "Movienight Special:" taken off
+    assert shows[0].kids and not shows[1].kids
+    assert "Dikkie Dik - En De Verdwenen Knuffel" in [s.title for s in shows]   # the "ﬀ" ligature undone
+    assert "de-weijer-boxmeer" not in [v.CINEMA_ID for v in activetickets.VENUES]   # its own agenda names the films
+
+
+def test_deweijer_agenda():
+    shows = deweijer.parse(page("deweijer.html"), DEC21)
+    assert [s.title for s in shows] == ["It was just an accident", "Left-handed girl", "La venue de l'avenir", "De Brabantse Vaandeldragers",
+                                        "Sentimental value", "Amrum", "The last viking"]   # no "Film & Lunch", no "SoDocu!"
+    assert shows[0].start == "2027-01-07T20:15"
+    assert shows[0].url == "https://www.deweijer.nl/agenda/07-01-2027/it-was-just-an-accident-filmhuis-2627/"
+
+
+def test_fulco_two_pages():
+    shows = fulco.parse(page("fulco_bioscoop.html"), DEC21)
+    assert summary(shows, 3) == [("2026-12-21T20:00", "Ebenezer: A Christmas Carol", ""), ("2026-12-21T20:15", "Laatbloeier", ""),
+                                 ("2026-12-22T16:00", "Angry Birds 3", "")]
+    assert "Dikkie Dik 3: Dikkie Dik krijgt bezoek" in [s.title for s in shows]   # title continued from div#voorstelling-titel
+    assert shows[0].still.startswith("https://www.fulcotheater.nl/wp-content/uploads/") and not shows[0].poster
+    assert shows[1].synopsis.startswith("Als Joke's man")
+    shows = fulco.parse(page("fulco_filmhuis.html"), DEC21)
+    assert summary(shows, 2) == [("2027-01-05T14:00", "The Cycle of Love", ""), ("2027-01-05T20:15", "The Cycle of Love", "")]
+
+
+def test_postkantoor_series_names_dropped():
+    shows = postkantoor.parse(page("postkantoor.html"), DEC21)
+    assert summary(shows, 3) == [("2027-01-12T20:00", "Wen er maar aan", ""), ("2027-01-21T14:00", "Bank of Dave", ""),
+                                 ("2027-01-26T20:00", "Perfetti Sconosciuti", "")]
+    assert shows[1].url == "https://www.hetpostkantoor.info/event/donderdagmiddagfilm-bank-of-dave/"
+
+
+def test_depul_only_film_pages_in_the_week():
+    preview = depul.preview(page("depul_home.html"), DEC21)
+    assert preview[0] == ("https://www.livepul.com/agenda/film-141/", "The Last Waltz", "2026-12-23")
+    show = depul.parse_event(page("depul_film.html"), "https://www.livepul.com/agenda/film-136/", DEC21)
+    assert (show.start, show.title) == ("2027-01-14T20:00", "The Debut")
+    assert show.url.startswith("https://sales.ticketing.cm.com/")
+    show = depul.parse_event(page("depul_film_regie.html"), "https://www.livepul.com/agenda/film-141/", DEC21)
+    assert (show.start, show.title) == ("2026-12-23T20:00", "The Last Waltz")   # "Regie:", not "Regisseur:"
+    http = FakeHttp({depul.SITE + "/": "depul_home.html", "https://www.livepul.com/agenda/film-141/": "depul_film.html",
+                     "https://www.livepul.com/agenda/all-of-a-sudden/": "depul_film.html"})
+    depul.fetch(http, DEC21)
+    assert http.asked == [depul.SITE + "/", "https://www.livepul.com/agenda/film-141/", "https://www.livepul.com/agenda/all-of-a-sudden/"]
+
+
+def test_molenberg_films_and_event_page():
+    films = molenberg.films(page("molenberg.html"), DEC21)
+    assert [(f["title"], f["day"]) for f in films[:3]] == [("Dieren vieren Kerst (NL)", "2026-12-22"), ("Coyote vs. Acme (NL)", "2026-12-22"),
+                                                           ("George Michael, The Faith Tour", "2026-12-22")]
+    assert len(films) == 8   # the theatre's other events are left out
+    show = molenberg.parse_event(page("molenberg_film.html"), films[0])
+    assert (show.start, show.title, show.version, show.kijkwijzer) == ("2026-12-22T11:00", "Dieren vieren Kerst", "NL", "AL")
+    assert show.url == "https://demolenberg.podiumnederland.nl/mtTicket/performance?id=10390094"
+    assert show.poster.startswith("https://www.demolenberg.nl/wp-content/uploads/")
+
+
+def test_koornbeurs_film_page():
+    shows = koornbeurs.parse(page("koornbeurs.html"), DEC21)
+    assert summary(shows, 3) == [("2026-12-21T20:15", "The Hunger Games - Sunrise on the Reaping", ""), ("2026-12-22T11:00", "Moppervis", ""),
+                                 ("2026-12-22T14:00", "Hexed", "")]
+    assert shows[1].kids and not shows[0].kids
+    assert shows[0].url == "https://www.theaterdekoornbeurs.nl/voorstelling/10051027/Titel/10391027"
+
+
+def test_ruchte_programme():
+    shows = ruchte.parse(page("ruchte.html"))
+    assert summary(shows, 2) == [("2027-01-05T20:00", "Sirât", ""), ("2027-01-20T20:00", "Per Te", "")]
+    assert len(shows) == 7
+    assert shows[0].url.startswith("https://apps.ticketmatic.com/widgets/deruchte/") and shows[0].film_url == "https://www.deruchte.nl/voorstelling/sirat/"
+
+
+def test_kappen_filmhuis_events():
+    shows = kappen.parse(page("kappen.html"), DEC21)
+    assert summary(shows, 4) == [("2026-12-21T11:00", "Shelby", ""), ("2027-01-10T14:30", "Calle Malaga", ""),
+                                 ("2027-01-14T20:00", "The North", ""), ("2027-01-24T14:30", "Dikkie Dik en de verdwenen knuffel", "")]
+    assert shows[3].kids and not shows[1].kids
+    assert shows[1].url == "https://www.dekappen.nl/filmhuis-kappen-filmmiddag-10-jan"
+
+
+def test_dru_film_events():
+    films = dru.films(page("dru.html"))
+    assert [(f["title"], f["day"]) for f in films] == [("Bings Kerstfeest en andere verhalen", "2026-12-23"), ("Midden in de Winternacht", "2026-12-23"),
+                                                       ("Woezel en Pip", "2027-01-02"), ("Zootropolis 2", "2027-01-02")]
+    show = dru.parse_event(page("dru_film.html"), films[0])
+    assert (show.start, show.title, show.kids) == ("2026-12-23T10:30", "Bings Kerstfeest en andere verhalen", True)
+    assert show.url == "https://websitedru.shop.eventgoose.com/events/L3DYVM4rKKgOBJn4"
+
+
+def test_denekamp_film_page():
+    films = denekamp.films(page("denekamp.html"), DEC21)
+    assert [(f["title"], f["day"]) for f in films] == [("Sentimental Value", "2026-12-10"), ("I Swear", "2026-11-05")]
+    show = denekamp.parse_event(page("denekamp_film.html"), films[0])
+    assert show.start == "2026-12-10T20:00" and show.poster.endswith("sentimental_value_2025_plde.jpg")
+    http = FakeHttp({denekamp.URL: "denekamp.html"})
+    assert denekamp.fetch(http, DEC21) == [] and http.asked == [denekamp.URL]   # past films get no request
+
+
+def test_kattendans_programme():
+    shows = kattendans.parse(page("kattendans.html"), DEC21)
+    assert summary(shows) == [("2027-01-12T13:30", "The Teacher Who Promised the Sea", ""), ("2027-02-02T13:30", "CODA", ""),
+                              ("2027-03-02T13:30", "Whispers in the Woods", ""), ("2027-03-16T13:30", "Vie Privée", "")]
+    assert shows[0].url == "https://apps.ticketmatic.com/widgets/kattendans/flow/tickets?event=889128200449"
+
+
+def test_still_reaches_the_film():
+    result = SourceResult("indie")
+    indie.add_shows("filmhuis-doesburg", [base.Show("Sense and Sensibility", "2026-12-23T20:00", still="https://x/still.jpg")],
+                    {"2026-12-23"}, result)
+    assert result.films["filmhuis-doesburg#sense-and-sensibility"]["still"] == "https://x/still.jpg"
+
+
+def test_films_further_ahead_are_counted_not_listed():
+    film_pages = {molenberg.URL: "molenberg.html"}
+    film_pages.update({f"https://www.demolenberg.nl/voorstellingen/{slug}/": "molenberg_film.html"
+                       for slug in ("dieren-vieren-kerst-nl", "coyote-vs-acme-nl", "george-michael-the-faith-tour")})
+    http = FakeHttp(film_pages)
+    shows = molenberg.fetch(http, DEC21)
+    assert len(http.asked) == 4   # the programme and the three films of the coming week
+    assert len(shows) == 8 and [s.start for s in shows[3:5]] == ["2027-01-05", "2027-01-08"]
+    result = SourceResult("indie")
+    days = {f"2026-12-{d}" for d in range(21, 29)} | {"2027-01-05", "2027-01-08"}
+    assert indie.add_shows(molenberg.CINEMA_ID, shows, days, result) == 3   # day-only entries never reach the schedule

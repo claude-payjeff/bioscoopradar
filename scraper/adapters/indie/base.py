@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html as htmllib
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -18,7 +19,8 @@ HEADERS = {
 @dataclass
 class Show:
     title: str
-    start: str                 # local time, "YYYY-MM-DDTHH:MM"
+    start: str                 # local time, "YYYY-MM-DDTHH:MM"; or only "YYYY-MM-DD" for a film further ahead
+                               # whose time is on its own page: counted by the health check, never listed
     url: str = ""              # ticket link, else the film page
     film_url: str = ""
     version: str = ""          # "NL", "OV" or "" (unknown)
@@ -28,6 +30,7 @@ class Show:
     kijkwijzer: str | None = None
     synopsis: str = ""
     genres: list = field(default_factory=list)
+    still: str = ""            # a wide picture from the film, used when no source has a poster
 
 
 MONTHS = {
@@ -75,7 +78,7 @@ _2D = re.compile(r"\s*\b2D\b", re.I)
 
 def tidy_title(raw: str) -> tuple[str, str, tuple]:
     """'Hexed (Nederlands gesproken)' -> ('Hexed', 'NL', ()); 'Angry Birds 3 NL' -> ('Angry Birds 3', 'NL', ())."""
-    title = text(raw).replace("\u2019", "'")
+    title = unicodedata.normalize("NFKC", text(raw)).replace("\u2019", "'")   # NFKC: "Knuﬀel" -> "Knuffel"
     version = ""
     for pattern, v in _TAGS:
         if pattern.search(title):

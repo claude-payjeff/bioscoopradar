@@ -3,28 +3,32 @@
 One parser per site (see the modules in this package), all reported as one source so a
 week without films at one small venue does not mark the whole source as broken. A site
 that fails is listed in result.failed, and the runner keeps its previous screenings.
-About 85 requests a night in all, a second apart (Castellum, Omniversum and Amphion need one per day; TicketUnie
-venues one per coming event, De Hofnar one per film playing this week). Theatres on a shared platform (TicketUnie, Peppered, itix) are one module each.
+About 150 requests a night in all, a second apart (Castellum, Omniversum and Amphion need one per day; TicketUnie
+venues one per coming event, De Hofnar one per film playing this week; De Pul, De Molenberg, DRU and Denekamp one per
+film in the coming week). Theatres on a shared platform (TicketUnie, Peppered, itix, Stager, Active Tickets) are one
+module each.
 """
 from __future__ import annotations
 
 from ...common import PoliteSession, Screening, SourceResult, slugify, today_nl, window
-from . import (amphion, cameo, castellum, cinecitta, cpunt, decirkel, demuze, despiegel, dieren, eci, filmhuisgouda, forumsittard, hetdoek, hofnar, itix, lingefilm,
-               meerpaal, melkweg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, quatro, rkzbios, roden, scagon, texel, ticketunie,
-               ventilator, veur, zevenskoop, zwartedoos)
+from . import (activetickets, amphion, cameo, castellum, cinecitta, cpunt, decirkel, demuze, denekamp, depul, despiegel, deweijer, dieren, dru,
+               eci, filmhuisgouda, forumsittard, fulco, hetdoek, hofnar, itix, kappen, kattendans, koornbeurs, lingefilm, meerpaal, melkweg,
+               molenberg, nieuwekolk, nienoord, oldenzaal, omniversum, oosterbeek, peppered, postkantoor, quatro, rkzbios, roden, ruchte, scagon,
+               stager, texel, ticketunie, ventilator, veur, zevenskoop, zwartedoos)
 from .base import HEADERS, Show
 
 SITES = [quatro, forumsittard, filmhuisgouda, lingefilm, zevenskoop, castellum, nieuwekolk, roden, decirkel, texel,
          demuze, rkzbios, meerpaal, omniversum, despiegel, oosterbeek,
          nienoord, melkweg, zwartedoos, ventilator, cameo, hofnar, scagon, veur, eci, dieren, cpunt, hetdoek, amphion, oldenzaal, cinecitta,
-         *ticketunie.VENUES, *peppered.VENUES, *itix.VENUES]
+         deweijer, fulco, postkantoor, depul, molenberg, koornbeurs, ruchte, kappen, dru, denekamp, kattendans,
+         *ticketunie.VENUES, *peppered.VENUES, *itix.VENUES, *stager.VENUES, *activetickets.VENUES]
 
 
 def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult) -> int:
     dubbed = {slugify(s.title) for s in shows if s.version == "NL"}
     count, seen = 0, set()
     for s in shows:
-        if s.start[:10] not in days or not s.title:
+        if s.start[:10] not in days or len(s.start) < 16 or not s.title:
             continue
         ref = f"{cinema_id}#{slugify(s.title)}"
         if ref not in result.films:
@@ -36,6 +40,7 @@ def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult
                 "genres": list(s.genres),
                 "synopsis": s.synopsis,
                 "poster": s.poster,
+                "still": s.still,
                 "director": "",
                 "releaseDate": "",
                 "isKids": s.kids,
@@ -44,6 +49,7 @@ def add_shows(cinema_id: str, shows: list[Show], days: set, result: SourceResult
         film = result.films[ref]
         film["isKids"] = film["isKids"] or s.kids
         film["poster"] = film["poster"] or s.poster
+        film["still"] = film["still"] or s.still
         version = s.version or ("OV" if slugify(s.title) in dubbed else "")
         if (ref, s.start, version) in seen:
             continue
