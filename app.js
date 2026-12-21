@@ -519,13 +519,22 @@ function buildDateOptions() {
 }
 let DATE_OPTIONS = buildDateOptions();
 
+// A short cross-fade for a bigger change of what is shown (another day, another view): see
+// "Page transitions" in assets/tailwind.in.css. Without support, or with less motion asked for,
+// the change is made at once.
+const LESS_MOTION = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+function withTransition(update) {
+  if (!document.startViewTransition || (LESS_MOTION && LESS_MOTION.matches) || document.hidden) return update();
+  document.startViewTransition(update);
+}
+
 function renderDateButtons() {
   const container = document.getElementById('dateSelector');
   container.innerHTML = DATE_OPTIONS.map(opt =>
     `<button data-date="${opt.iso}" title="${esc(opt.fullLabel)}" class="date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(opt.label)}</button>`
   ).join('');
   container.querySelectorAll('.date-btn').forEach(btn => {
-    btn.addEventListener('click', () => { state.date = btn.dataset.date; render(); });
+    btn.addEventListener('click', () => { state.date = btn.dataset.date; withTransition(render); });
   });
 }
 
@@ -2255,7 +2264,7 @@ async function init() {
   document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
     state.view = btn.dataset.view;
     safeStorage.setItem(STORAGE_KEY_VIEW, state.view);
-    render();
+    withTransition(render);
   }));
   renderCityChips();
   setInterval(tickTimeline, 30 * 1000);

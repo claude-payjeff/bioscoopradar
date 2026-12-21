@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://bioscoopradar.nl/film/lola-rennt/" />
   <meta property="og:image" content="https://bioscoopradar.nl/posters/817c10f0b64ac0aa.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Cpath d='M10 7v18M22 7v18M6 11h4m12 0h4M6 16h20M6 21h4m12 0h4' stroke='%2309090b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="stylesheet" href="../../assets/site.css?v=dce1bb6eb5" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","name":"Lola rennt","url":"https://bioscoopradar.nl/film/lola-rennt/","description":"Lola rent drie keer. Net steeds een beetje anders.","duration":"PT81M","dateCreated":"1998","image":"https://bioscoopradar.nl/posters/817c10f0b64ac0aa.jpg"}</script>
@@ -405,7 +405,15 @@
     </div>
   </div>
 
+  <!-- Chrome and Edge fetch a page of this site in advance once a link is pointed at or about to be
+       tapped, so it opens faster. Only the page itself: no scripts run, so it counts no visit. -->
+  <script type="speculationrules">
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"},
+                                   {"not": {"href_matches": ["/data/*", "/posters/*", "/assets/*"]}},
+                                   {"not": {"selector_matches": "[target=_blank], [download]"}}]},
+                 "eagerness": "moderate"}]}
+  </script>
   <script type="application/json" id="br-page">{"base": "../../", "film": "lola-rennt", "intro": {"nl": {"title": "Lola rennt in de bioscoop", "text": "Alle voorstellingen van Lola rennt, de dichtstbijzijnde bioscoop eerst. Kies je plaats voor de bioscopen bij jou in de buurt."}, "en": {"title": "Lola rennt in cinemas", "text": "Every screening of Lola rennt, nearest cinema first. Choose your town to see the cinemas near you."}}}</script>
-  <script src="../../app.js?v=05352e56ca"></script>
+  <script src="../../app.js?v=50e70598d0"></script>
 </body>
 </html>

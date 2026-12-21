@@ -66,3 +66,12 @@ details > summary::-webkit-details-marker { display: none; }
     background: #121216; border-top: 1px solid #22222b;
   }
 }
+
+/* Page transitions: a short cross-fade when going to another page of the site, and when switching
+   the day or the view (app.js, withTransition). Parts that stay the same, like the header, stay still.
+   Browsers without view transitions simply switch; people who ask for less motion get none. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 180ms; }
+}
