@@ -10,7 +10,12 @@ const { chromium } = require('playwright');
   const path = process.argv[3] || '/';
   const browser = await chromium.launch();
   const context = await browser.newContext({ serviceWorkers: 'block' });
-  await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+  await context.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+    // Clicked links open nothing (new tabs could crash the test browser); the site's own listener,
+    // further down the same capture path, still sees every click.
+    for (const type of ['click', 'auxclick']) window.addEventListener(type, e => e.preventDefault(), true);
+  });
   const hits = [];
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
@@ -28,7 +33,8 @@ const { chromium } = require('playwright');
   const failures = [];
   const check = (ok, what) => { if (!ok) failures.push(what); };
   // Waits until `n` requests have reached GoatCounter (or 5 s): a slow machine must not fail the check.
-  const settle = async n => { for (let t = 0; t < 50 && hits.length < n; t++) await new Promise(r => setTimeout(r, 100)); };
+  const events = () => hits.filter(h => h.e === 'true');
+  const settle = async (n, of = () => hits) => { for (let t = 0; t < 50 && of().length < n; t++) await new Promise(r => setTimeout(r, 100)); };
   const page = await context.newPage();
   page.on('dialog', d => d.dismiss());
 
@@ -37,25 +43,33 @@ const { chromium } = require('playwright');
   const views = hits.filter(h => !h.e);
   check(views.length === 1 && views[0].p === path, `one page view for ${path}, got ${JSON.stringify(views)}`);
 
-  const ticket = page.locator('a[data-go^="kaartjes/"]').first();
-  check(await ticket.count() === 1, 'a ticket link marked with data-go');
-  const name = await ticket.getAttribute('data-go');
+  const first = page.locator('a[data-go^="kaartjes/"]').first();
+  check(await first.count() === 1, 'a ticket link marked with data-go');
+  const name = await first.getAttribute('data-go');
+  // The page may draw its lists again (data arriving): always find the link afresh by its name.
+  const ticket = page.locator(`a[data-go="${name}"]`).first();
   hits.length = 0;
   await ticket.click({ noWaitAfter: true });
-  await settle(1);
-  const clicks = hits.filter(h => h.e === 'true');
+  await settle(1, events);
+  const clicks = events();
   check(clicks.length === 1 && clicks[0].p === name, `one event "${name}", got ${JSON.stringify(hits)}`);
   check(clicks.length === 1 && / · /.test(clicks[0].t || ''), `event titled "film · cinema", got ${JSON.stringify(clicks[0])}`);
   check(clicks.length === 1 && !clicks[0].r && !clicks[0].s, 'no referrer or screen size with an event');
 
   hits.length = 0;
   await ticket.click({ button: 'middle', noWaitAfter: true });
-  await settle(1);
-  check(hits.length === 1 && hits[0].p === name, `a middle click counts too, got ${JSON.stringify(hits)}`);
+  await settle(1, events);
+  check(events().length === 1 && events()[0].p === name, `a middle click counts too, got ${JSON.stringify(hits)}`);
 
   hits.length = 0;
-  const other = page.locator('a[href]:not([data-go]):not([target="_blank"])').first();
-  await other.dispatchEvent('click');   // a click event only: no navigation needed to check
+  await page.evaluate(() => {   // a link without data-go, like our own links (a real one would leave the page)
+    const a = document.createElement('a');
+    a.href = '#';
+    a.textContent = 'x';
+    document.body.append(a);
+    a.click();
+    a.remove();
+  });
   await page.waitForTimeout(500);   // nothing should arrive
   check(!hits.some(h => h.e === 'true'), `no event for a link to our own pages, got ${JSON.stringify(hits)}`);
 
@@ -63,7 +77,7 @@ const { chromium } = require('playwright');
   await page.evaluate(() => localStorage.setItem('skipgc', 't'));
   await ticket.click({ noWaitAfter: true });
   await page.waitForTimeout(500);   // nothing should arrive
-  check(hits.length === 0, `nothing counted in a browser the owner switched off, got ${JSON.stringify(hits)}`);
+  check(events().length === 0, `nothing counted in a browser the owner switched off, got ${JSON.stringify(hits)}`);
 
   await browser.close();
   failures.forEach(f => console.log('FAIL ' + f));

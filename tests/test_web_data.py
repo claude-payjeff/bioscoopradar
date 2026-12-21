@@ -16,6 +16,7 @@ def test_films_and_day_files(tmp_path):
             ["a", "kino", "2026-12-21T18:00", "OV", "https://tickets.example/kino/120", ""],
             ["b", "kino", "2026-12-22T10:00", "NL", "", ""],
             ["b", "lab", "2026-12-22T11:00", "", "https://lab.example/", "IMAX,3D"],
+            ["b", "lab", "2026-12-22T14:00", "", "", "qa,voorpremiere"],
             ["zz", "kino", "2026-12-22T11:00", "", "", ""],              # film unknown: left out
             ["a", "kino", "not a date", "", "", ""]]
     write(tmp_path, "schedule.json", {"updatedAt": "2026-12-21T04:00:00Z", "films": films, "screenings": rows,
@@ -32,6 +33,7 @@ def test_films_and_day_files(tmp_path):
     meta = json.loads((tmp_path / "data" / "films.json").read_text())
     assert meta["schemaVersion"] == 3 and meta["days"] == ["2026-12-21", "2026-12-22"]
     assert meta["covered"] == ["empty", "kino", "lab"] and meta["formats"] == ["3D", "70mm", "IMAX"]
+    assert meta["specials"] == ["voorpremiere", "qa"]   # labels apart from screen formats, in the site's order
     assert "TMDB" in meta["ratingsSource"]
     assert set(meta["films"]) == {"a", "b"}
     a, b = meta["films"]["a"], meta["films"]["b"]
@@ -46,7 +48,7 @@ def test_films_and_day_files(tmp_path):
     d2 = json.loads((tmp_path / "data" / "days" / "2026-12-22.json").read_text())
     assert d2["urlPrefix"] == {}                                             # one link: nothing to share
     assert d2["shows"] == {"kino": [["b", "10:00", "NL"]],
-                           "lab": [["b", "11:00", "", "https://lab.example/", "IMAX,3D"]]}
+                           "lab": [["b", "11:00", "", "https://lab.example/", "IMAX,3D"], ["b", "14:00", "", None, "qa,voorpremiere"]]}
     assert not (tmp_path / "data" / "days" / "2026-12-01.json").exists()
     assert (tmp_path / "data" / "days" / "notes.txt").exists()
 

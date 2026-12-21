@@ -3,8 +3,8 @@
 The programme page (the Theater for WordPress plugin) lists every event as
 div.wp_theatre_event with a genre class ("genre-film"), the title, the date ("di 12 jan ‘27"),
 the start ("13:30") and the Ticketmatic ticket link. The images are wide banners, so no poster
-is taken. A "Verrassingsfilm" (surprise film) has no title to show and is left out.
-One request a night.
+is taken. A "Verrassingsfilm" (surprise film) is listed as it is: the runner shows it as a sneak
+preview. One request a night.
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ _TITLE = re.compile(r'<div class="wp_theatre_event_title"><a href="([^"]+)">(.*?
 _DATE = re.compile(r'<span class="startdate_date">(.*?)</span>', re.S)
 _TIME = re.compile(r'wp_theatre_event_starttime">\s*(\d{1,2})[:.](\d{2})')
 _TICKETS = re.compile(r'href="(https://apps\.ticketmatic\.com/widgets/kattendans/[^"]+)"')
-_SURPRISE = re.compile(r"^verrassingsfilm$", re.I)
 
 
 def parse(page: str, today: date) -> list[Show]:
@@ -31,7 +30,7 @@ def parse(page: str, today: date) -> list[Show]:
         if "genre-film" not in classes.split():
             continue
         title, when, start = _TITLE.search(item), _DATE.search(item), _TIME.search(item)
-        if not (title and when and start) or _SURPRISE.match(text(title.group(2))):
+        if not (title and when and start):
             continue
         label = re.sub(r"[‘'’]\s*(\d{2})\b", r"20\1", text(when.group(1)))  # "di 12 jan ‘27" -> "di 12 jan 2027"
         day = nl_date(label, today)

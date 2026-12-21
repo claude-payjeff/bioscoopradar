@@ -264,6 +264,11 @@ const STRINGS = {
     passLabel: 'Your film pass', passNone: 'All cinemas',
     passHint: 'Only show cinemas where your pass works. Saved in this browser.',
     formatLabel: 'Screen format', formatAll: 'All formats',
+    specialGroup: 'Special screenings', specialAll: 'All special screenings',
+    special_sneak: 'Sneak preview', special_voorpremiere: 'Preview', special_premiere: 'Premiere',
+    special_qa: 'With Q&A', special_intro: 'With introduction',
+    specialShort_sneak: 'Sneak', specialShort_voorpremiere: 'Preview', specialShort_premiere: 'Premiere',
+    specialShort_qa: 'Q&A', specialShort_intro: 'Intro',
     filmPageLink: v => `All showtimes of ${v.title}`,
     yourCinemas: 'Your cinemas', alsoNearby: 'Also nearby',
     favTip: "Star the cinemas you go to most: they'll be shown first from now on.", favTipBtn: 'Choose cinemas',
@@ -406,6 +411,11 @@ const STRINGS = {
     passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
     passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
     formatLabel: 'Zaalformaat', formatAll: 'Alle formaten',
+    specialGroup: 'Bijzondere voorstellingen', specialAll: 'Alle bijzondere voorstellingen',
+    special_sneak: 'Sneak preview', special_voorpremiere: 'Voorpremière', special_premiere: 'Première',
+    special_qa: 'Met Q&A', special_intro: 'Met inleiding',
+    specialShort_sneak: 'Sneak', specialShort_voorpremiere: 'Voorpremière', specialShort_premiere: 'Première',
+    specialShort_qa: 'Q&A', specialShort_intro: 'Inleiding',
     filmPageLink: v => `Alle voorstellingen van ${v.title}`,
     yourCinemas: 'Jouw bioscopen', alsoNearby: 'Ook in de buurt',
     favTip: 'Geef de bioscopen waar je vaak komt een ster: dan staan ze voortaan bovenaan.', favTipBtn: 'Kies bioscopen',
@@ -622,6 +632,7 @@ function compareCinemas(a, b) {
 let filmMeta = {};                // film id -> its entry in films.json
 let scheduleDays = [];            // days that have a day file
 let knownFormats = [];            // screen formats this week (for the dropdown)
+let knownSpecials = [];           // special screenings this week: sneak, voorpremiere, premiere, qa, intro
 let cinemaDays = {};              // cinema (as the day files name it) -> places in scheduleDays
 const movieById = new Map();
 const dayLoads = new Map();       // day -> Promise, once asked for
@@ -685,6 +696,7 @@ async function loadFilms() {
   filmMeta = data.films;
   scheduleDays = Array.isArray(data.days) ? data.days.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
   knownFormats = Array.isArray(data.formats) ? data.formats.filter(f => typeof f === 'string' && f) : [];
+  knownSpecials = Array.isArray(data.specials) ? data.specials.filter(f => SPECIALS.includes(f)) : [];
   cinemaDays = data.cinemaDays && typeof data.cinemaDays === 'object' ? data.cinemaDays : {};
   dataUpdatedAt = data.updatedAt || null;
   ratingsViaTmdb = /TMDB/.test(data.ratingsSource || '');
@@ -1191,6 +1203,21 @@ function goAttr(ticket, cinema, movie = null) {
   return ` data-go="${esc([ticket ? 'kaartjes' : 'website', cinema.id, movie && movie.id].filter(Boolean).join('/'))}"`;
 }
 
+// A screening's flags are screen formats ('IMAX', '3D') or, in lower case, what makes it special
+// (scraper/common.py special_label): a sneak preview, a preview before the release, a première, a Q&A
+// or an introduction. The special ones get an amber badge and their own group in the format menu.
+const SPECIALS = ['sneak', 'voorpremiere', 'premiere', 'qa', 'intro'];
+function formatsOf(s) { return (s.flags || []).filter(f => !SPECIALS.includes(f)); }
+function specialsOf(s) { return (s.flags || []).filter(f => SPECIALS.includes(f)); }
+function formatName(f) { return f === '*' ? t('specialAll') : SPECIALS.includes(f) ? t('special_' + f) : f; }
+function matchesFormat(s) {
+  if (!state.format) return true;
+  return state.format === '*' ? specialsOf(s).length > 0 : (s.flags || []).includes(state.format);
+}
+function specialBadges(s, short = false) {
+  return specialsOf(s).map(f => `<span class="inline-flex items-center px-1.5 rounded bg-amber-500/15 border border-amber-400/40 text-[10px] font-bold text-amber-300 leading-4" title="${esc(t('special_' + f))}">${esc(t((short ? 'specialShort_' : 'special_') + f))}</span>`).join(' ');
+}
+
 // slots: [{ time, version, url, flags }]. The version is marked on a pill only
 // when the film shows in both versions, so single-version films stay clean.
 function timePills(cinema, slots, showVersion = false, movie = null) {
@@ -1198,8 +1225,9 @@ function timePills(cinema, slots, showVersion = false, movie = null) {
   return slots.map(s => {
     const marks = [];
     if (showVersion && s.version && s.version !== 'AL') marks.push(s.version);
-    marks.push(...(s.flags || []));
-    const markHtml = marks.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(marks.join(' · '))}</span>` : '';
+    marks.push(...formatsOf(s));
+    const markHtml = (marks.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(marks.join(' · '))}</span>` : '')
+      + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '');
     const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
     const ticket = !!s.url && safeUrl(s.url) !== '#';
     const href = ticket ? safeUrl(s.url) : fallback;
@@ -1233,7 +1261,7 @@ function getFilteredMovies(date = state.date) {
     const byCinema = new Map();
     for (const s of movie.showtimes) {
       if (s.day !== date || !versionMatches(s.version)) continue;
-      if (state.format && !(s.flags || []).includes(state.format)) continue;
+      if (!matchesFormat(s)) continue;
       const cinema = getCinema(s.cinemaId);
       if (!cinema) continue;
       if (FOCUS_CINEMA ? cinema.id !== FOCUS_CINEMA : !isInRange(cinema.id)) continue;
@@ -1653,7 +1681,8 @@ function timelineRow(r, live) {
   const hasTicket = !!s.url && safeUrl(s.url) !== '#';
   const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
   const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
-  const flags = (s.flags || []).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(s.flags.join(' · '))}</span>` : '';
+  const flags = (formatsOf(s).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(formatsOf(s).join(' · '))}</span>` : '')
+    + specialBadges(s);
   const scores = scoreChipsHtml(r.movie.ratings);
   const label = `${r.movie.title}, ${s.time}, ${r.cinema.name}: ${t(hasTicket ? 'tickets' : 'website')}`;
   return `
@@ -1800,7 +1829,7 @@ function renderResults(keepTimelineLimit) {
   if (state.language !== 'ALL') chips.push(['lang', t(state.language === 'NL' ? 'hintNL' : 'hintOV')]);
   if (state.favsOnly) chips.push(['favs', t('hintFavs', { n: favoriteTheaterIds.size })]);
   if (state.pass && !FOCUS_CINEMA) chips.push(['pass', t('hintPass', { name: PASSES[state.pass].short })]);
-  if (state.format) chips.push(['format', t('hintFormat', { name: state.format })]);
+  if (state.format) chips.push(['format', state.format === '*' ? t('specialGroup') : t('hintFormat', { name: formatName(state.format) })]);
   if (state.search.trim()) chips.push(['search', `"${state.search.trim()}"`]);
   document.getElementById('activeFilterNotice').classList.toggle('hidden', chips.length === 0);
   document.getElementById('activeFilterText').innerHTML = chips.map(([id, label]) =>
@@ -2096,9 +2125,13 @@ function renderFormatOptions() {
   const found = new Set(knownFormats);
   const known = FORMAT_ORDER.filter(f => found.has(f));
   const rest = [...found].filter(f => !FORMAT_ORDER.includes(f)).sort();
-  if (state.format && !found.has(state.format)) state.format = '';
+  const specials = SPECIALS.filter(f => knownSpecials.includes(f));
+  if (state.format && !found.has(state.format) && !specials.includes(state.format) && !(state.format === '*' && specials.length)) state.format = '';
+  const special = specials.length ? [`<optgroup label="${esc(t('specialGroup'))}">`,
+    `<option value="*">${esc(t('specialAll'))}</option>`,
+    ...specials.map(f => `<option value="${f}">${esc(t('special_' + f))}</option>`), '</optgroup>'] : [];
   document.getElementById('formatSelect').innerHTML = [`<option value="">${esc(t('formatAll'))}</option>`]
-    .concat([...known, ...rest].map(f => `<option value="${esc(f)}">${esc(f)}</option>`)).join('');
+    .concat([...known, ...rest].map(f => `<option value="${esc(f)}">${esc(f)}</option>`), special).join('');
 }
 
 function clearAllTheaters() {
@@ -2210,7 +2243,7 @@ function actionButtons(slot, cinema, primaryShare, movie = null) {
 function renderShowing() {
   const { movie, cinema, day, slots, time } = showing;
   const slot = slots.find(s => s.time === time) || slots[0];
-  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...(slot.flags || [])].filter(Boolean).join(' · ');
+  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
   const timeChips = slots.length > 1 ? `
     <div class="mt-4">
       <p class="text-xs font-semibold text-zinc-400 mb-1.5">${esc(t('pickTime'))}</p>
@@ -2358,7 +2391,7 @@ function renderSharedShowing() {
   }
   sharedParams.found = { movie, cinema, day: sharedParams.day, slots, time: slot.time };
   const km = distanceTo(cinema.id);
-  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...(slot.flags || [])].filter(Boolean).join(' · ');
+  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
   box.innerHTML = `
     <section class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/30 shadow-lg" aria-labelledby="sharedTitle">
       <p class="text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2">${esc(t('sharedShowing'))}</p>

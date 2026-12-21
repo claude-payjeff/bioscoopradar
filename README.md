@@ -89,6 +89,18 @@ Cinemas name the same film differently: "Fanny & Alexander", "Fanny and Alexande
   (`possibleDuplicateFilms`), and `scraper.health` keeps one GitHub issue, "Possible duplicate films",
   with the list. It closes itself when the list is empty.
 
+### Special screenings
+
+Cinemas often put the occasion in the title: "Sneak Preview", "Film X - voorpremière",
+"Film X + nagesprek met de regisseur", "Q&A: Film X". `special_label` in `scraper/common.py` takes that
+label off the title, so the screening joins the film's own page, and keeps it as a flag on that one
+screening: `sneak`, `voorpremiere`, `premiere`, `qa` or `intro`. The site shows them as small amber
+badges, and the format menu has a "Bijzondere voorstellingen" group to list only those.
+
+Only the cinema's own title counts, never a film's synopsis: a national synopsis that mentions a
+premiere would otherwise mark every cinema's screenings. And only public screenings are listed: a
+closed screening (besloten, by invitation, members only) stays off the site even when it is announced.
+
 ### Blocked sites and Kinepolis
 
 Pathé and Kinepolis refuse requests from cloud networks: Pathé answers GitHub's runners with `403 Forbidden`. The options are:

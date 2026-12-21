@@ -164,3 +164,42 @@ def test_possible_duplicates_lists_look_alikes_but_not_sequels():
              "bridget-jones-diary": {"title": "Bridget Jones' Diary"}, "bridget-jones-s-baby": {"title": "Bridget Jones's Baby"}}
     pairs = run.possible_duplicates(films, {"different": [["bridget-jones-diary", "bridget-jones-s-baby"]]})
     assert [(p[0], p[2]) for p in pairs] == [("royal-ballet-de-notenkraker", "royal-ballet-opera-de-notenkraker")]
+
+
+def test_special_labels():
+    from scraper.common import special_label
+    cases = {
+        "You Can See Everything - voorpremière": ("You Can See Everything", ["voorpremiere"]),
+        "Laatbloeier + Q&A met de regisseur": ("Laatbloeier", ["qa"]),
+        "Voorpremière: Wicked": ("Wicked", ["voorpremiere"]),
+        "Amrum met inleiding": ("Amrum", ["intro"]),
+        "The Debut (voorpremière) + nagesprek": ("The Debut", ["voorpremiere", "qa"]),
+        "Sentimental Value - Nederlandse première": ("Sentimental Value", ["premiere"]),
+        "Verrassingsfilm": ("Sneak Preview", ["sneak"]),
+        "Sneak Preview (OV)": ("Sneak Preview", ["sneak"]),
+    }
+    for title, expected in cases.items():
+        assert special_label(title) == expected, title
+    # a label word inside a real title is no label
+    for title in ["When Harry Met Sally", "Cinemini: Spelen met eten", "The Premiere", "Introducing Lola", "Preview",
+                  "Billie Eilish - Hit Me Hard and Soft: The Tour", "Feestelijk Plezier met Peppa: De Bioscoopbelevenis"]:
+        assert special_label(title) == (title, []), title
+
+
+def test_special_screening_is_flagged_on_the_film_s_own_page():
+    films = _two_sources("You Can See Everything - voorpremière", "You Can See Everything")
+    assert list(films) == ["you-can-see-everything"]
+    assert films["you-can-see-everything"]["aliases"] == ["you-can-see-everything-voorpremiere"]   # old address redirects
+    day = window()[1]
+    vue_res = SourceResult("vue", cinemas={"1003": {"name": "Vue Hilversum", "city": "Hilversum", "chain": "Vue"}},
+                           films={"A": {"title": "Laatbloeier + Q&A"}, "S": {"title": "Sneak Preview"}},
+                           screenings=[Screening("A", "1003", f"{day}T14:00", "", "", ("3D",)),
+                                       Screening("S", "1003", f"{day}T21:00", "", "", ())])
+    house = SourceResult("rsb", cinemas={"filmhuis-bussum": {"legacyId": "filmhuis-bussum"}}, films={"B": {"title": "Laatbloeier"}},
+                         screenings=[Screening("B", "filmhuis-bussum", f"{day}T15:00", "", "", ())])
+    films, screenings, _, _ = run.build({"vue": vue_res, "rsb": house}, run.Registry(REG))
+    assert sorted(films) == ["laatbloeier", "sneak-preview"]
+    flags = {(s[0], s[1]): s[5] for s in screenings}
+    assert flags[("laatbloeier", "vue-hilversum")] == "3D,qa"
+    assert flags[("laatbloeier", "filmhuis-bussum")] == ""   # the other cinema's screening has no talk
+    assert flags[("sneak-preview", "vue-hilversum")] == "sneak"

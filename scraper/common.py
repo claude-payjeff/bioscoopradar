@@ -106,6 +106,50 @@ SERIES_PREFIX = re.compile(
     r"\s*[:|–-]\s*(?=\S)", re.I)
 
 
+# A screening that is more than the film: a sneak preview, a preview before the release, a première,
+# or a talk with it. Cinemas say so in the title ('You Can See Everything - voorpremière',
+# 'Laatbloeier + Q&A met de regisseur', 'Voorpremière: Wicked'); the label becomes a flag on that
+# cinema's screenings, and the film keeps one page. Codes, in the order the site shows them:
+SPECIALS = ("sneak", "voorpremiere", "premiere", "qa", "intro")
+_SPECIAL_WORDS = {
+    "voorpremiere": r"voorpremi[eè]re|avant[- ]?premi[eè]re|preview",
+    "premiere": r"(?:nederlandse |nl[- ])?premi[eè]re",
+    "qa": r"q\s*(?:&|and|en)\s*a|nagesprek|nabespreking|filmgesprek|meet\s*(?:&|and)\s*greet|in gesprek met",
+    "intro": r"inleiding|introductie|intro",
+}
+# Before the label: a separator, or "met"/"incl."/"plus" ('Amrum met inleiding'). After it, anything
+# ('+ Q&A met regisseur Eli Brown'). A bare space is not enough: 'When Harry Met Sally' stays.
+_LEAD = r"(?:\s*[-–:|+&/]\s*|\s*\(\s*|\s+(?=(?:met|incl\.?|inclusief|plus)\s))(?:(?:met|incl\.?|inclusief|plus|en)\s+)?(?:de\s+|een\s+)?"
+_SPECIAL_SUFFIX = {k: re.compile(rf"{_LEAD}(?:{w})\b.*$", re.I) for k, w in _SPECIAL_WORDS.items()}
+_SPECIAL_ANY = {k: re.compile(rf"\b(?:{w})\b", re.I) for k, w in _SPECIAL_WORDS.items()}
+_SPECIAL_PREFIX = {k: re.compile(rf"^\s*(?:{w})\s*[:|–-]\s*(?=\S)", re.I) for k, w in _SPECIAL_WORDS.items()}
+# A sneak's film is a secret: the title is only the label ('Sneak Preview', 'Verrassingsfilm').
+_SNEAK_ONLY = re.compile(r"^\s*(?:sneak(?:\s*preview)?|sneak\s*peek|verrassingsfilm|surprise\s*film)\s*(?:\([^)]*\))?\s*$", re.I)
+_SNEAK = re.compile(r"\bsneak\s*(?:preview|peek)?\b|\bverrassingsfilm\b", re.I)
+
+
+def special_label(title: str) -> tuple[str, list[str]]:
+    """'You Can See Everything - voorpremière' -> ('You Can See Everything', ['voorpremiere']);
+    'Laatbloeier + Q&A met de regisseur' -> ('Laatbloeier', ['qa']); 'Verrassingsfilm' -> ('Sneak Preview', ['sneak'])."""
+    title = title or ""
+    if _SNEAK_ONLY.match(title):
+        return "Sneak Preview", ["sneak"]
+    tags = ["sneak"] if _SNEAK.search(title) else []
+    changed = True
+    while changed:
+        changed = False
+        for code in _SPECIAL_WORDS:
+            for pattern in (_SPECIAL_SUFFIX[code], _SPECIAL_PREFIX[code]):
+                m = pattern.search(title)
+                rest = (title[:m.start()] + title[m.end():]).strip() if m else ""
+                if not rest:
+                    continue
+                # the label and whatever followed it: '(voorpremière) + nagesprek' holds two
+                tags += [c for c, w in _SPECIAL_ANY.items() if w.search(m.group(0)) and c not in tags]
+                title, changed = rest, True
+    return title.strip(" -–:|+&/("), sorted(tags, key=SPECIALS.index)
+
+
 def strip_series(title: str) -> str:
     """'Kleuterbios: Dikkie Dik 3: Dikkie Dik krijgt bezoek' -> 'Dikkie Dik 3: Dikkie Dik krijgt bezoek'."""
     return SERIES_PREFIX.sub("", title or "", count=1)

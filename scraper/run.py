@@ -32,7 +32,7 @@ from pathlib import Path
 import requests
 
 from .adapters import ccinema, cinemagouda, cineville, indie, jsonld, kinepolis, luxor, pathe, pauly, rsb, tricket, vista, vue
-from .common import (TZ, SourceResult, clean_title, haversine_km, slugify, strip_edition, strip_series,
+from .common import (TZ, SourceResult, clean_title, haversine_km, slugify, special_label, strip_edition, strip_series,
                      title_keys, window)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -198,7 +198,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             own = before
             keys = [before]
         else:
-            meta = {**meta, "title": strip_edition(meta.get("title") or "")}
+            # 'X - voorpremière' is film X; the label goes on the screenings (see special_label)
+            meta = {**meta, "title": strip_edition(special_label(meta.get("title") or "")[0])}
             keys = film_keys(meta, rules, imdb_ids)
             own = (title_keys(meta["title"], meta.get("originalTitle", "")) or [fallback])[0]
         fid = next((key_index[k] for k in keys if k in key_index), None)
@@ -229,9 +230,10 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
         mapping = {ref: registry.match(ref, info) for ref, info in res.cinemas.items()}
         unmapped = sorted(f"{info.get('name')} ({ref})" for ref, info in res.cinemas.items() if not mapping[ref])
 
-        film_ids = {}
+        film_ids, film_tags = {}, {}
         for ref, meta in res.films.items():
             film_ids[ref] = film_for(meta, slugify(ref))
+            film_tags[ref] = special_label(meta.get("title") or "")[1]
 
         claimed = {cid for cid in mapping.values() if cid and cid not in cinema_source}
         added, cinemas_used = 0, set()
@@ -239,7 +241,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             cid = mapping.get(s.cinema)
             if not cid or cid not in claimed or s.start[:10] not in days or s.film not in film_ids:
                 continue
-            rows.add((film_ids[s.film], cid, s.start, s.version, s.url, ",".join(s.flags)))
+            flags = list(s.flags) + [t for t in film_tags[s.film] if t not in s.flags]
+            rows.add((film_ids[s.film], cid, s.start, s.version, s.url, ",".join(flags)))
             cinemas_used.add(cid)
             added += 1
         for cid in cinemas_used:

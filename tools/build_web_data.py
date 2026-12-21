@@ -31,6 +31,8 @@ POSTER = re.compile(r"posters/([0-9a-f]{16})\.webp")
 TRAILER = re.compile(r"[A-Za-z0-9_-]{11}")
 FILM_KEYS = ("title", "originalTitle", "runtime", "kijkwijzer", "genres", "isKids", "synopsis", "url", "year")
 RATING_KEYS = ("imdb", "metacritic", "rt")
+# Screening labels, not screen formats (scraper/common.py SPECIALS): listed apart for the filter.
+SPECIALS = ("sneak", "voorpremiere", "premiere", "qa", "intro")
 
 
 def read_json(path: Path, default):
@@ -72,7 +74,7 @@ def build(root: Path = ROOT, log=print) -> dict:
     trailers = read_json(root / "data" / "trailers.json", {}).get("films") or {}
 
     by_day = defaultdict(lambda: defaultdict(list))
-    versions, formats = defaultdict(set), set()
+    versions, formats, specials = defaultdict(set), set(), set()
     for r in schedule.get("screenings") or []:
         if not isinstance(r, list) or len(r) < 3 or not re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", r[2] or ""):
             continue
@@ -81,7 +83,8 @@ def build(root: Path = ROOT, log=print) -> dict:
             continue
         by_day[start[:10]][cinema].append((fid, start, version, url, flags))
         versions[fid].add(version or "")
-        formats.update(f for f in str(flags or "").split(",") if f)
+        formats.update(f for f in str(flags or "").split(",") if f and f not in SPECIALS)
+        specials.update(f for f in str(flags or "").split(",") if f in SPECIALS)
 
     films = {}
     for fid in sorted(versions):
@@ -110,6 +113,7 @@ def build(root: Path = ROOT, log=print) -> dict:
     meta = {"schemaVersion": SCHEMA, "updatedAt": schedule.get("updatedAt"), "days": days,
             "cinemaDays": {c: sorted(v) for c, v in sorted(cinema_days.items())},
             "covered": sorted(schedule.get("cinemaSources") or {}), "formats": sorted(formats),
+            "specials": [s for s in SPECIALS if s in specials],
             "ratingsSource": ratings_file.get("source") or "", "films": films}
     written = write_if_changed(root / "data" / "films.json", compact(meta))
 
