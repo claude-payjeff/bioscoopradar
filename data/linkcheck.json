@@ -1,0 +1,151 @@
+{
+ "checked": "2026-12-21",
+ "links": 145,
+ "ok": 108,
+ "unchecked": [
+  "cinecitta-tilburg",
+  "cinema-de-winsinghhof-roden",
+  "cinema-floralis-lisse",
+  "cinema-gouda",
+  "cineworld-beverwijk",
+  "concordia-enschede",
+  "corso-castricum",
+  "de-koornbeurs-franeker",
+  "de-lieve-vrouw-amersfoort",
+  "de-molenberg-delfzijl",
+  "de-nieuwe-kolk-assen",
+  "filmhuis-botanique-breda",
+  "filmhuis-en-poppodium-gigant-apeldoorn",
+  "forum-groningen",
+  "forum-sittard",
+  "heerenstraat-theater-wageningen",
+  "lumiere-maastricht",
+  "mimik-deventer",
+  "schuur-haarlem",
+  "service-bioscoop-industry-cuijk",
+  "servicebioscoop-industry-veghel",
+  "theater-castellum-cinema-alphen-aan-den-rijn",
+  "theater-de-muze-noordwijk",
+  "visum-mundi-wageningen"
+ ],
+ "failing": {
+  "c-cinema-etten-leur": {
+   "url": "https://tickets.c-cinema.nl/cineserviceettenleur/nl/flow_configs/cineservice-ettenleur/steps/start/show/1329419",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "c-cinema-kiek-in-de-pot-bergen-op-zoom": {
+   "url": "https://tickets.c-cinema.nl/kiekindepot/nl/flow_configs/kiekindepot/steps/start/show/1329633",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "c-cinema-roosendaal": {
+   "url": "https://tickets.c-cinema.nl/cityroosendaal/nl/flow_configs/cityroosendaal/steps/start/show/1329481",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "cinema-de-vlugt-amsterdam": {
+   "url": "https://tickets.cinemadevlugt.nl/cinemadevlugt/nl/flow_configs/tickets/steps/start/show/1324225",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "de-fabriek-zaandam": {
+   "url": "https://tickets.de-fabriek.nl/fabriek/nl/flow_configs/webshop/steps/start/show/1336105",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "de-uitkijk-amsterdam": {
+   "url": "https://tickets.uitkijk.nl/uitkijk/nl/flow_configs/webshop/steps/start/show/1324967",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "eye-filmmuseum-amsterdam": {
+   "url": "https://kaarten.eyefilm.nl/eye/nl/flow_configs/webshop/steps/order/show/1336569",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "fc-hyena-amsterdam": {
+   "url": "https://tickets.fchyena.nl/fchyena/nl/flow_configs/fchy_1s/steps/start/show/1336216",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "filmtheater-de-witt-dordrecht": {
+   "url": "https://webshop.dewittdordrecht.nl/themoviesdordrecht/nl/flow_configs/tmd/steps/start/show/1336723",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "ketelhuis-amsterdam": {
+   "url": "https://tickets.ketelhuis.nl/ketelhuis/nl/flow_configs/webshop/steps/start/show/1336425",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "kriterion-amsterdam": {
+   "url": "https://tickets.kriterion.nl/kriterion/nl/flow_configs/webshop/steps/start/show/1336117",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "lab-1-eindhoven": {
+   "url": "https://tickets.lab-1.nl/lab1/en/flow_configs/webshop/steps/start/show/1337113",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  },
+  "lab111-amsterdam": {
+   "url": "https://tickets.lab111.nl/labcinema/nl/flow_configs/webshop/steps/start/show/1333316",
+   "result": "broken",
+   "status": 500,
+   "final": "",
+   "nights": 1,
+   "since": "2026-12-21",
+   "lastNight": "2026-12-21"
+  }
+ },
+ "broken": []
+}

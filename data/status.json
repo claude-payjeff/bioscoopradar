@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-21T18:06:14Z",
+ "updatedAt": "2026-12-21T20:07:44Z",
  "cinemasWithShowtimes": 207,
  "cinemasInRegistry": 250,
  "films": 334,
- "screenings": 23718,
+ "screenings": 24114,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 4425,
+   "screenings": 4972,
    "carriedOver": 0,
    "films": 62,
    "requests": 22,
@@ -16,13 +16,13 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 17.6
+   "seconds": 56.0
   },
   "pathe": {
    "ok": false,
    "cinemas": 0,
    "screenings": 0,
-   "carriedOver": 6808,
+   "carriedOver": 6627,
    "films": 0,
    "requests": 0,
    "via": "direct",
@@ -36,9 +36,9 @@
   "cineville": {
    "ok": true,
    "cinemas": 77,
-   "screenings": 7914,
+   "screenings": 8008,
    "carriedOver": 0,
-   "films": 281,
+   "films": 282,
    "requests": 16,
    "via": "direct",
    "unmappedCinemas": [
@@ -46,7 +46,7 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 9.9
+   "seconds": 10.5
   },
   "kinepolis": {
    "ok": false,
@@ -66,7 +66,7 @@
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 986,
+   "screenings": 975,
    "carriedOver": 0,
    "films": 80,
    "requests": 5,
@@ -74,12 +74,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.0
+   "seconds": 6.6
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 429,
+   "screenings": 419,
    "carriedOver": 0,
    "films": 20,
    "requests": 1,
@@ -87,25 +87,25 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.8
+   "seconds": 3.4
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 509,
+   "screenings": 499,
    "carriedOver": 0,
    "films": 17,
-   "requests": 2,
+   "requests": 3,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 303.9
+   "seconds": 488.9
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 500,
+   "screenings": 490,
    "carriedOver": 0,
    "films": 35,
    "requests": 3,
@@ -113,7 +113,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.8
+   "seconds": 4.1
   },
   "tricket": {
    "ok": true,
@@ -126,7 +126,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.5
+   "seconds": 1.6
   },
   "pauly": {
    "ok": true,
@@ -144,7 +144,7 @@
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 390,
+   "screenings": 382,
    "carriedOver": 0,
    "films": 21,
    "requests": 2,
@@ -157,7 +157,7 @@
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 210,
+   "screenings": 205,
    "carriedOver": 0,
    "films": 29,
    "requests": 1,
@@ -165,14 +165,14 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 0.9
+   "seconds": 1.7
   },
   "indie": {
    "ok": true,
    "cinemas": 39,
-   "screenings": 939,
+   "screenings": 929,
    "carriedOver": 0,
-   "films": 258,
+   "films": 256,
    "requests": 153,
    "via": "direct",
    "unmappedCinemas": [],
@@ -190,8 +190,8 @@
     },
     "forum-sittard": {
      "module": "scraper/adapters/indie/forumsittard.py",
-     "parsed": 60,
-     "inWindow": 13,
+     "parsed": 59,
+     "inWindow": 12,
      "error": "",
      "requests": 1
     },
@@ -212,21 +212,21 @@
     "cinema-zevenskoop-den-helder": {
      "module": "scraper/adapters/indie/zevenskoop.py",
      "parsed": 7,
-     "inWindow": 1,
+     "inWindow": 7,
      "error": "",
      "requests": 1
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 77,
-     "inWindow": 77,
+     "parsed": 76,
+     "inWindow": 76,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 325,
-     "inWindow": 170,
+     "parsed": 323,
+     "inWindow": 168,
      "error": "",
      "requests": 1
     },
@@ -246,8 +246,8 @@
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 82,
-     "inWindow": 62,
+     "parsed": 80,
+     "inWindow": 60,
      "error": "",
      "requests": 1
     },
@@ -274,8 +274,8 @@
     },
     "museon-omniversum-den-haag": {
      "module": "scraper/adapters/indie/omniversum.py",
-     "parsed": 61,
-     "inWindow": 61,
+     "parsed": 59,
+     "inWindow": 59,
      "error": "",
      "requests": 8
     },
@@ -393,8 +393,8 @@
     },
     "cinecitta-tilburg": {
      "module": "scraper/adapters/indie/cinecitta.py",
-     "parsed": 186,
-     "inWindow": 186,
+     "parsed": 182,
+     "inWindow": 182,
      "error": "",
      "requests": 38
     },
@@ -407,8 +407,8 @@
     },
     "fulcotheater-ijsselstein": {
      "module": "scraper/adapters/indie/fulco.py",
-     "parsed": 61,
-     "inWindow": 21,
+     "parsed": 60,
+     "inWindow": 20,
      "error": "",
      "requests": 2
     },
@@ -435,8 +435,8 @@
     },
     "de-koornbeurs-franeker": {
      "module": "scraper/adapters/indie/koornbeurs.py",
-     "parsed": 24,
-     "inWindow": 8,
+     "parsed": 23,
+     "inWindow": 7,
      "error": "",
      "requests": 1
     },
@@ -470,7 +470,7 @@
     },
     "theater-de-kattendans-bergeijk": {
      "module": "scraper/adapters/indie/kattendans.py",
-     "parsed": 4,
+     "parsed": 5,
      "inWindow": 0,
      "error": "",
      "requests": 1
@@ -505,8 +505,8 @@
     },
     "westland-theater-de-naald-naaldwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 46,
-     "inWindow": 46,
+     "parsed": 44,
+     "inWindow": 44,
      "error": "",
      "requests": 3
     },
@@ -581,7 +581,7 @@
      "requests": 1
     }
    },
-   "seconds": 167.3
+   "seconds": 177.8
   }
  },
  "possibleDuplicateFilms": []

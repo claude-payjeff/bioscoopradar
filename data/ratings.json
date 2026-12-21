@@ -665,6 +665,12 @@
    "metacritic": 65,
    "rt": 76
   },
+  "paris-texas": {
+   "imdbId": "tt0087884",
+   "imdb": 8.1,
+   "metacritic": 81,
+   "rt": 95
+  },
   "pearls-of-the-deep": {
    "imdbId": "tt0059581",
    "imdb": 6.5
@@ -2771,6 +2777,16 @@
    "checked": "2026-12-21",
    "search": 3,
    "via": "tmdb"
+  },
+  "paristexas|1984": {
+   "match": {
+    "imdbId": "tt0087884",
+    "imdb": 8.1,
+    "metacritic": 81,
+    "rt": 95
+   },
+   "checked": "2026-12-21",
+   "search": 3
   },
   "pearlsofthedeep|1965": {
    "match": {
