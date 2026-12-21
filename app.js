@@ -235,6 +235,8 @@ const STRINGS = {
     ageTitle: v => v.n ? `Kijkwijzer age rating: suitable from ${v.n} years` : 'Kijkwijzer age rating: suitable for all ages',
     imdbRating: 'IMDb rating', audienceRating: 'Audience rating', moviemeterRating: 'MovieMeter rating',
     metascoreTitle: v => `Metascore ${v.n}/100: the average of critics' reviews (Metacritic)`,
+    acclaimTitle: '81 or higher: acclaimed by nearly all critics',
+    acclaim: 'Acclaimed',
     imdbTitle: v => `IMDb rating ${v.n}/10: the average of IMDb users' votes`,
     rtTitle: v => `Rotten Tomatoes: ${v.n}% of critics' reviews are positive`,
     scoresCredit: 'Review scores (Metacritic, IMDb, Rotten Tomatoes) via',
@@ -375,6 +377,8 @@ const STRINGS = {
     ageTitle: v => v.n ? `Kijkwijzer-leeftijd: geschikt vanaf ${v.n} jaar` : 'Kijkwijzer-leeftijd: geschikt voor alle leeftijden',
     imdbRating: 'IMDb-score', audienceRating: 'Publieksscore', moviemeterRating: 'MovieMeter-score',
     metascoreTitle: v => `Metascore ${v.n}/100: het gemiddelde van recensies door critici (Metacritic)`,
+    acclaimTitle: '81 of hoger: vrijwel alle critici zijn lovend',
+    acclaim: 'Lovend',
     imdbTitle: v => `IMDb-score ${v.n}/10: het gemiddelde van stemmen door IMDb-gebruikers`,
     rtTitle: v => `Rotten Tomatoes: ${v.n}% van de recensies door critici is positief`,
     scoresCredit: 'Recensiescores (Metacritic, IMDb, Rotten Tomatoes) via',
@@ -1092,8 +1096,12 @@ function ratingClasses(n) {
   return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
 }
 
-// Metacritic's own colour bands: 61+ green, 40-60 yellow, 0-39 red.
+// Metacritic's own colour bands: 61+ green, 40-60 yellow, 0-39 red. 81 and up (Metacritic's
+// "universal acclaim") gets a thin gold ring as well. Not Metacritic's "Must-See" badge: that also
+// needs 15 reviews, a number OMDb doesn't give, so we don't use its name.
+const ACCLAIM = 81;
 function metascoreClasses(n) {
+  if (n >= ACCLAIM) return 'bg-[#00ce7a] text-zinc-950 ring-2 ring-amber-300';
   if (n >= 61) return 'bg-[#00ce7a] text-zinc-950';
   if (n >= 40) return 'bg-[#ffbd3f] text-zinc-950';
   return 'bg-[#ff6874] text-zinc-950';
@@ -1101,13 +1109,17 @@ function metascoreClasses(n) {
 
 // Scores on the test page: Metascore first (critics), then IMDb (audience) and Rotten Tomatoes.
 // Compact rows show one: the Metascore, else IMDb.
+function metascoreTip(n) {
+  return esc(t('metascoreTitle', { n }) + (n >= ACCLAIM ? ` · ${t('acclaimTitle')}` : ''));
+}
+
 function scoreBadgesHtml(r, compact = false) {
   if (!r) return '';
   const out = [];
   if (typeof r.metacritic === 'number') {
     out.push(compact
-      ? `<span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1 rounded-md text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${esc(t('metascoreTitle', { n: r.metacritic }))}">${r.metacritic}</span>`
-      : `<span class="inline-flex items-center gap-2" title="${esc(t('metascoreTitle', { n: r.metacritic }))}"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-base font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}">${r.metacritic}</span><span class="text-[11px] font-semibold leading-tight text-zinc-400">Meta-<br>score</span></span>`);
+      ? `<span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1 rounded-md text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`
+      : `<span class="inline-flex items-center gap-2" title="${metascoreTip(r.metacritic)}"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-base font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}">${r.metacritic}</span><span class="text-[11px] font-semibold leading-tight text-zinc-400">Meta-<br>score${r.metacritic >= ACCLAIM ? `<br><span class="text-amber-300">${esc(t('acclaim'))}</span>` : ''}</span></span>`);
   }
   if (typeof r.imdb === 'number' && !(compact && out.length)) {
     out.push(`<span class="inline-flex items-center gap-1.5 ${compact ? 'h-6' : 'h-9'} px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-1 rounded-[3px] bg-[#f5c518] text-zinc-950 text-[10px] font-black leading-4">IMDb</span><span class="${compact ? 'text-[11px]' : 'text-sm'} font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
@@ -1123,7 +1135,7 @@ function scoreChipsHtml(r) {
   if (!r) return '';
   const out = [];
   if (typeof r.metacritic === 'number') {
-    out.push(`<span class="inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1 rounded text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${esc(t('metascoreTitle', { n: r.metacritic }))}">${r.metacritic}</span>`);
+    out.push(`<span class="inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1 rounded text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`);
   }
   if (typeof r.imdb === 'number') {
     out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-0.5 rounded-[2px] bg-[#f5c518] text-zinc-950 text-[9px] font-black leading-[0.875rem]">IMDb</span><span class="text-[11px] font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
