@@ -215,6 +215,7 @@ const STRINGS = {
     starHint: 'Star the cinemas you visit most. Saved in this browser.',
     close: 'Close',
     enlargePoster: v => `Larger poster of ${v.title}`, aboutFilm: 'More about this film',
+    trailer: 'Watch the trailer', trailerTitle: 'Opens the trailer on YouTube, in a new window',
     filterCinemas: 'Filter cinemas',
     filterPlaceholder: 'Filter by name or city...',
     onlyInRadius: 'Only within radius',
@@ -354,6 +355,7 @@ const STRINGS = {
     starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
     close: 'Sluiten',
     enlargePoster: v => `Grotere poster van ${v.title}`, aboutFilm: 'Meer over deze film',
+    trailer: 'Bekijk de trailer', trailerTitle: 'Opent de trailer op YouTube, in een nieuw venster',
     filterCinemas: 'Filter bioscopen',
     filterPlaceholder: 'Filter op naam of plaats...',
     onlyInRadius: 'Alleen binnen de straal',
@@ -662,6 +664,7 @@ function movieFor(fid) {
     duration: Number(f.runtime) || null,
     synopsis: f.synopsis || '',
     url: f.url || '',
+    trailer: typeof f.trailer === 'string' && /^[A-Za-z0-9_-]{11}$/.test(f.trailer) ? f.trailer : '',   // a YouTube video id
     ratings: ratingByFilm[fid] || {},
     showtimes: [],
   };
@@ -1415,8 +1418,12 @@ function renderMovieCard(movie) {
   const titleHtml = page
     ? `<a href="${esc(page)}" title="${esc(t('filmPageLink', { title: movie.title }))}" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
     : esc(movie.title);
-  const about = FOCUS_FILM === movie.id && document.getElementById('film-info')
-    ? `<a href="#film-info" class="inline-block mt-2 text-sm font-semibold text-amber-400 hover:text-amber-300">${esc(t('aboutFilm'))} ↓</a>` : '';
+  // On the film's page: the trailer, as a link to YouTube (nothing from YouTube loads here).
+  const trailer = FOCUS_FILM === movie.id && movie.trailer
+    ? `<a href="https://www.youtube.com/watch?v=${esc(movie.trailer)}" target="_blank" rel="noopener noreferrer" title="${esc(t('trailerTitle'))}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300"><span aria-hidden="true">▶</span> ${esc(t('trailer'))} <span class="font-normal text-zinc-400">(YouTube)</span></a>` : '';
+  const info = FOCUS_FILM === movie.id && document.getElementById('film-info')
+    ? `<a href="#film-info" class="text-sm font-semibold text-amber-400 hover:text-amber-300">${esc(t('aboutFilm'))} ↓</a>` : '';
+  const about = trailer || info ? `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 mt-2">${trailer}${info}</div>` : '';
   const metaHtml = `
             <div class="flex flex-wrap items-center gap-2 mt-2">
               ${getKijkwijzerBadge(movie.kijkwijzer)}

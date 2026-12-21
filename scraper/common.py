@@ -149,6 +149,16 @@ def title_keys(*titles: str) -> list[str]:
     return keys
 
 
+_YOUTUBE = re.compile(r"^https?://(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|v/)|youtu\.be/)"
+                      r"([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")
+
+
+def youtube_id(url) -> str:
+    """'https://www.youtube.com/embed/nMQKPU006BE?v=nMQKPU006BE' -> 'nMQKPU006BE'; anything else -> ''."""
+    m = _YOUTUBE.match((url or "").strip()) if isinstance(url, str) else None
+    return m.group(1) if m else ""
+
+
 KIJKWIJZER = {"al": "AL", "0": "AL", "6": "6", "9": "9", "12": "12", "14": "14", "16": "16", "18": "18"}
 
 

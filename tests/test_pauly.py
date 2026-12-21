@@ -45,3 +45,8 @@ def test_other_days_and_helpers():
     assert pauly.version_of("", "NO|RO|EN|SV") == "OV"
     assert pauly.version_of("", "EN|NL") == ""
     assert pauly.version_of("", "NL") == "NL"
+
+
+def test_trailer_is_the_youtube_id():
+    films = {f["title"]: f for f in parsed().films.values()}
+    assert films["Dune: Part Three"]["trailer"] == "p0g6HUPnToo"

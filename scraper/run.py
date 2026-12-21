@@ -54,7 +54,8 @@ DIRECT = {"vue", "pathe", "cineville", "kinepolis", "rsb", "luxor", "ccinema", "
 PAUSED = {"kinepolis": "Kinepolis' firewall refuses plain requests to its API and its web pages, from home "
                        "connections too (Dec 2026); waiting for permission from Kinepolis"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
-FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "still", "isKids", "ratings", "url", "year")
+FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "still", "isKids", "ratings", "url", "year",
+               "trailer")  # trailer: a YouTube video id from the cinema's own listing
 
 
 class Registry:

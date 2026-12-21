@@ -10,7 +10,7 @@ import html as htmllib
 import re
 from datetime import datetime
 
-from ..common import PoliteSession, Screening, SourceResult, clean_title, normalize_genres, normalize_kijkwijzer, window
+from ..common import PoliteSession, youtube_id, Screening, SourceResult, clean_title, normalize_genres, normalize_kijkwijzer, window
 from .cineville import plain_text
 
 SITES = {
@@ -83,6 +83,7 @@ def add_programme(site: str, cinema_id: str, films: list[dict], shows: list[dict
                 "releaseDate": day_of(film.get("release", "")),
                 "isKids": bool(labels & KIDS_LABELS),
                 "url": site,
+                "trailer": youtube_id(film.get("trailer")),
             }
         result.cinemas.setdefault(cinema_id, {"name": cinema_id, "registryId": cinema_id})
         result.screenings.append(Screening(ref, cinema_id, f"{day}T{time.zfill(5)}",

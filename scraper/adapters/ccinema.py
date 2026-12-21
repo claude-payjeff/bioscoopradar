@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from ..common import (PoliteSession, Screening, SourceResult, clean_title, normalize_genres, normalize_kijkwijzer,
+from ..common import (youtube_id, PoliteSession, Screening, SourceResult, clean_title, normalize_genres, normalize_kijkwijzer,
                       slugify, window)
 from .cineville import local_start, plain_text
 
@@ -97,6 +97,7 @@ def add_films(films: list[dict], days: set, result: SourceResult):
                     "releaseDate": (f.get("releaseDate") or "")[:10],
                     "isKids": bool(f.get("kids")),
                     "url": url,
+                    "trailer": youtube_id(f.get("trailer")),
                 }
             elif f.get("kids"):
                 result.films[ref]["isKids"] = True

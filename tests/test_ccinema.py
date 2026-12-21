@@ -58,3 +58,18 @@ def test_titles_and_version_rules():
     assert ccinema.version_of("", "", "Nederlands ondertiteld") == "OV"
     assert ccinema.version_of("", "Nederlands, Frans, Engels", "Nederlands ondertiteld") == ""
     assert ccinema.version_of("", None, None) == ""
+
+
+def test_trailer_is_the_youtube_id():
+    films = {f["title"]: f for f in parsed().films.values()}
+    assert all(len(f["trailer"]) == 11 for f in films.values())
+
+
+def test_youtube_id_accepts_only_youtube_addresses():
+    from scraper.common import youtube_id
+    assert youtube_id("https://www.youtube.com/embed/nMQKPU006BE?v=nMQKPU006BE") == "nMQKPU006BE"
+    assert youtube_id("https://youtu.be/p0g6HUPnToo") == "p0g6HUPnToo"
+    assert youtube_id("https://www.youtube.com/watch?feature=x&v=p0g6HUPnToo") == "p0g6HUPnToo"
+    assert youtube_id("https://evil.example/watch?v=p0g6HUPnToo") == ""
+    assert youtube_id("https://www.youtube.com/watch?v=p0g6HUPnToo123") == ""
+    assert youtube_id(None) == ""

@@ -164,6 +164,15 @@ On a computer each film gets a large card: the poster on the left, a softly blur
 
 OMDb only knows a film by its English title, so foreign films at film houses ('Le fabuleux destin d'Amélie Poulain') aren't found there. With a free [TMDB](https://www.themoviedb.org/settings/api) key in the `TMDB_API_KEY` secret (the "API Key" or the longer "API Read Access Token", either works), a film OMDb misses is looked up on TMDB by its original or Dutch title, under the same title-and-year rule, and TMDB's IMDb number is used to get the scores from OMDb. Films found this way add TMDB's required notice to the footer. Without the key this step is skipped. Like the posters, the scores appear on every page.
 
+## Trailers
+
+`tools/fetch_trailers.py` finds a YouTube trailer per film after the scores: the cinema's own link first
+(C-Cinema and Pauly sites list one), else TMDB with the `TMDB_API_KEY` secret, by the film's IMDb number
+or exactly the same title and year. An official Dutch trailer is preferred, then English. The film's
+page links to it on YouTube; nothing from YouTube loads on our pages. Cineville has trailers too, but
+as large video files on its own paid image service, so we don't play them from our pages.
+`data/trailers.json` keeps the result; misses are retried after 7 days, finds checked after 30.
+
 ## The cinema registry (`data/cinemas.json`)
 
 250 cinemas: 67 chain cinemas, 100 film theatres and 83 independents. Each record looks like this:

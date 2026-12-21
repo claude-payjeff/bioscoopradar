@@ -15,7 +15,7 @@ the tools keep using it. The browser only needs the day it shows, so this writes
 A page loads films.json and the day it shows, then the other days in the background, so the
 first screen needs a sixth of the data. A film or cinema page loads the days of its film or cinema. Day files of days that are gone are removed.
 
-Run after fetch_posters and fetch_ratings: python tools/build_web_data.py
+Run after fetch_posters, fetch_ratings and fetch_trailers: python tools/build_web_data.py
 """
 import json
 import os
@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = 3
 DAY_FILE = re.compile(r"\d{4}-\d{2}-\d{2}\.json")
 POSTER = re.compile(r"posters/([0-9a-f]{16})\.webp")
+TRAILER = re.compile(r"[A-Za-z0-9_-]{11}")
 FILM_KEYS = ("title", "originalTitle", "runtime", "kijkwijzer", "genres", "isKids", "synopsis", "url", "year")
 RATING_KEYS = ("imdb", "metacritic", "rt")
 
@@ -68,6 +69,7 @@ def build(root: Path = ROOT, log=print) -> dict:
     posters = (read_json(root / "data" / "posters.json", {}).get("films") or {})
     ratings_file = read_json(root / "data" / "ratings.json", {})
     ratings = ratings_file.get("films") or {}
+    trailers = read_json(root / "data" / "trailers.json", {}).get("films") or {}
 
     by_day = defaultdict(lambda: defaultdict(list))
     versions, formats = defaultdict(set), set()
@@ -88,6 +90,8 @@ def build(root: Path = ROOT, log=print) -> dict:
         poster = POSTER.fullmatch(posters.get(fid) or "")
         if poster:
             out["poster"] = poster.group(1)
+        if TRAILER.fullmatch(trailers.get(fid) or ""):
+            out["trailer"] = trailers[fid]   # a YouTube video id
         scores = {k: ratings[fid][k] for k in RATING_KEYS if k in (ratings.get(fid) or {})}
         if scores:
             out["ratings"] = scores

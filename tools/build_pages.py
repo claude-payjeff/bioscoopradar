@@ -351,7 +351,19 @@ def film_ld(film, url, image):
     return data
 
 
-def film_section(film, places, rating, poster):
+TRAILER_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+
+
+def trailer_html(trailer):
+    """A link to the trailer on YouTube. Nothing from YouTube loads on our page: only a visitor who clicks goes there."""
+    if not TRAILER_ID.fullmatch(trailer or ""):
+        return ""
+    return (f'        <p class="mt-4"><a href="https://www.youtube.com/watch?v={trailer}" target="_blank" rel="noopener noreferrer" '
+            f'class="inline-flex items-center gap-2 rounded-lg bg-cinema-800 hover:bg-cinema-700 px-3 py-2 font-semibold text-zinc-100">'
+            f'<span aria-hidden="true">▶</span> Bekijk de trailer <span class="font-normal text-zinc-400">op YouTube</span></a></p>\n')
+
+
+def film_section(film, places, rating, poster, trailer=None):
     title = esc(film.get("title") or "")
     facts = film_facts(film)
     poster_html = (f'<img src="../../{esc(poster)}" alt="Poster van {title}" width="360" height="540" loading="lazy" '
@@ -362,6 +374,7 @@ def film_section(film, places, rating, poster):
         if film.get("originalTitle") and film["originalTitle"] != film.get("title") else "",
         scores_html(rating) if rating else "",
         f'        <p class="mt-3 text-zinc-300 leading-relaxed max-w-2xl">{esc(film["synopsis"])}</p>\n' if film.get("synopsis") else "",
+        trailer_html(trailer),
     ])
     rows = "\n".join(
         f'          <li><a href="../../{PAGES_DIR}/{slug}/" class="font-semibold text-zinc-200 hover:text-amber-400">{esc(name)}</a>: '
@@ -386,14 +399,14 @@ def film_section(film, places, rating, poster):
   </section>"""
 
 
-def film_page(template, fid, film, schedule, cinema_by_id, rating, poster, preview=None):
+def film_page(template, fid, film, schedule, cinema_by_id, rating, poster, preview=None, trailer=None):
     url = f"{SITE_URL}{FILM_DIR}/{fid}/"
     places = film_places(fid, schedule, cinema_by_id)
     texts = film_texts(film, places)
     # The link preview: the poster's JPEG copy when there is one (WhatsApp shows no WebP).
     image = f"{SITE_URL}{preview or poster}" if poster else None
     return app_page(template, base="../../", url=url, title=texts["title"], description=texts["description"],
-                    intro=texts["intro"], section=film_section(film, places, rating, poster),
+                    intro=texts["intro"], section=film_section(film, places, rating, poster, trailer),
                     preset={"film": fid}, ld=film_ld(film, url, image), image=image)
 
 
@@ -544,6 +557,7 @@ def build(root=ROOT):
     cinema_by_id = {c["id"]: c for c in cinemas}
     posters = read_json(root / "data" / "posters.json", {}).get("films") or {}
     ratings = read_json(root / "data" / "ratings.json", {}).get("films") or {}
+    trailers = read_json(root / "data" / "trailers.json", {}).get("films") or {}
 
     versions = asset_versions(root)
     index_path = root / "index.html"
@@ -587,7 +601,7 @@ def build(root=ROOT):
         preview = preview if preview and (root / preview).exists() else None
         write_if_changed(root / FILM_DIR / fid / "index.html",
                          versioned(film_page(template, fid, schedule["films"][fid], schedule, cinema_by_id,
-                                             ratings.get(fid), poster, preview), versions))
+                                             ratings.get(fid), poster, preview, trailers.get(fid)), versions))
         urls.append(f"{SITE_URL}{FILM_DIR}/{fid}/")
 
     test_target = root / TEST_DIR / "index.html"

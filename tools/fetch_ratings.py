@@ -155,8 +155,11 @@ class Tmdb:
             print(f"  TMDB request failed ({type(e).__name__})")
             return {}
 
-    def imdb_id(self, film: dict) -> str | None:
+    def movie_id(self, film: dict) -> int | None:
+        """TMDB's number for the film: exactly the same title, year within one."""
         year = film.get("year")
+        if not year:
+            return None
         for q in queries(film):
             data = self.get("/search/movie", query=q, language="nl-NL", include_adult="false")
             if data is None:
@@ -168,12 +171,18 @@ class Tmdb:
                     if best is None or abs(cy - year) < abs(best[0] - year):
                         best = (cy, c)
             if best:
-                ext = self.get(f"/movie/{int(best[1]['id'])}/external_ids")
-                if ext is None:
-                    raise LookupError("no TMDB requests left")
-                imdb = (ext or {}).get("imdb_id") or ""
-                return imdb if re.fullmatch(r"tt\d+", imdb) else None
+                return int(best[1]["id"])
         return None
+
+    def imdb_id(self, film: dict) -> str | None:
+        tmdb_id = self.movie_id(film)
+        if tmdb_id is None:
+            return None
+        ext = self.get(f"/movie/{tmdb_id}/external_ids")
+        if ext is None:
+            raise LookupError("no TMDB requests left")
+        imdb = (ext or {}).get("imdb_id") or ""
+        return imdb if re.fullmatch(r"tt\d+", imdb) else None
 
 
 def run(root: Path = ROOT, key: str | None = None, http=None, today: date | None = None, log=print,

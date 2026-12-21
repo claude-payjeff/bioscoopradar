@@ -109,7 +109,9 @@ def film_meta(p: dict) -> dict:
     # Older films often have no poster at Cineville, only a cover: a wide still from the film.
     # fetch_posters turns it into a poster-shaped picture when no source has a real poster.
     still = (assets.get("cover") or {}).get("url") or ""
-    synopsis = plain_text(loc.get("shortDescription") or "") or plain_text(loc.get("description") or "")[:300]
+    synopsis = plain_text(loc.get("shortDescription") or "") or plain_text(loc.get("description") or "")
+    if len(synopsis) > 300:   # cut at a word, not in the middle of one
+        synopsis = synopsis[:299].rsplit(" ", 1)[0].rstrip(",;:—–- ") + "…"
     return {
         "title": title,
         "originalTitle": "",
