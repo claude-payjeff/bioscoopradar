@@ -43,6 +43,10 @@ BOT = {401, 403, 429}
 NIGHTS = 2          # failed nights in a row before a cinema is reported
 GAP = 1.0           # seconds between two requests to the same host
 
+# A browser opening a link asks for a web page. The scraper's headers ask for JSON, and some
+# shops (the ".../flow_configs/.../show/<n>" ones) answer that with a 500.
+PAGE_HEADERS = {**BROWSER_HEADERS, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
+
 # TicketUnie's event pages need a session number, which the theatre's site (and our app.js,
 # withShopSession) makes up in the browser. Do the same, so we test what visitors get.
 _TICKETUNIE = re.compile(r"^https://secure\.ticketunie\.com/Widgets/\d+/\d+/TicketShop/\d+/\?")
@@ -107,7 +111,7 @@ def check(session: requests.Session, url: str) -> dict:
 def run(links: dict[str, str], previous: dict, today: str, fetch=None) -> dict:
     """Check every link (hosts in parallel, one request at a time per host)."""
     session = requests.Session()
-    session.headers.update(BROWSER_HEADERS)
+    session.headers.update(PAGE_HEADERS)
     fetch = fetch or (lambda url: check(session, url))
     by_host: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for ref, url in links.items():

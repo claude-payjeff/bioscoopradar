@@ -64,3 +64,8 @@ def test_reported_from_the_second_failed_night():
     answers[TU] = {"result": "ok", "status": 200, "final": ""}
     fixed = linkcheck.run(links, second, "2026-12-23", fetch)
     assert fixed["failing"] == {} and fixed["broken"] == []
+
+
+def test_asks_for_a_web_page_like_a_browser():
+    # Shops on ".../flow_configs/.../show/<n>" answer an Accept: application/json request with a 500.
+    assert linkcheck.PAGE_HEADERS["Accept"].startswith("text/html")
