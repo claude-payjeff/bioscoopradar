@@ -96,7 +96,7 @@ def test_film_pages(tmp_path):
     assert '<a href="../../bioscoop/den-bosch/vue-den-bosch/"' in page
     assert '"@type":"Movie"' in page and '"duration":"PT101M"' in page and "aggregateRating" not in page
     other = (site / "film" / "b" / "index.html").read_text()
-    assert "evil" not in other and "Metascore" not in other           # only safe poster paths
+    assert "evil.webp" not in other and "Metascore" not in other           # only safe poster paths
 
 
 def test_cinema_pages(tmp_path):

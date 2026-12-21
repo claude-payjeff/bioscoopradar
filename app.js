@@ -36,6 +36,15 @@ const CONFIG = {
 const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
 const STORAGE_KEY_LOC = 'bioscoopradar_location_v1';
 const STORAGE_KEY_VIEW = 'bioscoopradar_view_v1';
+const STORAGE_KEY_PASS = 'bioscoopradar_pass_v1';
+
+// Film passes: a visitor with one only wants the cinemas where it works.
+const PASSES = {
+  cineville: { name: 'Cineville', short: 'Cineville', test: c => !!c.cineville },
+  pathe: { name: 'Pathé Unlimited', short: 'Pathé', test: c => c.chain === 'Pathé' },
+};
+// Screen formats in the order the format menu lists them; any others follow alphabetically.
+const FORMAT_ORDER = ['IMAX', 'Dolby Cinema', '4DX', 'ScreenX', 'Infinity Vision', '70mm', '3D', 'Dolby Atmos'];
 
 // One-tap shortcuts on the start card. Fixed centre points, so a tap needs no lookup
 // and never asks the browser for the visitor's position.
@@ -247,6 +256,11 @@ const STRINGS = {
     noMatchText: 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.',
     hintKids: 'Kids films only', hintNL: 'NL spoken', hintOV: 'OV subtitled',
     hintFavs: v => `Favourites (${v.n})`,
+    hintPass: v => `${v.name} cinemas`, hintFormat: v => `${v.name} only`,
+    passLabel: 'Your film pass', passNone: 'All cinemas',
+    passHint: 'Only show cinemas where your pass works. Saved in this browser.',
+    formatLabel: 'Screen format', formatAll: 'All formats',
+    filmPageLink: v => `All showtimes of ${v.title}`,
     activeFilters: v => `Active filters: ${v.list}`,
     zeroResults: '0 results',
     nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
@@ -370,6 +384,11 @@ const STRINGS = {
     noMatchText: 'Zet het kinder-, taal- of favorietenfilter uit, zoek verder weg, of kies een andere dag.',
     hintKids: 'Alleen kinderfilms', hintNL: 'NL gesproken', hintOV: 'OV ondertiteld',
     hintFavs: v => `Favorieten (${v.n})`,
+    hintPass: v => `${v.name}-bioscopen`, hintFormat: v => `Alleen ${v.name}`,
+    passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
+    passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
+    formatLabel: 'Zaalformaat', formatAll: 'Alle formaten',
+    filmPageLink: v => `Alle voorstellingen van ${v.title}`,
     activeFilters: v => `Actieve filters: ${v.list}`,
     zeroResults: '0 resultaten',
     nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
@@ -458,6 +477,7 @@ function setUiLang(lang) {
   renderDateButtons();
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (!document.getElementById('loadingState').classList.contains('hidden')) return;
+  renderFormatOptions();
   renderFooter();
   render();
   if (!document.getElementById('theaterModal').classList.contains('hidden')) renderTheaterModalList();
@@ -514,6 +534,8 @@ const state = {
   kidsOnly: false,
   language: 'ALL',
   favsOnly: false,
+  pass: '',                       // '' or a PASSES key; remembered
+  format: '',                     // '' or a screen format such as 'IMAX'
   sortBy: 'distance',
   view: 'now',                    // 'now' (by start time), 'movie' or 'theater'; remembered once chosen
   location: null,                 // { label, lat, lon, source: 'search' | 'gps' }
@@ -682,6 +704,8 @@ function loadPersistedState() {
   } catch (e) { /* ignore */ }
   // A town page is about that town, whatever place was used last time.
   if (PAGE && PAGE.place) state.location = { ...PAGE.place, source: 'town' };
+  const savedPass = safeStorage.getItem(STORAGE_KEY_PASS);
+  if (savedPass && PASSES[savedPass]) state.pass = savedPass;
   const savedView = safeStorage.getItem(STORAGE_KEY_VIEW);
   if (['now', 'movie', 'theater'].includes(savedView)) state.view = savedView;
   // A film page lists its cinemas, a cinema page its programme (not saved as the visitor's choice).
@@ -1002,6 +1026,22 @@ function scoreBadgesHtml(r, compact = false) {
   return out.join('');
 }
 
+// Every score, small enough for a list row: Metascore, IMDb, Rotten Tomatoes.
+function scoreChipsHtml(r) {
+  if (!r) return '';
+  const out = [];
+  if (typeof r.metacritic === 'number') {
+    out.push(`<span class="inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1 rounded text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${esc(t('metascoreTitle', { n: r.metacritic }))}">${r.metacritic}</span>`);
+  }
+  if (typeof r.imdb === 'number') {
+    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-0.5 rounded-[2px] bg-[#f5c518] text-zinc-950 text-[9px] font-black leading-[0.875rem]">IMDb</span><span class="text-[11px] font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
+  }
+  if (typeof r.rt === 'number') {
+    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80 text-[11px] font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
+  }
+  return out.join('');
+}
+
 function getRatingBadgesHtml(ratings, compact = false) {
   if (CONFIG.showImages) return scoreBadgesHtml(ratings, compact);
   if (!ratings) return '';
@@ -1030,6 +1070,11 @@ function favButton(cinema, big = false) {
 function distanceBadge(cinemaId) {
   const km = distanceTo(cinemaId);
   return km == null ? '' : `<span class="text-xs text-amber-300/80 font-semibold tabular-nums">${formatKm(km)}</span>`;
+}
+
+// This site's own page for a film (film/<id>/), built for every film with screenings.
+function filmPageHref(movie) {
+  return /^[a-z0-9][a-z0-9-]*$/.test(movie.id) ? `${BASE}film/${movie.id}/` : '';
 }
 
 function cinemaLink(cinema) {
@@ -1077,10 +1122,13 @@ function getFilteredMovies(date = state.date) {
     const byCinema = new Map();
     for (const s of movie.showtimes) {
       if (s.day !== date || !versionMatches(s.version)) continue;
+      if (state.format && !(s.flags || []).includes(state.format)) continue;
       const cinema = getCinema(s.cinemaId);
       if (!cinema) continue;
       if (FOCUS_CINEMA ? cinema.id !== FOCUS_CINEMA : !isInRange(cinema.id)) continue;
       if (state.favsOnly && !favoriteTheaterIds.has(cinema.id)) continue;
+      // A cinema page is about that cinema, whatever pass the visitor has.
+      if (state.pass && !FOCUS_CINEMA && !PASSES[state.pass].test(cinema)) continue;
       if (!movieMatch) {
         const cinemaMatch = cinema.name.toLowerCase().includes(q) || (cinema.city || '').toLowerCase().includes(q);
         if (!cinemaMatch) continue;
@@ -1139,6 +1187,15 @@ function updateControlStyles() {
   document.getElementById('kidsStatusDot').className = `w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
   document.getElementById('favToggle').className = state.favsOnly ? toggleOn : toggleOff;
   document.getElementById('favCountBadge').textContent = favoriteTheaterIds.size;
+
+  // The cinemas button shows the pass in use, so a hidden filter never surprises anyone.
+  const pass = PASSES[state.pass];
+  document.getElementById('cinemasBtn').className = pass ? toggleOn : toggleOff;
+  document.getElementById('cinemasBtnLabel').textContent = pass ? pass.short : t('cinemas');
+  document.getElementById('passDot').classList.toggle('hidden', !pass);
+  const formatSelect = document.getElementById('formatSelect');
+  formatSelect.value = state.format;
+  formatSelect.className = `${formatSelect.options.length > 1 ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer ${state.format ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const active = btn.dataset.lang === state.language;
@@ -1306,14 +1363,22 @@ function renderTheaterCard({ cinema, items }) {
     const meta = [];
     if (movie.duration) meta.push(t('minutes', { n: movie.duration }));
     if (movie.genres.length) meta.push(movie.genres.map(genreLabel).join(', '));
+    const page = FOCUS_FILM ? '' : filmPageHref(movie);
+    const linkTitle = page ? ` title="${esc(t('filmPageLink', { title: movie.title }))}"` : '';
+    const title = page
+      ? `<a href="${esc(page)}"${linkTitle} class="text-sm font-bold text-white hover:text-amber-400 transition">${esc(movie.title)}</a>`
+      : `<span class="text-sm font-bold text-white">${esc(movie.title)}</span>`;
+    const poster = page && CONFIG.showImages
+      ? `<a href="${esc(page)}" tabindex="-1" aria-hidden="true" class="shrink-0">${posterHtml(movie, 'row')}</a>`
+      : posterHtml(movie, 'row');
     return `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-cinema-800/80 first:border-t-0">
         <div class="sm:max-w-[45%] sm:shrink-0 flex items-center gap-3">
-          ${posterHtml(movie, 'row')}
+          ${poster}
           <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-sm font-bold text-white">${esc(movie.title)}</span>
-            ${getRatingBadgesHtml(movie.ratings, true)}
+            ${title}
+            ${scoreChipsHtml(movie.ratings)}
             ${getKijkwijzerBadge(movie.kijkwijzer)}
             ${getLanguageBadge(movie.language)}
           </div>
@@ -1422,6 +1487,7 @@ function timelineRow(r, live) {
   const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
   const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
   const flags = (s.flags || []).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(s.flags.join(' · '))}</span>` : '';
+  const scores = scoreChipsHtml(r.movie.ratings);
   return `
     <a href="${href}" target="_blank" rel="noopener" data-at="${r.at}" ${live ? 'data-live="1"' : ''}
        title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}"
@@ -1436,6 +1502,7 @@ function timelineRow(r, live) {
           <span class="font-bold text-white truncate">${esc(r.movie.title)}</span>
           ${r.movie.isKids ? '<span class="shrink-0" aria-hidden="true">🧸</span>' : ''}
         </div>
+        ${scores || r.movie.duration ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">${scores}${r.movie.duration ? `<span class="text-xs text-zinc-400 font-medium tabular-nums">${esc(t('minutes', { n: r.movie.duration }))}</span>` : ''}</div>` : ''}
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
           <span><span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
           ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
@@ -1521,6 +1588,8 @@ function render(keepTimelineLimit = false) {
   if (state.kidsOnly) hints.push(t('hintKids'));
   if (state.language !== 'ALL') hints.push(t(state.language === 'NL' ? 'hintNL' : 'hintOV'));
   if (state.favsOnly) hints.push(t('hintFavs', { n: favoriteTheaterIds.size }));
+  if (state.pass && !FOCUS_CINEMA) hints.push(t('hintPass', { name: PASSES[state.pass].short }));
+  if (state.format) hints.push(t('hintFormat', { name: state.format }));
   if (state.search.trim()) hints.push(`"${state.search.trim()}"`);
   document.getElementById('activeFilterNotice').classList.toggle('hidden', hints.length === 0);
   document.getElementById('activeFilterText').textContent = hints.length ? t('activeFilters', { list: hints.join(' · ') }) : '';
@@ -1611,6 +1680,8 @@ function resetAllFilters() {
   state.kidsOnly = false;
   state.language = 'ALL';
   state.favsOnly = false;
+  state.format = '';
+  setPass('');
   document.getElementById('searchInput').value = '';
   render();
 }
@@ -1636,6 +1707,7 @@ function renderTheaterModalList() {
   const list = cinemas
     .filter(c => !q || c.name.toLowerCase().includes(q) || (c.city || '').toLowerCase().includes(q))
     .filter(c => q || !rangeOnly || isInRange(c.id))
+    .filter(c => !state.pass || PASSES[state.pass].test(c))
     .sort(compareCinemas);
   const shown = list.slice(0, 150);
 
@@ -1658,6 +1730,28 @@ function renderTheaterModalList() {
     + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-500">${esc(t('noCinemasMatch'))}</p>` : '');
 
   document.getElementById('modalFavSummary').textContent = t('nFavourites', { n: favoriteTheaterIds.size });
+  document.querySelectorAll('.pass-btn').forEach(btn => {
+    const active = btn.dataset.pass === state.pass;
+    btn.setAttribute('aria-pressed', String(active));
+    btn.className = `pass-btn px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 border-amber-400 text-zinc-950' : 'bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white'}`;
+  });
+}
+
+function setPass(pass) {
+  state.pass = PASSES[pass] ? pass : '';
+  if (state.pass) safeStorage.setItem(STORAGE_KEY_PASS, state.pass);
+  else safeStorage.removeItem(STORAGE_KEY_PASS);
+}
+
+// The format menu lists only formats that have screenings in this week's schedule.
+function renderFormatOptions() {
+  const found = new Set();
+  for (const m of movies) for (const s of m.showtimes) for (const f of s.flags || []) found.add(f);
+  const known = FORMAT_ORDER.filter(f => found.has(f));
+  const rest = [...found].filter(f => !FORMAT_ORDER.includes(f)).sort();
+  if (state.format && !found.has(state.format)) state.format = '';
+  document.getElementById('formatSelect').innerHTML = [`<option value="">${esc(t('formatAll'))}</option>`]
+    .concat([...known, ...rest].map(f => `<option value="${esc(f)}">${esc(f)}</option>`)).join('');
 }
 
 function clearAllTheaters() {
@@ -1731,6 +1825,12 @@ async function init() {
   setInterval(tickTimeline, 30 * 1000);
   document.addEventListener('visibilitychange', tickTimeline);
   document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
+  document.getElementById('formatSelect').addEventListener('change', e => { state.format = e.target.value; render(); });
+  document.querySelectorAll('.pass-btn').forEach(btn => btn.addEventListener('click', () => {
+    setPass(btn.dataset.pass);
+    renderTheaterModalList();
+    render();
+  }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheaterModal(); });
   document.addEventListener('click', onActionClick);
 
@@ -1746,6 +1846,7 @@ async function init() {
   document.getElementById('loadingState').classList.add('hidden');
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (state.location) saveLocation();
+  renderFormatOptions();
   if (FOCUS_FILM || FOCUS_CINEMA) openOnFirstDayWithShows();
   renderFooter();
   render();
