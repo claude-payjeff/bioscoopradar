@@ -261,7 +261,8 @@ const STRINGS = {
     passHint: 'Only show cinemas where your pass works. Saved in this browser.',
     formatLabel: 'Screen format', formatAll: 'All formats',
     filmPageLink: v => `All showtimes of ${v.title}`,
-    activeFilters: v => `Active filters: ${v.list}`,
+    filters: 'Filters', change: 'Change', searchToggle: 'Search', filmLanguage: 'Film language',
+    showResults: v => `Show ${v.what}`, removeFilter: v => `Remove filter: ${v.name}`,
     zeroResults: '0 results',
     nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
     coverageFooter: v => `Showtimes currently available for ${v.covered} of ${v.total} cinemas in the Netherlands — more are being added.`,
@@ -389,7 +390,8 @@ const STRINGS = {
     passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
     formatLabel: 'Zaalformaat', formatAll: 'Alle formaten',
     filmPageLink: v => `Alle voorstellingen van ${v.title}`,
-    activeFilters: v => `Actieve filters: ${v.list}`,
+    filters: 'Filters', change: 'Wijzigen', searchToggle: 'Zoeken', filmLanguage: 'Taal van de film',
+    showResults: v => `Toon ${v.what}`, removeFilter: v => `Filter weghalen: ${v.name}`,
     zeroResults: '0 resultaten',
     nFilms: v => `${v.n} film${v.n === 1 ? '' : 's'}`,
     coverageFooter: v => `Voorstellingen nu beschikbaar voor ${v.covered} van de ${v.total} bioscopen in Nederland. Er komen er steeds meer bij.`,
@@ -771,10 +773,14 @@ let locationRequestSeq = 0;
 function nextLocationRequest() { return ++locationRequestSeq; }
 function isLatestLocationRequest(seq) { return seq === locationRequestSeq; }
 
+// Phones: the location controls fold into one line once a place is chosen.
+let locationOpen = false;
+
 function setLocation(loc) {
   nextLocationRequest();
   state.location = loc;
   distanceCache = new Map();
+  locationOpen = false;
   document.getElementById('locationInput').value = displayLabel(loc);
   saveLocation();
   render();
@@ -785,7 +791,13 @@ function clearLocation() {
   document.getElementById('locationInput').focus();
 }
 
+function toggleLocationPanel() {
+  locationOpen = !locationOpen;
+  renderLocationSummary();
+}
+
 function focusLocationInput() {
+  if (state.location && !locationOpen) { locationOpen = true; renderLocationSummary(); }
   const input = document.getElementById('locationInput');
   input.scrollIntoView({ block: 'center', behavior: 'smooth' });
   input.focus();
@@ -1193,6 +1205,14 @@ function updateControlStyles() {
   document.getElementById('cinemasBtn').className = pass ? toggleOn : toggleOff;
   document.getElementById('cinemasBtnLabel').textContent = pass ? pass.short : t('cinemas');
   document.getElementById('passDot').classList.toggle('hidden', !pass);
+  // Phones: the Filters button counts the filters in use (the search has its own field).
+  const nActive = [state.kidsOnly, state.language !== 'ALL', state.favsOnly, !!pass, !!state.format].filter(Boolean).length;
+  document.getElementById('filtersBtn').className = `sm:hidden max-[379px]:px-2.5 ${nActive ? toggleOn : toggleOff}`;
+  const filterCount = document.getElementById('filterCount');
+  filterCount.textContent = nActive;
+  filterCount.classList.toggle('hidden', !nActive);
+  updateSearchBox();
+
   const formatSelect = document.getElementById('formatSelect');
   formatSelect.value = state.format;
   formatSelect.className = `${formatSelect.options.length > 1 ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer ${state.format ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
@@ -1207,7 +1227,7 @@ function updateControlStyles() {
     const unavailable = btn.dataset.view === 'now' && !state.location;
     btn.disabled = unavailable;
     btn.title = unavailable ? t('byTimeNeedsLocation') : '';
-    btn.className = `view-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : unavailable ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-white'}`;
+    btn.className = `view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : unavailable ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-white'}`;
   });
 
   const sortSelect = document.getElementById('sortSelect');
@@ -1222,6 +1242,20 @@ function renderLocationSummary() {
   const coverage = document.getElementById('coverageNotice');
   hint.classList.toggle('hidden', !!state.location);
   document.getElementById('filterBar').classList.toggle('max-sm:hidden', !state.location);
+
+  // Phones, once a place is chosen: one line ("Utrecht · 15 km") that opens the controls below it.
+  const folded = !!state.location;
+  const chip = document.getElementById('locationChip');
+  chip.classList.toggle('max-sm:flex', folded);
+  chip.setAttribute('aria-expanded', String(locationOpen));
+  document.getElementById('locationChipArrow').classList.toggle('rotate-180', locationOpen);
+  const panel = document.getElementById('locationPanel');
+  panel.classList.toggle('max-sm:hidden', folded && !locationOpen);
+  panel.classList.toggle('max-sm:mt-2', folded && locationOpen);
+  if (folded) {
+    document.getElementById('locationChipText').textContent =
+      `${placeName(state.location)} · ${state.radiusKm ? `${state.radiusKm} km` : t('allOfNL')}`;
+  }
 
   const inRange = cinemas.filter(c => isInRange(c.id));
   const withData = inRange.filter(c => cinemasWithData.has(c.id));
@@ -1580,6 +1614,13 @@ function tickTimeline() {
 }
 
 function render(keepTimelineLimit = false) {
+  renderResults(keepTimelineLimit);
+  // The phone filter sheet closes with a button that says how much there is to see.
+  document.getElementById('showResultsBtn').textContent =
+    t('showResults', { what: document.getElementById('resultSummary').textContent || t('zeroResults') });
+}
+
+function renderResults(keepTimelineLimit) {
   if (!keepTimelineLimit) timelineLimit = TIMELINE_PAGE;
   updateControlStyles();
   renderLocationSummary();
@@ -1590,15 +1631,18 @@ function render(keepTimelineLimit = false) {
   const view = effectiveView();
   container.className = view === 'now' ? 'space-y-2' : 'space-y-5';
 
-  const hints = [];
-  if (state.kidsOnly) hints.push(t('hintKids'));
-  if (state.language !== 'ALL') hints.push(t(state.language === 'NL' ? 'hintNL' : 'hintOV'));
-  if (state.favsOnly) hints.push(t('hintFavs', { n: favoriteTheaterIds.size }));
-  if (state.pass && !FOCUS_CINEMA) hints.push(t('hintPass', { name: PASSES[state.pass].short }));
-  if (state.format) hints.push(t('hintFormat', { name: state.format }));
-  if (state.search.trim()) hints.push(`"${state.search.trim()}"`);
-  document.getElementById('activeFilterNotice').classList.toggle('hidden', hints.length === 0);
-  document.getElementById('activeFilterText').textContent = hints.length ? t('activeFilters', { list: hints.join(' · ') }) : '';
+  // Every filter in use is a chip above the results; tapping one removes that filter only.
+  const chips = [];
+  if (state.kidsOnly) chips.push(['kids', t('hintKids')]);
+  if (state.language !== 'ALL') chips.push(['lang', t(state.language === 'NL' ? 'hintNL' : 'hintOV')]);
+  if (state.favsOnly) chips.push(['favs', t('hintFavs', { n: favoriteTheaterIds.size })]);
+  if (state.pass && !FOCUS_CINEMA) chips.push(['pass', t('hintPass', { name: PASSES[state.pass].short })]);
+  if (state.format) chips.push(['format', t('hintFormat', { name: state.format })]);
+  if (state.search.trim()) chips.push(['search', `"${state.search.trim()}"`]);
+  document.getElementById('activeFilterNotice').classList.toggle('hidden', chips.length === 0);
+  document.getElementById('activeFilterText').innerHTML = chips.map(([id, label]) =>
+    `<button data-action="removeFilter" data-id="${id}" class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 hover:text-white font-semibold transition" aria-label="${esc(t('removeFilter', { name: label }))}">${esc(label)}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>`
+  ).join('');
 
   const showEmpty = () => {
     container.innerHTML = '';
@@ -1690,6 +1734,62 @@ function resetAllFilters() {
   setPass('');
   document.getElementById('searchInput').value = '';
   render();
+}
+
+function removeFilter(id) {
+  if (id === 'kids') state.kidsOnly = false;
+  else if (id === 'lang') state.language = 'ALL';
+  else if (id === 'favs') state.favsOnly = false;
+  else if (id === 'pass') setPass('');
+  else if (id === 'format') state.format = '';
+  else if (id === 'search') { state.search = ''; document.getElementById('searchInput').value = ''; }
+  render();
+  // Keyboard users keep their place: on to the next chip, or the Filters button when none are left.
+  const next = document.querySelector('#activeFilterText button');
+  (next || document.getElementById(window.matchMedia(PHONE_QUERY).matches ? 'filtersBtn' : 'searchInput')).focus({ preventScroll: true });
+}
+
+// =========================================================================
+// PHONES: FILTER SHEET AND FOLDING SEARCH
+// =========================================================================
+const PHONE_QUERY = '(max-width: 639.98px)';   // below Tailwind's sm breakpoint
+let filterSheetOpen = false;
+let searchOpen = false;
+
+function setFilterSheet(open) {
+  const wasOpen = filterSheetOpen;
+  filterSheetOpen = open;
+  const panel = document.getElementById('filterPanel');
+  panel.classList.toggle('is-open', open);
+  document.getElementById('filterBackdrop').classList.toggle('hidden', !open);
+  document.getElementById('filtersBtn').setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('overflow-hidden', open);
+  if (open) {
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.querySelector('[data-action="closeFilterSheet"]').focus();
+  } else {
+    panel.removeAttribute('role');
+    panel.removeAttribute('aria-modal');
+    if (wasOpen && window.matchMedia(PHONE_QUERY).matches) document.getElementById('filtersBtn').focus({ preventScroll: true });
+  }
+}
+
+// On phones the search field folds away once a place is chosen; it stays open while it holds a search.
+function updateSearchBox() {
+  const foldable = !!state.location;
+  const shown = !foldable || searchOpen || !!state.search;
+  document.getElementById('searchBox').classList.toggle('max-sm:hidden', !shown);
+  const toggle = document.getElementById('searchToggle');
+  toggle.classList.toggle('max-sm:block', foldable);
+  toggle.setAttribute('aria-expanded', String(shown));
+}
+
+function toggleSearch() {
+  const shown = searchOpen || !!state.search;
+  searchOpen = !shown;
+  updateSearchBox();
+  if (searchOpen || state.search) document.getElementById('searchInput').focus();
 }
 
 // =========================================================================
@@ -1855,7 +1955,13 @@ async function init() {
     renderTheaterModalList();
     render();
   }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheaterModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
+    else if (filterSheetOpen) setFilterSheet(false);
+  });
+  // Turning a phone sideways can make the screen wide enough for the normal filter row.
+  window.matchMedia(PHONE_QUERY).addEventListener('change', e => { if (!e.matches) setFilterSheet(false); });
   document.addEventListener('click', onActionClick);
 
   try {
@@ -1890,14 +1996,19 @@ const ACTIONS = {
   clearLocation: () => clearLocation(),
   clearSearch: () => clearSearch(),
   closeTheaterModal: () => closeTheaterModal(),
+  closeFilterSheet: () => setFilterSheet(false),
   dismissStorageBanner: () => document.getElementById('storageFallbackBanner').classList.add('hidden'),
   focusLocationInput: () => focusLocationInput(),
+  openFilterSheet: () => setFilterSheet(true),
   openTheaterModal: () => openTheaterModal(),
+  removeFilter: el => removeFilter(el.dataset.id),
   resetAllFilters: () => resetAllFilters(),
   showMoreTimeline: () => showMoreTimeline(),
   toggleFavFilter: () => toggleFavFilter(),
   toggleFavorite: el => toggleFavorite(el.dataset.id),
   toggleKidsFilter: () => toggleKidsFilter(),
+  toggleLocationPanel: () => toggleLocationPanel(),
+  toggleSearch: () => toggleSearch(),
   useMyLocation: () => useMyLocation(),
   widenRadius: () => widenRadius(),
 };

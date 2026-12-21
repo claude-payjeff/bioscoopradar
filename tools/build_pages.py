@@ -236,9 +236,9 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
         ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         page = replace_once(page, "</head>", f'  <script type="application/ld+json">{ld_json}</script>\n</head>')
     # The page's own heading is its h1; the logo links home.
-    page = replace_once(page, '<a href="./" class="flex items-center gap-3"', f'<a href="{base}" class="flex items-center gap-3"')
-    page = replace_once(page, '<h1 class="text-xl font-extrabold tracking-tight text-white">',
-                        '<div class="text-xl font-extrabold tracking-tight text-white">')
+    page = replace_once(page, '<a href="./" class="flex items-center gap-2.5 sm:gap-3"', f'<a href="{base}" class="flex items-center gap-2.5 sm:gap-3"')
+    page = replace_once(page, '<h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">',
+                        '<div class="text-lg sm:text-xl font-extrabold tracking-tight text-white">')
     page = replace_once(page, "</h1>", "</div>")
     nl = intro["nl"]
     page = replace_marked(page, "PAGE_INTRO",

@@ -40,3 +40,29 @@ details > summary::-webkit-details-marker { display: none; }
 .prose-page p, .prose-page li { color: #d4d4d8; line-height: 1.65; margin: .5rem 0; }
 .prose-page ul { list-style: disc; padding-left: 1.25rem; }
 .prose-page a { color: #fbbf24; text-decoration: underline; }
+
+/* Filters. Wide screens: one row in the filter bar (sm:flex on #filterPanel).
+   Phones: hidden until the Filters button opens them as a sheet from the bottom of the screen. */
+.sheet-only { display: none; }
+@media (max-width: 639.98px) {
+  .filter-panel { display: none; }
+  .filter-panel.is-open {
+    display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .625rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    max-height: 85vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: .75rem 1rem 0;
+    background: #121216; border-top: 1px solid #32323e; border-radius: 1.25rem 1.25rem 0 0;
+    box-shadow: 0 -24px 48px rgba(0, 0, 0, .55);
+  }
+  .filter-panel.is-open .sheet-only { display: flex; align-items: center; }
+  .filter-panel.is-open .sheet-head { justify-content: space-between; }
+  .filter-panel.is-open > button,
+  .filter-panel.is-open > select { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
+  .filter-panel.is-open > .seg { display: flex; }
+  .filter-panel.is-open > .seg > button { flex: 1 1 0; padding-top: .625rem; padding-bottom: .625rem; }
+  .filter-panel.is-open .sheet-foot {
+    position: sticky; bottom: 0; gap: .625rem; margin: .25rem -1rem 0;
+    padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+    background: #121216; border-top: 1px solid #22222b;
+  }
+}
