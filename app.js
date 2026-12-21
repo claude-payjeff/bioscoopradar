@@ -1290,9 +1290,13 @@ function renderMovieCard(movie) {
         <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX')}</div>
       </div>`).join('');
 
-  const titleHtml = movie.url
-    ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
-    : esc(movie.title);
+  // The title opens this site's page for the film; on that page itself, the film's page on a cinema site.
+  const page = FOCUS_FILM ? '' : filmPageHref(movie);
+  const titleHtml = page
+    ? `<a href="${esc(page)}" title="${esc(t('filmPageLink', { title: movie.title }))}" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
+    : movie.url
+      ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" class="hover:text-amber-400 transition">${esc(movie.title)}</a>`
+      : esc(movie.title);
   const metaHtml = `
             <div class="flex flex-wrap items-center gap-2 mt-2">
               ${getKijkwijzerBadge(movie.kijkwijzer)}
@@ -1333,8 +1337,10 @@ function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, r
         <img src="${esc(src)}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover scale-125 blur-3xl opacity-30">
         <div class="absolute inset-0 bg-gradient-to-r from-cinema-900/30 via-cinema-900/85 to-cinema-900"></div>
       </div>` : '';
-  const poster = movie.url
-    ? `<a href="${safeUrl(movie.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="block transition duration-300 group-hover/card:-translate-y-1">${posterHtml(movie, 'card')}</a>`
+  const page = FOCUS_FILM ? '' : filmPageHref(movie);
+  const posterLink = page ? `href="${esc(page)}"` : movie.url ? `href="${safeUrl(movie.url)}" target="_blank" rel="noopener"` : '';
+  const poster = posterLink
+    ? `<a ${posterLink} tabindex="-1" aria-hidden="true" class="block transition duration-300 group-hover/card:-translate-y-1">${posterHtml(movie, 'card')}</a>`
     : posterHtml(movie, 'card');
   return `
     <article class="group/card relative overflow-hidden bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl transition shadow-lg">${backdrop}
