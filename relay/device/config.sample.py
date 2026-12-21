@@ -14,12 +14,14 @@ DEVICE_KEY = ""
 WIFI_TXPOWER = None
 
 # Deep sleep between the daily runs. The board wakes at WAKE_UTC, stays up
-# while the GitHub workflow (04:17 UTC, often a bit late) sends work, goes
-# back to sleep 10 minutes after the work stops, and after AWAKE_MINUTES at
-# the latest. Times are UTC: 04:00 UTC is 05:00 in winter, 06:00 in summer.
+# while the nightly update (started at 04:19 UTC by nightly.yml) sends work,
+# goes back to sleep 10 minutes after the work stops, and after AWAKE_MINUTES
+# at the latest. WAKE_UTC is half an hour before the update because the sleep
+# timer can drift a few minutes; waking early is harmless.
+# Times are UTC: 03:50 UTC is 04:50 in winter, 05:50 in summer.
 SLEEP = True
-WAKE_UTC = "04:00"
-AWAKE_MINUTES = 100
+WAKE_UTC = "03:50"
+AWAKE_MINUTES = 110
 
 # The board's own LED is on while it is awake and off while it sleeps.
 # 8 is the blue LED on the ESP32-C3 SuperMini; None = leave the LED alone.

@@ -15,7 +15,7 @@ GitHub workflow ◀──collects answers── mailbox
 - **It fetches only `https://www.pathe.nl/api/…` and Kinepolis's programme (`https://kinepolisweb-programmation.kinepolis.com/api/Programmation/…`).** This allowlist is hard-coded in `device/relay.py`. Whatever the mailbox asks, the device can't be used to fetch anything else, on the internet or on your home network. The mailbox checks the same list.
 - **Two separate keys.** The workflow's key can only queue and collect; the device's key can only take and answer.
 - **No GitHub credentials** live on the device or the website.
-- **It sleeps most of the day.** The board wakes shortly before the 04:17 UTC workflow run, works for about 20–30 minutes, and deep-sleeps until the next day.
+- **It sleeps most of the day.** The board wakes at 03:50 UTC, half an hour before the nightly update (04:19 UTC), works for about 20–30 minutes, and deep-sleeps until the next day.
 
 If the device is offline, the workflow notices within a few minutes. It keeps the previous Pathé and Kinepolis showtimes and reports it in `data/status.json`.
 
@@ -177,7 +177,7 @@ cd ~/bioscoopradar && git pull
 ## Daily life
 
 - **Power:** any USB charger.
-- **Sleep:** see `SLEEP`, `WAKE_UTC` and `AWAKE_MINUTES` in `config.py`. `WAKE_UTC` is in UTC: 04:00 UTC is 05:00 in winter and 06:00 in summer. The board corrects its sleep clock from the mailbox every day.
+- **Sleep:** see `SLEEP`, `WAKE_UTC` and `AWAKE_MINUTES` in `config.py`. `WAKE_UTC` is in UTC: 03:50 UTC is 04:50 in winter and 05:50 in summer. Keep it about half an hour before the nightly update (04:19 UTC, in `.github/workflows/nightly.yml`), because the sleep timer can drift a few minutes. The board corrects its clock from the mailbox every time it checks in; it has no clock of its own while asleep.
 - **While asleep it doesn't appear on USB.** Press RESET to talk to it. To stop the relay (to copy new files), press Ctrl-C in the first 5 seconds after a reset; `mpremote fs cp` does this for you.
 - **The watchdog** restarts the board after 2 minutes without progress, also when you sit at the `>>>` prompt. That's expected.
 - **Wi-Fi drops on a small "Super Mini" board?** Set `WIFI_TXPOWER = 8.5` in `config.py`.
