@@ -152,12 +152,12 @@ def town_section(town, towns, films, covered):
         where = ", ".join(x for x in (c.get("address"), " ".join(x for x in (c.get("postcode"), c.get("city")) if x)) if x)
         status = ('<div class="text-[11px] mt-1 font-semibold text-emerald-400">Filmtijden op Bioscoopradar</div>'
                   if c["id"] in covered else
-                  '<div class="text-[11px] mt-1 font-semibold text-zinc-500">Programma op de eigen website</div>')
+                  '<div class="text-[11px] mt-1 font-semibold text-zinc-400">Programma op de eigen website</div>')
         if c["id"] in covered:
             title = f'<a href="{esc(c["id"])}/" class="font-semibold text-white hover:text-amber-400">{esc(c["name"])}</a>'
         else:
             title = f'<span class="font-semibold text-white">{esc(c["name"])}</span>'
-        site = (f' <a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="text-xs text-zinc-500 hover:text-amber-400">website</a>'
+        site = (f' <a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="text-xs text-zinc-400 hover:text-amber-400">website</a>'
                 if web_url(c) else "")
         cards.append(f'          <li class="p-3.5 rounded-xl bg-cinema-900 border border-cinema-800">{title}{site}'
                      f'<div class="text-xs text-zinc-400 mt-0.5">{esc(where)}</div>{status}</li>')
@@ -166,7 +166,7 @@ def town_section(town, towns, films, covered):
     nearby = [(d, o) for d, o in nearby if d <= NEARBY_TOWNS_KM][:MAX_NEARBY]
     nearby_html = "\n".join(
         f'          <li><a href="../{o["slug"]}/" class="text-zinc-200 hover:text-amber-400">Bioscoop {esc(o["name"])}</a> '
-        f'<span class="text-zinc-500 text-xs">{fmt_km(d)}</span></li>' for d, o in nearby)
+        f'<span class="text-zinc-400 text-xs">{fmt_km(d)}</span></li>' for d, o in nearby)
     films_html = (f'        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in en rond {name}</h2>\n'
                   f'        <p class="text-zinc-400 leading-relaxed">{film_links(films, "../../")}</p>\n') if films else ""
     return f"""  <section id="plaats-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
@@ -311,7 +311,7 @@ def scores_html(r):
     if not parts:
         return ""
     return (f'        <p class="mt-3 text-zinc-300">{" · ".join(esc(x) for x in parts)} '
-            f'<span class="text-zinc-500 text-xs">(via OMDb)</span></p>\n')
+            f'<span class="text-zinc-400 text-xs">(via OMDb)</span></p>\n')
 
 
 def film_texts(film, places):
@@ -358,7 +358,7 @@ def film_section(film, places, rating, poster):
                    f'class="w-24 sm:w-40 rounded-xl ring-1 ring-white/10 shrink-0" />' if poster else "")
     about = "".join([
         f'        <p class="text-zinc-400">{esc(" · ".join(facts))}</p>\n' if facts else "",
-        f'        <p class="mt-1 text-zinc-500 text-xs">Originele titel: {esc(film["originalTitle"])}</p>\n'
+        f'        <p class="mt-1 text-zinc-400 text-xs">Originele titel: {esc(film["originalTitle"])}</p>\n'
         if film.get("originalTitle") and film["originalTitle"] != film.get("title") else "",
         scores_html(rating) if rating else "",
         f'        <p class="mt-3 text-zinc-300 leading-relaxed max-w-2xl">{esc(film["synopsis"])}</p>\n' if film.get("synopsis") else "",

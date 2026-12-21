@@ -943,7 +943,7 @@ function renderSuggestions() {
     <li role="option" id="sugg-${i}" aria-selected="${i === activeSuggestion}" data-index="${i}"
         class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-3 ${i === activeSuggestion ? 'bg-amber-500 text-zinc-950' : 'text-zinc-200 hover:bg-cinema-800'}">
       <span class="truncate">${esc(s.weergavenaam)}</span>
-      <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-500'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
+      <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-400'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
     </li>`).join('');
   list.classList.remove('hidden');
   document.getElementById('locationInput').setAttribute('aria-expanded', 'true');
@@ -1147,8 +1147,8 @@ const STAR_PATH = 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00
 function favButton(cinema, big = false) {
   const isFav = favoriteTheaterIds.has(cinema.id);
   const cls = big
-    ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-200'}`
-    : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-300'}`;
+    ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-400 hover:text-zinc-200'}`
+    : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-300'}`;
   return `<button data-action="toggleFavorite" data-id="${esc(cinema.id)}" class="${cls}" title="${esc(t(isFav ? 'removeFav' : 'addFav'))}" aria-pressed="${isFav}">
     <svg class="${big ? 'w-5 h-5' : 'w-4 h-4'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
   </button>`;
@@ -1347,7 +1347,7 @@ function renderLocationSummary() {
     coverage.classList.remove('hidden');
     document.getElementById('coverageText').textContent = t('notCovered', { n: withoutData.length });
     document.getElementById('coverageList').innerHTML = withoutData.map(c =>
-      `<a href="${cinemaLink(c)}" target="_blank" rel="noopener" class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-500">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
+      `<a href="${cinemaLink(c)}" target="_blank" rel="noopener" class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-400">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
     ).join('');
   } else {
     coverage.classList.add('hidden');
@@ -1396,7 +1396,7 @@ function renderMovieCard(movie) {
           ${favButton(cinema)}
           <div class="flex flex-wrap items-baseline gap-x-1.5">
             <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" data-cinema-link class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
-            <span class="text-xs text-zinc-500">${esc(cinema.city || '')}</span>
+            <span class="text-xs text-zinc-400">${esc(cinema.city || '')}</span>
             ${distanceBadge(cinema.id)}
           </div>
         </div>
@@ -1504,7 +1504,7 @@ function renderTheaterCard({ cinema, items }) {
             ${getKijkwijzerBadge(movie.kijkwijzer)}
             ${getLanguageBadge(movie.language)}
           </div>
-          ${meta.length ? `<p class="text-xs text-zinc-500 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
+          ${meta.length ? `<p class="text-xs text-zinc-400 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, movie.language === 'MIX', movie)}</div>
@@ -1640,10 +1640,10 @@ function timelineRow(r, live) {
         </div>
         ${scores || r.movie.duration ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">${scores}${r.movie.duration ? `<span class="text-xs text-zinc-400 font-medium tabular-nums">${esc(t('minutes', { n: r.movie.duration }))}</span>` : ''}</div>` : ''}
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
-          <span>${r.fav ? SMALL_STAR : ''}<span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-500">${esc(city)}</span>` : ''}</span>
+          <span>${r.fav ? SMALL_STAR : ''}<span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-400">${esc(city)}</span>` : ''}</span>
           ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
           ${versionChip(s.version)}
-          ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-500" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : ''}
+          ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-400" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : ''}
           ${flags}
         </div>
       </div>
@@ -1659,7 +1659,7 @@ function renderTimeline({ today, rows, tomorrow }) {
     ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t('upNext'))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('upNextText', { where }))}</p>`
     : `<h2 class="text-xl font-extrabold text-white tracking-tight first-letter:uppercase">${esc(t('dayByTime', { day: dayLabel }))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('dayByTimeText', { where }))}</p>`;
 
-  const divider = text => `<div class="pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-500">${esc(text)}</div>`;
+  const divider = text => `<div class="pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-400">${esc(text)}</div>`;
   const parts = [`<div class="mb-2">${head}</div>`];
   let shown = 0;
   let lastHour = null;
@@ -2035,15 +2035,15 @@ function renderTheaterModalList() {
       <button data-action="toggleFavorite" data-id="${esc(c.id)}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition ${isFav ? 'bg-amber-500/15 border-amber-400/60 text-white' : 'bg-cinema-950/60 border-cinema-800 hover:border-cinema-600 text-zinc-300'}">
         <div class="min-w-0">
           <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
-          <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-500'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
-          <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-600'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
+          <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-400'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
+          <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-400'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
         </div>
-        <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-600'}">
+        <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-500'}">
           <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
         </span>
       </button>`;
-  }).join('') + (list.length > shown.length ? `<p class="sm:col-span-2 text-xs text-zinc-500">${esc(t('nMore', { n: list.length - shown.length }))}</p>` : '')
-    + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-500">${esc(t('noCinemasMatch'))}</p>` : '');
+  }).join('') + (list.length > shown.length ? `<p class="sm:col-span-2 text-xs text-zinc-400">${esc(t('nMore', { n: list.length - shown.length }))}</p>` : '')
+    + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-400">${esc(t('noCinemasMatch'))}</p>` : '');
 
   document.getElementById('modalFavSummary').textContent = t('nFavourites', { n: favoriteTheaterIds.size });
   document.querySelectorAll('.pass-btn').forEach(btn => {
