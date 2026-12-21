@@ -60,7 +60,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 84,
+     "parsed": 82,
      "error": ""
     }
    ],
@@ -145,7 +145,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 332,
+     "parsed": 325,
      "error": ""
     }
    ],
@@ -281,12 +281,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/"
+     "parsed": 27,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-20",
-   "problemSince": "2026-12-20",
+   "lastOk": "2026-12-21",
+   "problemSince": null,
    "module": "scraper/adapters/indie/hetdoek.py"
   },
   "filmhuis-hoofddorp": {
@@ -349,12 +349,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/"
+     "parsed": 10,
+     "error": ""
     }
    ],
    "lastOk": "2026-12-21",
-   "problemSince": "2026-12-21",
+   "problemSince": null,
    "module": "scraper/adapters/indie/oosterbeek.py"
   },
   "forum-sittard": {
@@ -451,12 +451,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/"
+     "parsed": 128,
+     "error": ""
     }
    ],
    "lastOk": "2026-12-21",
-   "problemSince": "2026-12-21",
+   "problemSince": null,
    "module": "scraper/adapters/indie/quatro.py"
   },
   "rkz-bios-groningen": {
@@ -502,7 +502,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 78,
+     "parsed": 77,
      "error": ""
     }
    ],
@@ -570,12 +570,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/"
+     "parsed": 30,
+     "error": ""
     }
    ],
    "lastOk": "2026-12-21",
-   "problemSince": "2026-12-21",
+   "problemSince": null,
    "module": "scraper/adapters/indie/demuze.py"
   },
   "theater-en-filmhuis-de-cirkel-heemskerk": {
@@ -689,25 +689,208 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 191,
+     "parsed": 186,
      "error": ""
     }
    ],
    "lastOk": "2026-12-21",
    "problemSince": null,
    "module": "scraper/adapters/indie/cinecitta.py"
+  },
+  "arto-theater-schoonhoven": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 9,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/activetickets.py"
+  },
+  "de-koornbeurs-franeker": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 24,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/koornbeurs.py"
+  },
+  "de-molenberg-delfzijl": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 8,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/molenberg.py"
+  },
+  "de-ruchte-someren": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 7,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/ruchte.py"
+  },
+  "de-weijer-boxmeer": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 7,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/deweijer.py"
+  },
+  "dru-cultuurfabriek-ulft": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 4,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/dru.py"
+  },
+  "filmhuis-de-pul-uden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 5,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/depul.py"
+  },
+  "filmhuis-denekamp": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 0,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/denekamp.py"
+  },
+  "filmhuis-doesburg": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 37,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/stager.py"
+  },
+  "fulcotheater-ijsselstein": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 61,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/fulco.py"
+  },
+  "het-postkantoor-bovenkarspel": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 6,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/postkantoor.py"
+  },
+  "islemunda-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 9,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/stager.py"
+  },
+  "theater-de-kappen-haaksbergen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 7,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/kappen.py"
+  },
+  "theater-de-kattendans-bergeijk": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 4,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/kattendans.py"
+  },
+  "theaterkerk-bemmel": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 4,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/activetickets.py"
+  },
+  "vera-zienema-groningen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 4,
+     "error": ""
+    }
+   ],
+   "lastOk": "2026-12-21",
+   "problemSince": null,
+   "module": "scraper/adapters/indie/stager.py"
   }
  },
  "problems": [
-  {
-   "site": "filmhuis-het-doek-lichtenvoorde",
-   "kind": "blocked",
-   "since": "2026-12-20",
-   "detail": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/",
-   "module": "scraper/adapters/indie/hetdoek.py",
-   "lastOk": "2026-12-20",
-   "usual": 0
-  },
   {
    "site": "melkweg-cinema-amsterdam",
    "kind": "blocked",
@@ -718,5 +901,5 @@
    "usual": 0
   }
  ],
- "updatedAt": "2026-12-21T17:11:53+00:00"
+ "updatedAt": "2026-12-21T18:06:15+00:00"
 }

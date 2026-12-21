@@ -205,6 +205,10 @@
    "imdbId": "tt32033744",
    "imdb": 7.9
   },
+  "de-tatta-s-daan": {
+   "imdbId": "tt43615616",
+   "imdb": 6.2
+  },
   "de-verloedering-van-de-swieps": {
    "imdbId": "tt0062436",
    "imdb": 7.0
@@ -607,6 +611,12 @@
    "imdb": 7.1,
    "metacritic": 78,
    "rt": 85
+  },
+  "obsession": {
+   "imdbId": "tt37287335",
+   "imdb": 7.8,
+   "metacritic": 77,
+   "rt": 93
   },
   "oliver": {
    "imdbId": "tt0063385",
@@ -2656,6 +2666,16 @@
    "checked": "2026-12-21",
    "search": 3
   },
+  "obsession|2026": {
+   "match": {
+    "imdbId": "tt37287335",
+    "imdb": 7.8,
+    "metacritic": 77,
+    "rt": 93
+   },
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "odyssey|2026": {
    "match": {
     "imdbId": "tt33764258",
@@ -3071,6 +3091,14 @@
     "rt": 61
    },
    "checked": "2026-12-20"
+  },
+  "tattasdaan|2026": {
+   "match": {
+    "imdbId": "tt43615616",
+    "imdb": 6.2
+   },
+   "checked": "2026-12-21",
+   "search": 3
   },
   "taxidriver|1976": {
    "match": {

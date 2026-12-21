@@ -1,28 +1,28 @@
 {
- "updatedAt": "2026-12-21T17:11:52Z",
- "cinemasWithShowtimes": 191,
+ "updatedAt": "2026-12-21T18:06:14Z",
+ "cinemasWithShowtimes": 207,
  "cinemasInRegistry": 250,
- "films": 324,
- "screenings": 23318,
+ "films": 334,
+ "screenings": 23718,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 4012,
+   "screenings": 4425,
    "carriedOver": 0,
-   "films": 57,
+   "films": 62,
    "requests": 22,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 44.3
+   "seconds": 17.6
   },
   "pathe": {
    "ok": false,
    "cinemas": 0,
    "screenings": 0,
-   "carriedOver": 6883,
+   "carriedOver": 6808,
    "films": 0,
    "requests": 0,
    "via": "direct",
@@ -36,7 +36,7 @@
   "cineville": {
    "ok": true,
    "cinemas": 77,
-   "screenings": 7838,
+   "screenings": 7914,
    "carriedOver": 0,
    "films": 281,
    "requests": 16,
@@ -46,7 +46,7 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 10.5
+   "seconds": 9.9
   },
   "kinepolis": {
    "ok": false,
@@ -66,7 +66,7 @@
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 1000,
+   "screenings": 986,
    "carriedOver": 0,
    "films": 80,
    "requests": 5,
@@ -74,12 +74,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 7.2
+   "seconds": 5.0
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 435,
+   "screenings": 429,
    "carriedOver": 0,
    "films": 20,
    "requests": 1,
@@ -87,12 +87,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.0
+   "seconds": 1.8
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 518,
+   "screenings": 509,
    "carriedOver": 0,
    "films": 17,
    "requests": 2,
@@ -100,12 +100,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 305.7
+   "seconds": 303.9
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 505,
+   "screenings": 500,
    "carriedOver": 0,
    "films": 35,
    "requests": 3,
@@ -113,7 +113,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.6
+   "seconds": 2.8
   },
   "tricket": {
    "ok": true,
@@ -126,7 +126,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.7
+   "seconds": 1.5
   },
   "pauly": {
    "ok": true,
@@ -139,12 +139,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.4
+   "seconds": 2.3
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 396,
+   "screenings": 390,
    "carriedOver": 0,
    "films": 21,
    "requests": 2,
@@ -152,12 +152,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.3
+   "seconds": 4.2
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 212,
+   "screenings": 210,
    "carriedOver": 0,
    "films": 29,
    "requests": 1,
@@ -165,31 +165,27 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.7
+   "seconds": 0.9
   },
   "indie": {
-   "ok": false,
-   "cinemas": 27,
-   "screenings": 797,
-   "carriedOver": 114,
-   "films": 203,
-   "requests": 129,
+   "ok": true,
+   "cinemas": 39,
+   "screenings": 939,
+   "carriedOver": 0,
+   "films": 258,
+   "requests": 153,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [
-    "quatro-cinema-heerlen: bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/",
-    "theater-de-muze-noordwijk: bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/",
-    "filmhuis-oosterbeek: bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/",
-    "melkweg-cinema-amsterdam: bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page",
-    "filmhuis-het-doek-lichtenvoorde: bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/"
+    "melkweg-cinema-amsterdam: bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
    ],
-   "errorCount": 5,
+   "errorCount": 1,
    "sites": {
     "quatro-cinema-heerlen": {
      "module": "scraper/adapters/indie/quatro.py",
-     "parsed": 0,
-     "inWindow": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/",
+     "parsed": 128,
+     "inWindow": 96,
+     "error": "",
      "requests": 1
     },
     "forum-sittard": {
@@ -222,15 +218,15 @@
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 78,
-     "inWindow": 78,
+     "parsed": 77,
+     "inWindow": 77,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 332,
-     "inWindow": 174,
+     "parsed": 325,
+     "inWindow": 170,
      "error": "",
      "requests": 1
     },
@@ -250,16 +246,16 @@
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 84,
-     "inWindow": 64,
+     "parsed": 82,
+     "inWindow": 62,
      "error": "",
      "requests": 1
     },
     "theater-de-muze-noordwijk": {
      "module": "scraper/adapters/indie/demuze.py",
-     "parsed": 0,
-     "inWindow": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/",
+     "parsed": 30,
+     "inWindow": 14,
+     "error": "",
      "requests": 1
     },
     "rkz-bios-groningen": {
@@ -292,9 +288,9 @@
     },
     "filmhuis-oosterbeek": {
      "module": "scraper/adapters/indie/oosterbeek.py",
-     "parsed": 0,
-     "inWindow": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/",
+     "parsed": 10,
+     "inWindow": 2,
+     "error": "",
      "requests": 1
     },
     "filmhuis-nienoord-leek": {
@@ -376,9 +372,9 @@
     },
     "filmhuis-het-doek-lichtenvoorde": {
      "module": "scraper/adapters/indie/hetdoek.py",
-     "parsed": 0,
-     "inWindow": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/",
+     "parsed": 27,
+     "inWindow": 1,
+     "error": "",
      "requests": 1
     },
     "amphion-doetinchem": {
@@ -397,10 +393,87 @@
     },
     "cinecitta-tilburg": {
      "module": "scraper/adapters/indie/cinecitta.py",
-     "parsed": 191,
-     "inWindow": 191,
+     "parsed": 186,
+     "inWindow": 186,
      "error": "",
      "requests": 38
+    },
+    "de-weijer-boxmeer": {
+     "module": "scraper/adapters/indie/deweijer.py",
+     "parsed": 7,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "fulcotheater-ijsselstein": {
+     "module": "scraper/adapters/indie/fulco.py",
+     "parsed": 61,
+     "inWindow": 21,
+     "error": "",
+     "requests": 2
+    },
+    "het-postkantoor-bovenkarspel": {
+     "module": "scraper/adapters/indie/postkantoor.py",
+     "parsed": 6,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "filmhuis-de-pul-uden": {
+     "module": "scraper/adapters/indie/depul.py",
+     "parsed": 5,
+     "inWindow": 2,
+     "error": "",
+     "requests": 3
+    },
+    "de-molenberg-delfzijl": {
+     "module": "scraper/adapters/indie/molenberg.py",
+     "parsed": 8,
+     "inWindow": 3,
+     "error": "",
+     "requests": 4
+    },
+    "de-koornbeurs-franeker": {
+     "module": "scraper/adapters/indie/koornbeurs.py",
+     "parsed": 24,
+     "inWindow": 8,
+     "error": "",
+     "requests": 1
+    },
+    "de-ruchte-someren": {
+     "module": "scraper/adapters/indie/ruchte.py",
+     "parsed": 7,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "theater-de-kappen-haaksbergen": {
+     "module": "scraper/adapters/indie/kappen.py",
+     "parsed": 7,
+     "inWindow": 1,
+     "error": "",
+     "requests": 1
+    },
+    "dru-cultuurfabriek-ulft": {
+     "module": "scraper/adapters/indie/dru.py",
+     "parsed": 4,
+     "inWindow": 2,
+     "error": "",
+     "requests": 3
+    },
+    "filmhuis-denekamp": {
+     "module": "scraper/adapters/indie/denekamp.py",
+     "parsed": 0,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "theater-de-kattendans-bergeijk": {
+     "module": "scraper/adapters/indie/kattendans.py",
+     "parsed": 4,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
     },
     "city-of-wesopa-weesp": {
      "module": "scraper/adapters/indie/ticketunie.py",
@@ -471,9 +544,44 @@
      "inWindow": 1,
      "error": "",
      "requests": 1
+    },
+    "filmhuis-doesburg": {
+     "module": "scraper/adapters/indie/stager.py",
+     "parsed": 37,
+     "inWindow": 3,
+     "error": "",
+     "requests": 1
+    },
+    "vera-zienema-groningen": {
+     "module": "scraper/adapters/indie/stager.py",
+     "parsed": 4,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "islemunda-rotterdam": {
+     "module": "scraper/adapters/indie/stager.py",
+     "parsed": 9,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "theaterkerk-bemmel": {
+     "module": "scraper/adapters/indie/activetickets.py",
+     "parsed": 4,
+     "inWindow": 0,
+     "error": "",
+     "requests": 1
+    },
+    "arto-theater-schoonhoven": {
+     "module": "scraper/adapters/indie/activetickets.py",
+     "parsed": 9,
+     "inWindow": 1,
+     "error": "",
+     "requests": 1
     }
    },
-   "seconds": 147.1
+   "seconds": 167.3
   }
  },
  "possibleDuplicateFilms": []

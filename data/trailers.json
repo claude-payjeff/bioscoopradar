@@ -40,6 +40,7 @@
   "daughters-of-the-dust": "FRpTae7jmi4",
   "de-gaulle-liberte": "J6MRNchmZkY",
   "de-manager": "Cl8SQz2-DIo",
+  "de-tatta-s-daan": "adNHFZt361E",
   "delicatessen": "GVL5_I4CvTc",
   "die-hard": "4Wi28Vsi_ZU",
   "digger": "job8V254NAE",
@@ -115,6 +116,7 @@
   "naza": "40KW6knYMo4",
   "network": "T-PyQ1gMT6o",
   "nosferatu": "nulvWqYUM8k",
+  "obsession": "gMC8kkwbIQQ",
   "oliver": "PKKLLm715iw",
   "orlando": "MorOaD61KUI",
   "paddington-2": "07Um1PY_P4o",
@@ -908,6 +910,10 @@
    "youtube": "nulvWqYUM8k",
    "checked": "2026-12-21"
   },
+  "obsession|2026": {
+   "youtube": "gMC8kkwbIQQ",
+   "checked": "2026-12-21"
+  },
   "odyssey|2026": {
    "youtube": "AyIZ9tiiN8I",
    "checked": "2026-12-21"
@@ -1102,6 +1108,10 @@
   },
   "talesfromthehood|1995": {
    "youtube": "dOO-A59c4C0",
+   "checked": "2026-12-21"
+  },
+  "tattasdaan|2026": {
+   "youtube": "adNHFZt361E",
    "checked": "2026-12-21"
   },
   "taxidriver|1976": {
