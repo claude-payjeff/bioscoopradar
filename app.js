@@ -201,6 +201,7 @@ const STRINGS = {
     tickets: 'Tickets',
     website: 'Website',
     showMore: v => `Show ${v.n} more`,
+    moreCinemas: v => `${v.n} more cinemas`,
     nShowtimes: v => `${v.n} showtime${v.n === 1 ? '' : 's'}`,
     tomorrowFrom: 'Tomorrow',
     nothingLeftToday: "That's it for today nearby. Here's tomorrow.",
@@ -338,6 +339,7 @@ const STRINGS = {
     tickets: 'Kaartjes',
     website: 'Website',
     showMore: v => `Nog ${v.n} tonen`,
+    moreCinemas: v => `Nog ${v.n} bioscopen`,
     nShowtimes: v => `${v.n} ${v.n === 1 ? 'voorstelling' : 'voorstellingen'}`,
     tomorrowFrom: 'Morgen',
     nothingLeftToday: 'Vandaag draait er in de buurt niets meer. Dit is morgen.',
@@ -1381,21 +1383,28 @@ function renderMovieCard(movie) {
   const durationHtml = movie.duration ? `<span class="text-xs text-zinc-400 font-medium">${esc(t('minutes', { n: movie.duration }))}</span>` : '';
   const ratingsHtml = getRatingBadgesHtml(movie.ratings);
 
-  const rows = [...movie.byCinema.entries()]
+  // A film on in many cinemas shows the first few (favourites, then nearest) and a button for
+  // the rest; its own page shows them all.
+  const all = [...movie.byCinema.entries()]
     .map(([cid, times]) => ({ cinema: getCinema(cid), times }))
-    .sort((a, b) => compareCinemas(a.cinema, b.cinema))
+    .sort((a, b) => compareCinemas(a.cinema, b.cinema));
+  const capped = !FOCUS_FILM && !expandedFilms.has(movie.id) && all.length > CINEMA_CAP + 1;
+  const rows = (capped ? all.slice(0, CINEMA_CAP) : all)
     .map(({ cinema, times }) => `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 border-t border-cinema-800/80 first:border-t-0">
         <div class="flex items-center gap-2.5">
           ${favButton(cinema)}
           <div class="flex flex-wrap items-baseline gap-x-1.5">
-            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
+            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" data-cinema-link class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
             <span class="text-xs text-zinc-500">${esc(cinema.city || '')}</span>
             ${distanceBadge(cinema.id)}
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX', movie)}</div>
-      </div>`).join('');
+      </div>`).join('') + (capped ? `
+      <div class="py-3 border-t border-cinema-800/80">
+        <button data-action="expandCinemas" data-id="${esc(movie.id)}" aria-label="${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }) + ': ' + movie.title)}" class="text-sm font-semibold text-amber-400 hover:text-amber-300 transition">${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }))} ›</button>
+      </div>` : '');
 
   // The title opens this site's page for the film; on that page itself, the film's page on a cinema site.
   const page = FOCUS_FILM ? '' : filmPageHref(movie);
@@ -1417,7 +1426,7 @@ function renderMovieCard(movie) {
   if (CONFIG.showImages) return renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows });
 
   return `
-    <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
+    <article data-film-card="${esc(movie.id)}" class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
       <div class="flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -1450,7 +1459,7 @@ function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, r
     ? `<a ${posterLink} tabindex="-1" aria-hidden="true" class="block transition duration-300 group-hover/card:-translate-y-1">${posterHtml(movie, 'card')}</a>`
     : posterHtml(movie, 'card');
   return `
-    <article class="group/card relative overflow-hidden bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl transition shadow-lg">${backdrop}
+    <article data-film-card="${esc(movie.id)}" class="group/card relative overflow-hidden bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl transition shadow-lg">${backdrop}
       <div class="relative grid grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)] gap-x-4 sm:gap-x-7 gap-y-4 p-5 sm:p-6 lg:p-7">
         <div class="self-start sm:row-span-2">${poster}</div>
         <div class="min-w-0">
@@ -1789,7 +1798,7 @@ function renderResults(keepTimelineLimit) {
 
   if (view === 'movie') {
     summary.textContent = t('nFilms', { n: filtered.length });
-    container.innerHTML = filtered.map(renderMovieCard).join('');
+    showList(container, filtered.map(movie => () => renderMovieCard(movie)), CARD_PAGE, filtered);
   } else {
     const byCinema = new Map();
     for (const movie of filtered) {
@@ -1804,10 +1813,83 @@ function renderResults(keepTimelineLimit) {
     const nFav = grouped.filter(g => favoriteTheaterIds.has(g.cinema.id)).length;
     const split = nFav > 0 && nFav < grouped.length;
     const heading = text => `<h2 class="text-lg font-extrabold text-white tracking-tight">${esc(text)}</h2>`;
-    container.innerHTML = grouped.map((g, i) =>
+    showList(container, grouped.map((g, i) => () =>
       (split && i === 0 ? heading(t('yourCinemas')) : '') + (split && i === nFav ? heading(t('alsoNearby')) : '') + renderTheaterCard(g)
-    ).join('');
+    ), THEATER_PAGE, filtered);
   }
+}
+
+// =========================================================================
+// LONG LISTS: the first page of cards, more as the end comes near
+// =========================================================================
+// The whole country without a place is 150+ films, each on in dozens of cinemas: drawing all of
+// it at once kept a phone busy for seconds. A list shows a page of cards, and the next page when
+// its "show more" button comes within a screen of view (or is pressed). Changing the day, view,
+// place or a filter starts again at the top; starring a cinema keeps what is open.
+const CARD_PAGE = 20;
+const THEATER_PAGE = 8;
+const CINEMA_CAP = 5;
+const expandedFilms = new Set();  // film cards showing all their cinemas
+let list = { key: '', items: [], shown: 0, page: CARD_PAGE, byId: new Map() };
+
+function listKey() {
+  const loc = state.location ? `${state.location.lat},${state.location.lon}` : '';
+  return JSON.stringify([effectiveView(), state.date, state.search, loc, state.radiusKm, state.language, state.kidsOnly,
+                         state.favsOnly, state.pass, state.format, state.sortBy, uiLang]);
+}
+
+function showList(container, items, page, movies) {
+  const key = listKey();
+  if (key !== list.key) expandedFilms.clear();
+  const shown = Math.min(items.length, key === list.key ? Math.max(list.shown, page) : page);
+  list = { key, items, shown, page, byId: new Map(movies.map(m => [m.id, m])) };
+  container.innerHTML = items.slice(0, shown).map(f => f()).join('') + moreButton();
+  watchMoreButton();
+}
+
+function moreButton() {
+  const rest = list.items.length - list.shown;
+  if (rest <= 0) return '';
+  return `<div class="list-more pt-2 text-center"><button data-action="showMoreList" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition">${esc(t('showMore', { n: Math.min(list.page, rest) }))}</button></div>`;
+}
+
+function showMoreList() {
+  const container = document.getElementById('contentContainer');
+  const old = container.querySelector('.list-more');
+  const from = list.shown;
+  list.shown = Math.min(list.items.length, from + list.page);
+  const pressed = old && old.contains(document.activeElement);
+  if (old) old.remove();
+  container.insertAdjacentHTML('beforeend', list.items.slice(from, list.shown).map(f => f()).join('') + moreButton());
+  // Pressed with the keyboard: go on at the first new card.
+  if (pressed) { const first = container.children[from]; const link = first && first.querySelector('a, button'); if (link) link.focus(); }
+  watchMoreButton();
+}
+
+let moreObserver = null;
+function watchMoreButton() {
+  if (!('IntersectionObserver' in window)) return;
+  if (!moreObserver) {
+    moreObserver = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { moreObserver.disconnect(); showMoreList(); }
+    // Within a screen below the view, or anywhere above it (a jump to the end skips past it).
+    }, { rootMargin: '1000000px 0px 100% 0px' });
+  }
+  moreObserver.disconnect();
+  const btn = document.querySelector('#contentContainer .list-more');
+  if (btn) moreObserver.observe(btn);
+}
+
+function expandCinemas(id) {
+  const movie = list.byId.get(id);
+  const card = movie && document.querySelector(`[data-film-card="${CSS.escape(id)}"]`);
+  if (!card) return;
+  expandedFilms.add(id);
+  card.outerHTML = renderMovieCard(movie);
+  // Go on at the first cinema that was hidden.
+  const fresh = document.querySelector(`[data-film-card="${CSS.escape(id)}"]`);
+  const links = fresh ? fresh.querySelectorAll('[data-cinema-link]') : [];
+  if (links[CINEMA_CAP]) links[CINEMA_CAP].focus({ preventScroll: true });
 }
 
 function renderFooter() {
@@ -2409,6 +2491,8 @@ const ACTIONS = {
   resetAllFilters: () => resetAllFilters(),
   shareShowing: () => shareShowing(),
   showMoreTimeline: () => showMoreTimeline(),
+  showMoreList: () => showMoreList(),
+  expandCinemas: el => expandCinemas(el.dataset.id),
   toggleFavFilter: () => toggleFavFilter(),
   toggleFavorite: el => toggleFavorite(el.dataset.id),
   toggleKidsFilter: () => toggleKidsFilter(),
