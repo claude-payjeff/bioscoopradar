@@ -8,6 +8,11 @@ GitHub Pages can't send a real 301, so the pages redirect in the browser
 (a script, with a meta refresh as fallback) and point search engines at the
 main site with a canonical link and noindex.
 
+The script adds ?via=<domain> and &van=<the website the visitor came from, its
+name only>, so the main site counts one visit with the real source (app.js,
+takeHandoff) instead of this domain. The main site takes them out of the address.
+Nothing is counted or stored here.
+
 Run:  python tools/redirect_site.py filmtijden.nl ../filmtijden-redirect
 """
 import sys
@@ -23,7 +28,15 @@ PAGE = """<!DOCTYPE html>
   <title>Bioscoopradar</title>
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="{target}/" />
-  <script>location.replace('{target}' + location.pathname + location.search + location.hash);</script>
+  <script>
+  (function () {{
+    var q = new URLSearchParams(location.search), from = '';
+    try {{ from = document.referrer ? new URL(document.referrer).hostname : ''; }} catch (e) {{}}
+    q.set('via', '{domain}');
+    if (from && from.replace(/^www\\./, '') !== '{domain}') q.set('van', from);
+    location.replace('{target}' + location.pathname + '?' + q.toString() + location.hash);
+  }})();
+  </script>
   <meta http-equiv="refresh" content="0; url={target}/" />
 </head>
 <body style="font-family: sans-serif; background: #09090b; color: #f4f4f5; padding: 2rem;">

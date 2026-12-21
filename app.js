@@ -2382,6 +2382,25 @@ function ownerSwitch() {
 }
 window.addEventListener('hashchange', ownerSwitch);
 
+// Our other domains (tools/redirect_site.py) send their visitors here with ?via=<that domain> and
+// &van=<the website they came from, its name only>. Taken out of the address at once; the visit
+// is counted with that website as its referrer and the domain as a GoatCounter campaign.
+const OTHER_DOMAINS = ['bioscooptijden.nl', 'filmtijden.nl'];
+let handoff = null;
+function takeHandoff() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('via')) return;
+  const via = params.get('via');
+  const from = (params.get('van') || '').toLowerCase();
+  params.delete('via');
+  params.delete('van');
+  const qs = params.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  if (!OTHER_DOMAINS.includes(via)) return;
+  const site = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(from) && from.replace(/^www\./, '') !== 'bioscoopradar.nl' ? from : '';
+  handoff = { via, from: site };
+}
+
 function countVisit() {
   const url = CONFIG.statsUrl;
   if (!url || location.hostname !== 'bioscoopradar.nl' || navigator.webdriver) return;
@@ -2392,10 +2411,15 @@ function countVisit() {
     s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','),
     rnd: Math.random().toString(36).slice(2),
   });
-  try {
-    const ref = document.referrer && new URL(document.referrer);
-    if (ref && ref.origin !== location.origin) params.set('r', ref.origin + '/');
-  } catch (e) { /* no or odd referrer */ }
+  if (handoff) {
+    if (handoff.from) params.set('r', `https://${handoff.from}/`);
+    params.set('q', `?utm_campaign=${handoff.via}`);
+  } else {
+    try {
+      const ref = document.referrer && new URL(document.referrer);
+      if (ref && ref.origin !== location.origin) params.set('r', ref.origin + '/');
+    } catch (e) { /* no or odd referrer */ }
+  }
   const hit = `${url}?${params}`;
   try {
     if (!(navigator.sendBeacon && navigator.sendBeacon(hit))) fetch(hit, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
@@ -2403,6 +2427,7 @@ function countVisit() {
 }
 
 async function init() {
+  takeHandoff();
   countVisit();
   applyStaticText();
   loadPersistedState();
