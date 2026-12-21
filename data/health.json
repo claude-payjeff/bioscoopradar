@@ -60,7 +60,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 90,
+     "parsed": 84,
      "error": ""
     }
    ],
@@ -128,7 +128,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 31,
+     "parsed": 24,
      "error": ""
     }
    ],
@@ -145,7 +145,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 182,
+     "parsed": 332,
      "error": ""
     }
    ],
@@ -264,7 +264,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 87,
+     "parsed": 102,
      "error": ""
     }
    ],
@@ -282,7 +282,7 @@
     {
      "date": "2026-12-21",
      "parsed": 0,
-     "error": "bot check: the site answered with a challenge page; HTTPError: 503 Server Error: Service Unavailable for url: https://www.hetdoek.nl/"
+     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/"
     }
    ],
    "lastOk": "2026-12-20",
@@ -349,12 +349,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 10,
-     "error": ""
+     "parsed": 0,
+     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://filmhuisoosterbeek.nl/"
     }
    ],
    "lastOk": "2026-12-21",
-   "problemSince": null,
+   "problemSince": "2026-12-21",
    "module": "scraper/adapters/indie/oosterbeek.py"
   },
   "forum-sittard": {
@@ -366,7 +366,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 61,
+     "parsed": 60,
      "error": ""
     }
    ],
@@ -434,7 +434,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 70,
+     "parsed": 61,
      "error": ""
     }
    ],
@@ -451,12 +451,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 136,
-     "error": ""
+     "parsed": 0,
+     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.quatrocinema.nl/films/"
     }
    ],
    "lastOk": "2026-12-21",
-   "problemSince": null,
+   "problemSince": "2026-12-21",
    "module": "scraper/adapters/indie/quatro.py"
   },
   "rkz-bios-groningen": {
@@ -502,7 +502,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 85,
+     "parsed": 78,
      "error": ""
     }
    ],
@@ -519,7 +519,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 11,
+     "parsed": 10,
      "error": ""
     }
    ],
@@ -536,7 +536,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 5,
+     "parsed": 3,
      "error": ""
     }
    ],
@@ -570,12 +570,12 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 24,
-     "error": ""
+     "parsed": 0,
+     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://demuze.nl/programma/"
     }
    ],
    "lastOk": "2026-12-21",
-   "problemSince": null,
+   "problemSince": "2026-12-21",
    "module": "scraper/adapters/indie/demuze.py"
   },
   "theater-en-filmhuis-de-cirkel-heemskerk": {
@@ -621,7 +621,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 6,
+     "parsed": 30,
      "error": ""
     }
    ],
@@ -672,7 +672,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 52,
+     "parsed": 46,
      "error": ""
     }
    ],
@@ -689,7 +689,7 @@
     },
     {
      "date": "2026-12-21",
-     "parsed": 92,
+     "parsed": 191,
      "error": ""
     }
    ],
@@ -703,7 +703,7 @@
    "site": "filmhuis-het-doek-lichtenvoorde",
    "kind": "blocked",
    "since": "2026-12-20",
-   "detail": "bot check: the site answered with a challenge page; HTTPError: 503 Server Error: Service Unavailable for url: https://www.hetdoek.nl/",
+   "detail": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.hetdoek.nl/",
    "module": "scraper/adapters/indie/hetdoek.py",
    "lastOk": "2026-12-20",
    "usual": 0
@@ -718,5 +718,5 @@
    "usual": 0
   }
  ],
- "updatedAt": "2026-12-21T07:16:08+00:00"
+ "updatedAt": "2026-12-21T17:11:53+00:00"
 }

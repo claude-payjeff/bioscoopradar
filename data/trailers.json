@@ -1,5 +1,1256 @@
 {
- "source": "the cinemas' own listings",
- "films": {},
- "lookups": {}
+ "source": "the cinemas' own listings, TMDB (themoviedb.org)",
+ "films": {
+  "101-dalmatiers": "d2ALWgaLypE",
+  "12-angry-men": "TEN-2uTi2c0",
+  "a-hard-day-s-night": "TWbiVqlSMgc",
+  "a-heart-in-winter": "FAf78uKN1Hs",
+  "a-little-gray-wolf-will-come": "WCM0-cPtoGE",
+  "a-talent-for-murder": "2AMYg6UmmjM",
+  "about-time": "482IMELoiBM",
+  "aftersun": "4A34B1DIGl8",
+  "all-of-a-sudden": "SN3-gTiAFS4",
+  "all-that-jazz": "8_aIhkKlrwk",
+  "amadeus": "pNnugovJdzM",
+  "amarga-navidad": "R-9dlnkY448",
+  "amour": "ZpPWGJWYGaA",
+  "angry-birds-3": "nMQKPU006BE",
+  "apollo-13": "B1KJ9XeZuxA",
+  "as-it-is-in-heaven": "Aku9or0QRQA",
+  "asterix-het-koninkrijk-van-nubie": "M3fO1eHhAg4",
+  "avengers-doomsday": "hvCqxb2fMLs",
+  "bergman-a-year-in-a-life": "tM-eDzMSJHk",
+  "billy-preston-that-s-the-way-god-planned-it": "iFWU_475o0c",
+  "bridget-jones-mad-about-the-boy": "7sSNobjiep4",
+  "bridget-jones-s-baby": "apscN8Q3yn0",
+  "bridget-jones-the-edge-of-reason": "2DFQNPx5sxA",
+  "broken-english": "k7h6QkAfhjU",
+  "buddha-s-lost-children": "DzEaBvoj7bs",
+  "buddy": "bj7LulOkqUM",
+  "cabaret": "6DZ2wtichOM",
+  "carnaval": "yqrSPFL1vzI",
+  "carol": "VH72O0pTVmM",
+  "chateau-moordland": "9qSYzk61sEk",
+  "cleopatra": "qepcw9Abw3E",
+  "club-kid": "guKEdb_iRXw",
+  "coffee-and-cigarettes": "mM6Mpn0-eyQ",
+  "conte-d-hiver": "lfhcwzO0VTk",
+  "coward": "x8GwmVx-DRU",
+  "coyote-vs-acme": "kMsiD1Nky5I",
+  "daughters-of-the-dust": "FRpTae7jmi4",
+  "de-gaulle-liberte": "J6MRNchmZkY",
+  "de-manager": "Cl8SQz2-DIo",
+  "delicatessen": "GVL5_I4CvTc",
+  "die-hard": "4Wi28Vsi_ZU",
+  "digger": "job8V254NAE",
+  "dikkie-dik-3-dikkie-dik-krijgt-bezoek": "iyUFM9SO3Z4",
+  "disney-s-hexed": "j18BGbVN_gw",
+  "donnie-darko": "iVdehGAy4zA",
+  "dressed-to-kill": "aR8tpdj5WL8",
+  "dune-part-three": "e-TGSpUj4Rw",
+  "ebenezer": "B5kc_obsqVo",
+  "edward-scissorhands": "S8bBjpUBbro",
+  "elizabeth": "DyGBwrtIamw",
+  "everybody-digs-bill-evans": "ieufCVBEWQI",
+  "everybody-to-kenmure-street": "zKFSAA_oLbk",
+  "excalibur": "vw8oPabVbeY",
+  "eyes-wide-shut": "qku0sbMkFZo",
+  "fanny-and-alexander": "UCXoXFdNa1o",
+  "fantastic-mr-fox": "VuIaCvIFWIA",
+  "fatherland": "52zHLYf25M0",
+  "fjord": "lPNIXSr9neE",
+  "george-michael-the-faith-tour": "H_NwyHRY9yk",
+  "get-carter": "0NtstlDW0Zo",
+  "ghost-dog-the-way-of-the-samurai": "ZhR6jWWpUj0",
+  "ghost-elephants": "YoOD-2Wn7ik",
+  "good-will-hunting": "ReIJ1lbL-Q8",
+  "gremlins": "PXXZx6skXrw",
+  "hadoota": "ISPqPzVa9go",
+  "het-lied-van-de-zee": "VrhoOzW8oF8",
+  "home-alone": "dzdpqRGA1qc",
+  "hoop-in-de-hoep": "GUBCl8WWf3M",
+  "house-of-hope": "c7hhk4icWzE",
+  "how-the-grinch-stole-christmas": "UnyPPS1Z-Vs",
+  "human-nature": "KuR0sHuhK_o",
+  "i-play-rocky": "jq5oCjhQtIc",
+  "im-keller": "Xv413MSYX8g",
+  "import-export": "CGUXt_QUVHc",
+  "incendies": "DrUw4SYKBFo",
+  "ink": "fELDQADp1XA",
+  "it-s-a-wonderful-life": "iLR3gZrU2Xo",
+  "joyeux-noel": "KRrr-CDXijs",
+  "juf-braaksel-en-het-meesterbrein": "KhTk5WS_7f0",
+  "jumanji-open-world": "LIkpoSxR2gs",
+  "kiki-s-delivery-service": "nu4OX6RKeLY",
+  "killer-of-sheep": "bORJQ8dF9tQ",
+  "l-annee-derniere-a-marienbad": "p3Tvl1Fuxt8",
+  "la-bola-negra": "lBVxKt0gKDY",
+  "la-haine": "Efw_bXU0_ck",
+  "la-la-land": "2P_gtx2DIRI",
+  "laatbloeier": "DPMhkz0IioY",
+  "le-fabuleux-destin-d-amelie-poulain": "555A7T_kmIc",
+  "les-amants-du-pont-neuf": "R_bvzzcpwdA",
+  "little-women": "AST2-4db4ic",
+  "lola-rennt": "ZCYnsUdO6H0",
+  "lone-star": "plMNsde4_-M",
+  "love-actually": "r3mJrSA1x5s",
+  "ma-nuit-chez-maud": "FD7ONauhqsg",
+  "magische-jungle": "h6NO6gDi7ew",
+  "mamma-mia": "8RBNHdG35WY",
+  "marie-antoinette": "fD7Uu2UU_nU",
+  "matilda": "c2DK0o-uEnU",
+  "mean-girls": "EMzEmGfTuM4",
+  "meet-the-parents-focker-in-law": "P9NSsSAfotg",
+  "minotaur": "wdFIMrC4oW8",
+  "mishima-a-life-in-four-chapters": "5nVKJDSrxNg",
+  "missie-muizenjacht": "7SzUfX4tPOI",
+  "models": "78kFD7fB1ps",
+  "moonrise-kingdom": "RBCRe73dZb0",
+  "mouse": "pk6UusrLwaM",
+  "murder-by-death": "mXn8CsQU1-U",
+  "my-brother-s-wedding": "8nhBGDlNbTM",
+  "my-generation": "lv2jNR8VVFo",
+  "mysterious-skin": "nsr0ivj0JOg",
+  "national-theatre-live-fleabag": "mxWiX0-uefs",
+  "naza": "40KW6knYMo4",
+  "network": "T-PyQ1gMT6o",
+  "nosferatu": "nulvWqYUM8k",
+  "oliver": "PKKLLm715iw",
+  "orlando": "MorOaD61KUI",
+  "paddington-2": "07Um1PY_P4o",
+  "paisa": "JM_KpDmdF98",
+  "paper-tiger": "dUxQ3ltEEwU",
+  "paradies-glaube": "ZLkavqzwZF8",
+  "paradies-hoffnung": "iulUavn68eg",
+  "paradies-liebe": "jQ9wQjSttK0",
+  "perfect-days": "Iv8YO5BXCAQ",
+  "persona": "IO9cvoPcMBs",
+  "philadelphia": "qf49UApA88s",
+  "point-break": "KywiWyPjrOg",
+  "ponyo": "h6XP82TyFWw",
+  "primavera": "J-fEjuVy5cQ",
+  "primetime": "LDyFGVKIP-A",
+  "queen-at-sea": "AyYaNvtC2i0",
+  "racing-johnny": "jqA8CeC55LU",
+  "reis-naar-het-noorden": "-BKfd_ly5SA",
+  "rimini": "XZooLwtgz8Q",
+  "rockers": "CopS9rPE9D0",
+  "rocky": "dmd9tEt9F30",
+  "rose": "KrmkNoxS6t4",
+  "secrets-lies": "V1e9ovKQViw",
+  "sense-and-sensibility": "OFLyW0lxFU0",
+  "shaun-het-schaap-het-beest-van-de-boerderij": "daZMq0AyOMc",
+  "singin-in-the-rain": "lSE8sl2-PZg",
+  "sjakie-en-de-chocoladefabriek": "p6JAQ2aoXm0",
+  "skeer": "GI4icfnJS6o",
+  "sparta": "moRnQTngO5c",
+  "spinoza": "JrwiJXpVbzQ",
+  "stand-up": "tnNjV2qvvN4",
+  "strange-days": "t3vX5XRpV9c",
+  "summer-with-monika": "W_yx-_D7b-c",
+  "supermarket-woman": "wZxO_c8Ol0o",
+  "synecdoche-new-york": "i2q8F0yRmrs",
+  "tales-from-the-hood": "dOO-A59c4C0",
+  "taxi-driver": "zdqCqDSTVNI",
+  "the-annihilation-of-fish": "KXg0jJzyNPk",
+  "the-beloved": "2I5LLG2XBco",
+  "the-bridges-of-madison-county": "ZoJJkAQV0Bg",
+  "the-cat-in-the-hat": "99piZ6cifaA",
+  "the-court-jester": "8mu_aHBFuVY",
+  "the-cycle-of-love": "biXpA5aJPug",
+  "the-dark-knight": "_PZpmTj1Q8Q",
+  "the-devils": "z_LVe_dUWKg",
+  "the-eight-diagram-pole-fighter": "mZ87HitPUCE",
+  "the-favourite": "YTtPNOj2AJY",
+  "the-good-the-bad-and-the-ugly": "WCnRSl24FPA",
+  "the-grand-budapest-hotel": "M596ENAiXKI",
+  "the-great-escaper": "JEvYEPNxHzo",
+  "the-green-knight": "sS6ksY8xWCY",
+  "the-holdovers": "kDlCQoC7A1I",
+  "the-holiday": "NLVLsyE4uUA",
+  "the-hunger-games-sunrise-on-the-reaping": "vLgedibYMBE",
+  "the-ice-storm": "GALtpiBSG3I",
+  "the-italian-job": "Z0uN32GV1_c",
+  "the-kids-are-all-right": "RixlpHKfb6M",
+  "the-long-kiss-goodnight": "dYpVQraaTZ4",
+  "the-lord-of-the-rings-the-fellowship-of-the-ring": "_nZdmwHrcnw",
+  "the-machine-girl": "x-4JfYQpRmU",
+  "the-man-who-would-be-king": "pJA9HIPbERk",
+  "the-masque-of-the-red-death": "clT8P-v9uso",
+  "the-muppet-christmas-carol": "JXaVI60BFJM",
+  "the-nightmare-before-christmas": "IoYahD_xNR0",
+  "the-northman": "-8v8kb8TsqM",
+  "the-odyssey": "AyIZ9tiiN8I",
+  "the-only-living-pickpocket-in-new-york": "Q2Yl1GxxjgE",
+  "the-portrait-of-a-lady": "kAkTcfZus8s",
+  "the-seventh-seal": "vZucwtdSvJ8",
+  "the-texas-chainsaw-massacre": "iSxFeBdcqeE",
+  "the-tree-of-life": "RrAz1YLh8nY",
+  "the-witch": "97OQ7MQC5Ck",
+  "the-wizard-of-oz": "b_A2twyZevo",
+  "the-year-of-the-ghost": "Oc9K8TXo0Nk",
+  "through-a-glass-darkly": "6AmG2Dq5OGM",
+  "time-and-water": "UnQPjDyh4PI",
+  "tin-castle": "cKk9MD3d2b8",
+  "to-sleep-with-anger": "_H4pK3iDhgg",
+  "todo-sobre-mi-madre": "0Ki8qXRBIFI",
+  "tokyo-godfathers": "abN9w3C46Aw",
+  "trainspotting": "bKrbNruyFVE",
+  "turist": "skQk2nVaAsI",
+  "twelve-monkeys": "Xwh1xBzsc1Q",
+  "victorian-psycho": "sDiFol_2j2I",
+  "violent-night-2": "FTi5ztUTYWM",
+  "violette": "ibCmP-OqBdQ",
+  "wen-er-maar-aan": "zgPdcrFdoLw",
+  "when-harry-met-sally": "Lv8W7PPpkdo",
+  "whisper-of-the-heart": "J4lXUZTPAXg",
+  "whispers-in-the-woods": "jNgDillNElk",
+  "white-christmas": "3n3-UtakD3I",
+  "wicker": "kA9NfV4pM_Q",
+  "wild-horse-nine": "kqxuamKxRTo",
+  "wildwood": "bJQGtSeLPII",
+  "wonka": "brXsg4w9e9A",
+  "wr-mysteries-of-the-organism": "ZpFR2uYeMDA",
+  "yi-yi": "PxgrzNFwyqY",
+  "you-can-see-everything": "iAiJ4_9Hirc",
+  "youth": "pSvgKy90t4Y"
+ },
+ "lookups": {
+  "101dalmatiers|1961": {
+   "youtube": "d2ALWgaLypE",
+   "checked": "2026-12-21"
+  },
+  "12angrymen|1957": {
+   "youtube": "TEN-2uTi2c0",
+   "checked": "2026-12-21"
+  },
+  "2ailearasnda|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "3x3eyes|1991": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "981225otokotachinowakare|2005": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "abouttime|2013": {
+   "youtube": "482IMELoiBM",
+   "checked": "2026-12-21"
+  },
+  "aftersun|2022": {
+   "youtube": "4A34B1DIGl8",
+   "checked": "2026-12-21"
+  },
+  "alkmaaropfilm|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "allofasudden|2026": {
+   "youtube": "SN3-gTiAFS4",
+   "checked": "2026-12-21"
+  },
+  "allthatjazz|1979": {
+   "youtube": "8_aIhkKlrwk",
+   "checked": "2026-12-21"
+  },
+  "amadeus|1984": {
+   "youtube": "pNnugovJdzM",
+   "checked": "2026-12-21"
+  },
+  "amantsdupontneuf|1991": {
+   "youtube": "R_bvzzcpwdA",
+   "checked": "2026-12-21"
+  },
+  "amarganavidad|2026": {
+   "youtube": "R-9dlnkY448",
+   "checked": "2026-12-21"
+  },
+  "amour|2012": {
+   "youtube": "ZpPWGJWYGaA",
+   "checked": "2026-12-21"
+  },
+  "amsterdamwildlifebynight|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "andrerieus2026christmasconcertletitsnow|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "annihilationoffish|1999": {
+   "youtube": "KXg0jJzyNPk",
+   "checked": "2026-12-21"
+  },
+  "apollo13|1995": {
+   "youtube": "B1KJ9XeZuxA",
+   "checked": "2026-12-21"
+  },
+  "asitisinheaven|2004": {
+   "youtube": "Aku9or0QRQA",
+   "checked": "2026-12-21"
+  },
+  "atelierpoppenfilms|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "athimanoharam|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "autumnmoon|1992": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "avonden|1989": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "becoming|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "behemoth|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "bergmanayearinalife|2018": {
+   "youtube": "tM-eDzMSJHk",
+   "checked": "2026-12-21"
+  },
+  "billieeilishhitmehardandsoftthetour|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "billyprestonthatsthewaygodplannedit|2026": {
+   "youtube": "iFWU_475o0c",
+   "checked": "2026-12-21"
+  },
+  "bolanegra|2026": {
+   "youtube": "lBVxKt0gKDY",
+   "checked": "2026-12-21"
+  },
+  "brevestoriadamore|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "bridgesofmadisoncounty|1995": {
+   "youtube": "ZoJJkAQV0Bg",
+   "checked": "2026-12-21"
+  },
+  "bridgetjonesdiary|2001": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "bridgetjonesmadabouttheboy|2025": {
+   "youtube": "7sSNobjiep4",
+   "checked": "2026-12-21"
+  },
+  "bridgetjonessbaby|2016": {
+   "youtube": "apscN8Q3yn0",
+   "checked": "2026-12-21"
+  },
+  "bridgetjonestheedgeofreason|2004": {
+   "youtube": "2DFQNPx5sxA",
+   "checked": "2026-12-21"
+  },
+  "brokenenglish|2025": {
+   "youtube": "k7h6QkAfhjU",
+   "checked": "2026-12-21"
+  },
+  "buddhaslostchildren|2006": {
+   "youtube": "DzEaBvoj7bs",
+   "checked": "2026-12-21"
+  },
+  "buddy|2026": {
+   "youtube": "bj7LulOkqUM",
+   "checked": "2026-12-21"
+  },
+  "cabaret|1972": {
+   "youtube": "6DZ2wtichOM",
+   "checked": "2026-12-21"
+  },
+  "camembert|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "carol|2015": {
+   "youtube": "VH72O0pTVmM",
+   "checked": "2026-12-21"
+  },
+  "cineminikareltjekat|2023": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "cineminimannetjetak|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "cineminispelenmeteten|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "cleopatra|1963": {
+   "youtube": "qepcw9Abw3E",
+   "checked": "2026-12-21"
+  },
+  "clubkid|2026": {
+   "youtube": "guKEdb_iRXw",
+   "checked": "2026-12-21"
+  },
+  "coffeeandcigarettes|2003": {
+   "youtube": "mM6Mpn0-eyQ",
+   "checked": "2026-12-21"
+  },
+  "connecticutyankeeinkingarthurscourt|1949": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "contedhiver|1992": {
+   "youtube": "lfhcwzO0VTk",
+   "checked": "2026-12-21"
+  },
+  "courtjester|1955": {
+   "youtube": "8mu_aHBFuVY",
+   "checked": "2026-12-21"
+  },
+  "coward|2026": {
+   "youtube": "x8GwmVx-DRU",
+   "checked": "2026-12-21"
+  },
+  "coyotevsacme|2026": {
+   "youtube": "kMsiD1Nky5I",
+   "checked": "2026-12-21"
+  },
+  "cycleoflove|2025": {
+   "youtube": "biXpA5aJPug",
+   "checked": "2026-12-21"
+  },
+  "dagvandekortefilm2026europeeskinderprogramma|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "dagvandekortefilm2026nederlandskinderprogramma|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "dagvandekortefilm2026|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "darkknight|2008": {
+   "youtube": "_PZpmTj1Q8Q",
+   "checked": "2026-12-21"
+  },
+  "daughtersofthedust|1991": {
+   "youtube": "FRpTae7jmi4",
+   "checked": "2026-12-21"
+  },
+  "debut|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "delicatessen|1991": {
+   "youtube": "GVL5_I4CvTc",
+   "checked": "2026-12-21"
+  },
+  "devils|1971": {
+   "youtube": "z_LVe_dUWKg",
+   "checked": "2026-12-21"
+  },
+  "diaryofachambermaid|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "dierenvierenkerst|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "digger|2026": {
+   "youtube": "job8V254NAE",
+   "checked": "2026-12-21"
+  },
+  "dikkiedik2eennieuwevriendvoordikkiedik|2024": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "disintegrationloops|2001": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "displacementfilmfund|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "donniedarko|2001": {
+   "youtube": "iVdehGAy4zA",
+   "checked": "2026-12-21"
+  },
+  "dressedtokill|1980": {
+   "youtube": "aR8tpdj5WL8",
+   "checked": "2026-12-21"
+  },
+  "edwardscissorhands|1990": {
+   "youtube": "S8bBjpUBbro",
+   "checked": "2026-12-21"
+  },
+  "eerstezone|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "eightdiagrampolefighter|1983": {
+   "youtube": "mZ87HitPUCE",
+   "checked": "2026-12-21"
+  },
+  "elizabeth|1998": {
+   "youtube": "DyGBwrtIamw",
+   "checked": "2026-12-21"
+  },
+  "everybodydigsbillevans|2026": {
+   "youtube": "ieufCVBEWQI",
+   "checked": "2026-12-21"
+  },
+  "everybodytokenmurestreet|2026": {
+   "youtube": "zKFSAA_oLbk",
+   "checked": "2026-12-21"
+  },
+  "excalibur|1981": {
+   "youtube": "vw8oPabVbeY",
+   "checked": "2026-12-21"
+  },
+  "eyeswideshut|1999": {
+   "youtube": "qku0sbMkFZo",
+   "checked": "2026-12-21"
+  },
+  "fabuleuxdestindameliepoulain|2001": {
+   "youtube": "555A7T_kmIc",
+   "checked": "2026-12-21"
+  },
+  "fannyochalexander|1982": {
+   "youtube": "UCXoXFdNa1o",
+   "checked": "2026-12-21"
+  },
+  "fantasia2000|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "fantasticmrfox|2009": {
+   "youtube": "VuIaCvIFWIA",
+   "checked": "2026-12-21"
+  },
+  "fatherland|2026": {
+   "youtube": "52zHLYf25M0",
+   "checked": "2026-12-21"
+  },
+  "favourite|2018": {
+   "youtube": "YTtPNOj2AJY",
+   "checked": "2026-12-21"
+  },
+  "festivefunwithpeppacinemaexperience|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "fivevenoms|1978": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "foretivre|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "gaulleliberte|2026": {
+   "youtube": "J6MRNchmZkY",
+   "checked": "2026-12-21"
+  },
+  "geheimvanhotelnewyork|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "georgemichaelthefaithtour|2026": {
+   "youtube": "H_NwyHRY9yk",
+   "checked": "2026-12-21"
+  },
+  "getcarter|1971": {
+   "youtube": "0NtstlDW0Zo",
+   "checked": "2026-12-21"
+  },
+  "ghostdogthewayofthesamurai|1999": {
+   "youtube": "ZhR6jWWpUj0",
+   "checked": "2026-12-21"
+  },
+  "ghostelephants|2025": {
+   "youtube": "YoOD-2Wn7ik",
+   "checked": "2026-12-21"
+  },
+  "goodthebadandtheugly|1966": {
+   "youtube": "WCnRSl24FPA",
+   "checked": "2026-12-21"
+  },
+  "goodwillhunting|1997": {
+   "youtube": "ReIJ1lbL-Q8",
+   "checked": "2026-12-21"
+  },
+  "grandbudapesthotel|2014": {
+   "youtube": "M596ENAiXKI",
+   "checked": "2026-12-21"
+  },
+  "greatescaper|2024": {
+   "youtube": "JEvYEPNxHzo",
+   "checked": "2026-12-21"
+  },
+  "greenknight|2020": {
+   "youtube": "sS6ksY8xWCY",
+   "checked": "2026-12-21"
+  },
+  "gremlins|1984": {
+   "youtube": "PXXZx6skXrw",
+   "checked": "2026-12-21"
+  },
+  "hadoota|2026": {
+   "youtube": "ISPqPzVa9go",
+   "checked": "2026-12-21"
+  },
+  "haine|1995": {
+   "youtube": "Efw_bXU0_ck",
+   "checked": "2026-12-21"
+  },
+  "harddaysnight|1964": {
+   "youtube": "TWbiVqlSMgc",
+   "checked": "2026-12-21"
+  },
+  "hard|1988": {
+   "youtube": "4Wi28Vsi_ZU",
+   "checked": "2026-12-21"
+  },
+  "heartinwinter|1992": {
+   "youtube": "FAf78uKN1Hs",
+   "checked": "2026-12-21"
+  },
+  "holdovers|2023": {
+   "youtube": "kDlCQoC7A1I",
+   "checked": "2026-12-21"
+  },
+  "holiday|2006": {
+   "youtube": "NLVLsyE4uUA",
+   "checked": "2026-12-21"
+  },
+  "homealone2lostinnewyork|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "homealone|1990": {
+   "youtube": "dzdpqRGA1qc",
+   "checked": "2026-12-21"
+  },
+  "hoopindehoep|2025": {
+   "youtube": "GUBCl8WWf3M",
+   "checked": "2026-12-21"
+  },
+  "houseofhope|2025": {
+   "youtube": "c7hhk4icWzE",
+   "checked": "2026-12-21"
+  },
+  "howthegrinchstolechristmas|2000": {
+   "youtube": "UnyPPS1Z-Vs",
+   "checked": "2026-12-21"
+  },
+  "humannature|2026": {
+   "youtube": "KuR0sHuhK_o",
+   "checked": "2026-12-21"
+  },
+  "hungergamessotr|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "icestorm|1997": {
+   "youtube": "GALtpiBSG3I",
+   "checked": "2026-12-21"
+  },
+  "imkeller|2014": {
+   "youtube": "Xv413MSYX8g",
+   "checked": "2026-12-21"
+  },
+  "importexport|2007": {
+   "youtube": "CGUXt_QUVHc",
+   "checked": "2026-12-21"
+  },
+  "incendies|2010": {
+   "youtube": "DrUw4SYKBFo",
+   "checked": "2026-12-21"
+  },
+  "iplayrocky|2026": {
+   "youtube": "jq5oCjhQtIc",
+   "checked": "2026-12-21"
+  },
+  "italianjob|1969": {
+   "youtube": "Z0uN32GV1_c",
+   "checked": "2026-12-21"
+  },
+  "itsawonderfullife|1946": {
+   "youtube": "iLR3gZrU2Xo",
+   "checked": "2026-12-21"
+  },
+  "iwantherdead|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "joyeuxnoel|2005": {
+   "youtube": "KRrr-CDXijs",
+   "checked": "2026-12-21"
+  },
+  "julyrhapsody|2022": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "kerstvanernestandcelestine|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "kidsareallright|2010": {
+   "youtube": "RixlpHKfb6M",
+   "checked": "2026-12-21"
+  },
+  "kikisdeliveryservice|1989": {
+   "youtube": "nu4OX6RKeLY",
+   "checked": "2026-12-21"
+  },
+  "killerofsheep|1978": {
+   "youtube": "bORJQ8dF9tQ",
+   "checked": "2026-12-21"
+  },
+  "king|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "klimaatgeneraalendejongeren|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "laland|2016": {
+   "youtube": "2P_gtx2DIRI",
+   "checked": "2026-12-21"
+  },
+  "langlevedekoningin|1995": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "lanneederniereamarienbad|1961": {
+   "youtube": "p3Tvl1Fuxt8",
+   "checked": "2026-12-21"
+  },
+  "liedvandezee|2014": {
+   "youtube": "VrhoOzW8oF8",
+   "checked": "2026-12-21"
+  },
+  "littlegraywolfwillcome|2026": {
+   "youtube": "WCM0-cPtoGE",
+   "checked": "2026-12-21"
+  },
+  "littlewomen|2019": {
+   "youtube": "AST2-4db4ic",
+   "checked": "2026-12-21"
+  },
+  "lolarennt|1998": {
+   "youtube": "ZCYnsUdO6H0",
+   "checked": "2026-12-21"
+  },
+  "lonestar|1996": {
+   "youtube": "plMNsde4_-M",
+   "checked": "2026-12-21"
+  },
+  "longkissgoodnight|1996": {
+   "youtube": "dYpVQraaTZ4",
+   "checked": "2026-12-21"
+  },
+  "lordoftheringsmarathon|2001": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "lordoftheringsthefellowshipofthering|2001": {
+   "youtube": "_nZdmwHrcnw",
+   "checked": "2026-12-21"
+  },
+  "lordoftheringsthereturnofthekingextendededition|2003": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "lordoftheringsthetwotowersextendededition|2002": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "louishothothottwofamilyportraits|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "loveactually|2003": {
+   "youtube": "r3mJrSA1x5s",
+   "checked": "2026-12-21"
+  },
+  "luxminixgoshort|2023": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "machinegirl|2008": {
+   "youtube": "x-4JfYQpRmU",
+   "checked": "2026-12-21"
+  },
+  "magischejungle|2026": {
+   "youtube": "h6NO6gDi7ew",
+   "checked": "2026-12-21"
+  },
+  "mammamia|2008": {
+   "youtube": "8RBNHdG35WY",
+   "checked": "2026-12-21"
+  },
+  "manager|2026": {
+   "youtube": "Cl8SQz2-DIo",
+   "checked": "2026-12-21"
+  },
+  "manuitchezmaud|1969": {
+   "youtube": "FD7ONauhqsg",
+   "checked": "2026-12-21"
+  },
+  "manwhowouldbeking|1975": {
+   "youtube": "pJA9HIPbERk",
+   "checked": "2026-12-21"
+  },
+  "marieantoinette|2006": {
+   "youtube": "fD7Uu2UU_nU",
+   "checked": "2026-12-21"
+  },
+  "masqueofthereddeath|1964": {
+   "youtube": "clT8P-v9uso",
+   "checked": "2026-12-21"
+  },
+  "matilda|1996": {
+   "youtube": "c2DK0o-uEnU",
+   "checked": "2026-12-21"
+  },
+  "meangirls|2004": {
+   "youtube": "EMzEmGfTuM4",
+   "checked": "2026-12-21"
+  },
+  "merlusse|1935": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "minotaur|2026": {
+   "youtube": "wdFIMrC4oW8",
+   "checked": "2026-12-21"
+  },
+  "mishimaalifeinfourchapters|1985": {
+   "youtube": "5nVKJDSrxNg",
+   "checked": "2026-12-21"
+  },
+  "models|1999": {
+   "youtube": "78kFD7fB1ps",
+   "checked": "2026-12-21"
+  },
+  "moonrisekingdom|2012": {
+   "youtube": "RBCRe73dZb0",
+   "checked": "2026-12-21"
+  },
+  "mouse|2026": {
+   "youtube": "pk6UusrLwaM",
+   "checked": "2026-12-21"
+  },
+  "movieskerstquiz|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "muppetchristmascarol|1992": {
+   "youtube": "JXaVI60BFJM",
+   "checked": "2026-12-21"
+  },
+  "murderbydeath|1976": {
+   "youtube": "mXn8CsQU1-U",
+   "checked": "2026-12-21"
+  },
+  "mybrotherswedding|1983": {
+   "youtube": "8nhBGDlNbTM",
+   "checked": "2026-12-21"
+  },
+  "mygeneration|2018": {
+   "youtube": "lv2jNR8VVFo",
+   "checked": "2026-12-21"
+  },
+  "mysteriousskin|2004": {
+   "youtube": "nsr0ivj0JOg",
+   "checked": "2026-12-21"
+  },
+  "naginotes|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "nationaltheatrelivefleabag|2019": {
+   "youtube": "mxWiX0-uefs",
+   "checked": "2026-12-21"
+  },
+  "naza|2026": {
+   "youtube": "40KW6knYMo4",
+   "checked": "2026-12-21"
+  },
+  "network|1976": {
+   "youtube": "T-PyQ1gMT6o",
+   "checked": "2026-12-21"
+  },
+  "nightmarebeforechristmas|1993": {
+   "youtube": "IoYahD_xNR0",
+   "checked": "2026-12-21"
+  },
+  "northman|2022": {
+   "youtube": "-8v8kb8TsqM",
+   "checked": "2026-12-21"
+  },
+  "nosferatu|2024": {
+   "youtube": "nulvWqYUM8k",
+   "checked": "2026-12-21"
+  },
+  "odyssey|2026": {
+   "youtube": "AyIZ9tiiN8I",
+   "checked": "2026-12-21"
+  },
+  "oliver|1968": {
+   "youtube": "PKKLLm715iw",
+   "checked": "2026-12-21"
+  },
+  "onlylivingpickpocketinnewyork|2026": {
+   "youtube": "Q2Yl1GxxjgE",
+   "checked": "2026-12-21"
+  },
+  "orlando|1992": {
+   "youtube": "MorOaD61KUI",
+   "checked": "2026-12-21"
+  },
+  "paddington2|2017": {
+   "youtube": "07Um1PY_P4o",
+   "checked": "2026-12-21"
+  },
+  "paisa|1946": {
+   "youtube": "JM_KpDmdF98",
+   "checked": "2026-12-21"
+  },
+  "papertiger|2026": {
+   "youtube": "dUxQ3ltEEwU",
+   "checked": "2026-12-21"
+  },
+  "paradiesglaube|2012": {
+   "youtube": "ZLkavqzwZF8",
+   "checked": "2026-12-21"
+  },
+  "paradieshoffnung|2013": {
+   "youtube": "iulUavn68eg",
+   "checked": "2026-12-21"
+  },
+  "paradiesliebe|2012": {
+   "youtube": "jQ9wQjSttK0",
+   "checked": "2026-12-21"
+  },
+  "pearlsofthedeep|1965": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "perfectdays|2023": {
+   "youtube": "Iv8YO5BXCAQ",
+   "checked": "2026-12-21"
+  },
+  "persona|1966": {
+   "youtube": "IO9cvoPcMBs",
+   "checked": "2026-12-21"
+  },
+  "philadelphia|1993": {
+   "youtube": "qf49UApA88s",
+   "checked": "2026-12-21"
+  },
+  "pointbreak|1991": {
+   "youtube": "KywiWyPjrOg",
+   "checked": "2026-12-21"
+  },
+  "ponyo|2009": {
+   "youtube": "h6XP82TyFWw",
+   "checked": "2026-12-21"
+  },
+  "portraitofalady|1996": {
+   "youtube": "kAkTcfZus8s",
+   "checked": "2026-12-21"
+  },
+  "pourleplaisir|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "primavera|2026": {
+   "youtube": "J-fEjuVy5cQ",
+   "checked": "2026-12-21"
+  },
+  "primetime|2026": {
+   "youtube": "LDyFGVKIP-A",
+   "checked": "2026-12-21"
+  },
+  "queenatsea|2026": {
+   "youtube": "AyYaNvtC2i0",
+   "checked": "2026-12-21"
+  },
+  "reisnaarhetnoorden|2015": {
+   "youtube": "-BKfd_ly5SA",
+   "checked": "2026-12-21"
+  },
+  "rimini|2022": {
+   "youtube": "XZooLwtgz8Q",
+   "checked": "2026-12-21"
+  },
+  "rockers|1978": {
+   "youtube": "CopS9rPE9D0",
+   "checked": "2026-12-21"
+  },
+  "rocky|1976": {
+   "youtube": "dmd9tEt9F30",
+   "checked": "2026-12-21"
+  },
+  "rose|2026": {
+   "youtube": "KrmkNoxS6t4",
+   "checked": "2026-12-21"
+  },
+  "royalballetandoperadenotenkraker|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "saintnicholasandthelostletter|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "scenesfromamarriage|1974": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "secretsandlies|1996": {
+   "youtube": "V1e9ovKQViw",
+   "checked": "2026-12-21"
+  },
+  "senseandsensibility|2026": {
+   "youtube": "OFLyW0lxFU0",
+   "checked": "2026-12-21"
+  },
+  "serquerido|2026": {
+   "youtube": "2I5LLG2XBco",
+   "checked": "2026-12-21"
+  },
+  "seventhseal|1957": {
+   "youtube": "vZucwtdSvJ8",
+   "checked": "2026-12-21"
+  },
+  "shaunhetschaaphetbeestvandeboerderij|2026": {
+   "youtube": "daZMq0AyOMc",
+   "checked": "2026-12-21"
+  },
+  "singinintherain|1952": {
+   "youtube": "lSE8sl2-PZg",
+   "checked": "2026-12-21"
+  },
+  "sjakieendechocoladefabriek|2005": {
+   "youtube": "p6JAQ2aoXm0",
+   "checked": "2026-12-21"
+  },
+  "smultronstalletwildstrawberries|1957": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "sneakpreview|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "solanandludwigendesneeuwmachine|2013": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "sparta|2022": {
+   "youtube": "moRnQTngO5c",
+   "checked": "2026-12-21"
+  },
+  "spinoza|2026": {
+   "youtube": "JrwiJXpVbzQ",
+   "checked": "2026-12-21"
+  },
+  "spruitcinema|2025": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "standup|2026": {
+   "youtube": "tnNjV2qvvN4",
+   "checked": "2026-12-21"
+  },
+  "strangedays|1995": {
+   "youtube": "t3vX5XRpV9c",
+   "checked": "2026-12-21"
+  },
+  "summerwithmonika|1953": {
+   "youtube": "W_yx-_D7b-c",
+   "checked": "2026-12-21"
+  },
+  "supermarketwoman|1996": {
+   "youtube": "wZxO_c8Ol0o",
+   "checked": "2026-12-21"
+  },
+  "synecdochenewyork|2008": {
+   "youtube": "i2q8F0yRmrs",
+   "checked": "2026-12-21"
+  },
+  "talentformurder|2026": {
+   "youtube": "2AMYg6UmmjM",
+   "checked": "2026-12-21"
+  },
+  "talesfromthehood|1995": {
+   "youtube": "dOO-A59c4C0",
+   "checked": "2026-12-21"
+  },
+  "taxidriver|1976": {
+   "youtube": "zdqCqDSTVNI",
+   "checked": "2026-12-21"
+  },
+  "texaschainsawmassacre|1974": {
+   "youtube": "iSxFeBdcqeE",
+   "checked": "2026-12-21"
+  },
+  "throughaglassdarkly|1961": {
+   "youtube": "6AmG2Dq5OGM",
+   "checked": "2026-12-21"
+  },
+  "timeandwater|2026": {
+   "youtube": "UnQPjDyh4PI",
+   "checked": "2026-12-21"
+  },
+  "tincastle|2026": {
+   "youtube": "cKk9MD3d2b8",
+   "checked": "2026-12-21"
+  },
+  "todosobremimadre|1999": {
+   "youtube": "0Ki8qXRBIFI",
+   "checked": "2026-12-21"
+  },
+  "tokyogodfathers|2003": {
+   "youtube": "abN9w3C46Aw",
+   "checked": "2026-12-21"
+  },
+  "tosleepwithanger|1990": {
+   "youtube": "_H4pK3iDhgg",
+   "checked": "2026-12-21"
+  },
+  "trainspotting|1996": {
+   "youtube": "bKrbNruyFVE",
+   "checked": "2026-12-21"
+  },
+  "treeoflife|2011": {
+   "youtube": "RrAz1YLh8nY",
+   "checked": "2026-12-21"
+  },
+  "tristanforever|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "turist|2014": {
+   "youtube": "skQk2nVaAsI",
+   "checked": "2026-12-21"
+  },
+  "twelvemonkeys|1995": {
+   "youtube": "Xwh1xBzsc1Q",
+   "checked": "2026-12-21"
+  },
+  "twomountainsweighingdownmychest|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "verloederingvandeswieps|1967": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "victorianpsycho|2026": {
+   "youtube": "sDiFol_2j2I",
+   "checked": "2026-12-21"
+  },
+  "viedunefemme|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "violette|2026": {
+   "youtube": "ibCmP-OqBdQ",
+   "checked": "2026-12-21"
+  },
+  "waardevanhetwarenhuis|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "wenermaaraan|2026": {
+   "youtube": "zgPdcrFdoLw",
+   "checked": "2026-12-21"
+  },
+  "wereldineindhoven|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "whenharrymetsally|1989": {
+   "youtube": "Lv8W7PPpkdo",
+   "checked": "2026-12-21"
+  },
+  "whisperoftheheart|1995": {
+   "youtube": "J4lXUZTPAXg",
+   "checked": "2026-12-21"
+  },
+  "whispersinmay|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "whispersinthewoods|2025": {
+   "youtube": "jNgDillNElk",
+   "checked": "2026-12-21"
+  },
+  "whitechristmas|1954": {
+   "youtube": "3n3-UtakD3I",
+   "checked": "2026-12-21"
+  },
+  "wicker|2026": {
+   "youtube": "kA9NfV4pM_Q",
+   "checked": "2026-12-21"
+  },
+  "wildhorsenine|2026": {
+   "youtube": "kqxuamKxRTo",
+   "checked": "2026-12-21"
+  },
+  "wildwood|2026": {
+   "youtube": "bJQGtSeLPII",
+   "checked": "2026-12-21"
+  },
+  "witch|2015": {
+   "youtube": "97OQ7MQC5Ck",
+   "checked": "2026-12-21"
+  },
+  "wizardofoz|1939": {
+   "youtube": "b_A2twyZevo",
+   "checked": "2026-12-21"
+  },
+  "wonka|2023": {
+   "youtube": "brXsg4w9e9A",
+   "checked": "2026-12-21"
+  },
+  "wrmysteriesoftheorganism|1971": {
+   "youtube": "ZpFR2uYeMDA",
+   "checked": "2026-12-21"
+  },
+  "yearoftheghost|2026": {
+   "youtube": "Oc9K8TXo0Nk",
+   "checked": "2026-12-21"
+  },
+  "yiyi|2000": {
+   "youtube": "PxgrzNFwyqY",
+   "checked": "2026-12-21"
+  },
+  "youri|2026": {
+   "youtube": null,
+   "checked": "2026-12-21"
+  },
+  "youth|2015": {
+   "youtube": "pSvgKy90t4Y",
+   "checked": "2026-12-21"
+  }
+ }
 }

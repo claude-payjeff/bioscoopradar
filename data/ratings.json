@@ -152,6 +152,12 @@
    "metacritic": 94,
    "rt": 94
   },
+  "cleopatra": {
+   "imdbId": "tt0056937",
+   "imdb": 7.0,
+   "metacritic": 60,
+   "rt": 61
+  },
   "club-kid": {
    "imdbId": "tt38058097",
    "imdb": 8.1,
@@ -252,6 +258,12 @@
    "metacritic": 74,
    "rt": 93
   },
+  "elizabeth": {
+   "imdbId": "tt0127536",
+   "imdb": 7.4,
+   "metacritic": 75,
+   "rt": 85
+  },
   "everybody-digs-bill-evans": {
    "imdbId": "tt34347792",
    "imdb": 7.0,
@@ -273,7 +285,7 @@
    "metacritic": 69,
    "rt": 79
   },
-  "fanny-alexander": {
+  "fanny-and-alexander": {
    "imdbId": "tt0083922",
    "imdb": 8.1,
    "metacritic": 100,
@@ -330,6 +342,12 @@
   "hadoota": {
    "imdbId": "tt43638234",
    "imdb": 8.3
+  },
+  "het-lied-van-de-zee": {
+   "imdbId": "tt1865505",
+   "imdb": 8.0,
+   "metacritic": 85,
+   "rt": 99
   },
   "home-alone": {
    "imdbId": "tt0099785",
@@ -466,9 +484,20 @@
    "metacritic": 55,
    "rt": 65
   },
+  "ma-nuit-chez-maud": {
+   "imdbId": "tt0064612",
+   "imdb": 7.8,
+   "rt": 96
+  },
   "magische-jungle": {
    "imdbId": "tt29344898",
    "imdb": 7.1
+  },
+  "mamma-mia": {
+   "imdbId": "tt0795421",
+   "imdb": 6.5,
+   "metacritic": 51,
+   "rt": 54
   },
   "marie-antoinette": {
    "imdbId": "tt0422720",
@@ -491,6 +520,10 @@
   "meet-the-parents-focker-in-law": {
    "imdbId": "tt34966140",
    "rt": 38
+  },
+  "merlusse": {
+   "imdbId": "tt0026703",
+   "imdb": 6.9
   },
   "minotaur": {
    "imdbId": "tt37118301",
@@ -562,6 +595,24 @@
    "imdb": 7.9,
    "metacritic": 94,
    "rt": 100
+  },
+  "network": {
+   "imdbId": "tt0074958",
+   "imdb": 8.0,
+   "metacritic": 83,
+   "rt": 90
+  },
+  "nosferatu": {
+   "imdbId": "tt5040012",
+   "imdb": 7.1,
+   "metacritic": 78,
+   "rt": 85
+  },
+  "oliver": {
+   "imdbId": "tt0063385",
+   "imdb": 7.4,
+   "metacritic": 74,
+   "rt": 90
   },
   "orlando": {
    "imdbId": "tt0107756",
@@ -653,6 +704,12 @@
    "imdb": 7.9,
    "rt": 93
   },
+  "reis-naar-het-noorden": {
+   "imdbId": "tt2262345",
+   "imdb": 7.2,
+   "metacritic": 70,
+   "rt": 98
+  },
   "rimini": {
    "imdbId": "tt8956284",
    "imdb": 6.9,
@@ -695,6 +752,12 @@
   "shaun-het-schaap-het-beest-van-de-boerderij": {
    "imdbId": "tt36841161",
    "rt": 99
+  },
+  "singin-in-the-rain": {
+   "imdbId": "tt0045152",
+   "imdb": 8.3,
+   "metacritic": 99,
+   "rt": 100
   },
   "sjakie-en-de-chocoladefabriek": {
    "imdbId": "tt0367594",
@@ -928,6 +991,12 @@
    "metacritic": 85,
    "rt": 86
   },
+  "the-witch": {
+   "imdbId": "tt4263482",
+   "imdb": 7.0,
+   "metacritic": 84,
+   "rt": 91
+  },
   "the-wizard-of-oz": {
    "imdbId": "tt0032138",
    "imdb": 8.1,
@@ -1106,6 +1175,11 @@
    "checked": "2026-12-21",
    "search": 3
   },
+  "981225otokotachinowakare|2005": {
+   "match": null,
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "abouttime|2013": {
    "match": {
     "imdbId": "tt2194499",
@@ -1123,11 +1197,6 @@
     "rt": 96
    },
    "checked": "2026-12-20"
-  },
-  "ailearasnda2|2026": {
-   "match": null,
-   "checked": "2026-12-20",
-   "search": 3
   },
   "alkmaaropfilm|2025": {
    "match": null,
@@ -1320,6 +1389,13 @@
    },
    "checked": "2026-12-20"
   },
+  "brevestoriadamore|2025": {
+   "match": {
+    "imdbId": "tt32528560"
+   },
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "bridgesofmadisoncounty|1995": {
    "match": {
     "imdbId": "tt0112579",
@@ -1438,6 +1514,21 @@
   "cineminimannetjetak|2026": {
    "match": null,
    "checked": "2026-12-20",
+   "search": 3
+  },
+  "cineminispelenmeteten|2025": {
+   "match": null,
+   "checked": "2026-12-21",
+   "search": 3
+  },
+  "cleopatra|1963": {
+   "match": {
+    "imdbId": "tt0056937",
+    "imdb": 7.0,
+    "metacritic": 60,
+    "rt": 61
+   },
+   "checked": "2026-12-21",
    "search": 3
   },
   "clubkid|2026": {
@@ -1607,9 +1698,9 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "disneyhexed|2026": {
+  "displacementfilmfund|2026": {
    "match": null,
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "search": 3
   },
   "donniedarko|2001": {
@@ -1671,6 +1762,16 @@
    },
    "checked": "2026-12-20"
   },
+  "elizabeth|1998": {
+   "match": {
+    "imdbId": "tt0127536",
+    "imdb": 7.4,
+    "metacritic": 75,
+    "rt": 85
+   },
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "everybodydigsbillevans|2026": {
    "match": {
     "imdbId": "tt34347792",
@@ -1715,18 +1816,14 @@
    "search": 3,
    "via": "tmdb"
   },
-  "fannyandalexander|1982": {
+  "fannyochalexander|1982": {
    "match": {
     "imdbId": "tt0083922",
     "imdb": 8.1,
     "metacritic": 100,
     "rt": 100
    },
-   "checked": "2026-12-20"
-  },
-  "fannyochalexander|2026": {
-   "match": null,
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "search": 3
   },
   "fantasia2000|2026": {
@@ -1766,6 +1863,11 @@
     "imdbId": "tt46666063"
    },
    "checked": "2026-12-20"
+  },
+  "fivevenoms|1978": {
+   "match": null,
+   "checked": "2026-12-21",
+   "search": 3
   },
   "fjord|2026": {
    "match": {
@@ -2199,6 +2301,17 @@
    "search": 3,
    "via": "tmdb"
   },
+  "liedvandezee|2014": {
+   "match": {
+    "imdbId": "tt1865505",
+    "imdb": 8.0,
+    "metacritic": 85,
+    "rt": 99
+   },
+   "checked": "2026-12-21",
+   "search": 3,
+   "via": "tmdb"
+  },
   "littlegraywolfwillcome|2026": {
    "match": {
     "imdbId": "tt5678022"
@@ -2269,6 +2382,11 @@
    "checked": "2026-12-21",
    "search": 3
   },
+  "louishothothottwofamilyportraits|2026": {
+   "match": null,
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "loveactually|2003": {
    "match": {
     "imdbId": "tt0314331",
@@ -2300,12 +2418,32 @@
    "search": 3,
    "via": "tmdb"
   },
+  "mammamia|2008": {
+   "match": {
+    "imdbId": "tt0795421",
+    "imdb": 6.5,
+    "metacritic": 51,
+    "rt": 54
+   },
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "manager|2026": {
    "match": {
     "imdbId": "tt32033744",
     "imdb": 7.9
    },
    "checked": "2026-12-20"
+  },
+  "manuitchezmaud|1969": {
+   "match": {
+    "imdbId": "tt0064612",
+    "imdb": 7.8,
+    "rt": 96
+   },
+   "checked": "2026-12-21",
+   "search": 3,
+   "via": "tmdb"
   },
   "manwhowouldbeking|1975": {
    "match": {
@@ -2351,6 +2489,14 @@
     "rt": 84
    },
    "checked": "2026-12-20"
+  },
+  "merlusse|1935": {
+   "match": {
+    "imdbId": "tt0026703",
+    "imdb": 6.9
+   },
+   "checked": "2026-12-21",
+   "search": 3
   },
   "minotaur|2026": {
    "match": {
@@ -2472,6 +2618,16 @@
    },
    "checked": "2026-12-20"
   },
+  "network|1976": {
+   "match": {
+    "imdbId": "tt0074958",
+    "imdb": 8.0,
+    "metacritic": 83,
+    "rt": 90
+   },
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "nightmarebeforechristmas|1993": {
    "match": {
     "imdbId": "tt0107688",
@@ -2490,6 +2646,16 @@
    },
    "checked": "2026-12-20"
   },
+  "nosferatu|2024": {
+   "match": {
+    "imdbId": "tt5040012",
+    "imdb": 7.1,
+    "metacritic": 78,
+    "rt": 85
+   },
+   "checked": "2026-12-21",
+   "search": 3
+  },
   "odyssey|2026": {
    "match": {
     "imdbId": "tt33764258",
@@ -2498,6 +2664,16 @@
     "rt": 94
    },
    "checked": "2026-12-20"
+  },
+  "oliver|1968": {
+   "match": {
+    "imdbId": "tt0063385",
+    "imdb": 7.4,
+    "metacritic": 74,
+    "rt": 90
+   },
+   "checked": "2026-12-21",
+   "search": 3
   },
   "onlylivingpickpocketinnewyork|2026": {
    "match": {
@@ -2675,6 +2851,17 @@
    },
    "checked": "2026-12-20"
   },
+  "reisnaarhetnoorden|2015": {
+   "match": {
+    "imdbId": "tt2262345",
+    "imdb": 7.2,
+    "metacritic": 70,
+    "rt": 98
+   },
+   "checked": "2026-12-21",
+   "search": 3,
+   "via": "tmdb"
+  },
   "rimini|2022": {
    "match": {
     "imdbId": "tt8956284",
@@ -2770,6 +2957,16 @@
    "checked": "2026-12-21",
    "search": 3,
    "via": "tmdb"
+  },
+  "singinintherain|1952": {
+   "match": {
+    "imdbId": "tt0045152",
+    "imdb": 8.3,
+    "metacritic": 99,
+    "rt": 100
+   },
+   "checked": "2026-12-21",
+   "search": 3
   },
   "sjakieendechocoladefabriek|2005": {
    "match": {
@@ -3124,6 +3321,16 @@
     "rt": 97
    },
    "checked": "2026-12-20"
+  },
+  "witch|2015": {
+   "match": {
+    "imdbId": "tt4263482",
+    "imdb": 7.0,
+    "metacritic": 84,
+    "rt": 91
+   },
+   "checked": "2026-12-21",
+   "search": 3
   },
   "wizardofoz|1939": {
    "match": {
