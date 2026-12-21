@@ -18,15 +18,13 @@ const FOCUS_CINEMA = (PAGE && PAGE.cinema) || null;
 
 const CONFIG = {
   cinemasUrl: BASE + 'data/cinemas.json',
-  // Written daily by scraper/run.py (schema 2).
-  showtimesUrl: BASE + 'data/schedule.json',
+  // Written daily by tools/build_web_data.py (schema 3): the films, and one file per day.
+  filmsUrl: BASE + 'data/films.json',
+  daysUrl: BASE + 'data/days/',
   pdok: 'https://api.pdok.nl/bzk/locatieserver/search/v3_1',
   defaultRadiusKm: 15,
   radiusSteps: [1, 3, 5, 10, 15, 25, 50, 100, 0],
-  // Small poster copies on our own site, kept by tools/fetch_posters.py.
-  postersUrl: BASE + 'data/posters.json',
-  // Metacritic / IMDb / Rotten Tomatoes scores via OMDb (and TMDB), kept by tools/fetch_ratings.py.
-  ratingsUrl: BASE + 'data/ratings.json',
+  // Posters (tools/fetch_posters.py) and scores (tools/fetch_ratings.py) come with the films.
   showImages: !(PAGE && PAGE.images === false),
   // Anonymous visit counts (GoatCounter). Empty = off. When set, its host must also be in the
   // Content-Security-Policy (connect-src) and the privacy page must say so.
@@ -185,6 +183,7 @@ const STRINGS = {
     dismiss: 'Dismiss',
     loading: 'Loading cinemas and showtimes…',
     loadFailed: 'Sorry — the cinema list could not be loaded. Please refresh the page.',
+    dayLoadFailed: 'This day could not be loaded. Tap the day again, or reload the page.',
     whereTitle: "What's on near you?",
     whereText: "Tap your city, use your location or type your postcode. You'll see straight away what starts next.",
     useMyLocation: 'Use my location',
@@ -321,6 +320,7 @@ const STRINGS = {
     dismiss: 'Sluiten',
     loading: 'Bioscopen en voorstellingen laden…',
     loadFailed: 'Sorry, de lijst met bioscopen kon niet worden geladen. Ververs de pagina.',
+    dayLoadFailed: 'Deze dag kon niet worden geladen. Tik nog eens op de dag of ververs de pagina.',
     whereTitle: 'Wat draait er bij jou in de buurt?',
     whereText: 'Tik op je stad, gebruik je locatie of typ je postcode. Dan zie je meteen wat er straks begint.',
     useMyLocation: 'Gebruik mijn locatie',
@@ -534,7 +534,11 @@ function renderDateButtons() {
     `<button data-date="${opt.iso}" title="${esc(opt.fullLabel)}" class="date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(opt.label)}</button>`
   ).join('');
   container.querySelectorAll('.date-btn').forEach(btn => {
-    btn.addEventListener('click', () => { state.date = btn.dataset.date; withTransition(render); });
+    btn.addEventListener('click', () => {
+      state.date = btn.dataset.date;
+      if (dayStatus.get(state.date) === 'failed') dayStatus.delete(state.date);   // try again
+      withTransition(render);
+    });
   });
 }
 
@@ -547,8 +551,8 @@ const aliasToCinemaId = new Map(); // legacy / feed ids -> registry id
 let movies = [];                  // normalized showtime data
 let cinemasWithData = new Set();  // registry ids we have the programme of (some may have nothing on this week)
 let dataUpdatedAt = null;
-let posterByFilm = {};            // film id -> 'posters/<hash>.webp' (test page only)
-let ratingByFilm = {};            // film id -> { metacritic, imdb, rt } (test page only)
+let posterByFilm = {};            // film id -> 'posters/<hash>.webp'
+let ratingByFilm = {};            // film id -> { metacritic, imdb, rt }
 let ratingsViaTmdb = false;       // some films were found through TMDB: its notice goes in the footer
 let favoriteTheaterIds = new Set();
 let distanceCache = new Map();    // cinemaId -> km for the current location
@@ -597,55 +601,21 @@ function compareCinemas(a, b) {
 
 // Internal shape: movies [{ id, title, genres, kijkwijzer, isKids, language, duration, synopsis, url,
 //   ratings, showtimes: [{ cinemaId, day, time, version, url, flags }] }]
-// language is 'NL' / 'OV' / 'AL' when every screening agrees, 'MIX' otherwise.
-function filmLanguage(showtimes) {
-  const versions = new Set(showtimes.map(s => s.version).filter(Boolean));
-  return versions.size === 1 ? [...versions][0] : (versions.size === 0 ? 'OV' : 'MIX');
-}
+// language is 'NL' / 'OV' / 'AL' when every screening of the week agrees, 'MIX' otherwise
+// (worked out by tools/build_web_data.py, since a page may not have loaded every day).
 
-// Schema 2, written by this project's scraper (scraper/run.py):
-// { schemaVersion: 2, films: {key: {...}}, screenings: [[film, cinema, start, version, url, flags]] }
-function normalizeScheduleV2(raw) {
-  const byFilm = new Map();
-  const seenCinemas = new Set();
-  const unknown = new Set();
-  for (const row of raw.screenings || []) {
-    if (!Array.isArray(row) || row.length < 3) continue;
-    const [fid, cinemaRef, start, version, url, flags] = row;
-    const cid = cinemaById.has(cinemaRef) ? cinemaRef : aliasToCinemaId.get(cinemaRef);
-    if (!cid) { unknown.add(cinemaRef); continue; }
-    const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(start || '');
-    if (!m || !raw.films || !raw.films[fid]) continue;
-    seenCinemas.add(cid);
-    if (!byFilm.has(fid)) byFilm.set(fid, []);
-    byFilm.get(fid).push({ cinemaId: cid, day: m[1], time: m[2], version: version || '', url: url || '',
-                           flags: flags ? String(flags).split(',').filter(Boolean) : [] });
-  }
-  const out = [];
-  for (const [fid, showtimes] of byFilm) {
-    const f = raw.films[fid];
-    out.push({
-      id: fid,
-      title: f.title || fid,
-      genres: Array.isArray(f.genres) ? f.genres : [],
-      kijkwijzer: f.kijkwijzer || null,
-      isKids: !!f.isKids,
-      language: filmLanguage(showtimes),
-      duration: Number(f.runtime) || null,
-      synopsis: f.synopsis || '',
-      url: f.url || '',
-      ratings: f.ratings || {},
-      showtimes,
-    });
-  }
-  // Cinemas whose programme was read but that have no film this week still count as covered.
-  for (const ref of Object.keys(raw.cinemaSources || {})) {
-    const cid = cinemaById.has(ref) ? ref : aliasToCinemaId.get(ref);
-    if (cid) seenCinemas.add(cid);
-  }
-  if (unknown.size) console.warn('Showtimes for cinemas missing from the registry:', [...unknown]);
-  return { movies: out, cinemasWithData: seenCinemas };
-}
+// Schema 3, written by tools/build_web_data.py:
+//   data/films.json       { days, covered, formats, ratingsSource, films: {id: {title, runtime, poster, ratings, language, ...}} }
+//   data/days/<day>.json  { day, urlPrefix: {cinema: prefix}, shows: {cinema: [[film, "HH:MM", version, url, flags]]} }
+// A page loads the films and the day it shows, then the other days in the background (film and
+// cinema pages, which open on their first day with screenings, load every day at once).
+let filmMeta = {};                // film id -> its entry in films.json
+let scheduleDays = [];            // days that have a day file
+let knownFormats = [];            // screen formats this week (for the dropdown)
+const movieById = new Map();
+const dayLoads = new Map();       // day -> Promise, once asked for
+const dayStatus = new Map();      // day -> 'loading' | 'loaded' | 'failed'
+let cinemasLoaded = null;         // Promise: day files need the registry to place their cinemas
 
 async function loadCinemas() {
   const res = await fetch(CONFIG.cinemasUrl, { cache: 'no-cache' });
@@ -660,52 +630,119 @@ async function loadCinemas() {
   }
 }
 
-async function loadPosters() {
-  if (!CONFIG.showImages) return;
-  const get = async url => {
-    try {
-      const res = await fetch(url, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (url === CONFIG.ratingsUrl) ratingsViaTmdb = /TMDB/.test(data.source || '');
-      return data.films || {};
-    } catch (e) {
-      console.warn('Could not be loaded:', url, e);
-      return {};
-    }
+function cinemaIdFor(ref) { return cinemaById.has(ref) ? ref : aliasToCinemaId.get(ref); }
+
+// Only whole, plausible numbers from the scores reach the page.
+function cleanRatings(r) {
+  const clean = {};
+  if (!r || typeof r !== 'object') return clean;
+  if (Number.isInteger(r.metacritic) && r.metacritic >= 0 && r.metacritic <= 100) clean.metacritic = r.metacritic;
+  if (typeof r.imdb === 'number' && r.imdb >= 0 && r.imdb <= 10) clean.imdb = r.imdb;
+  if (Number.isInteger(r.rt) && r.rt >= 0 && r.rt <= 100) clean.rt = r.rt;
+  return clean;
+}
+
+// The film as the page uses it, made when its first screening arrives.
+function movieFor(fid) {
+  if (movieById.has(fid)) return movieById.get(fid);
+  const f = Object.prototype.hasOwnProperty.call(filmMeta, fid) ? filmMeta[fid] : null;
+  if (!f || typeof f !== 'object') return null;
+  const movie = {
+    id: fid,
+    title: f.title || fid,
+    genres: Array.isArray(f.genres) ? f.genres : [],
+    kijkwijzer: f.kijkwijzer || null,
+    isKids: !!f.isKids,
+    language: ['NL', 'OV', 'AL', 'MIX'].includes(f.language) ? f.language : 'OV',   // over the whole week
+    duration: Number(f.runtime) || null,
+    synopsis: f.synopsis || '',
+    url: f.url || '',
+    ratings: ratingByFilm[fid] || {},
+    showtimes: [],
   };
-  [posterByFilm, ratingByFilm] = await Promise.all([get(CONFIG.postersUrl), get(CONFIG.ratingsUrl)]);
+  movieById.set(fid, movie);
+  movies.push(movie);
+  return movie;
 }
 
-// Only whole, plausible numbers from the ratings file reach the page.
-function applyRatings() {
-  for (const m of movies) {
-    const r = ratingByFilm[m.id];
-    if (!r) continue;
-    const clean = {};
-    if (Number.isInteger(r.metacritic) && r.metacritic >= 0 && r.metacritic <= 100) clean.metacritic = r.metacritic;
-    if (typeof r.imdb === 'number' && r.imdb >= 0 && r.imdb <= 10) clean.imdb = r.imdb;
-    if (Number.isInteger(r.rt) && r.rt >= 0 && r.rt <= 100) clean.rt = r.rt;
-    m.ratings = { ...m.ratings, ...clean };
+async function loadFilms() {
+  const res = await fetch(CONFIG.filmsUrl, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`Could not load the films (${res.status})`);
+  const data = await res.json();
+  if (data.schemaVersion !== 3 || !data.films || typeof data.films !== 'object') throw new Error('unexpected format');
+  filmMeta = data.films;
+  scheduleDays = Array.isArray(data.days) ? data.days.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
+  knownFormats = Array.isArray(data.formats) ? data.formats.filter(f => typeof f === 'string' && f) : [];
+  dataUpdatedAt = data.updatedAt || null;
+  ratingsViaTmdb = /TMDB/.test(data.ratingsSource || '');
+  for (const [fid, f] of Object.entries(filmMeta)) {
+    if (CONFIG.showImages && f && /^[0-9a-f]{16}$/.test(f.poster || '')) posterByFilm[fid] = `posters/${f.poster}.webp`;
+    const r = cleanRatings(f && f.ratings);
+    if (Object.keys(r).length) ratingByFilm[fid] = r;
+  }
+  // Cinemas whose programme was read count as covered, also when they have nothing on this week.
+  await cinemasLoaded;
+  for (const ref of Array.isArray(data.covered) ? data.covered : []) {
+    const cid = cinemaIdFor(ref);
+    if (cid) cinemasWithData.add(cid);
   }
 }
 
-async function loadShowtimes() {
-  const url = CONFIG.showtimesUrl;
-  try {
-    // 'no-cache' keeps a copy but asks the server every time: an unchanged file comes back as
-    // "304 Not Modified" (no download), a new one straight away. Never older than the server's.
-    const res = await fetch(url, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const raw = await res.json();
-    if (raw.schemaVersion !== 2 || !Array.isArray(raw.screenings)) throw new Error('unexpected format');
-    const normalized = normalizeScheduleV2(raw);
-    movies = normalized.movies;
-    cinemasWithData = normalized.cinemasWithData;
-    dataUpdatedAt = raw.updatedAt || null;
-  } catch (e) {
-    console.warn('Showtimes could not be loaded:', url, e);
+function addDay(day, data) {
+  if (!data || data.schemaVersion !== 3 || data.day !== day || !data.shows || typeof data.shows !== 'object') {
+    throw new Error('unexpected format');
   }
+  const prefixes = data.urlPrefix && typeof data.urlPrefix === 'object' ? data.urlPrefix : {};
+  const unknown = [];
+  for (const [ref, rows] of Object.entries(data.shows)) {
+    const cid = cinemaIdFor(ref);
+    if (!cid) { unknown.push(ref); continue; }
+    if (!Array.isArray(rows)) continue;
+    cinemasWithData.add(cid);
+    const prefix = typeof prefixes[ref] === 'string' ? prefixes[ref] : '';
+    for (const row of rows) {
+      if (!Array.isArray(row) || !/^\d{2}:\d{2}$/.test(row[1] || '')) continue;
+      const movie = movieFor(row[0]);
+      if (!movie) continue;
+      const [, time, version, url, flags] = row;
+      movie.showtimes.push({ cinemaId: cid, day, time, version: version || '', url: typeof url === 'string' ? prefix + url : '',
+                             flags: flags ? String(flags).split(',').filter(Boolean) : [] });
+    }
+  }
+  if (unknown.length) console.warn('Showtimes for cinemas missing from the registry:', unknown);
+}
+
+// Fetches a day once (again after a failure). A day without a file has no screenings.
+function loadDay(day) {
+  if (dayLoads.has(day)) return dayLoads.get(day);
+  const load = (async () => {
+    if (!scheduleDays.includes(day)) { dayStatus.set(day, 'loaded'); return; }
+    dayStatus.set(day, 'loading');
+    try {
+      // 'no-cache' keeps a copy but asks the server every time: an unchanged file comes back as
+      // "304 Not Modified" (no download), a new one straight away. Never older than the server's.
+      const [res] = await Promise.all([fetch(`${CONFIG.daysUrl}${day}.json`, { cache: 'no-cache' }), cinemasLoaded]);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      addDay(day, await res.json());
+      dayStatus.set(day, 'loaded');
+    } catch (e) {
+      console.warn('Showtimes could not be loaded:', day, e);
+      dayStatus.set(day, 'failed');
+      dayLoads.delete(day);
+    }
+  })();
+  dayLoads.set(day, load);
+  return load;
+}
+
+function dayLoaded(day) { return dayStatus.get(day) === 'loaded' || (scheduleDays.length > 0 && !scheduleDays.includes(day)); }
+
+// After the first screen: the other days, tomorrow first, when the browser has a moment.
+function loadOtherDays() {
+  const rest = DATE_OPTIONS.map(o => o.iso).filter(d => !dayLoads.has(d) && dayStatus.get(d) !== 'failed');
+  if (!rest.length) return;
+  const go = () => rest.reduce((p, d) => p.then(() => loadDay(d)), Promise.resolve());
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 500);
 }
 
 // =========================================================================
@@ -1192,12 +1229,12 @@ function getFilteredMovies(date = state.date) {
     const sortBy = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
     if (sortBy === 'distance') {
       const d = (a.nearestKm ?? Infinity) - (b.nearestKm ?? Infinity);
-      return d !== 0 ? d : getNormalizedScore(b) - getNormalizedScore(a);
+      return d || getNormalizedScore(b) - getNormalizedScore(a) || a.title.localeCompare(b.title);
     }
     if (sortBy === 'rating') return getNormalizedScore(b) - getNormalizedScore(a) || a.title.localeCompare(b.title);
     if (sortBy === 'showtimes') {
       const count = m => [...m.byCinema.values()].reduce((sum, arr) => sum + arr.length, 0);
-      return count(b) - count(a);
+      return count(b) - count(a) || a.title.localeCompare(b.title);
     }
     return a.title.localeCompare(b.title);
   });
@@ -1528,7 +1565,9 @@ function timelineRows(date, fromMs) {
 function buildTimeline() {
   const today = isToday(state.date);
   const rows = timelineRows(state.date, today ? Date.now() - STARTED_GRACE_MS : null);
-  const tomorrow = today && rows.length < 8 ? timelineRows(nextDayIso(state.date), null) : [];
+  const next = nextDayIso(state.date);
+  if (today && rows.length < 8 && !dayLoaded(next)) loadDay(next).then(() => { if (isToday(state.date)) render(true); });
+  const tomorrow = today && rows.length < 8 ? timelineRows(next, null) : [];
   return { today, rows, tomorrow };
 }
 
@@ -1662,12 +1701,32 @@ function tickTimeline() {
 }
 
 function render(keepTimelineLimit = false) {
+  if (!waitForDay(state.date, keepTimelineLimit)) return;
   renderResults(keepTimelineLimit);
   renderSharedShowing();
   updateFavTip();
   // The phone filter sheet closes with a button that says how much there is to see.
   document.getElementById('showResultsBtn').textContent =
     t('showResults', { what: document.getElementById('resultSummary').textContent || t('zeroResults') });
+}
+
+// A day that is not here yet (a day button pressed before the background loading got to it):
+// the list fades while it comes, then shows. If it cannot be loaded, the list says so; the next
+// press of a day button tries again.
+function waitForDay(day, keepTimelineLimit) {
+  const container = document.getElementById('contentContainer');
+  const ready = dayLoaded(day) || !document.getElementById('loadingState').classList.contains('hidden');
+  container.classList.toggle('opacity-40', !ready && dayStatus.get(day) !== 'failed');
+  container.setAttribute('aria-busy', String(!ready));
+  if (ready) return true;
+  if (dayStatus.get(day) === 'failed') {
+    container.innerHTML = `<p class="py-16 text-center text-sm text-zinc-400">${esc(t('dayLoadFailed'))}</p>`;
+    document.getElementById('resultSummary').textContent = '';
+    document.getElementById('emptyState').classList.add('hidden');
+    return false;
+  }
+  loadDay(day).then(() => { if (state.date === day) render(keepTimelineLimit); });
+  return false;
 }
 
 function renderResults(keepTimelineLimit) {
@@ -1907,8 +1966,7 @@ function setPass(pass) {
 
 // The format menu lists only formats that have screenings in this week's schedule.
 function renderFormatOptions() {
-  const found = new Set();
-  for (const m of movies) for (const s of m.showtimes) for (const f of s.flags || []) found.add(f);
+  const found = new Set(knownFormats);
   const known = FORMAT_ORDER.filter(f => found.has(f));
   const rest = [...found].filter(f => !FORMAT_ORDER.includes(f)).sort();
   if (state.format && !found.has(state.format)) state.format = '';
@@ -2287,9 +2345,14 @@ async function init() {
   document.addEventListener('click', onActionClick);
 
   try {
-    await Promise.all([loadCinemas(), applyUrlParams()]);
-    await Promise.all([loadShowtimes(), loadPosters()]);
-    applyRatings();
+    // Everything at once: the registry, the films, and the days this page shows first.
+    cinemasLoaded = loadCinemas();
+    const films = loadFilms();
+    await Promise.all([cinemasLoaded, films, applyUrlParams()]);
+    readSharedParams();
+    const first = FOCUS_FILM || FOCUS_CINEMA ? DATE_OPTIONS.map(o => o.iso) : [state.date];
+    await Promise.all(first.map(loadDay));
+    if (first.some(d => dayStatus.get(d) === 'failed')) throw new Error('showtimes could not be loaded');
   } catch (e) {
     document.getElementById('loadingState').textContent = t('loadFailed');
     console.error(e);
@@ -2299,10 +2362,10 @@ async function init() {
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (state.location) saveLocation();
   renderFormatOptions();
-  readSharedParams();
   if ((FOCUS_FILM || FOCUS_CINEMA) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
   renderFooter();
   render();
+  loadOtherDays();
 }
 
 // A film or cinema page opens on the first day it has screenings (near the visitor), not on an empty today.
