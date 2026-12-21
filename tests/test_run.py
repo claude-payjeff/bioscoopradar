@@ -102,3 +102,65 @@ def test_checked_cinema_without_films_this_week_is_covered():
     films, screenings, sources, status = run.build({"indie": res}, run.Registry(REG))
     assert sources == {"filmhuis-bussum": "indie", "vue-hilversum": "indie"}
     assert [s[1] for s in screenings] == ["vue-hilversum"]
+
+
+def _two_sources(title_a, title_b, **build_kw):
+    day = window()[1]
+    vue_res = SourceResult("vue", cinemas={"1003": {"name": "Vue Hilversum", "city": "Hilversum", "chain": "Vue"}},
+                           films={"A": {"title": title_a}},
+                           screenings=[Screening("A", "1003", f"{day}T14:00", "", "", ())])
+    house = SourceResult("rsb", cinemas={"filmhuis-bussum": {"legacyId": "filmhuis-bussum"}},
+                         films={"B": {"title": title_b}},
+                         screenings=[Screening("B", "filmhuis-bussum", f"{day}T15:00", "", "", ())])
+    films, _, _, _ = run.build({"vue": vue_res, "rsb": house}, run.Registry(REG), **build_kw)
+    return films
+
+
+def test_title_variants_of_one_film_merge_and_keep_their_old_ids():
+    cases = [("Fanny and Alexander (re-release)", "Fanny & Alexander", "fanny-and-alexander"),
+             ("La La Land ( 10th Anniversary)", "La La Land", "la-la-land"),
+             ("Avengers: Doomsday (Atmos)", "Avengers: Doomsday", "avengers-doomsday"),
+             ("Disney Hexed", "Disney's Hexed", "disney-hexed"),
+             ("2 Aile Arasında", "Aile Arasında 2", "2-aile-arasinda"),
+             ("Amélie – 25th anniversary", "Amélie", "amelie"),
+             ("Kleuterbios: Dikkie Dik 3", "Dikkie Dik 3", "kleuterbios-dikkie-dik-3"),
+             ("Dag van de korte film 2026 - Europees kinderprogramma",
+              "Europees kinderprogramma Dag van de Korte Film 2026", "dag-van-de-korte-film-2026-europees-kinderprogramma")]
+    for a, b, fid in cases:
+        films = _two_sources(a, b)
+        assert list(films) == [fid], (a, b, list(films))
+    films = _two_sources("La La Land ( 10th Anniversary)", "La La Land")
+    assert films["la-la-land"]["title"] == "La La Land" and films["la-la-land"]["aliases"] == ["la-la-land-10th-anniversary"]
+    films = _two_sources("Kleuterbios: Dikkie Dik 3", "Dikkie Dik 3")
+    assert films["kleuterbios-dikkie-dik-3"]["title"] == "Dikkie Dik 3"
+
+
+def test_different_films_and_special_screenings_stay_apart():
+    for a, b in [("Paddington 2", "Paddington"), ("Prikkelarm: Laatbloeier", "Laatbloeier"),
+                 ("The Lord of the Rings: The Two Towers (Extended Edition)", "The Lord of the Rings: The Two Towers"),
+                 ("Dag van de korte film 2026 - Europees kinderprogramma", "Dag van de korte film 2026 - Nederlands kinderprogramma")]:
+        assert len(_two_sources(a, b)) == 2, (a, b)
+
+
+def test_film_rules_merge_and_separate():
+    rules = {"merge": {"rbo-26-27-de-notenkraker": "royal-ballet-opera-de-notenkraker"}, "separate": set(), "different": []}
+    films = _two_sources("Royal Ballet & Opera: De Notenkraker", "RBO 26/27: De Notenkraker", rules=rules)
+    assert list(films) == ["royal-ballet-opera-de-notenkraker"]
+    assert films["royal-ballet-opera-de-notenkraker"]["aliases"] == ["rbo-26-27-de-notenkraker"]
+    rules = {"merge": {}, "separate": {"la-la-land-10th-anniversary"}, "different": []}
+    assert sorted(_two_sources("La La Land (10th Anniversary)", "La La Land", rules=rules)) == ["la-la-land", "la-la-land-10th-anniversary"]
+
+
+def test_titles_with_the_same_imdb_number_last_night_merge():
+    films = _two_sources("Les Misérables", "Les Miserables: The Staged Concert",
+                         imdb_ids={"les-miserables": "tt1", "les-miserables-the-staged-concert": "tt1"})
+    assert list(films) == ["les-miserables"]
+
+
+def test_possible_duplicates_lists_look_alikes_but_not_sequels():
+    films = {"royal-ballet-de-notenkraker": {"title": "Royal Ballet: De Notenkraker"},
+             "royal-ballet-opera-de-notenkraker": {"title": "Royal Ballet & Opera: De Notenkraker"},
+             "paddington": {"title": "Paddington"}, "paddington-2": {"title": "Paddington 2"},
+             "bridget-jones-diary": {"title": "Bridget Jones' Diary"}, "bridget-jones-s-baby": {"title": "Bridget Jones's Baby"}}
+    pairs = run.possible_duplicates(films, {"different": [["bridget-jones-diary", "bridget-jones-s-baby"]]})
+    assert [(p[0], p[2]) for p in pairs] == [("royal-ballet-de-notenkraker", "royal-ballet-opera-de-notenkraker")]

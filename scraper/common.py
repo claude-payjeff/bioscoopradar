@@ -86,17 +86,66 @@ def clean_title(title: str) -> tuple[str, str]:
     return title, version
 
 
+# A release's edition or screen, not a different film: 'La La Land (10th Anniversary)',
+# 'Fanny and Alexander (re-release)', 'Avengers: Doomsday (Atmos)'. A longer cut ('Extended Edition',
+# "Director's Cut") is a different film to the visitor, so it is not listed here.
+_EDITION_WORDS = (r"re-?release|rerelease|heruitbreng\w*|\d+(st|nd|rd|th)?\s*(anniversary|jubileum)\w*|anniversary( edition)?"
+                  r"|jubileum\w*|restored|restauratie|gerestaureerd|remastered|[48]k( restoration| restauratie)?"
+                  r"|(dolby )?atmos|imax|4dx|screenx|dolby cinema")
+_EDITION = re.compile(rf"\s*(?:[\(\[]\s*(?:{_EDITION_WORDS})\s*[\)\]]|[-–:]\s*(?:{_EDITION_WORDS}))\s*$", re.I)
+# Letters that NFKD doesn't reduce to ASCII (slugify would drop them: 'Arasında' -> 'arasnda').
+_LETTERS = str.maketrans({"ı": "i", "İ": "I", "ł": "l", "Ł": "L", "ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE",
+                          "ß": "ss", "đ": "d", "Đ": "D", "œ": "oe", "Œ": "OE"})
+
+
+# A cinema's series name before the film's title: 'Kleuterbios: Dikkie Dik 3'. Only names that say
+# nothing about the screening itself: 'Prikkelarm: Laatbloeier' (a quiet screening) or a Ladies
+# Night stays a separate entry, so visitors who look for that kind of screening still see it.
+SERIES_PREFIX = re.compile(
+    r"^\s*(kleuterbios|peuterbios|kinderbios|kidsbios|filmclub|klassieker|classics?|cult ?bios|matinee)"
+    r"\s*[:|–-]\s*(?=\S)", re.I)
+
+
+def strip_series(title: str) -> str:
+    """'Kleuterbios: Dikkie Dik 3: Dikkie Dik krijgt bezoek' -> 'Dikkie Dik 3: Dikkie Dik krijgt bezoek'."""
+    return SERIES_PREFIX.sub("", title or "", count=1)
+
+
+def strip_edition(title: str) -> str:
+    """'La La Land ( 10th Anniversary)' -> 'La La Land'. Repeats: '... (4K) (re-release)'."""
+    title = (title or "").strip()
+    while True:
+        m = _EDITION.search(title)
+        if not m or not title[: m.start()].strip():
+            return title
+        title = title[: m.start()].strip()
+
+
 def title_keys(*titles: str) -> list[str]:
-    """Slugs a film can be recognised by across sources."""
+    """Slugs a film can be recognised by across sources. The first is the film's id (the title
+    without edition label, as before, so a film's address doesn't change).
+
+    Variants: the bare title, without 'Disney('s)' or a leading 'The', '&' read as 'and', and one
+    key that ignores word order ('2 Aile Arasında' = 'Aile Arasında 2';
+    'Dag van de korte film 2026 - Europees kinderprogramma' = 'Europees kinderprogramma Dag van de Korte Film 2026')."""
     keys = []
+
+    def add(s):
+        if s and s not in keys:
+            keys.append(s)
+
     for t in titles:
         if not t:
             continue
-        base, _ = clean_title(t)
-        for variant in (base, re.sub(r"^disney'?s\s+", "", base, flags=re.I), re.sub(r"^the\s+", "", base, flags=re.I)):
-            s = slugify(variant)
-            if s and s not in keys:
-                keys.append(s)
+        base = strip_edition(clean_title(t.translate(_LETTERS))[0])
+        anded = re.sub(r"\s*&\s*", " and ", base)
+        for variant in (base, anded, strip_series(base), strip_series(anded)):
+            for v in (variant, re.sub(r"^disney('?s)?\s+", "", variant, flags=re.I), re.sub(r"^the\s+", "", variant, flags=re.I)):
+                add(slugify(v))
+    for t in titles:
+        words = slugify(strip_series(strip_edition(clean_title((t or "").translate(_LETTERS))[0])).replace("&", " and ")).split("-")
+        if len(words) > 1:
+            add("~" + "-".join(sorted(words)))
     return keys
 
 

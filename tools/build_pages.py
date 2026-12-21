@@ -518,6 +518,16 @@ def remove_dirs_except(folder, keep):
                 shutil.rmtree(d)
 
 
+def redirect_page(target_url, title):
+    """A merged film's old address ('/film/la-la-land-10th-anniversary/'): sends the visitor to the film's
+    page. A meta refresh, because the site's CSP allows no inline script; search engines treat it as a move."""
+    t, u = html.escape(title or ""), html.escape(target_url)
+    return (f'<!DOCTYPE html>\n<html lang="nl">\n<head>\n<meta charset="utf-8">\n<title>{t} | Bioscoopradar</title>\n'
+            f'<meta name="robots" content="noindex">\n<link rel="canonical" href="{u}">\n'
+            f'<meta http-equiv="refresh" content="0; url={u}">\n</head>\n'
+            f'<body><p><a href="{u}">{t}</a></p></body>\n</html>\n')
+
+
 def read_json(path, default):
     try:
         return json.loads(Path(path).read_text())
@@ -556,7 +566,21 @@ def build(root=ROOT):
 
     playing = sorted({row[0] for row in schedule.get("screenings", [])} & set(schedule.get("films") or {}))
     playing = [fid for fid in playing if SAFE_ID.fullmatch(fid)]
-    remove_dirs_except(root / FILM_DIR, set(playing))
+    # Old addresses of merged films (a film's "aliases": the ids its other titles had) keep working
+    # for as long as the film plays. data/film_redirects.json remembers them after the other title
+    # is gone from the listings.
+    redirects_path = root / "data" / "film_redirects.json"
+    redirects = read_json(redirects_path, {})
+    for fid in playing:
+        for alias in schedule["films"][fid].get("aliases") or []:
+            redirects[alias] = fid
+    redirects = {a: fid for a, fid in sorted(redirects.items())
+                 if fid in playing and a not in playing and SAFE_ID.fullmatch(a)}
+    redirects_path.write_text(json.dumps(redirects, ensure_ascii=False, indent=1) + "\n")
+    remove_dirs_except(root / FILM_DIR, set(playing) | set(redirects))
+    for alias, fid in redirects.items():
+        write_if_changed(root / FILM_DIR / alias / "index.html",
+                         redirect_page(f"{SITE_URL}{FILM_DIR}/{fid}/", schedule["films"][fid].get("title")))
     for fid in playing:
         poster = posters.get(fid) if re.fullmatch(r"posters/[0-9a-f]+\.webp", posters.get(fid) or "") else None
         preview = poster[:-len(".webp")] + ".jpg" if poster else None

@@ -134,6 +134,37 @@ def sync_issues(health: dict) -> list[str]:
     return repair[:MAX_REPAIRS]
 
 
+DUP_LABEL = "duplicate-films"
+DUP_TITLE = "Possible duplicate films"
+
+
+def duplicates_body(pairs: list) -> str:
+    rows = "\n".join(f"| [{a}](https://bioscoopradar.nl/film/{a}/) {ta} | [{b}](https://bioscoopradar.nl/film/{b}/) {tb} |"
+                     for a, ta, b, tb in pairs)
+    return ("Tonight's listings have films whose titles look alike but weren't merged into one film:\n\n"
+            "| Film | Looks like |\n|---|---|\n" + rows + "\n\n"
+            "In `registry/film_aliases.json`, add either\n"
+            "- `\"merge\": {\"<one title's slug>\": \"<the other's>\"}` when they are the same film (one page, the "
+            "old address redirects), or\n"
+            "- `\"different\": [[\"<id>\", \"<id>\"]]` when they are different films, so they stop being listed.\n\n"
+            "This issue updates itself every night and closes when nothing is left.")
+
+
+def sync_duplicates(status: dict):
+    """One issue listing data/status.json's possibleDuplicateFilms; closed when the list is empty."""
+    pairs = status.get("possibleDuplicateFilms") or []
+    gh("label", "create", DUP_LABEL, "--color", "fbca04", "--description", "Films that may be listed twice", "--force")
+    open_issues = json.loads(gh("issue", "list", "--label", DUP_LABEL, "--state", "open", "--limit", "5",
+                                "--json", "number,title,body"))
+    issue = next((i for i in open_issues if i["title"] == DUP_TITLE), None)
+    if pairs and not issue:
+        gh("issue", "create", "--title", DUP_TITLE, "--body", duplicates_body(pairs), "--label", DUP_LABEL)
+    elif pairs and issue["body"].strip() != duplicates_body(pairs).strip():
+        gh("issue", "edit", str(issue["number"]), "--body", duplicates_body(pairs))
+    elif not pairs and issue:
+        gh("issue", "close", str(issue["number"]), "--comment", "No look-alike film titles in tonight's listings.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--issues", action="store_true", help="open/close GitHub issues and print the sites to repair")
@@ -148,6 +179,10 @@ def main(argv=None):
     for p in health.get("problems", []):
         print(f"{p['kind']:8} {p['site']}: {p['detail']}")
     if args.issues:
+        try:
+            sync_duplicates(status)
+        except (subprocess.CalledProcessError, ValueError) as e:  # never let this stop the repair hand-off
+            print(f"duplicate films issue not updated: {e}")
         repair = sync_issues(health)
         print(f"repair: {repair}")
         if os.environ.get("GITHUB_OUTPUT"):

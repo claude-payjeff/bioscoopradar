@@ -1,0 +1,18 @@
+{
+  "_about": "Film titles the automatic matching (scraper/common.py title_keys) gets wrong. merge: a title's slug -> the slug of the same film's other title, so they become one film with one page. separate: title slugs that must only match exactly the same title (for a film wrongly joined to another). A slug is the title in lower case with every run of other characters replaced by '-', e.g. 'Royal Ballet: De Notenkraker' -> 'royal-ballet-de-notenkraker'. different: pairs of film ids that look alike but are different films, so the nightly check (data/status.json possibleDuplicateFilms, and its GitHub issue) stops listing them.",
+  "merge": {
+    "royal-ballet-de-notenkraker": "royal-ballet-opera-de-notenkraker",
+    "rbo-26-27-de-notenkraker": "royal-ballet-opera-de-notenkraker"
+  },
+  "separate": [],
+  "different": [
+    [
+      "dag-van-de-korte-film-2026-europees-kinderprogramma",
+      "dag-van-de-korte-film-2026-nederlands-kinderprogramma"
+    ],
+    [
+      "bridget-jones-diary",
+      "bridget-jones-s-baby"
+    ]
+  ]
+}

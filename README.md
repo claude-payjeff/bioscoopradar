@@ -70,6 +70,25 @@ How sources are merged ([`scraper/run.py`](scraper/run.py)):
 }
 ```
 
+### One film, one page
+
+Cinemas name the same film differently: "Fanny & Alexander", "Fanny and Alexander (re-release)",
+"La La Land (10th Anniversary)", "Kleuterbios: Dikkie Dik 3", "2 Aile Arasında" and "Aile Arasında 2".
+`scraper/run.py` makes them one film, with one page:
+
+- **Rules** (`title_keys` in `scraper/common.py`): edition and screen labels (re-release, anniversary,
+  restored, 4K, Atmos, IMAX) are ignored, and so are "Disney('s)", a leading "The", `&` versus "and",
+  letters like `ı`, word order, and plain series names (Kleuterbios, Filmclub, Classics). A longer cut
+  (Extended Edition, Director's Cut) and a special kind of screening (Prikkelarm, Ladies Night) stay apart.
+- **IMDb numbers:** two titles that got the same IMDb number in last night's scores become one film.
+- **By hand:** `registry/film_aliases.json` merges what the rules miss (`merge`), keeps apart what they
+  wrongly join (`separate`), and silences look-alikes that are different films (`different`).
+- **Old addresses keep working:** a merged film's other ids (`aliases`) get a page that redirects to it,
+  listed in `data/film_redirects.json`, for as long as the film plays.
+- **Nightly check:** look-alike titles that still didn't merge are listed in `data/status.json`
+  (`possibleDuplicateFilms`), and `scraper.health` keeps one GitHub issue, "Possible duplicate films",
+  with the list. It closes itself when the list is empty.
+
 ### Blocked sites and Kinepolis
 
 Pathé and Kinepolis refuse requests from cloud networks: Pathé answers GitHub's runners with `403 Forbidden`. The options are:
