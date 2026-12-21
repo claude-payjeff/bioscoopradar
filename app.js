@@ -1173,6 +1173,12 @@ function cinemaLink(cinema) {
   return safeUrl(cinema.website || `https://www.openstreetmap.org/?mlat=${cinema.lat}&mlon=${cinema.lon}#map=17/${cinema.lat}/${cinema.lon}`);
 }
 
+// Marks a link to a cinema's ticket page or website, so a click on it is counted (see countClick):
+// "kaartjes/<cinema>/<film>" or "website/<cinema>[/<film>]". Only ids, nothing about the visitor.
+function goAttr(ticket, cinema, movie = null) {
+  return ` data-go="${esc([ticket ? 'kaartjes' : 'website', cinema.id, movie && movie.id].filter(Boolean).join('/'))}"`;
+}
+
 // slots: [{ time, version, url, flags }]. The version is marked on a pill only
 // when the film shows in both versions, so single-version films stay clean.
 function timePills(cinema, slots, showVersion = false, movie = null) {
@@ -1183,8 +1189,9 @@ function timePills(cinema, slots, showVersion = false, movie = null) {
     marks.push(...(s.flags || []));
     const markHtml = marks.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(marks.join(' · '))}</span>` : '';
     const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
-    const href = s.url && safeUrl(s.url) !== '#' ? safeUrl(s.url) : fallback;
-    return `<a href="${href}" target="_blank" rel="noopener" title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
+    const ticket = !!s.url && safeUrl(s.url) !== '#';
+    const href = ticket ? safeUrl(s.url) : fallback;
+    return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
   }).join('') + (movie ? shareButton(movie, cinema, state.date, '', '-my-1') : '');
 }
 
@@ -1352,7 +1359,7 @@ function renderLocationSummary() {
     coverage.classList.remove('hidden');
     document.getElementById('coverageText').textContent = t('notCovered', { n: withoutData.length });
     document.getElementById('coverageList').innerHTML = withoutData.map(c =>
-      `<a href="${cinemaLink(c)}" target="_blank" rel="noopener" class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-400">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
+      `<a href="${cinemaLink(c)}" target="_blank" rel="noopener"${goAttr(false, c)} class="inline-block mr-3 mb-1 hover:text-amber-300"><span class="text-zinc-200">${esc(c.name)}</span> <span class="text-zinc-400">${esc(c.city || '')}${distanceTo(c.id) != null ? ' · ' + formatKm(distanceTo(c.id)) : ''}</span></a>`
     ).join('');
   } else {
     coverage.classList.add('hidden');
@@ -1400,7 +1407,7 @@ function renderMovieCard(movie) {
         <div class="flex items-center gap-2.5">
           ${favButton(cinema)}
           <div class="flex flex-wrap items-baseline gap-x-1.5">
-            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" data-cinema-link class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
+            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" data-cinema-link${goAttr(false, cinema)} class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
             <span class="text-xs text-zinc-400">${esc(cinema.city || '')}</span>
             ${distanceBadge(cinema.id)}
           </div>
@@ -1535,7 +1542,7 @@ function renderTheaterCard({ cinema, items }) {
             <p class="text-xs text-zinc-400">${esc([cinema.address, cinema.city].filter(Boolean).join(', '))}${distanceTo(cinema.id) != null ? ` · <span class="text-amber-300/90 font-semibold">${formatKm(distanceTo(cinema.id))}</span>` : ''}</p>
           </div>
         </div>
-        <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
+        <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener"${goAttr(false, cinema)} class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
           ${esc(host)}
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
@@ -1647,7 +1654,7 @@ function timelineRow(r, live) {
       ${posterHtml(r.movie, 'row')}
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0">
-          <a href="${href}" target="_blank" rel="noopener" title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}" aria-label="${esc(label)}"
+          <a href="${href}" target="_blank" rel="noopener"${goAttr(hasTicket, r.cinema, r.movie)} title="${esc(t(hasTicket ? 'bookScreening' : 'cinemaWebsite'))}" aria-label="${esc(label)}"
              class="font-bold text-white truncate focus:outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-amber-400">${esc(r.movie.title)}</a>
           ${r.movie.isKids ? '<span class="shrink-0" aria-hidden="true">🧸</span>' : ''}
         </div>
@@ -2176,7 +2183,7 @@ function pickShowingTime(el) {
   if (again) again.focus();
 }
 
-function actionButtons(slot, cinema, primaryShare) {
+function actionButtons(slot, cinema, primaryShare, movie = null) {
   const base = 'inline-flex items-center justify-center gap-1.5 px-2 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition [&>svg]:shrink-0 max-[379px]:[&>svg]:hidden';
   const quiet = `${base} bg-cinema-950 hover:bg-cinema-800 border border-cinema-700 hover:border-amber-400 text-zinc-100`;
   const loud = `${base} bg-amber-500 hover:bg-amber-400 text-zinc-950`;
@@ -2185,7 +2192,7 @@ function actionButtons(slot, cinema, primaryShare) {
   return `
     <button data-action="shareShowing" class="${primaryShare ? loud : quiet}">${SHARE_ICON}<span>${esc(t('share'))}</span></button>
     <button data-action="calendarShowing" class="${quiet}">${calIcon}<span>${esc(t('addToCalendar'))}</span></button>
-    <a href="${ticketHref(slot, cinema)}" target="_blank" rel="noopener" class="${primaryShare ? quiet : loud}">${esc(t(hasTicket ? 'tickets' : 'website'))}</a>`;
+    <a href="${ticketHref(slot, cinema)}" target="_blank" rel="noopener"${goAttr(hasTicket, cinema, movie)} class="${primaryShare ? quiet : loud}">${esc(t(hasTicket ? 'tickets' : 'website'))}</a>`;
 }
 
 function renderShowing() {
@@ -2213,7 +2220,7 @@ function renderShowing() {
       </button>
     </div>
     ${timeChips}
-    <div class="grid grid-cols-3 gap-2 mt-5">${actionButtons(slot, cinema, true)}</div>`;
+    <div class="grid grid-cols-3 gap-2 mt-5">${actionButtons(slot, cinema, true, movie)}</div>`;
 }
 
 function currentShowing() {
@@ -2351,7 +2358,7 @@ function renderSharedShowing() {
           <p class="text-sm text-zinc-400">${esc([cinema.name, cinema.address, cinema.city].filter(Boolean).join(', '))}${km != null ? ` · <span class="text-amber-300/90 font-semibold">${formatKm(km)}</span>` : ''}</p>
         </div>
       </div>
-      <div class="grid grid-cols-3 gap-2 mt-4 sm:max-w-md">${actionButtons(slot, cinema, false)}</div>
+      <div class="grid grid-cols-3 gap-2 mt-4 sm:max-w-md">${actionButtons(slot, cinema, false, movie)}</div>
     </section>`;
 }
 
@@ -2414,15 +2421,24 @@ function takeHandoff() {
   handoff = { via, from: site };
 }
 
+function countingOn() {
+  return !!CONFIG.statsUrl && location.hostname === 'bioscoopradar.nl' && !navigator.webdriver;
+}
+
+function sendCount(params) {
+  params.set('rnd', Math.random().toString(36).slice(2));
+  const hit = `${CONFIG.statsUrl}?${params}`;
+  try {
+    if (!(navigator.sendBeacon && navigator.sendBeacon(hit))) fetch(hit, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch (e) { /* counting must never break the page */ }
+}
+
 function countVisit() {
-  const url = CONFIG.statsUrl;
-  if (!url || location.hostname !== 'bioscoopradar.nl' || navigator.webdriver) return;
-  if (ownerSwitch() || storedSkip()) return;
+  if (!countingOn() || ownerSwitch() || storedSkip()) return;
   const params = new URLSearchParams({
     p: location.pathname,
     t: document.title,
     s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','),
-    rnd: Math.random().toString(36).slice(2),
   });
   if (handoff) {
     if (handoff.from) params.set('r', `https://${handoff.from}/`);
@@ -2433,11 +2449,26 @@ function countVisit() {
       if (ref && ref.origin !== location.origin) params.set('r', ref.origin + '/');
     } catch (e) { /* no or odd referrer */ }
   }
-  const hit = `${url}?${params}`;
-  try {
-    if (!(navigator.sendBeacon && navigator.sendBeacon(hit))) fetch(hit, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
-  } catch (e) { /* counting must never break the page */ }
+  sendCount(params);
 }
+
+// A click on a link to a cinema's ticket page or website (marked by goAttr) is counted as a
+// GoatCounter event, "kaartjes/<cinema>/<film>", titled with the film and cinema names: how many
+// visitors each cinema gets from here. The same cookie-free request as a page view, with no referrer
+// or screen size. A middle click (new tab) counts too.
+function countClick(e) {
+  if (e.type === 'auxclick' && e.button !== 1) return;
+  const link = e.target.closest && e.target.closest('a[data-go]');
+  if (!link || !countingOn() || storedSkip()) return;
+  const name = link.dataset.go;
+  const [, cinemaId, movieId] = name.split('/');
+  const cinema = getCinema(cinemaId);
+  const movie = movieId && movies.find(m => m.id === movieId);
+  const title = [movie && movie.title, cinema && cinema.name].filter(Boolean).join(' · ') || name;
+  sendCount(new URLSearchParams({ p: name, t: title, e: 'true' }));
+}
+document.addEventListener('click', countClick, true);
+document.addEventListener('auxclick', countClick, true);
 
 // The poster at its full size (360 px wide), over the page. A native <dialog>: Escape closes it
 // and focus goes back to the poster.
