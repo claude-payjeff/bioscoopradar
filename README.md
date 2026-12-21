@@ -1,6 +1,8 @@
 # Bioscoopradar
 
-Find films playing near you, anywhere in the Netherlands. Enter a postcode or a town, or use your location, choose a radius, then filter by kids films, Dutch-spoken / original version, or your favourite cinemas.
+Find films playing near you, anywhere in the Netherlands. Enter a postcode or a town, or use your location, choose a radius, then filter by kids films, age, Dutch-spoken / original version, or your favourite cinemas.
+
+The age menu ("Leeftijd") appears once "Kinderfilms" is on, and is cleared with it. It uses the Kijkwijzer rating that cinemas give (AL, 6, 9, 12); a film takes it from whichever cinema lists it. "Geschikt voor 6 jaar" shows films rated AL or 6. Many kids films have no rating at any cinema: they still count at every age, so the children's programme doesn't shrink, and "Leeftijd onbekend" lists just those (`suitsAge` in `app.js`).
 
 It's a static page (`index.html` + `app.js`) plus JSON data files, hosted on GitHub Pages. There's no server and nothing to pay for.
 
