@@ -2426,6 +2426,10 @@ function countVisit() {
   } catch (e) { /* counting must never break the page */ }
 }
 
+// Bioscoopradar never asks to be installed. Chrome on Android can offer it by itself in a bar at
+// the bottom of the page; this keeps that bar away. The browser's own menu still has the option.
+window.addEventListener('beforeinstallprompt', e => e.preventDefault());
+
 async function init() {
   takeHandoff();
   countVisit();
