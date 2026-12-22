@@ -2,7 +2,7 @@
 
 Find films playing near you, anywhere in the Netherlands. Enter a postcode or a town, or use your location, choose a radius, then filter by kids films, age, Dutch-spoken / original version, or your favourite cinemas.
 
-"Kinderfilms" shows films that a cinema calls a children's film, or that are rated for children and have a family genre, rated Kijkwijzer 9 at most: a "family film" rated 12 or 16 isn't a children's film. Once it's on, chips right next to it ask "Hoe oud?": 2–5 shows AL films, 6–8 adds 6, 9–11 adds 9, 12+ adds 12. Kids films that no cinema rates stay in at every age. The age picked is kept in the browser (localStorage), so it's set the next time (`suitsAge` and `setKidsAge` in `app.js`).
+"Vanavond", next to "Vandaag", shows today from 17:00 without what has started. The time-of-day buttons among the filters (morning, afternoon, evening from 17:00, late from 21:00) work on any day (`DAYPARTS` in `app.js`). "Kinderfilms" shows films that a cinema calls a children's film, or that are rated for children and have a family genre, rated Kijkwijzer 9 at most: a "family film" rated 12 or 16 isn't a children's film. Once it's on, chips right next to it ask "Hoe oud?": 2–5 shows AL films, 6–8 adds 6, 9–11 adds 9, 12+ adds 12. Kids films that no cinema rates stay in at every age. The age picked is kept in the browser (localStorage), so it's set the next time (`suitsAge` and `setKidsAge` in `app.js`).
 
 It's a static page (`index.html` + `app.js`) plus JSON data files, hosted on GitHub Pages. There's no server and nothing to pay for.
 
