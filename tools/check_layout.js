@@ -1,0 +1,86 @@
+// Checks the controls above the list: three rows on computers, the menus, and the same controls in the sheet on phones.
+// Usage: node tools/check_layout.js http://localhost:8000   (tests/test_layout.py runs it)
+const { chromium } = require('playwright');
+(async () => {
+  const base = process.argv[2] || 'http://localhost:8000';
+  const browser = await chromium.launch();
+  const failures = [];
+  const check = (ok, what) => { if (!ok) failures.push(what); };
+  const open = async (width, height) => {
+    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
+    await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+    const page = await context.newPage();
+    page.on('pageerror', e => failures.push(`page error at ${width}px: ${e.message}`));
+    await page.goto(`${base}/bioscoop/weesp/`, { waitUntil: 'networkidle' });
+    return page;
+  };
+  const seen = (page, sel) => page.locator(sel).first().isVisible();
+  const top = page => page.evaluate(() => Math.round(document.querySelector('main').getBoundingClientRect().top + scrollY));
+
+  const wide = async () => {
+    const page = await open(1280, 800);
+    for (const view of ['now', 'movie', 'theater']) {
+      await page.click(`.view-btn[data-view="${view}"]`);
+      for (const width of [1024, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        const h = await top(page);
+        check(h <= 205, `three rows in view "${view}" at ${width}px (${h}px high)`);
+      }
+      check(await seen(page, '#sortSelect') === (view === 'movie'), `sorting shows only by film (view "${view}")`);
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
+    for (const sel of ['#locationInput', '.lang-btn', '#favToggle', '#formatSelect', '#kidsAges']) check(!await seen(page, sel), `${sel} is out of sight until asked for`);
+
+    await page.click('#filtersBtn');
+    check(await seen(page, '.lang-btn') && await seen(page, '.part-btn') && await seen(page, '#formatSelect'), 'Filters opens language, time of day and format');
+    await page.click('[data-lang="NL"]');
+    check(await seen(page, '.lang-btn'), 'the menu stays open while filters are picked');
+    check(await page.locator('#filterCount').innerText() === '1', 'the Filters button counts');
+    check(await page.locator('#activeFilterText').innerText() === 'Nederlands gesproken', 'the filter shows as a chip');
+    await page.click('#myCinemasBtn');
+    check(!await seen(page, '.lang-btn') && await seen(page, '#favToggle'), 'one menu at a time');
+    await page.click('#cinemasPop [data-pass="cineville"]');
+    check(await page.locator('#filterCount').innerText() === '1', 'a film pass is not counted under Filters');
+    await page.keyboard.press('Escape');
+    check(!await seen(page, '#favToggle') && await page.evaluate(() => document.activeElement.id) === 'myCinemasBtn', 'Escape closes the menu and goes back to its button');
+    await page.click('#myCinemasBtn');
+    await page.click('#cinemasBtn');
+    check(await seen(page, '#theaterModal') && !await seen(page, '#favToggle'), 'choosing cinemas opens the dialog and closes the menu');
+    await page.keyboard.press('Escape');
+
+    await page.click('#locationChip');
+    check(await seen(page, '#locationInput') && await page.evaluate(() => document.activeElement.id) === 'locationInput', 'the place button opens the place controls');
+    await page.selectOption('#radiusSelect', '25');
+    check(await page.locator('#locationChipText').innerText() === 'Weesp · 25 km', 'the distance shows on the place button');
+    await page.mouse.click(700, 780);
+    check(!await seen(page, '#locationInput'), 'a click elsewhere closes the place controls');
+    await page.click('#kidsToggle');
+    check(await seen(page, '#agesWide #kidsAges'), 'the ages show under Kinderfilms');
+
+    // A window made narrow (or a phone turned upright) gets the sheet, and back.
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(!await seen(page, '#kidsToggle') && await page.locator('#filterCount').innerText() === '3', 'phones: everything behind Filters, all counted');
+    await page.click('#filtersBtn');
+    for (const sel of ['#kidsToggle', '#kidsGroup #kidsAges', '#favToggle', '#cinemasBtn', '.lang-btn', '.part-btn', '#formatSelect']) check(await seen(page, sel), `phones: ${sel} is in the sheet`);
+    for (const sel of ['#myCinemasBtn', '.menu-foot', '#cinemasPop [data-pass]', '.menu-label']) check(!await seen(page, sel), `phones: ${sel} is not`);
+  };
+
+  const phone = async () => {
+    const page = await open(390, 844);
+    const order = await page.evaluate(() => ['dateSelector', 'locationChip', 'filtersBtn'].map(id => document.getElementById(id).getBoundingClientRect().top));
+    check(order[0] < order[1] && order[1] < order[2], 'phones: days, place, then filters');
+    check(await top(page) <= 215, `phones: the bars stay low (${await top(page)}px)`);
+    await page.click('.view-btn[data-view="movie"]');
+    await page.click('#filtersBtn');
+    check(await seen(page, '#sortNarrow #sortSelect'), 'phones: sorting is in the sheet, by film');
+    await page.click('.sheet-foot .show-results');
+    check(!await seen(page, '.lang-btn'), 'phones: the button closes the sheet');
+    await page.click('#locationChip');
+    check(await seen(page, '#locationInput'), 'phones: the place controls open below the button');
+  };
+
+  await Promise.all([wide(), phone()]);
+  await browser.close();
+  if (failures.length) { console.error(failures.map(f => `- ${f}`).join('\n')); process.exit(1); }
+  console.log('layout ok');
+})().catch(e => { console.error(e); process.exit(1); });

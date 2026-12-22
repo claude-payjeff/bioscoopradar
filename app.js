@@ -153,7 +153,7 @@ const STRINGS = {
     pageDescription: 'Find films playing at cinemas near you anywhere in the Netherlands. Filter by distance, kids films, NL dubbed or original version.',
     tagline: 'Films playing near you, anywhere in the Netherlands',
     searchLabel: 'Search films, cinemas, genres',
-    searchPlaceholder: 'Search films, cinemas, genres...',
+    searchPlaceholder: 'Search a film or cinema',
     clearSearch: 'Clear search',
     locationLabel: 'Postcode or city',
     locationPlaceholder: 'Postcode or city (e.g. 1381 or Weesp)',
@@ -174,10 +174,10 @@ const STRINGS = {
     favsOnly: 'Favourites Only', favsShort: 'Favourites',
     cinemas: 'Cinemas',
     sortLabel: 'Sort films by',
-    sortDistance: 'Sort: Nearest First',
-    sortRating: 'Sort: Highest Rated',
-    sortShowtimes: 'Sort: Most Showtimes',
-    sortTitle: 'Sort: Title (A–Z)',
+    sortDistance: 'Sort: nearest first',
+    sortRating: 'Sort: best score',
+    sortShowtimes: 'Sort: most times',
+    sortTitle: 'Sort: title (A–Z)',
     byFilm: 'By Film',
     byCinema: 'By Cinema',
     sessionOnly: '<strong>Session-only mode:</strong> this browser blocks storage here, so your location and favourites last for this visit only.',
@@ -270,9 +270,9 @@ const STRINGS = {
     hintKids: 'Kids films only', hintNL: 'Dutch spoken', hintOV: 'Original language (OV)',
     hintFavs: v => `Favourites (${v.n})`,
     hintPass: v => `${v.name} cinemas`, hintFormat: v => `${v.name} only`,
-    passLabel: 'Your film pass', passNone: 'All cinemas',
+    myCinemas: 'My cinemas', chooseCinemas: 'Choose cinemas', passLabel: 'Your film pass', passNone: 'All cinemas',
     passHint: 'Only show cinemas where your pass works. Saved in this browser.',
-    formatLabel: 'Screen format', formatAll: 'All formats',
+    formatLabel: 'Screen or special showing', formatAll: 'All formats',
     kidsAgeAsk: 'How old?', kidsAgeAll: 'All', kidsAgeHint: v => `age ${v.r}`,
     kidsAgeTitle: v => v.k ? `Kids films rated Kijkwijzer ${v.k}, and those without a rating` : 'Kids films up to Kijkwijzer 9, and those without a rating',
     specialGroup: 'Special screenings', specialAll: 'All special screenings',
@@ -310,7 +310,7 @@ const STRINGS = {
     pageDescription: 'Vind films in bioscopen bij jou in de buurt, overal in Nederland. Filter op afstand, kinderfilms, Nederlands gesproken of originele versie.',
     tagline: 'Films bij jou in de buurt, overal in Nederland',
     searchLabel: 'Zoek films, bioscopen, genres',
-    searchPlaceholder: 'Zoek films, bioscopen, genres...',
+    searchPlaceholder: 'Zoek een film of bioscoop',
     clearSearch: 'Zoekopdracht wissen',
     locationLabel: 'Postcode of plaats',
     locationPlaceholder: 'Postcode of plaats (bijv. 1381 of Weesp)',
@@ -332,8 +332,8 @@ const STRINGS = {
     cinemas: 'Bioscopen',
     sortLabel: 'Sorteer films op',
     sortDistance: 'Sorteer: dichtstbij',
-    sortRating: 'Sorteer: best beoordeeld',
-    sortShowtimes: 'Sorteer: meeste voorstellingen',
+    sortRating: 'Sorteer: beste score',
+    sortShowtimes: 'Sorteer: meeste tijden',
     sortTitle: 'Sorteer: titel (A–Z)',
     byFilm: 'Per film',
     byCinema: 'Per bioscoop',
@@ -427,9 +427,9 @@ const STRINGS = {
     hintKids: 'Alleen kinderfilms', hintNL: 'Nederlands gesproken', hintOV: 'Ondertiteld (OV)',
     hintFavs: v => `Favorieten (${v.n})`,
     hintPass: v => `${v.name}-bioscopen`, hintFormat: v => `Alleen ${v.name}`,
-    passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
+    myCinemas: 'Mijn bioscopen', chooseCinemas: 'Bioscopen kiezen', passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
     passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
-    formatLabel: 'Zaalformaat', formatAll: 'Alle formaten',
+    formatLabel: 'Zaal of voorstelling', formatAll: 'Alle formaten',
     kidsAgeAsk: 'Hoe oud?', kidsAgeAll: 'Alle', kidsAgeHint: v => `${v.r} jaar`,
     kidsAgeTitle: v => v.k ? `Kinderfilms met Kijkwijzer ${v.k}, en die zonder leeftijd` : 'Kinderfilms tot en met Kijkwijzer 9, en die zonder leeftijd',
     specialGroup: 'Bijzondere voorstellingen', specialAll: 'Alle bijzondere voorstellingen',
@@ -941,13 +941,35 @@ function clearLocation() {
   document.getElementById('locationInput').focus();
 }
 
-function toggleLocationPanel() {
-  locationOpen = !locationOpen;
-  renderLocationSummary();
+// Once a place is chosen: one button ("Utrecht · 15 km") that opens the controls, below it on
+// phones and as a menu on wide screens.
+function foldPlace() {
+  const folded = !!state.location;
+  const chip = document.getElementById('locationChip');
+  chip.classList.toggle('hidden', !folded);
+  chip.classList.toggle('flex', folded);
+  chip.setAttribute('aria-expanded', String(locationOpen));
+  document.getElementById('locationChipArrow').classList.toggle('rotate-180', locationOpen);
+  const panel = document.getElementById('locationPanel');
+  panel.classList.toggle('hidden', folded && !locationOpen);
+  panel.classList.toggle('flex', !folded || locationOpen);
+  panel.classList.toggle('place-pop', folded && locationOpen);
+  panel.classList.toggle('max-sm:mt-2', folded && locationOpen);
+  if (folded) {
+    document.getElementById('locationChipText').textContent =
+      `${placeName(state.location)} · ${state.radiusKm ? `${state.radiusKm} km` : t('allOfNL')}`;
+  }
+}
+
+function toggleLocationPanel(open = !locationOpen) {
+  locationOpen = open;
+  if (open) setMenu('');
+  foldPlace();
+  if (open && !isPhone()) document.getElementById('locationInput').select();
 }
 
 function focusLocationInput() {
-  if (state.location && !locationOpen) { locationOpen = true; renderLocationSummary(); }
+  if (state.location && !locationOpen) toggleLocationPanel(true);
   const input = document.getElementById('locationInput');
   input.scrollIntoView({ block: 'center', behavior: 'smooth' });
   input.focus();
@@ -1400,32 +1422,40 @@ function updateControlStyles() {
 
   document.querySelectorAll('.date-btn').forEach(btn => {
     const active = btn.dataset.date === state.date;
-    btn.className = `date-btn max-sm:flex-auto max-sm:px-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
+    btn.className = `date-btn max-sm:flex-auto max-sm:px-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
   });
 
-  const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
-  const toggleOff = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
-  document.getElementById('kidsToggle').className = state.kidsOnly ? toggleOn : toggleOff;
-  document.getElementById('kidsStatusDot').className = `w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
-  document.getElementById('favToggle').className = state.favsOnly ? toggleOn : toggleOff;
+  const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300';
+  const toggleOff = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300 hover:border-zinc-500 hover:text-white';
+  const menuBtn = on => (on ? toggleOn : toggleOff).replace('py-2', 'max-sm:py-2 sm:h-10');
+  document.getElementById('kidsToggle').className = menuBtn(state.kidsOnly);
+  document.getElementById('kidsToggle').setAttribute('aria-pressed', String(state.kidsOnly));
+  document.getElementById('kidsStatusDot').className = `sm:hidden w-2 h-2 rounded-full ${state.kidsOnly ? 'bg-amber-400' : 'bg-zinc-600'}`;
+  document.getElementById('favToggle').className = menuBtn(state.favsOnly);
+  document.getElementById('favToggle').setAttribute('aria-pressed', String(state.favsOnly));
   document.getElementById('favCountBadge').textContent = favoriteTheaterIds.size;
 
   // The cinemas button shows the pass in use, so a hidden filter never surprises anyone.
   const pass = PASSES[state.pass];
-  document.getElementById('cinemasBtn').className = pass ? toggleOn : toggleOff;
+  document.getElementById('cinemasBtn').className = menuBtn(!!pass && isPhone()).replace('xl:px-4', 'xl:px-4 sm:mt-1');
+  document.getElementById('myCinemasBtn').className = `max-sm:hidden ${menuBtn(!!pass || state.favsOnly)}`;
+  renderPassButtons();
   document.getElementById('cinemasBtnLabel').textContent = pass ? pass.short : t('cinemas');
   document.getElementById('passDot').classList.toggle('hidden', !pass);
-  // Phones: the Filters button counts the filters in use (the search has its own field).
-  const nActive = [state.kidsOnly, state.language !== 'ALL', state.favsOnly, !!pass, !!state.format, !!state.daypart].filter(Boolean).length;
-  document.getElementById('filtersBtn').className = `sm:hidden max-[379px]:px-2.5 ${nActive ? toggleOn : toggleOff}`;
+  // The Filters button counts the filters behind it: on phones that is all of them, on wide screens
+  // the kids films and "Mijn bioscopen" have a button of their own. (The search has its own field.)
+  const nActive = [state.language !== 'ALL', !!state.format, !!state.daypart, ...(isPhone() ? [state.kidsOnly, state.favsOnly, !!pass] : [])].filter(Boolean).length;
+  document.getElementById('filtersBtn').className = `max-[379px]:px-2.5 ${menuBtn(nActive)}`;
   const filterCount = document.getElementById('filterCount');
   filterCount.textContent = nActive;
   filterCount.classList.toggle('hidden', !nActive);
   updateSearchBox();
 
   const kidsGroup = document.getElementById('kidsGroup');
-  kidsGroup.className = `kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl ${state.kidsOnly ? 'bg-amber-500/10 ring-1 ring-amber-400/40 p-1' : ''}`;
+  kidsGroup.className = `kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl ${state.kidsOnly ? 'max-sm:bg-amber-500/10 max-sm:ring-1 max-sm:ring-amber-400/40 max-sm:p-1' : ''}`;
   const kidsAges = document.getElementById('kidsAges');
+  const agesWide = document.getElementById('agesWide');
+  agesWide.classList.toggle('sm:flex', state.kidsOnly);
   kidsAges.classList.toggle('hidden', !state.kidsOnly);
   kidsAges.classList.toggle('flex', state.kidsOnly);
   kidsAges.querySelectorAll('.age-chip').forEach(btn => {
@@ -1435,7 +1465,7 @@ function updateControlStyles() {
   });
   const formatSelect = document.getElementById('formatSelect');
   formatSelect.value = state.format;
-  formatSelect.className = `${formatSelect.options.length > 1 ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer ${state.format ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
+  formatSelect.className = `select ${formatSelect.options.length > 1 ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-3 py-2 sm:h-10 focus:outline-none focus:border-amber-400 cursor-pointer ${state.format ? 'bg-cinema-950 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const active = btn.dataset.lang === state.language;
@@ -1458,7 +1488,7 @@ function updateControlStyles() {
   });
 
   const sortSelect = document.getElementById('sortSelect');
-  sortSelect.classList.toggle('hidden', view === 'now');
+  sortSelect.classList.toggle('hidden', view !== 'movie');   // cinemas are always nearest first, times by the clock
   sortSelect.querySelector('option[value="distance"]').disabled = !state.location;
   sortSelect.value = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
 }
@@ -1470,19 +1500,7 @@ function renderLocationSummary() {
   hint.classList.toggle('hidden', !!state.location);
   document.getElementById('filterBar').classList.toggle('max-sm:hidden', !state.location);
 
-  // Phones, once a place is chosen: one line ("Utrecht · 15 km") that opens the controls below it.
-  const folded = !!state.location;
-  const chip = document.getElementById('locationChip');
-  chip.classList.toggle('max-sm:flex', folded);
-  chip.setAttribute('aria-expanded', String(locationOpen));
-  document.getElementById('locationChipArrow').classList.toggle('rotate-180', locationOpen);
-  const panel = document.getElementById('locationPanel');
-  panel.classList.toggle('max-sm:hidden', folded && !locationOpen);
-  panel.classList.toggle('max-sm:mt-2', folded && locationOpen);
-  if (folded) {
-    document.getElementById('locationChipText').textContent =
-      `${placeName(state.location)} · ${state.radiusKm ? `${state.radiusKm} km` : t('allOfNL')}`;
-  }
+  foldPlace();
 
   const inRange = cinemas.filter(c => isInRange(c.id));
   const withData = inRange.filter(c => cinemasWithData.has(c.id));
@@ -1937,8 +1955,9 @@ function render(keepTimelineLimit = false) {
   renderSharedShowing();
   updateFavTip();
   // The phone filter sheet closes with a button that says how much there is to see.
-  document.getElementById('showResultsBtn').textContent =
-    t('showResults', { what: document.getElementById('resultSummary').textContent || t('zeroResults') });
+  document.querySelectorAll('.show-results').forEach(btn => {
+    btn.textContent = t('showResults', { what: document.getElementById('resultSummary').textContent || t('zeroResults') });
+  });
 }
 
 // A day that is not here yet (a day button pressed before the background loading got to it):
@@ -2210,13 +2229,14 @@ function removeFilter(id) {
   render();
   // Keyboard users keep their place: on to the next chip, or the Filters button when none are left.
   const next = document.querySelector('#activeFilterText button');
-  (next || document.getElementById(window.matchMedia(PHONE_QUERY).matches ? 'filtersBtn' : 'searchInput')).focus({ preventScroll: true });
+  (next || document.getElementById('filtersBtn')).focus({ preventScroll: true });
 }
 
 // =========================================================================
 // PHONES: FILTER SHEET AND FOLDING SEARCH
 // =========================================================================
 const PHONE_QUERY = '(max-width: 639.98px)';   // below Tailwind's sm breakpoint
+function isPhone() { return window.matchMedia(PHONE_QUERY).matches; }
 let filterSheetOpen = false;
 let searchOpen = false;
 
@@ -2235,8 +2255,42 @@ function setFilterSheet(open) {
   } else {
     panel.removeAttribute('role');
     panel.removeAttribute('aria-modal');
-    if (wasOpen && window.matchMedia(PHONE_QUERY).matches) document.getElementById('filtersBtn').focus({ preventScroll: true });
+    if (wasOpen && isPhone()) document.getElementById('filtersBtn').focus({ preventScroll: true });
   }
+}
+
+// Wide screens: the menus under "Mijn bioscopen" and Filters. One is open at a time.
+const MENUS = { cinemas: ['cinemasPop', 'myCinemasBtn', 'cinemasArrow'], filters: ['filterPop', 'filtersBtn', 'filtersArrow'] };
+let openMenu = '';
+function setMenu(name, refocus = false) {
+  const was = openMenu;
+  openMenu = name;
+  if (name && locationOpen && state.location) toggleLocationPanel(false);
+  for (const [key, [pop, btn, arrow]] of Object.entries(MENUS)) {
+    document.getElementById(pop).classList.toggle('is-open', key === name);
+    document.getElementById(btn).setAttribute('aria-expanded', String(key === name));
+    document.getElementById(arrow).classList.toggle('rotate-180', key === name);
+  }
+  if (name === 'filters') document.querySelector('#filterPop button').focus({ preventScroll: true });   // the menu comes before its button in the page
+  if (!name && was && refocus) document.getElementById(MENUS[was][1]).focus({ preventScroll: true });
+}
+function openFilters() { if (isPhone()) setFilterSheet(true); else setMenu(openMenu === 'filters' ? '' : 'filters'); }
+function closeFilters() { if (filterSheetOpen) setFilterSheet(false); else setMenu('', true); }
+
+// A click anywhere else closes an open menu.
+function closeMenusOutside(e) {
+  if (isPhone()) return;
+  const inside = ids => ids.some(id => e.composedPath().includes(document.getElementById(id)));
+  if (openMenu && !inside(MENUS[openMenu].slice(0, 2))) setMenu('');
+  if (locationOpen && state.location && !inside(['locationPanel', 'locationChip']) && !e.target.closest('[data-action="focusLocationInput"]')) toggleLocationPanel(false);
+}
+
+// The age chips and the sorting sit in the sheet on phones, and in the bar on wide screens.
+function placeControls() {
+  const phone = isPhone();
+  document.getElementById(phone ? 'kidsGroup' : 'agesWide').append(document.getElementById('kidsAges'));
+  const sort = document.getElementById(phone ? 'sortNarrow' : 'sortWide');
+  sort.append(document.querySelector('label[for="sortSelect"]'), document.getElementById('sortSelect'));
 }
 
 // On phones the search field folds away once a place is chosen; it stays open while it holds a search.
@@ -2260,6 +2314,7 @@ function toggleSearch() {
 // CINEMA MODAL
 // =========================================================================
 function openTheaterModal() {
+  setMenu('');
   document.getElementById('theaterModal').classList.remove('hidden');
   document.getElementById('theaterSearchInput').value = '';
   document.getElementById('modalInRangeOnly').parentElement.classList.toggle('hidden', !(state.location && state.radiusKm));
@@ -2300,6 +2355,10 @@ function renderTheaterModalList() {
     + (list.length === 0 ? `<p class="sm:col-span-2 text-sm text-zinc-400">${esc(t('noCinemasMatch'))}</p>` : '');
 
   document.getElementById('modalFavSummary').textContent = t('nFavourites', { n: favoriteTheaterIds.size });
+}
+
+// In the cinemas dialog and in the "Mijn bioscopen" menu.
+function renderPassButtons() {
   document.querySelectorAll('.pass-btn').forEach(btn => {
     const active = btn.dataset.pass === state.pass;
     btn.setAttribute('aria-pressed', String(active));
@@ -2760,6 +2819,8 @@ async function init() {
   countVisit();
   applyStaticText();
   loadPersistedState();
+  placeControls();
+  foldPlace();
   renderDateButtons();
   document.querySelectorAll('.ui-lang-btn').forEach(btn => btn.addEventListener('click', () => setUiLang(btn.dataset.uiLang)));
   initLocationInput();
@@ -2782,7 +2843,7 @@ async function init() {
   document.querySelectorAll('.part-btn').forEach(btn => btn.addEventListener('click', () => { state.daypart = btn.dataset.part; render(); }));
   document.querySelectorAll('.pass-btn').forEach(btn => btn.addEventListener('click', () => {
     setPass(btn.dataset.pass);
-    renderTheaterModalList();
+    if (!document.getElementById('theaterModal').classList.contains('hidden')) renderTheaterModalList();
     render();
   }));
   document.addEventListener('keydown', e => {
@@ -2791,9 +2852,12 @@ async function init() {
     if (showing) closeShowing();
     else if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
     else if (filterSheetOpen) setFilterSheet(false);
+    else if (openMenu) setMenu('', true);
+    else if (locationOpen && state.location) { toggleLocationPanel(false); document.getElementById('locationChip').focus({ preventScroll: true }); }
   });
-  // Turning a phone sideways can make the screen wide enough for the normal filter row.
-  window.matchMedia(PHONE_QUERY).addEventListener('change', e => { if (!e.matches) setFilterSheet(false); });
+  // Turning a phone sideways can make the screen wide enough for the filter bar.
+  window.matchMedia(PHONE_QUERY).addEventListener('change', () => { setFilterSheet(false); setMenu(''); placeControls(); updateControlStyles(); });
+  document.addEventListener('click', closeMenusOutside);
   document.addEventListener('click', onActionClick);
 
   try {
@@ -2836,12 +2900,12 @@ const ACTIONS = {
   clearSearch: () => clearSearch(),
   closeTheaterModal: () => closeTheaterModal(),
   calendarShowing: () => calendarShowing(),
-  closeFilterSheet: () => setFilterSheet(false),
+  closeFilterSheet: () => closeFilters(),
   closeShowing: () => closeShowing(),
   dismissFavTip: () => dismissFavTip(),
   dismissStorageBanner: () => document.getElementById('storageFallbackBanner').classList.add('hidden'),
   focusLocationInput: () => focusLocationInput(),
-  openFilterSheet: () => setFilterSheet(true),
+  openFilterSheet: () => openFilters(),
   openShowing: el => openShowing(el),
   openPoster: el => openPoster(el.dataset.id),
   openTheaterModal: () => openTheaterModal(),
@@ -2852,6 +2916,7 @@ const ACTIONS = {
   showMoreTimeline: () => showMoreTimeline(),
   showMoreList: () => showMoreList(),
   expandCinemas: el => expandCinemas(el.dataset.id),
+  toggleCinemasMenu: () => setMenu(openMenu === 'cinemas' ? '' : 'cinemas'),
   toggleFavFilter: () => toggleFavFilter(),
   toggleFavorite: el => toggleFavorite(el.dataset.id),
   toggleKidsFilter: () => toggleKidsFilter(),
