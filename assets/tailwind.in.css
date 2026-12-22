@@ -100,6 +100,30 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   }
 }
 
+/* Phones: everything you tap is about 40 px high. Buttons grow; small icons (.tap) and links in a
+   line (.tap-text) only get a larger area around them, so the page itself doesn't get longer. */
+@media (max-width: 639.98px) {
+  #searchToggle, #searchInput, #locationChip, #filtersBtn, .city-btn.city-btn { min-height: 2.5rem; }
+  #searchToggle { min-width: 2.5rem; display: inline-flex; align-items: center; justify-content: center; }
+  #searchToggle.hidden { display: none; }
+  .ui-lang-btn.ui-lang-btn { min-height: 2.125rem; min-width: 2.5rem; }
+  .date-btn.date-btn, .view-btn.view-btn { min-height: 2.375rem; }
+  #dateSelector, :has(> .view-btn) { padding: .125rem; }
+  .time-pill.time-pill { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.5rem; font-size: .875rem; }
+  .icon-btn.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; }
+  .save-btn.save-btn, .filter-chip.filter-chip { min-height: 2.5rem; }
+  .filter-panel.is-open .kids-ages .age-chip { min-height: 2.5rem; }
+  .filter-panel.is-open .seg > button { min-height: 2.5rem; }
+  .tap:not(.absolute) { position: relative; }
+  .tap::after { content: ''; position: absolute; inset: -.5rem; }
+  /* The room the larger buttons take in the bars comes from the space between them. */
+  body > header > .max-w-7xl, #locationBar > div, #filterBar > div { padding-top: .375rem; padding-bottom: .375rem; }
+  #locationBar > div { row-gap: .375rem; }
+  /* Links in the lists under the page: the whole line height is the link. */
+  :is(#plaats-info, #film-info, #plaatsen) a:not([class*="flex"]) { padding-top: .5rem; padding-bottom: .5rem; }
+  .tap-text.tap-text { padding-top: .625rem; padding-bottom: .625rem; margin-top: -.625rem; margin-bottom: -.625rem; }
+}
+
 /* Page transitions: a short cross-fade when going to another page of the site, and when switching
    the day or the view (app.js, withTransition). Parts that stay the same, like the header, stay still.
    Browsers without view transitions simply switch; people who ask for less motion get none. */

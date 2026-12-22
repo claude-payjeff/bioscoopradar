@@ -69,7 +69,7 @@ const { chromium } = require('playwright');
     const page = await open(390, 844);
     const order = await page.evaluate(() => ['dateSelector', 'locationChip', 'filtersBtn'].map(id => document.getElementById(id).getBoundingClientRect().top));
     check(order[0] < order[1] && order[1] < order[2], 'phones: days, place, then filters');
-    check(await top(page) <= 215, `phones: the bars stay low (${await top(page)}px)`);
+    check(await top(page) <= 220, `phones: the bars stay low (${await top(page)}px)`);
     await page.click('.view-btn[data-view="movie"]');
     await page.click('#filtersBtn');
     check(await seen(page, '#sortNarrow #sortSelect'), 'phones: sorting is in the sheet, by film');

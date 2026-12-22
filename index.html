@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="assets/site.css?v=a56728d45e" />
+  <link rel="stylesheet" href="assets/site.css?v=8f76bd241d" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -114,7 +114,7 @@
               data-i18n-placeholder="locationPlaceholder"
               class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-950 border border-cinema-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
             />
-            <button id="clearLocationBtn" data-action="clearLocation" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1" aria-label="Locatie wissen" title="Locatie wissen" data-i18n-aria="clearLocation" data-i18n-title="clearLocation">
+            <button id="clearLocationBtn" data-action="clearLocation" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 tap text-zinc-400 hover:text-white p-1" aria-label="Locatie wissen" title="Locatie wissen" data-i18n-aria="clearLocation" data-i18n-title="clearLocation">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
             <ul id="locationSuggestions" role="listbox" class="hidden absolute z-40 mt-1.5 w-full bg-cinema-900 border border-cinema-700 rounded-xl shadow-2xl overflow-hidden text-sm"></ul>
@@ -187,7 +187,7 @@
           <div id="filterPanel" class="filter-panel sm:flex items-center gap-2.5" aria-labelledby="filterSheetTitle">
             <div class="sheet-only sheet-head">
               <h2 id="filterSheetTitle" class="text-base font-bold text-white" data-i18n="filters">Filters</h2>
-              <button data-action="closeFilterSheet" class="p-2 -mr-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="Sluiten" data-i18n-aria="close">
+              <button data-action="closeFilterSheet" class="icon-btn p-2 -mr-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="Sluiten" data-i18n-aria="close">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </div>
@@ -274,7 +274,7 @@
           <button id="filtersBtn" data-action="openFilterSheet" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 max-[379px]:px-2.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300" aria-controls="filterPop" aria-expanded="false">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
             <span class="max-[379px]:sr-only" data-i18n="filters">Filters</span>
-            <span id="filterCount" class="hidden min-w-[1.25rem] px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-amber-500 text-zinc-950 font-bold text-center"></span>
+            <span id="filterCount" class="hidden min-w-[1.25rem] px-1.5 py-0.5 text-xs leading-none rounded-full bg-amber-500 text-zinc-950 font-bold text-center"></span>
             <svg id="filtersArrow" class="max-sm:hidden w-4 h-4 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
         </div>
@@ -320,15 +320,15 @@
     <div id="activeFilterNotice" class="hidden mb-4 sm:mb-5 flex flex-wrap items-center gap-1.5 text-xs">
       <span id="activeFilterText" class="contents"></span>
       <span id="hiddenCinemas" class="hidden px-1 text-zinc-300"></span>
-      <button data-action="resetAllFilters" class="px-2 py-1 underline text-zinc-300 hover:text-white font-semibold" data-i18n="resetFilters">Filters wissen</button>
+      <button data-action="resetAllFilters" class="tap px-2 py-1 underline text-zinc-300 hover:text-white font-semibold" data-i18n="resetFilters">Filters wissen</button>
     </div>
 
     <!-- Until a cinema has a star: how to get your own cinemas first -->
     <div id="favTip" class="hidden flex items-center gap-3 px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 text-sm text-zinc-300">
       <svg class="w-5 h-5 shrink-0 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       <p class="flex-1 min-w-0" data-i18n="favTip">Geef de bioscopen waar je vaak komt een ster: dan staan ze voortaan bovenaan.</p>
-      <button data-action="openTheaterModal" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition" data-i18n="favTipBtn">Kies bioscopen</button>
-      <button data-action="dismissFavTip" class="shrink-0 -mr-1 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="Sluiten" data-i18n-aria="close">
+      <button data-action="openTheaterModal" class="tap shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition" data-i18n="favTipBtn">Kies bioscopen</button>
+      <button data-action="dismissFavTip" class="tap shrink-0 -mr-1 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="Sluiten" data-i18n-aria="close">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
@@ -374,148 +374,148 @@
       <h2 class="text-lg font-bold text-white" data-i18n="townsTitle">Bioscopen per plaats</h2>
       <p class="text-zinc-400 mt-1 mb-4" data-i18n="townsText">Alle bioscopen en filmtijden in een plaats, op één pagina.</p>
       <ul class="columns-2 sm:columns-3 lg:columns-6 gap-6">
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/alkmaar/" class="text-zinc-300 hover:text-amber-400">Alkmaar</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/almelo/" class="text-zinc-300 hover:text-amber-400">Almelo</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/almere/" class="text-zinc-300 hover:text-amber-400">Almere</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/almkerk/" class="text-zinc-300 hover:text-amber-400">Almkerk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/alphen-aan-den-rijn/" class="text-zinc-300 hover:text-amber-400">Alphen aan den Rijn</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/amersfoort/" class="text-zinc-300 hover:text-amber-400">Amersfoort</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/amstelveen/" class="text-zinc-300 hover:text-amber-400">Amstelveen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/amsterdam/" class="text-zinc-300 hover:text-amber-400">Amsterdam</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/apeldoorn/" class="text-zinc-300 hover:text-amber-400">Apeldoorn</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/arnhem/" class="text-zinc-300 hover:text-amber-400">Arnhem</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/assen/" class="text-zinc-300 hover:text-amber-400">Assen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/barendrecht/" class="text-zinc-300 hover:text-amber-400">Barendrecht</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/bemmel/" class="text-zinc-300 hover:text-amber-400">Bemmel</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/bergeijk/" class="text-zinc-300 hover:text-amber-400">Bergeijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/bergen/" class="text-zinc-300 hover:text-amber-400">Bergen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/bergen-op-zoom/" class="text-zinc-300 hover:text-amber-400">Bergen op Zoom</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/beverwijk/" class="text-zinc-300 hover:text-amber-400">Beverwijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/bovenkarspel/" class="text-zinc-300 hover:text-amber-400">Bovenkarspel</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/boxmeer/" class="text-zinc-300 hover:text-amber-400">Boxmeer</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/breda/" class="text-zinc-300 hover:text-amber-400">Breda</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/bussum/" class="text-zinc-300 hover:text-amber-400">Bussum</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/castricum/" class="text-zinc-300 hover:text-amber-400">Castricum</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/cuijk/" class="text-zinc-300 hover:text-amber-400">Cuijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/culemborg/" class="text-zinc-300 hover:text-amber-400">Culemborg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/delft/" class="text-zinc-300 hover:text-amber-400">Delft</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/delfzijl/" class="text-zinc-300 hover:text-amber-400">Delfzijl</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/den-bosch/" class="text-zinc-300 hover:text-amber-400">Den Bosch</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/den-burg/" class="text-zinc-300 hover:text-amber-400">Den Burg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/den-haag/" class="text-zinc-300 hover:text-amber-400">Den Haag</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/den-helder/" class="text-zinc-300 hover:text-amber-400">Den Helder</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/denekamp/" class="text-zinc-300 hover:text-amber-400">Denekamp</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/deventer/" class="text-zinc-300 hover:text-amber-400">Deventer</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/dieren/" class="text-zinc-300 hover:text-amber-400">Dieren</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/doesburg/" class="text-zinc-300 hover:text-amber-400">Doesburg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/doetinchem/" class="text-zinc-300 hover:text-amber-400">Doetinchem</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/dordrecht/" class="text-zinc-300 hover:text-amber-400">Dordrecht</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/drachten/" class="text-zinc-300 hover:text-amber-400">Drachten</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/dronten/" class="text-zinc-300 hover:text-amber-400">Dronten</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/echt/" class="text-zinc-300 hover:text-amber-400">Echt</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/ede/" class="text-zinc-300 hover:text-amber-400">Ede</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/eindhoven/" class="text-zinc-300 hover:text-amber-400">Eindhoven</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/emmeloord/" class="text-zinc-300 hover:text-amber-400">Emmeloord</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/emmen/" class="text-zinc-300 hover:text-amber-400">Emmen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/enkhuizen/" class="text-zinc-300 hover:text-amber-400">Enkhuizen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/enschede/" class="text-zinc-300 hover:text-amber-400">Enschede</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/etten-leur/" class="text-zinc-300 hover:text-amber-400">Etten-Leur</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/franeker/" class="text-zinc-300 hover:text-amber-400">Franeker</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/geldermalsen/" class="text-zinc-300 hover:text-amber-400">Geldermalsen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/goes/" class="text-zinc-300 hover:text-amber-400">Goes</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/goor/" class="text-zinc-300 hover:text-amber-400">Goor</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/gorinchem/" class="text-zinc-300 hover:text-amber-400">Gorinchem</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/gouda/" class="text-zinc-300 hover:text-amber-400">Gouda</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/groningen/" class="text-zinc-300 hover:text-amber-400">Groningen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/haaksbergen/" class="text-zinc-300 hover:text-amber-400">Haaksbergen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/haarlem/" class="text-zinc-300 hover:text-amber-400">Haarlem</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hardenberg/" class="text-zinc-300 hover:text-amber-400">Hardenberg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/harderwijk/" class="text-zinc-300 hover:text-amber-400">Harderwijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/heemskerk/" class="text-zinc-300 hover:text-amber-400">Heemskerk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/heerenveen/" class="text-zinc-300 hover:text-amber-400">Heerenveen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/heerhugowaard/" class="text-zinc-300 hover:text-amber-400">Heerhugowaard</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/heerlen/" class="text-zinc-300 hover:text-amber-400">Heerlen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hellevoetsluis/" class="text-zinc-300 hover:text-amber-400">Hellevoetsluis</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/helmond/" class="text-zinc-300 hover:text-amber-400">Helmond</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hilversum/" class="text-zinc-300 hover:text-amber-400">Hilversum</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hoofddorp/" class="text-zinc-300 hover:text-amber-400">Hoofddorp</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hoogeveen/" class="text-zinc-300 hover:text-amber-400">Hoogeveen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hoogezand/" class="text-zinc-300 hover:text-amber-400">Hoogezand</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hoorn/" class="text-zinc-300 hover:text-amber-400">Hoorn</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/houten/" class="text-zinc-300 hover:text-amber-400">Houten</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/hulst/" class="text-zinc-300 hover:text-amber-400">Hulst</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/ijmuiden/" class="text-zinc-300 hover:text-amber-400">IJmuiden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/ijsselstein/" class="text-zinc-300 hover:text-amber-400">IJsselstein</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/kampen/" class="text-zinc-300 hover:text-amber-400">Kampen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/kerkrade/" class="text-zinc-300 hover:text-amber-400">Kerkrade</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/klazienaveen/" class="text-zinc-300 hover:text-amber-400">Klazienaveen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/kollum/" class="text-zinc-300 hover:text-amber-400">Kollum</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/leek/" class="text-zinc-300 hover:text-amber-400">Leek</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/leeuwarden/" class="text-zinc-300 hover:text-amber-400">Leeuwarden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/leiden/" class="text-zinc-300 hover:text-amber-400">Leiden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/leidschendam/" class="text-zinc-300 hover:text-amber-400">Leidschendam</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/lelystad/" class="text-zinc-300 hover:text-amber-400">Lelystad</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/lichtenvoorde/" class="text-zinc-300 hover:text-amber-400">Lichtenvoorde</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/lisse/" class="text-zinc-300 hover:text-amber-400">Lisse</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/maastricht/" class="text-zinc-300 hover:text-amber-400">Maastricht</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/malden/" class="text-zinc-300 hover:text-amber-400">Malden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/meppel/" class="text-zinc-300 hover:text-amber-400">Meppel</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/middelburg/" class="text-zinc-300 hover:text-amber-400">Middelburg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/middelharnis/" class="text-zinc-300 hover:text-amber-400">Middelharnis</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/naaldwijk/" class="text-zinc-300 hover:text-amber-400">Naaldwijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/nijmegen/" class="text-zinc-300 hover:text-amber-400">Nijmegen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/noordwijk/" class="text-zinc-300 hover:text-amber-400">Noordwijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/nunspeet/" class="text-zinc-300 hover:text-amber-400">Nunspeet</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/oldenzaal/" class="text-zinc-300 hover:text-amber-400">Oldenzaal</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/oostburg/" class="text-zinc-300 hover:text-amber-400">Oostburg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/oosterbeek/" class="text-zinc-300 hover:text-amber-400">Oosterbeek</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/oosterhout/" class="text-zinc-300 hover:text-amber-400">Oosterhout</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/oss/" class="text-zinc-300 hover:text-amber-400">Oss</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/panningen/" class="text-zinc-300 hover:text-amber-400">Panningen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/purmerend/" class="text-zinc-300 hover:text-amber-400">Purmerend</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/reuver/" class="text-zinc-300 hover:text-amber-400">Reuver</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/roden/" class="text-zinc-300 hover:text-amber-400">Roden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/roermond/" class="text-zinc-300 hover:text-amber-400">Roermond</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/roosendaal/" class="text-zinc-300 hover:text-amber-400">Roosendaal</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/rotterdam/" class="text-zinc-300 hover:text-amber-400">Rotterdam</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/schagen/" class="text-zinc-300 hover:text-amber-400">Schagen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/schiedam/" class="text-zinc-300 hover:text-amber-400">Schiedam</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/schoonhoven/" class="text-zinc-300 hover:text-amber-400">Schoonhoven</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/sittard/" class="text-zinc-300 hover:text-amber-400">Sittard</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/soest/" class="text-zinc-300 hover:text-amber-400">Soest</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/someren/" class="text-zinc-300 hover:text-amber-400">Someren</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/spijkenisse/" class="text-zinc-300 hover:text-amber-400">Spijkenisse</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/steenwijk/" class="text-zinc-300 hover:text-amber-400">Steenwijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/terneuzen/" class="text-zinc-300 hover:text-amber-400">Terneuzen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/tilburg/" class="text-zinc-300 hover:text-amber-400">Tilburg</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/uden/" class="text-zinc-300 hover:text-amber-400">Uden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/ulft/" class="text-zinc-300 hover:text-amber-400">Ulft</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/utrecht/" class="text-zinc-300 hover:text-amber-400">Utrecht</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/valkenswaard/" class="text-zinc-300 hover:text-amber-400">Valkenswaard</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/veghel/" class="text-zinc-300 hover:text-amber-400">Veghel</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/veldhoven/" class="text-zinc-300 hover:text-amber-400">Veldhoven</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/venlo/" class="text-zinc-300 hover:text-amber-400">Venlo</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/venray/" class="text-zinc-300 hover:text-amber-400">Venray</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/vlaardingen/" class="text-zinc-300 hover:text-amber-400">Vlaardingen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/vlissingen/" class="text-zinc-300 hover:text-amber-400">Vlissingen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/voorschoten/" class="text-zinc-300 hover:text-amber-400">Voorschoten</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/waalwijk/" class="text-zinc-300 hover:text-amber-400">Waalwijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/wageningen/" class="text-zinc-300 hover:text-amber-400">Wageningen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/wassenaar/" class="text-zinc-300 hover:text-amber-400">Wassenaar</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/weert/" class="text-zinc-300 hover:text-amber-400">Weert</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/weesp/" class="text-zinc-300 hover:text-amber-400">Weesp</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/wijchen/" class="text-zinc-300 hover:text-amber-400">Wijchen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/wijk-bij-duurstede/" class="text-zinc-300 hover:text-amber-400">Wijk bij Duurstede</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/winterswijk/" class="text-zinc-300 hover:text-amber-400">Winterswijk</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/woerden/" class="text-zinc-300 hover:text-amber-400">Woerden</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zaandam/" class="text-zinc-300 hover:text-amber-400">Zaandam</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zeewolde/" class="text-zinc-300 hover:text-amber-400">Zeewolde</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zeist/" class="text-zinc-300 hover:text-amber-400">Zeist</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zevenaar/" class="text-zinc-300 hover:text-amber-400">Zevenaar</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zierikzee/" class="text-zinc-300 hover:text-amber-400">Zierikzee</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zoetermeer/" class="text-zinc-300 hover:text-amber-400">Zoetermeer</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zutphen/" class="text-zinc-300 hover:text-amber-400">Zutphen</a></li>
-        <li class="break-inside-avoid py-0.5"><a href="bioscoop/zwolle/" class="text-zinc-300 hover:text-amber-400">Zwolle</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/alkmaar/" class="text-zinc-300 hover:text-amber-400">Alkmaar</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/almelo/" class="text-zinc-300 hover:text-amber-400">Almelo</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/almere/" class="text-zinc-300 hover:text-amber-400">Almere</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/almkerk/" class="text-zinc-300 hover:text-amber-400">Almkerk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/alphen-aan-den-rijn/" class="text-zinc-300 hover:text-amber-400">Alphen aan den Rijn</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/amersfoort/" class="text-zinc-300 hover:text-amber-400">Amersfoort</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/amstelveen/" class="text-zinc-300 hover:text-amber-400">Amstelveen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/amsterdam/" class="text-zinc-300 hover:text-amber-400">Amsterdam</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/apeldoorn/" class="text-zinc-300 hover:text-amber-400">Apeldoorn</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/arnhem/" class="text-zinc-300 hover:text-amber-400">Arnhem</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/assen/" class="text-zinc-300 hover:text-amber-400">Assen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/barendrecht/" class="text-zinc-300 hover:text-amber-400">Barendrecht</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/bemmel/" class="text-zinc-300 hover:text-amber-400">Bemmel</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/bergeijk/" class="text-zinc-300 hover:text-amber-400">Bergeijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/bergen/" class="text-zinc-300 hover:text-amber-400">Bergen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/bergen-op-zoom/" class="text-zinc-300 hover:text-amber-400">Bergen op Zoom</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/beverwijk/" class="text-zinc-300 hover:text-amber-400">Beverwijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/bovenkarspel/" class="text-zinc-300 hover:text-amber-400">Bovenkarspel</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/boxmeer/" class="text-zinc-300 hover:text-amber-400">Boxmeer</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/breda/" class="text-zinc-300 hover:text-amber-400">Breda</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/bussum/" class="text-zinc-300 hover:text-amber-400">Bussum</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/castricum/" class="text-zinc-300 hover:text-amber-400">Castricum</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/cuijk/" class="text-zinc-300 hover:text-amber-400">Cuijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/culemborg/" class="text-zinc-300 hover:text-amber-400">Culemborg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/delft/" class="text-zinc-300 hover:text-amber-400">Delft</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/delfzijl/" class="text-zinc-300 hover:text-amber-400">Delfzijl</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/den-bosch/" class="text-zinc-300 hover:text-amber-400">Den Bosch</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/den-burg/" class="text-zinc-300 hover:text-amber-400">Den Burg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/den-haag/" class="text-zinc-300 hover:text-amber-400">Den Haag</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/den-helder/" class="text-zinc-300 hover:text-amber-400">Den Helder</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/denekamp/" class="text-zinc-300 hover:text-amber-400">Denekamp</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/deventer/" class="text-zinc-300 hover:text-amber-400">Deventer</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/dieren/" class="text-zinc-300 hover:text-amber-400">Dieren</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/doesburg/" class="text-zinc-300 hover:text-amber-400">Doesburg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/doetinchem/" class="text-zinc-300 hover:text-amber-400">Doetinchem</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/dordrecht/" class="text-zinc-300 hover:text-amber-400">Dordrecht</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/drachten/" class="text-zinc-300 hover:text-amber-400">Drachten</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/dronten/" class="text-zinc-300 hover:text-amber-400">Dronten</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/echt/" class="text-zinc-300 hover:text-amber-400">Echt</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/ede/" class="text-zinc-300 hover:text-amber-400">Ede</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/eindhoven/" class="text-zinc-300 hover:text-amber-400">Eindhoven</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/emmeloord/" class="text-zinc-300 hover:text-amber-400">Emmeloord</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/emmen/" class="text-zinc-300 hover:text-amber-400">Emmen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/enkhuizen/" class="text-zinc-300 hover:text-amber-400">Enkhuizen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/enschede/" class="text-zinc-300 hover:text-amber-400">Enschede</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/etten-leur/" class="text-zinc-300 hover:text-amber-400">Etten-Leur</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/franeker/" class="text-zinc-300 hover:text-amber-400">Franeker</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/geldermalsen/" class="text-zinc-300 hover:text-amber-400">Geldermalsen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/goes/" class="text-zinc-300 hover:text-amber-400">Goes</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/goor/" class="text-zinc-300 hover:text-amber-400">Goor</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/gorinchem/" class="text-zinc-300 hover:text-amber-400">Gorinchem</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/gouda/" class="text-zinc-300 hover:text-amber-400">Gouda</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/groningen/" class="text-zinc-300 hover:text-amber-400">Groningen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/haaksbergen/" class="text-zinc-300 hover:text-amber-400">Haaksbergen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/haarlem/" class="text-zinc-300 hover:text-amber-400">Haarlem</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hardenberg/" class="text-zinc-300 hover:text-amber-400">Hardenberg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/harderwijk/" class="text-zinc-300 hover:text-amber-400">Harderwijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/heemskerk/" class="text-zinc-300 hover:text-amber-400">Heemskerk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/heerenveen/" class="text-zinc-300 hover:text-amber-400">Heerenveen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/heerhugowaard/" class="text-zinc-300 hover:text-amber-400">Heerhugowaard</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/heerlen/" class="text-zinc-300 hover:text-amber-400">Heerlen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hellevoetsluis/" class="text-zinc-300 hover:text-amber-400">Hellevoetsluis</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/helmond/" class="text-zinc-300 hover:text-amber-400">Helmond</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hilversum/" class="text-zinc-300 hover:text-amber-400">Hilversum</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hoofddorp/" class="text-zinc-300 hover:text-amber-400">Hoofddorp</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hoogeveen/" class="text-zinc-300 hover:text-amber-400">Hoogeveen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hoogezand/" class="text-zinc-300 hover:text-amber-400">Hoogezand</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hoorn/" class="text-zinc-300 hover:text-amber-400">Hoorn</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/houten/" class="text-zinc-300 hover:text-amber-400">Houten</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/hulst/" class="text-zinc-300 hover:text-amber-400">Hulst</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/ijmuiden/" class="text-zinc-300 hover:text-amber-400">IJmuiden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/ijsselstein/" class="text-zinc-300 hover:text-amber-400">IJsselstein</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/kampen/" class="text-zinc-300 hover:text-amber-400">Kampen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/kerkrade/" class="text-zinc-300 hover:text-amber-400">Kerkrade</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/klazienaveen/" class="text-zinc-300 hover:text-amber-400">Klazienaveen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/kollum/" class="text-zinc-300 hover:text-amber-400">Kollum</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/leek/" class="text-zinc-300 hover:text-amber-400">Leek</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/leeuwarden/" class="text-zinc-300 hover:text-amber-400">Leeuwarden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/leiden/" class="text-zinc-300 hover:text-amber-400">Leiden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/leidschendam/" class="text-zinc-300 hover:text-amber-400">Leidschendam</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/lelystad/" class="text-zinc-300 hover:text-amber-400">Lelystad</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/lichtenvoorde/" class="text-zinc-300 hover:text-amber-400">Lichtenvoorde</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/lisse/" class="text-zinc-300 hover:text-amber-400">Lisse</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/maastricht/" class="text-zinc-300 hover:text-amber-400">Maastricht</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/malden/" class="text-zinc-300 hover:text-amber-400">Malden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/meppel/" class="text-zinc-300 hover:text-amber-400">Meppel</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/middelburg/" class="text-zinc-300 hover:text-amber-400">Middelburg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/middelharnis/" class="text-zinc-300 hover:text-amber-400">Middelharnis</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/naaldwijk/" class="text-zinc-300 hover:text-amber-400">Naaldwijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/nijmegen/" class="text-zinc-300 hover:text-amber-400">Nijmegen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/noordwijk/" class="text-zinc-300 hover:text-amber-400">Noordwijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/nunspeet/" class="text-zinc-300 hover:text-amber-400">Nunspeet</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/oldenzaal/" class="text-zinc-300 hover:text-amber-400">Oldenzaal</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/oostburg/" class="text-zinc-300 hover:text-amber-400">Oostburg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/oosterbeek/" class="text-zinc-300 hover:text-amber-400">Oosterbeek</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/oosterhout/" class="text-zinc-300 hover:text-amber-400">Oosterhout</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/oss/" class="text-zinc-300 hover:text-amber-400">Oss</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/panningen/" class="text-zinc-300 hover:text-amber-400">Panningen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/purmerend/" class="text-zinc-300 hover:text-amber-400">Purmerend</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/reuver/" class="text-zinc-300 hover:text-amber-400">Reuver</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/roden/" class="text-zinc-300 hover:text-amber-400">Roden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/roermond/" class="text-zinc-300 hover:text-amber-400">Roermond</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/roosendaal/" class="text-zinc-300 hover:text-amber-400">Roosendaal</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/rotterdam/" class="text-zinc-300 hover:text-amber-400">Rotterdam</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/schagen/" class="text-zinc-300 hover:text-amber-400">Schagen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/schiedam/" class="text-zinc-300 hover:text-amber-400">Schiedam</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/schoonhoven/" class="text-zinc-300 hover:text-amber-400">Schoonhoven</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/sittard/" class="text-zinc-300 hover:text-amber-400">Sittard</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/soest/" class="text-zinc-300 hover:text-amber-400">Soest</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/someren/" class="text-zinc-300 hover:text-amber-400">Someren</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/spijkenisse/" class="text-zinc-300 hover:text-amber-400">Spijkenisse</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/steenwijk/" class="text-zinc-300 hover:text-amber-400">Steenwijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/terneuzen/" class="text-zinc-300 hover:text-amber-400">Terneuzen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/tilburg/" class="text-zinc-300 hover:text-amber-400">Tilburg</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/uden/" class="text-zinc-300 hover:text-amber-400">Uden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/ulft/" class="text-zinc-300 hover:text-amber-400">Ulft</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/utrecht/" class="text-zinc-300 hover:text-amber-400">Utrecht</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/valkenswaard/" class="text-zinc-300 hover:text-amber-400">Valkenswaard</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/veghel/" class="text-zinc-300 hover:text-amber-400">Veghel</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/veldhoven/" class="text-zinc-300 hover:text-amber-400">Veldhoven</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/venlo/" class="text-zinc-300 hover:text-amber-400">Venlo</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/venray/" class="text-zinc-300 hover:text-amber-400">Venray</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/vlaardingen/" class="text-zinc-300 hover:text-amber-400">Vlaardingen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/vlissingen/" class="text-zinc-300 hover:text-amber-400">Vlissingen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/voorschoten/" class="text-zinc-300 hover:text-amber-400">Voorschoten</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/waalwijk/" class="text-zinc-300 hover:text-amber-400">Waalwijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/wageningen/" class="text-zinc-300 hover:text-amber-400">Wageningen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/wassenaar/" class="text-zinc-300 hover:text-amber-400">Wassenaar</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/weert/" class="text-zinc-300 hover:text-amber-400">Weert</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/weesp/" class="text-zinc-300 hover:text-amber-400">Weesp</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/wijchen/" class="text-zinc-300 hover:text-amber-400">Wijchen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/wijk-bij-duurstede/" class="text-zinc-300 hover:text-amber-400">Wijk bij Duurstede</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/winterswijk/" class="text-zinc-300 hover:text-amber-400">Winterswijk</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/woerden/" class="text-zinc-300 hover:text-amber-400">Woerden</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zaandam/" class="text-zinc-300 hover:text-amber-400">Zaandam</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zeewolde/" class="text-zinc-300 hover:text-amber-400">Zeewolde</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zeist/" class="text-zinc-300 hover:text-amber-400">Zeist</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zevenaar/" class="text-zinc-300 hover:text-amber-400">Zevenaar</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zierikzee/" class="text-zinc-300 hover:text-amber-400">Zierikzee</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zoetermeer/" class="text-zinc-300 hover:text-amber-400">Zoetermeer</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zutphen/" class="text-zinc-300 hover:text-amber-400">Zutphen</a></li>
+        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="bioscoop/zwolle/" class="text-zinc-300 hover:text-amber-400">Zwolle</a></li>
       </ul>
     </div>
   </section>
@@ -556,7 +556,7 @@
             <button data-pass="cineville" class="pass-btn px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap">Cineville</button>
             <button data-pass="pathe" class="pass-btn px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap">Pathé Unlimited</button>
           </div>
-          <p class="text-[11px] text-zinc-400 mt-1.5" data-i18n="passHint">Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.</p>
+          <p class="text-xs text-zinc-400 mt-1.5" data-i18n="passHint">Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.</p>
         </div>
 
         <div class="px-6 py-3 bg-cinema-950/60 border-b border-cinema-800 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
@@ -598,6 +598,6 @@
                                    {"not": {"selector_matches": "[target=_blank], [download]"}}]},
                  "eagerness": "moderate"}]}
   </script>
-  <script src="app.js?v=01f2bc0a07"></script>
+  <script src="app.js?v=27bfe07b28"></script>
 </body>
 </html>

@@ -1070,7 +1070,7 @@ function renderSuggestions() {
     <li role="option" id="sugg-${i}" aria-selected="${i === activeSuggestion}" data-index="${i}"
         class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-3 ${i === activeSuggestion ? 'bg-amber-500 text-zinc-950' : 'text-zinc-200 hover:bg-cinema-800'}">
       <span class="truncate">${esc(s.weergavenaam)}</span>
-      <span class="text-[10px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-400'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
+      <span class="text-[11px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-400'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
     </li>`).join('');
   list.classList.remove('hidden');
   document.getElementById('locationInput').setAttribute('aria-expanded', 'true');
@@ -1187,7 +1187,7 @@ function getKijkwijzerBadge(rating) {
     '18': 'bg-red-700/25 text-red-300 border-red-700/50',
   };
   const cls = styles[rating] || 'bg-zinc-700 text-zinc-200 border-zinc-600';
-  return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="${esc(ageTitle(rating))}">${esc(ageLabel(rating))}</span>`;
+  return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-xs font-bold border ${cls}" title="${esc(ageTitle(rating))}">${esc(ageLabel(rating))}</span>`;
 }
 
 // The language of a showing, in words. Dutch spoken stands out: it is what families look for, and
@@ -1199,7 +1199,7 @@ function languageBadge(version) {
   const name = versionName(version);
   if (!name) return '';
   if (version !== 'NL') return `<span class="text-xs text-zinc-400 font-medium whitespace-nowrap"${version === 'OV' ? ` title="${esc(t('ovSubtitledTitle'))}"` : ''}>${esc(name)}</span>`;
-  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold whitespace-nowrap bg-sky-500/20 text-sky-300 border border-sky-500/35" title="${esc(t('nlSpokenTitle'))}">${esc(name)}</span>`;
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold whitespace-nowrap bg-sky-500/20 text-sky-300 border border-sky-500/35" title="${esc(t('nlSpokenTitle'))}">${esc(name)}</span>`;
 }
 // The one version these showings share, or 'MIX'.
 function languageOf(slots) {
@@ -1246,11 +1246,11 @@ function scoreBadgesHtml(r, compact = false) {
   const out = [];
   if (typeof r.metacritic === 'number') {
     out.push(compact
-      ? `<span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1 rounded-md text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`
-      : `<span class="inline-flex items-center gap-2" title="${metascoreTip(r.metacritic)}"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-base font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}">${r.metacritic}</span><span class="text-[11px] font-semibold leading-tight text-zinc-400">Meta-<br>score${r.metacritic >= ACCLAIM ? `<br><span class="text-amber-300">${esc(t('acclaim'))}</span>` : ''}</span></span>`);
+      ? `<span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1 rounded-md text-xs font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`
+      : `<span class="inline-flex items-center gap-2" title="${metascoreTip(r.metacritic)}"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-base font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}">${r.metacritic}</span><span class="text-xs font-semibold leading-tight text-zinc-400">Meta-<br>score${r.metacritic >= ACCLAIM ? `<br><span class="text-amber-300">${esc(t('acclaim'))}</span>` : ''}</span></span>`);
   }
   if (typeof r.imdb === 'number' && !(compact && out.length)) {
-    out.push(`<span class="inline-flex items-center gap-1.5 ${compact ? 'h-6' : 'h-9'} px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-1 rounded-[3px] bg-[#f5c518] text-zinc-950 text-[10px] font-black leading-4">IMDb</span><span class="${compact ? 'text-[11px]' : 'text-sm'} font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
+    out.push(`<span class="inline-flex items-center gap-1.5 ${compact ? 'h-6' : 'h-9'} px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-1 rounded-[3px] bg-[#f5c518] text-zinc-950 text-[11px] font-black leading-4">IMDb</span><span class="${compact ? 'text-xs' : 'text-sm'} font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
   }
   if (!compact && typeof r.rt === 'number') {
     out.push(`<span class="inline-flex items-center gap-1.5 h-9 px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80 text-sm font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
@@ -1263,13 +1263,13 @@ function scoreChipsHtml(r) {
   if (!r) return '';
   const out = [];
   if (typeof r.metacritic === 'number') {
-    out.push(`<span class="inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1 rounded text-[11px] font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`);
+    out.push(`<span class="inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1 rounded text-xs font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`);
   }
   if (typeof r.imdb === 'number') {
-    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-0.5 rounded-[2px] bg-[#f5c518] text-zinc-950 text-[9px] font-black leading-[0.875rem]">IMDb</span><span class="text-[11px] font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
+    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-0.5 rounded-[2px] bg-[#f5c518] text-zinc-950 text-[10px] font-black leading-[0.875rem]">IMDb</span><span class="text-xs font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
   }
   if (typeof r.rt === 'number') {
-    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80 text-[11px] font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
+    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80 text-xs font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
   }
   return out.join('');
 }
@@ -1277,7 +1277,7 @@ function scoreChipsHtml(r) {
 function getRatingBadgesHtml(ratings, compact = false) {
   if (CONFIG.showImages) return scoreBadgesHtml(ratings, compact);
   if (!ratings) return '';
-  const chip = (n, inner, title) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${ratingClasses(n)}" title="${title}">${inner}</span>`;
+  const chip = (n, inner, title) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold border ${ratingClasses(n)}" title="${title}">${inner}</span>`;
   const chips = [];
   if (typeof ratings.imdb === 'number') chips.push(chip(ratings.imdb * 10, `★ ${ratings.imdb.toFixed(1)}<span class="opacity-65 font-medium">IMDb</span>`, esc(t('imdbRating'))));
   if (typeof ratings.audience === 'number') chips.push(chip(ratings.audience * 10, `★ ${ratings.audience.toFixed(1)}`, esc(t('audienceRating'))));
@@ -1292,8 +1292,8 @@ const STAR_PATH = 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00
 function favButton(cinema, big = false) {
   const isFav = favoriteTheaterIds.has(cinema.id);
   const cls = big
-    ? `p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-400 hover:text-zinc-200'}`
-    : `p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-300'}`;
+    ? `icon-btn p-2 rounded-xl bg-cinema-950 border border-cinema-700 hover:border-amber-400 transition ${isFav ? 'text-amber-400' : 'text-zinc-400 hover:text-zinc-200'}`
+    : `tap p-1 rounded-lg hover:bg-cinema-800 transition ${isFav ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-300'}`;
   return `<button data-action="toggleFavorite" data-id="${esc(cinema.id)}" class="${cls}" title="${esc(t(isFav ? 'removeFav' : 'addFav'))}" aria-pressed="${isFav}">
     <svg class="${big ? 'w-5 h-5' : 'w-4 h-4'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
   </button>`;
@@ -1331,7 +1331,7 @@ function matchesFormat(s) {
   return state.format === '*' ? specialsOf(s).length > 0 : (s.flags || []).includes(state.format);
 }
 function specialBadges(s, short = false) {
-  return specialsOf(s).map(f => `<span class="inline-flex items-center px-1.5 rounded bg-amber-500/15 border border-amber-400/40 text-[10px] font-bold text-amber-300 leading-4" title="${esc(t('special_' + f))}">${esc(t((short ? 'specialShort_' : 'special_') + f))}</span>`).join(' ');
+  return specialsOf(s).map(f => `<span class="inline-flex items-center px-1.5 rounded bg-amber-500/15 border border-amber-400/40 text-[11px] font-bold text-amber-300 leading-4" title="${esc(t('special_' + f))}">${esc(t((short ? 'specialShort_' : 'special_') + f))}</span>`).join(' ');
 }
 
 // slots: [{ time, version, url, flags }]. byVersion: the film shows in more than one version, so
@@ -1348,12 +1348,12 @@ function timePills(cinema, slots, byVersion = false, movie = null, day = state.d
 }
 function timePill(cinema, s, movie) {
   const formats = formatsOf(s);
-  const markHtml = (formats.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(formats.join(' · '))}</span>` : '')
+  const markHtml = (formats.length ? ` <span class="text-[11px] font-bold opacity-70">${esc(formats.join(' · '))}</span>` : '')
     + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '');
   const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
   const ticket = !!s.url && safeUrl(s.url) !== '#';
   const href = ticket ? safeUrl(s.url) : cinemaLink(cinema);
-  return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
+  return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="time-pill px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
 }
 
 // Someone who picks a language wants to be sure of it, so an unknown version matches neither.
@@ -1578,7 +1578,7 @@ function posterHtml(movie, size) {
 
 function renderMovieCard(movie) {
   const genresHtml = movie.genres.map(g =>
-    `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-[11px] font-medium text-zinc-300">${esc(genreLabel(g))}</span>`
+    `<span class="px-2 py-0.5 rounded-md bg-cinema-850 border border-cinema-700/80 text-xs font-medium text-zinc-300">${esc(genreLabel(g))}</span>`
   ).join('');
   const durationHtml = movie.duration ? `<span class="text-xs text-zinc-400 font-medium">${esc(t('minutes', { n: movie.duration }))}</span>` : '';
   const ratingsHtml = getRatingBadgesHtml(movie.ratings);
@@ -1595,7 +1595,7 @@ function renderMovieCard(movie) {
         <div class="flex items-center gap-2.5">
           ${favButton(cinema)}
           <div class="flex flex-wrap items-baseline gap-x-1.5">
-            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" data-cinema-link${goAttr(false, cinema)} class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
+            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener" data-cinema-link${goAttr(false, cinema)} class="tap-text text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
             <span class="text-xs text-zinc-400">${esc(cinema.city || '')}</span>
             ${distanceBadge(cinema.id)}
           </div>
@@ -1603,7 +1603,7 @@ function renderMovieCard(movie) {
         <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">${timePills(cinema, times, movie.language === 'MIX', movie)}</div>
       </div>`).join('') + (capped ? `
       <div class="py-3 border-t border-cinema-800/80">
-        <button data-action="expandCinemas" data-id="${esc(movie.id)}" aria-label="${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }) + ': ' + movie.title)}" class="text-sm font-semibold text-amber-400 hover:text-amber-300 transition">${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }))} ›</button>
+        <button data-action="expandCinemas" data-id="${esc(movie.id)}" aria-label="${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }) + ': ' + movie.title)}" class="tap-text text-sm font-semibold text-amber-400 hover:text-amber-300 transition">${esc(t('moreCinemas', { n: all.length - CINEMA_CAP }))} ›</button>
       </div>` : '');
 
   // The title opens this site's page for the film. On that page itself it is plain text (it never
@@ -1615,9 +1615,9 @@ function renderMovieCard(movie) {
     : esc(movie.title);
   // On the film's page: the trailer, as a link to YouTube (nothing from YouTube loads here).
   const trailer = FOCUS_FILM === movie.id && movie.trailer
-    ? `<a href="https://www.youtube.com/watch?v=${esc(movie.trailer)}" target="_blank" rel="noopener noreferrer" title="${esc(t('trailerTitle'))}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300"><span aria-hidden="true">▶</span> ${esc(t('trailer'))} <span class="font-normal text-zinc-400">(YouTube)</span></a>` : '';
+    ? `<a href="https://www.youtube.com/watch?v=${esc(movie.trailer)}" target="_blank" rel="noopener noreferrer" title="${esc(t('trailerTitle'))}" class="tap-text inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300"><span aria-hidden="true">▶</span> ${esc(t('trailer'))} <span class="font-normal text-zinc-400">(YouTube)</span></a>` : '';
   const info = FOCUS_FILM === movie.id && document.getElementById('film-info')
-    ? `<a href="#film-info" class="text-sm font-semibold text-amber-400 hover:text-amber-300">${esc(t('aboutFilm'))} ↓</a>` : '';
+    ? `<a href="#film-info" class="tap-text text-sm font-semibold text-amber-400 hover:text-amber-300">${esc(t('aboutFilm'))} ↓</a>` : '';
   const about = trailer || info ? `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 mt-2">${trailer}${info}</div>` : '';
   const metaHtml = `
             <div class="flex flex-wrap items-center gap-2 mt-2">
@@ -1628,8 +1628,8 @@ function renderMovieCard(movie) {
               <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
             </div>${about}`;
   const sideHtml = `${saveButton(movie, true)}
-            ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
-            ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}`;
+            ${movie.isKids ? `<span class="whitespace-nowrap px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
+            ${movie.nearestKm != null ? `<span class="whitespace-nowrap text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}`;
   if (CONFIG.showImages) return renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows });
 
   return `
@@ -1674,7 +1674,7 @@ function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, r
         <div class="min-w-0">
           <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
             <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight min-w-0">${titleHtml}</h2>
-            <div class="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1.5">${sideHtml}
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:flex-col sm:items-end sm:gap-1.5">${sideHtml}
             </div>
           </div>
           ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2.5 mt-3">${ratingsHtml}</div>` : ''}
@@ -1699,7 +1699,7 @@ function renderTheaterCard({ cinema, items }) {
     const page = FOCUS_FILM ? '' : filmPageHref(movie);
     const linkTitle = page ? ` title="${esc(t('filmPageLink', { title: movie.title }))}"` : '';
     const title = page
-      ? `<a href="${esc(page)}"${linkTitle} class="text-sm font-bold text-white hover:text-amber-400 transition">${esc(movie.title)}</a>`
+      ? `<a href="${esc(page)}"${linkTitle} class="tap-text text-sm font-bold text-white hover:text-amber-400 transition">${esc(movie.title)}</a>`
       : `<span class="text-sm font-bold text-white">${esc(movie.title)}</span>`;
     const poster = page && CONFIG.showImages
       ? `<a href="${esc(page)}" tabindex="-1" aria-hidden="true" class="shrink-0">${posterHtml(movie, 'row')}</a>`
@@ -1733,7 +1733,7 @@ function renderTheaterCard({ cinema, items }) {
             <p class="text-xs text-zinc-400">${esc([cinema.address, cinema.city].filter(Boolean).join(', '))}${distanceTo(cinema.id) != null ? ` · <span class="text-amber-300/90 font-semibold">${formatKm(distanceTo(cinema.id))}</span>` : ''}</p>
           </div>
         </div>
-        <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener"${goAttr(false, cinema)} class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
+        <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener"${goAttr(false, cinema)} class="tap-text text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
           ${esc(host)}
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
@@ -1803,7 +1803,7 @@ function nextShowingsHtml() {
         <div class="min-w-0">
           <p class="text-sm font-bold text-amber-300">${esc(dayLong(day).replace(/^./, c => c.toUpperCase()))}</p>
           <p class="flex flex-wrap items-baseline gap-x-1.5 mt-0.5">
-            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener"${goAttr(false, cinema)} class="text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
+            <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener"${goAttr(false, cinema)} class="tap-text text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
             <span class="text-xs text-zinc-400">${esc(cinema.city || '')}</span>
             ${distanceBadge(cinema.id)}
           </p>
@@ -1867,7 +1867,7 @@ const SMALL_STAR = '<svg class="inline w-3 h-3 -mt-0.5 mr-0.5 text-amber-400" fi
 // The button that opens the share / calendar panel for one screening (or for a cinema's times that day).
 function shareButton(movie, cinema, day, time, extraClass = '') {
   return `<button data-action="openShowing" data-film="${esc(movie.id)}" data-cinema="${esc(cinema.id)}" data-day="${esc(day)}" data-time="${esc(time || '')}"
-    class="shrink-0 p-2 rounded-lg text-zinc-400 hover:text-amber-300 hover:bg-cinema-800 transition ${extraClass}"
+    class="icon-btn shrink-0 p-2 rounded-lg text-zinc-400 hover:text-amber-300 hover:bg-cinema-800 transition ${extraClass}"
     title="${esc(t('share'))} / ${esc(t('addToCalendar'))}" aria-label="${esc(t('shareShowing', { title: movie.title, time: time || '' }).trim())}">${SHARE_ICON}</button>`;
 }
 
@@ -1877,16 +1877,17 @@ function timelineRow(r, live) {
   const hasTicket = !!s.url && safeUrl(s.url) !== '#';
   const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
   const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
-  const flags = (formatsOf(s).length ? `<span class="text-[10px] font-bold text-zinc-400">${esc(formatsOf(s).join(' · '))}</span>` : '')
+  const flags = (formatsOf(s).length ? `<span class="text-[11px] font-bold text-zinc-400">${esc(formatsOf(s).join(' · '))}</span>` : '')
     + specialBadges(s);
   const scores = scoreChipsHtml(r.movie.ratings);
+  const age = r.movie.kijkwijzer ? `<span class="text-xs font-bold text-zinc-400" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : '';
   const label = `${r.movie.title}, ${s.time}, ${r.cinema.name}: ${t(hasTicket ? 'tickets' : 'website')}`;
   return `
     <div data-result data-at="${r.at}" ${live ? 'data-live="1"' : ''}
-       class="timeline-row group relative flex items-center gap-3 sm:gap-4 pl-3 sm:pl-4 pr-1.5 sm:pr-2 py-3 rounded-xl bg-cinema-900 border ${r.fav ? 'border-amber-500/30' : 'border-cinema-800'} hover:border-amber-400/70 hover:bg-cinema-850 transition">
-      <div class="w-[4.5rem] shrink-0">
+       class="timeline-row group relative flex items-center gap-2 sm:gap-4 pl-3 sm:pl-4 pr-1.5 sm:pr-2 py-3 rounded-xl bg-cinema-900 border ${r.fav ? 'border-amber-500/30' : 'border-cinema-800'} hover:border-amber-400/70 hover:bg-cinema-850 transition">
+      <div class="w-16 sm:w-[4.5rem] shrink-0">
         <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
-        <div class="rel text-[11px] text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
+        <div class="rel text-xs text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
       </div>
       ${posterHtml(r.movie, 'row')}
       <div class="min-w-0 flex-1">
@@ -1895,17 +1896,16 @@ function timelineRow(r, live) {
              class="font-bold text-white truncate focus:outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-amber-400">${esc(r.movie.title)}</a>
           ${r.movie.isKids ? '<span class="shrink-0" aria-hidden="true">🧸</span>' : ''}
         </div>
-        ${scores || r.movie.duration ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">${scores}${r.movie.duration ? `<span class="text-xs text-zinc-400 font-medium tabular-nums">${esc(t('minutes', { n: r.movie.duration }))}</span>` : ''}</div>` : ''}
+        ${scores || r.movie.duration || age ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">${scores}${r.movie.duration ? `<span class="text-xs text-zinc-400 font-medium tabular-nums">${esc(t('minutes', { n: r.movie.duration }))}</span>` : ''}${age}</div>` : ''}
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
           <span>${r.fav ? SMALL_STAR : ''}<span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-400">${esc(city)}</span>` : ''}</span>
           ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
           ${languageBadge(s.version)}
-          ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-400" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : ''}
           ${flags}
         </div>
       </div>
       <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}" aria-hidden="true">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
-      <div class="shrink-0 flex flex-col sm:flex-row items-center">
+      <div class="shrink-0 flex flex-col sm:flex-row items-center max-sm:-mr-1">
         ${saveButton(r.movie, false, 'relative z-10')}
         ${shareButton(r.movie, r.cinema, toLocalIsoDate(new Date(r.at)), s.time, 'relative z-10')}
       </div>
@@ -2056,7 +2056,7 @@ function renderResults(keepTimelineLimit) {
   if (state.search.trim()) chips.push(['search', `"${state.search.trim()}"`]);
   document.getElementById('activeFilterNotice').classList.toggle('hidden', chips.length === 0);
   document.getElementById('activeFilterText').innerHTML = chips.map(([id, label]) =>
-    `<button data-action="removeFilter" data-id="${id}" class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 hover:text-white font-semibold transition" aria-label="${esc(t('removeFilter', { name: label }))}">${esc(label)}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>`
+    `<button data-action="removeFilter" data-id="${id}" class="filter-chip inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 hover:text-white font-semibold transition" aria-label="${esc(t('removeFilter', { name: label }))}">${esc(label)}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>`
   ).join('');
 
   const nHidden = hiddenCinemas();
@@ -2379,7 +2379,7 @@ function renderTheaterModalList() {
         <div class="min-w-0">
           <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
           <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-400'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
-          <div class="text-[10px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-400'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
+          <div class="text-[11px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-400'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
         </div>
         <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-500'}">
           <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
@@ -2487,8 +2487,8 @@ function saveButton(film, labelled = false, extraClass = '') {
   const on = isSaved(film.id);
   const name = esc(t(on ? 'unsaveFilm' : 'saveFilm', { title: film.title }));
   const cls = labelled
-    ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${on ? 'text-amber-300 bg-amber-500/15 border-amber-400/50' : 'text-zinc-300 bg-cinema-950/60 border-cinema-700 hover:border-zinc-500 hover:text-white'}`
-    : `shrink-0 p-2 rounded-lg hover:bg-cinema-800 ${on ? 'text-amber-400' : 'text-zinc-400 hover:text-white'}`;
+    ? `save-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${on ? 'text-amber-300 bg-amber-500/15 border-amber-400/50' : 'text-zinc-300 bg-cinema-950/60 border-cinema-700 hover:border-zinc-500 hover:text-white'}`
+    : `icon-btn shrink-0 p-2 rounded-lg hover:bg-cinema-800 ${on ? 'text-amber-400' : 'text-zinc-400 hover:text-white'}`;
   return `<button data-action="toggleSaved" data-id="${esc(film.id)}" data-title="${esc(film.title)}" data-extra="${esc(extraClass)}"${labelled ? ' data-labelled' : ''} class="${cls} transition ${extraClass}" aria-pressed="${on}" aria-label="${name}" title="${name}"><svg class="w-4 h-4" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${BOOKMARK_PATH}"/></svg>${labelled ? `<span>${esc(t(on ? 'saved' : 'save'))}</span>` : ''}</button>`;
 }
 
@@ -2576,7 +2576,7 @@ function renderSavedFilms() {
       <div data-saved="${esc(film.id)}" class="flex items-center gap-3 py-2.5 border-t border-cinema-800">
         ${posterHtml({ ...film, title }, 'row')}
         <div class="min-w-0 flex-1">
-          <p class="text-sm font-bold text-white">${page ? `<a href="${esc(page)}" class="hover:text-amber-400 transition">${esc(title)}</a>` : esc(title)}</p>
+          <p class="text-sm font-bold text-white">${page ? `<a href="${esc(page)}" class="tap-text hover:text-amber-400 transition">${esc(title)}</a>` : esc(title)}</p>
           <p class="text-xs text-zinc-400 mt-0.5">${text}</p>
         </div>
         ${saveButton({ id: film.id, title })}

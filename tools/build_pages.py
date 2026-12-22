@@ -150,9 +150,9 @@ def town_section(town, towns, films, covered):
     cards = []
     for c in town["cinemas"]:
         where = ", ".join(x for x in (c.get("address"), " ".join(x for x in (c.get("postcode"), c.get("city")) if x)) if x)
-        status = ('<div class="text-[11px] mt-1 font-semibold text-emerald-400">Filmtijden op Bioscoopradar</div>'
+        status = ('<div class="text-xs mt-1 font-semibold text-emerald-400">Filmtijden op Bioscoopradar</div>'
                   if c["id"] in covered else
-                  '<div class="text-[11px] mt-1 font-semibold text-zinc-400">Programma op de eigen website</div>')
+                  '<div class="text-xs mt-1 font-semibold text-zinc-400">Programma op de eigen website</div>')
         if c["id"] in covered:
             title = f'<a href="{esc(c["id"])}/" class="font-semibold text-white hover:text-amber-400">{esc(c["name"])}</a>'
         else:
@@ -168,7 +168,7 @@ def town_section(town, towns, films, covered):
         f'          <li><a href="../{o["slug"]}/" class="text-zinc-200 hover:text-amber-400">Bioscoop {esc(o["name"])}</a> '
         f'<span class="text-zinc-400 text-xs">{fmt_km(d)}</span></li>' for d, o in nearby)
     films_html = (f'        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in en rond {name}</h2>\n'
-                  f'        <p class="text-zinc-400 leading-relaxed">{film_links(films, "../../")}</p>\n') if films else ""
+                  f'        <p class="text-zinc-400 leading-relaxed max-sm:leading-9">{film_links(films, "../../")}</p>\n') if films else ""
     return f"""  <section id="plaats-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
       <div class="lg:col-span-2">
@@ -179,7 +179,7 @@ def town_section(town, towns, films, covered):
 {films_html}      </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Bioscopen in de buurt</h2>
-        <ul class="space-y-1.5">
+        <ul class="space-y-1.5 max-sm:space-y-0 max-sm:leading-9">
 {nearby_html}
         </ul>
         <p class="mt-5"><a href="../../#plaatsen" class="text-amber-400 hover:underline font-semibold">Alle plaatsen</a></p>
@@ -190,7 +190,7 @@ def town_section(town, towns, films, covered):
 
 def home_section(towns):
     links = "\n".join(
-        f'        <li class="break-inside-avoid py-0.5"><a href="{PAGES_DIR}/{t["slug"]}/" class="text-zinc-300 hover:text-amber-400">{esc(t["name"])}</a></li>'
+        f'        <li class="break-inside-avoid py-0.5 max-sm:py-2"><a href="{PAGES_DIR}/{t["slug"]}/" class="text-zinc-300 hover:text-amber-400">{esc(t["name"])}</a></li>'
         for t in sorted(towns, key=lambda t: t["name"].lower().lstrip("'")))
     return f"""  <section id="plaatsen" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm">
@@ -359,7 +359,7 @@ def trailer_html(trailer):
     if not TRAILER_ID.fullmatch(trailer or ""):
         return ""
     return (f'        <p class="mt-4"><a href="https://www.youtube.com/watch?v={trailer}" target="_blank" rel="noopener noreferrer" '
-            f'class="inline-flex items-center gap-2 rounded-lg bg-cinema-800 hover:bg-cinema-700 px-3 py-2 font-semibold text-zinc-100">'
+            f'class="inline-flex items-center gap-2 max-sm:min-h-[2.5rem] rounded-lg bg-cinema-800 hover:bg-cinema-700 px-3 py-2 font-semibold text-zinc-100">'
             f'<span aria-hidden="true">▶</span> Bekijk de trailer <span class="font-normal text-zinc-400">op YouTube</span></a></p>\n')
 
 
@@ -390,7 +390,7 @@ def film_section(film, places, rating, poster, trailer=None):
       </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Waar draait {title}?</h2>
-        <ul class="space-y-1.5">
+        <ul class="space-y-1.5 max-sm:space-y-0 max-sm:leading-9">
 {rows}
         </ul>
         <p class="mt-5"><a href="../../" class="text-amber-400 hover:underline font-semibold">Alle films</a></p>
@@ -447,7 +447,7 @@ def cinema_section(c, town, films, others):
     site = (f'        <p class="mt-1"><a href="{esc(web_url(c))}" target="_blank" rel="noopener" class="text-amber-400 hover:underline">'
             f'Website van {name}</a></p>\n' if web_url(c) else "")
     films_html = (f'        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in {name}</h2>\n'
-                  f'        <p class="text-zinc-400 leading-relaxed">{film_links(films, "../../../")}</p>\n'
+                  f'        <p class="text-zinc-400 leading-relaxed max-sm:leading-9">{film_links(films, "../../../")}</p>\n'
                   if films else f'        <p class="text-zinc-400 mt-6">Deze week staan er geen voorstellingen op het programma.</p>\n')
     others_html = "\n".join(
         f'          <li><a href="../{esc(o["id"])}/" class="text-zinc-200 hover:text-amber-400">{esc(o["name"])}</a></li>' for o in others)
@@ -459,7 +459,7 @@ def cinema_section(c, town, films, others):
 {site}{films_html}      </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">{"Andere bioscopen in " + esc(town["name"]) if others else "Bioscopen in de buurt"}</h2>
-        <ul class="space-y-1.5">
+        <ul class="space-y-1.5 max-sm:space-y-0 max-sm:leading-9">
 {others_html}
         </ul>
         <p class="mt-5"><a href="../" class="text-amber-400 hover:underline font-semibold">Alle bioscopen en films in {esc(town["name"])}</a></p>
