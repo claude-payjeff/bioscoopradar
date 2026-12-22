@@ -13,13 +13,12 @@ DEVICE_KEY = ""
 # If it keeps reconnecting, try 8.5 (dBm). None = the board's default.
 WIFI_TXPOWER = None
 
-# Deep sleep between the daily runs. The board wakes at WAKE_UTC, stays up
-# while the nightly update (started at 04:19 UTC by nightly.yml) sends work,
-# goes back to sleep 10 minutes after the work stops, and after AWAKE_MINUTES
-# at the latest. WAKE_UTC is half an hour before the update because the sleep
-# timer can drift a few minutes; waking early is harmless.
-# Times are UTC: 03:50 UTC is 04:50 in winter, 05:50 in summer.
-SLEEP = True
+# False: always awake, so it doesn't matter when GitHub starts the nightly update (it was once
+# 7 hours late). Costs about 0.5 W.
+# True: deep sleep between the daily runs. The board wakes at WAKE_UTC (UTC), goes back to sleep
+# 10 minutes after the work stops, and after AWAKE_MINUTES at the latest; an update that GitHub
+# starts outside that window gets no Pathé.
+SLEEP = False
 WAKE_UTC = "03:50"
 AWAKE_MINUTES = 110
 

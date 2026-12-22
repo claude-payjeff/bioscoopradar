@@ -1,6 +1,9 @@
 # Starts the relay at power-on and after each deep sleep.
 # Logs go to the USB serial port:  mpremote connect auto repl  (Ctrl-] to leave)
 #
+# Always awake (config.SLEEP = False, the normal setting): asks the mailbox for work about once a
+# minute, day and night, and restarts itself once a day so nothing can stay stuck for long.
+#
 # Daily cycle (config.SLEEP = True):
 #   wake at WAKE_UTC -> relay until the work is done -> deep sleep until tomorrow.
 # After plugging in or pressing RESET it stays awake for AWAKE_MINUTES (handy
@@ -91,7 +94,11 @@ try:
         print("stopping:", why)
         sleep_until_window(r)
     else:
-        r.run(ensure_network=ensure_network)
+        print("always awake: checking for work every minute")
+        r.run(ensure_network=ensure_network, max_awake_s=86400)
+        print("daily restart")
+        time.sleep(1)
+        machine.reset()
 except Exception as e:  # run() handles its own errors; this is a last resort
     print("fatal:", repr(e))
     time.sleep(10)

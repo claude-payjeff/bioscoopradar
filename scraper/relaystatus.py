@@ -2,10 +2,9 @@
 
     python -m scraper.relaystatus        # needs RELAY_URL and RELAY_CLIENT_KEY (GitHub secrets)
 
-The board asks the mailbox for work every few seconds while it is awake, and the mailbox
-keeps the time of the latest ask (device_seen). So that time is the end of the board's last
-awake spell: about 03:50 UTC plus AWAKE_MINUTES on a night without work, or ten minutes after
-the update's last Pathé request on a normal night. Prints it in UTC and Dutch time.
+The board asks the mailbox for work about once a minute, day and night (SLEEP = False), and the
+mailbox keeps the time of the latest ask (device_seen). More than a few minutes ago means it is
+off, offline or asleep. Prints it in UTC and Dutch time.
 """
 from __future__ import annotations
 
@@ -25,7 +24,7 @@ def describe(seen: int | None, now: int) -> str:
     ago = max(0, now - seen)
     h, m = divmod(ago // 60, 60)
     return (f"Board last checked in at {t:%Y-%m-%d %H:%M} UTC ({nl:%H:%M} Dutch time), "
-            f"{h} h {m} min ago." + (" It is awake now." if ago < 120 else ""))
+            f"{h} h {m} min ago." + (" It is awake now." if ago < 180 else ""))
 
 
 def main() -> int:

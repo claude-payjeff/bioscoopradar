@@ -15,7 +15,7 @@ GitHub workflow ◀──collects answers── mailbox
 - **It fetches only `https://www.pathe.nl/api/…` and Kinepolis's programme (`https://kinepolisweb-programmation.kinepolis.com/api/Programmation/…`).** This allowlist is hard-coded in `device/relay.py`. Whatever the mailbox asks, the device can't be used to fetch anything else, on the internet or on your home network. The mailbox checks the same list.
 - **Two separate keys.** The workflow's key can only queue and collect; the device's key can only take and answer.
 - **No GitHub credentials** live on the device or the website.
-- **It sleeps most of the day.** The board wakes at 03:50 UTC, half an hour before the nightly update (04:19 UTC), works for about 20–30 minutes, and deep-sleeps until the next day.
+- **It is always awake** and asks the mailbox for work about once a minute. GitHub can start the nightly update hours late (planned for 04:19 UTC, started at 11:34 on 22 December 2026), so a fixed wake-up time would miss it.
 
 If the device is offline, the workflow notices within a few minutes. It keeps the previous Pathé and Kinepolis showtimes and reports it in `data/status.json`.
 
@@ -138,11 +138,11 @@ cp relay/device/config.sample.py relay/device/config.py && open -e relay/device/
 .venv/bin/mpremote connect auto repl
 ```
 
-You should see `Wi-Fi ok` and then `idle; 0 jobs, 0 errors so far; next check in 20s`. Leave with Ctrl-].
+You should see `Wi-Fi ok` and then `idle; 0 jobs, 0 errors so far; next check in 60s`. Leave with Ctrl-].
 
 ## 5. First run
 
-After plugging in or pressing RESET, the board stays awake for 100 minutes. So: reset it, then start **Actions → Update showtimes → Run workflow** on GitHub. The board's log shows the rounds; the workflow's summary should list `pathe` with screenings, and `data/status.json` shows `"via": "relay"`.
+Start **Actions → Update showtimes → Run workflow** on GitHub. The board's log shows the rounds; the workflow's summary should list `pathe` with screenings, and `data/status.json` shows `"via": "relay"`.
 
 ## Updating to relay 1.3 (Kinepolis)
 
@@ -174,10 +174,32 @@ cd ~/bioscoopradar && git pull
 
 `config.py` and `main.py` stay as they are. The board prints `bioscoopradar relay 1.3` when it starts (watch with `.venv/bin/mpremote connect auto repl`, leave with Ctrl-]). The next run (or **Actions → Update showtimes → Run workflow** while the board is awake) fetches Kinepolis; `data/status.json` then lists `kinepolis` with `"via": "relay"`.
 
+## Switching a sleeping board to always awake
+
+Plug the board into the Mac and press **RESET** (a sleeping board doesn't show up on USB). Get the new files:
+
+```bash
+cd ~/bioscoopradar && git pull
+```
+
+Change `SLEEP = True` to `SLEEP = False` in your own settings:
+
+```bash
+sed -i '' 's/^SLEEP = True/SLEEP = False/' relay/device/config.py && grep SLEEP relay/device/config.py
+```
+
+Copy both files to the board and restart it:
+
+```bash
+.venv/bin/mpremote connect auto fs cp relay/device/config.py :config.py + fs cp relay/device/main.py :main.py + reset
+```
+
+**Actions → Relay status → Run workflow** should say "It is awake now", at any time of day.
+
 ## Daily life
 
 - **Power:** any USB charger.
-- **Sleep:** see `SLEEP`, `WAKE_UTC` and `AWAKE_MINUTES` in `config.py`. `WAKE_UTC` is in UTC: 03:50 UTC is 04:50 in winter and 05:50 in summer. Keep it about half an hour before the nightly update (04:19 UTC, in `.github/workflows/nightly.yml`), because the sleep timer can drift a few minutes. The board corrects its clock from the mailbox every time it checks in; it has no clock of its own while asleep.
+- **Sleep (off by default):** see `SLEEP`, `WAKE_UTC` and `AWAKE_MINUTES` in `config.py`. `WAKE_UTC` is in UTC: 03:50 UTC is 04:50 in winter and 05:50 in summer. Keep it about half an hour before the nightly update (04:19 UTC, in `.github/workflows/nightly.yml`), because the sleep timer can drift a few minutes. The board corrects its clock from the mailbox every time it checks in; it has no clock of its own while asleep.
 - **While asleep it doesn't appear on USB.** Press RESET to talk to it. To stop the relay (to copy new files), press Ctrl-C in the first 5 seconds after a reset; `mpremote fs cp` does this for you.
 - **The watchdog** restarts the board after 2 minutes without progress, also when you sit at the `>>>` prompt. That's expected.
 - **Wi-Fi drops on a small "Super Mini" board?** Set `WIFI_TXPOWER = 8.5` in `config.py`.

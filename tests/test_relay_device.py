@@ -67,3 +67,38 @@ def test_kinepolis_gets_its_own_site_headers_and_pathe_does_not(monkeypatch, tmp
     assert k_headers["Referer"] == "https://kinepolis.nl/" and k_headers["Origin"] == "https://kinepolis.nl"
     assert "Referer" not in p_headers and k_limit == 4_000_000 and p_limit == relay.MAX_BODY
     assert [rec[:2] for rec in spool.records] == [(1, 200), (2, 200)]
+
+
+def test_an_always_awake_board_restarts_daily_and_never_sleeps(monkeypatch):
+    """relay/device/main.py with SLEEP = False, with stand-ins for the board's own modules."""
+    import runpy
+    import types
+    calls = []
+
+    class Restart(BaseException):
+        pass
+
+    def reset():
+        calls.append("reset")
+        raise Restart
+
+    class Pin:
+        OUT = 1
+
+        def __init__(self, *a, **kw):
+            pass
+
+    class Wlan:
+        def __init__(self, mode):
+            pass
+
+    machine = types.SimpleNamespace(WDT=lambda timeout: types.SimpleNamespace(feed=lambda: None), Pin=Pin, DEEPSLEEP_RESET=4,
+                                    reset_cause=lambda: 1, reset=reset, deepsleep=lambda ms: calls.append("sleep"))
+    monkeypatch.setitem(sys.modules, "machine", machine)
+    monkeypatch.setitem(sys.modules, "network", types.SimpleNamespace(WLAN=Wlan, STA_IF=0))
+    monkeypatch.setitem(sys.modules, "config", types.SimpleNamespace(MAILBOX_URL="https://m.example/", DEVICE_KEY="k", SLEEP=False))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    monkeypatch.setattr(relay.Relay, "run", lambda self, **kw: calls.append(sorted(k for k in kw)) or calls.append(kw["max_awake_s"]))
+    with pytest.raises(Restart):
+        runpy.run_path(str(Path(relay.__file__).with_name("main.py")))
+    assert calls == [["ensure_network", "max_awake_s"], 86400, "reset"]
