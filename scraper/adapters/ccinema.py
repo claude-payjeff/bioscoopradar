@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from ..common import (youtube_id, PoliteSession, Screening, SourceResult, clean_title, normalize_genres, normalize_kijkwijzer,
+from ..common import (ENGLISH_SUBS, youtube_id, PoliteSession, Screening, SourceResult, clean_title, normalize_genres, normalize_kijkwijzer,
                       slugify, window)
 from .cineville import local_start, plain_text
 
@@ -74,6 +74,7 @@ def add_films(films: list[dict], days: set, result: SourceResult):
     for f in films:
         title, title_version, is_3d = film_title(f.get("name") or "")
         version = version_of(title_version, f.get("spokenLanguages"), f.get("subtitles"))
+        english_subs = "engels" in (f.get("subtitles") or "").lower()
         url = f"{SITE}/films/{f.get('slug')}"
         ref = f"{SITE}#{slugify(title)}"  # one film for its 2D and 3D listings
         for s in f.get("shows") or []:
@@ -103,7 +104,7 @@ def add_films(films: list[dict], days: set, result: SourceResult):
                 result.films[ref]["isKids"] = True
             result.cinemas.setdefault(cinema_id, {"name": cinema_id, "registryId": cinema_id})
             result.screenings.append(Screening(ref, cinema_id, start, version, s.get("ticketUrl") or url,
-                                               ("3D",) if is_3d else ()))
+                                               (("3D",) if is_3d else ()) + ((ENGLISH_SUBS,) if english_subs else ())))
 
 
 def fetch() -> SourceResult:

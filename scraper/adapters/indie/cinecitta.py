@@ -12,7 +12,7 @@ from __future__ import annotations
 import html as htmllib
 from datetime import date, timedelta
 
-from ...common import DAYS_AHEAD, normalize_kijkwijzer
+from ...common import DAYS_AHEAD, ENGLISH_SUBS, normalize_kijkwijzer
 from .base import Show, text, tidy_title
 
 CINEMA_ID = "cinecitta-tilburg"
@@ -47,6 +47,8 @@ def make_shows(shows: list, movies: dict) -> list[Show]:
         if not movie or len(start) != 16:
             continue
         title, version, flags = tidy_title(htmllib.unescape((movie.get("title") or {}).get("rendered") or ""))
+        if languages(movie.get("language_subtitles")) & {"EN", "ENG"}:
+            flags = (*flags, ENGLISH_SUBS)
         film_url = movie.get("link") or SITE
         ticket = s.get("ticket_url") or s.get("order_url") or ""
         url = ticket if s.get("available_online") and ticket.startswith("https://") else film_url

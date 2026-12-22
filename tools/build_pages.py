@@ -4,6 +4,7 @@
   bioscoop/<town>/<cinema>/index.html  one per cinema we have times for
   film/<film>/index.html               one per film playing this week
   kinderfilms/index.html               this week's children's films, by age and by town
+  english-subtitles/index.html         this week's showings with English subtitles, in English
 
 Each page is the full app (index.html + app.js) opened on that town, film or cinema, plus
 plain HTML that search engines read without running scripts: a Dutch title and description,
@@ -35,6 +36,8 @@ SITE_URL = "https://bioscoopradar.nl/"
 PAGES_DIR = "bioscoop"
 FILM_DIR = "film"
 KIDS_DIR = "kinderfilms"
+SUBS_DIR = "english-subtitles"
+ENGLISH_SUBS = "ensub"   # the flag scraper/common.py gives a showing
 SAFE_ID = re.compile(r"[a-z0-9][a-z0-9-]*")   # film and cinema ids become folder names
 TEST_DIR = "proef"         # the former test version: now forwards to the home page
 RADIUS_KM = 15          # the app's default radius: the page's film list matches what the app shows
@@ -186,7 +189,8 @@ class Times:
                     if fid not in titles or not SAFE_ID.fullmatch(fid):
                         continue
                     link = prefix + (row[3] if len(row) > 3 and row[3] else "")
-                    show = {"film": fid, "cinema": cid, "day": day, "time": time, "version": version,
+                    flags = (row[4] if len(row) > 4 else "") or ""
+                    show = {"film": fid, "english_subs": ENGLISH_SUBS in flags.split(","), "cinema": cid, "day": day, "time": time, "version": version,
                             "url": link if re.match(r"https?://", link, re.I) else ""}
                     self.by_cinema[cid].append(show)
                     self.by_film[fid].append(show)
@@ -296,6 +300,9 @@ def town_section(town, towns, films, covered, times, kids=()):
                              for c, programme in listed) + times.updated_html() + films_html
     kids_html = (f'        <p class="mt-5"><a href="../../{KIDS_DIR}/?plaats={quote(town["name"])}" class="text-amber-400 hover:underline font-semibold">'
                  f'Kinderfilms in {name}</a></p>\n' if any(s["film"] in kids for c in town["cinemas"] for s in times.by_cinema.get(c["id"]) or []) else "")
+    if any(s["english_subs"] for c in town["cinemas"] for s in times.by_cinema.get(c["id"]) or []):
+        kids_html += (f'        <p class="{"mt-1.5" if kids_html else "mt-5"}"><a href="../../{SUBS_DIR}/?plaats={quote(town["name"])}" lang="en" '
+                      f'class="text-amber-400 hover:underline font-semibold">Films with English subtitles in {name}</a></p>\n')
     return f"""  <section id="plaats-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
       <div class="lg:col-span-2">
@@ -347,7 +354,7 @@ def film_links(films, base):
                       for fid, title in films)
 
 
-def app_page(template, *, base, url, title, description, intro, section, preset, ld=None, image=None, under_intro=""):
+def app_page(template, *, base, url, title, description, intro, section, preset, ld=None, image=None, under_intro="", lang="nl"):
     """The app (index.html) as a page of its own: its title and description, an h1 intro, a section of
     plain HTML in place of the home page's town list, and a preset that opens the app on this page."""
     page = template
@@ -369,7 +376,9 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     page = replace_once(page, '<h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">',
                         '<div class="text-lg sm:text-xl font-extrabold tracking-tight text-white">')
     page = replace_once(page, "</h1>", "</div>")
-    nl = intro["nl"]
+    nl = intro[lang]   # what the page says before any script runs
+    if lang != "nl":
+        page = replace_once(page, '<html lang="nl"', f'<html lang="{lang}"')
     page = replace_marked(page, "PAGE_INTRO",
                           f'    <div class="mb-3 sm:mb-5"><h1 id="pageIntroTitle" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">{esc(nl["title"])}</h1>'
                           f'<p id="pageIntroText" class="hidden sm:block text-sm text-zinc-400 mt-1 max-w-3xl">{esc(nl["text"])}</p>{under_intro}</div>')
@@ -381,7 +390,8 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
                         f'<link rel="stylesheet" href="{base}assets/site.css" />')
     page = replace_once(page, '<a href="privacy/"', f'<a href="{base}privacy/"')
-    page = replace_once(page, f'<a href="{KIDS_DIR}/"', f'<a href="{base}{KIDS_DIR}/"')
+    for folder in (KIDS_DIR, SUBS_DIR):
+        page = replace_once(page, f'<a href="{folder}/"', f'<a href="{base}{folder}/"')
     return page
 
 
@@ -764,6 +774,109 @@ def kids_page(template, films, kids, towns, times, poster_of):
                     under_intro='<div id="pageAges" class="page-ages mt-2 min-h-[2.5rem] flex items-center"></div>')
 
 
+# ---------------------------------------------------------------- English subtitles
+
+WEEKDAYS_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+LANGUAGES_EN = {"ar": "Arabic", "cn": "Cantonese", "cs": "Czech", "da": "Danish", "de": "German", "el": "Greek", "en": "English",
+                "es": "Spanish", "fa": "Persian", "fi": "Finnish", "fr": "French", "he": "Hebrew", "hi": "Hindi", "hr": "Croatian",
+                "hu": "Hungarian", "is": "Icelandic", "it": "Italian", "ja": "Japanese", "ko": "Korean", "lv": "Latvian",
+                "ml": "Malayalam", "nl": "Dutch", "no": "Norwegian", "pl": "Polish", "pt": "Portuguese", "ro": "Romanian",
+                "ru": "Russian", "sv": "Swedish", "th": "Thai", "tr": "Turkish", "uk": "Ukrainian", "zh": "Chinese"}
+OFFICIAL_EN = {"Den Haag": "The Hague (Den Haag)"}
+
+
+def day_en(day):
+    d = date.fromisoformat(day)
+    return f"{WEEKDAYS_EN[d.weekday()]} {d.day} {MONTHS_EN[d.month - 1]}"
+
+
+def count_en(n, one, more=None):
+    return f"{n} {one if n == 1 else more or one + 's'}"
+
+
+def subs_page(template, films, towns, times, poster_of):
+    """english-subtitles/: the app with only showings the cinema says have English subtitles, and all of
+    them in plain HTML. In English: the people it is for don't read Dutch."""
+    url = f"{SITE_URL}{SUBS_DIR}/"
+    by_film = defaultdict(list)
+    for fid, shows in times.by_film.items():
+        for s in shows:
+            if s["english_subs"]:
+                by_film[fid].append(s)
+    order = sorted(by_film, key=lambda f: (-len(by_film[f]), times.titles[f].lower()))
+    cinemas = {s["cinema"] for f in order for s in by_film[f]}
+
+    cards = ""
+    for f in order:
+        film, shows = films[f], by_film[f]
+        poster = poster_of(f)[0]
+        picture = (f'<img src="../{esc(poster)}" alt="" width="360" height="540" loading="lazy" class="w-14 h-auto rounded-lg ring-1 ring-white/10 shrink-0" />'
+                   if poster else '<span class="w-14 aspect-[2/3] rounded-lg bg-cinema-800 shrink-0" aria-hidden="true"></span>')
+        # What the cinemas' own listing says is spoken. (TMDB's "original language" can be the producer's.)
+        spoken = ", ".join(LANGUAGES_EN[x] for x in (film.get("spoken") or [])[:3] if x in LANGUAGES_EN)
+        facts = [f"in {spoken}" if spoken else "", f'{film["runtime"]} min' if film.get("runtime") else "",
+                 count_en(len(shows), "showing"), count_en(len({s["cinema"] for s in shows}), "cinema")]
+        cards += (f'          <li class="flex gap-3.5 p-3.5 rounded-xl bg-cinema-900 border border-cinema-800 min-w-0">{picture}<div class="min-w-0">'
+                  f'<h3 class="font-semibold"><a href="../{FILM_DIR}/{esc(f)}/" class="tap text-white hover:text-amber-400">{esc(times.titles[f])}</a></h3>'
+                  f'<p class="text-xs text-zinc-400 mt-0.5">{esc(" · ".join(x for x in facts if x))}</p></div></li>\n')
+
+    by_town = ""
+    places = []
+    for t in towns:
+        rows = ""
+        for c in t["cinemas"]:
+            shows = [s for s in times.by_cinema.get(c["id"]) or [] if s["english_subs"]]
+            if not shows:
+                continue
+            per_film = defaultdict(lambda: defaultdict(list))
+            for s in shows:
+                per_film[s["film"]][s["day"]].append(s["time"])
+            lines = "".join(
+                f'              <li><a href="../{FILM_DIR}/{esc(f)}/" class="text-zinc-200 hover:text-amber-400">{esc(times.titles[f])}</a>: <span class="tabular-nums">'
+                + "; ".join(f'{day_en(d)} {", ".join(sorted(set(ts)))}' for d, ts in sorted(days.items())) + "</span></li>\n"
+                for f, days in sorted(per_film.items(), key=lambda x: times.titles[x[0]].lower()))
+            rows += (f'            <h4 class="mt-2"><a href="../{PAGES_DIR}/{t["slug"]}/{esc(c["id"])}/" class="tap font-semibold text-zinc-200 hover:text-amber-400">{esc(c["name"])}</a></h4>\n'
+                     f'            <ul class="pb-2 text-zinc-400 leading-relaxed max-sm:leading-9">\n{lines}            </ul>\n')
+        if rows:
+            n = len([1 for c in t["cinemas"] for s in times.by_cinema.get(c["id"]) or [] if s["english_subs"]])
+            places.append((n, t["name"], rows))
+    for n, name, rows in sorted(places, key=lambda p: (-p[0], p[1])):
+        by_town += fold(f'{esc(OFFICIAL_EN.get(name, name))} <span class="font-normal text-zinc-400">· {count_en(n, "showing")}</span>',
+                        f'          <div class="pb-3">\n            <p><a href="?plaats={quote(name)}" class="tap text-amber-400 hover:underline">Show these with ticket links</a></p>\n{rows}          </div>\n')
+    updated = (f'        <p class="mt-3 text-zinc-400 text-xs">Showtimes collected on <time datetime="{times.updated.isoformat(timespec="minutes")}">{day_en(times.updated.date().isoformat())} '
+               f'{times.updated.year}, {times.updated:%H:%M}</time> (Dutch time). Check with the cinema before you go.</p>\n' if times.updated else "")
+    know = ["Films in English don’t need this page: cinemas in the Netherlands show them in English, with Dutch subtitles. The exception is children’s films, which are often dubbed: look for “Original language (OV)”.",
+            "We only list a showing when the cinema itself says it has English subtitles. Some cinemas don’t say so in their listings, so there may be more. If you’re not sure, ask the cinema.",
+            "The same film can have English subtitles at one time and Dutch subtitles at another, so check the time as well as the film."]
+    listing = (f'        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">\n{cards}        </ul>\n{updated}'
+               f'        <h2 class="text-lg font-bold text-white mt-10 mb-1">Showtimes by city</h2>\n{by_town}' if order else
+               '        <p class="text-zinc-400">No cinema lists a showing with English subtitles right now.</p>\n')
+    section = f"""  <section id="subtitles-info" lang="en" class="border-t border-cinema-800 bg-cinema-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm">
+        <h2 class="text-lg font-bold text-white mb-3">Films with English subtitles this week</h2>
+{listing}        <h2 class="text-lg font-bold text-white mt-10 mb-3">Good to know</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-zinc-300 leading-relaxed max-w-3xl">
+{chr(10).join(f"          <li>{esc(k)}</li>" for k in know)}
+        </ul>
+        <p class="mt-6"><a href="../?lang=en" class="tap text-amber-400 hover:underline font-semibold">All films in Dutch cinemas</a></p>
+    </div>
+  </section>"""
+    intro = {"en": {"title": "Films with English subtitles in Dutch cinemas",
+                    "text": "Foreign-language and Dutch films you can follow in English, with showtimes and tickets near you. Choose your town to start."},
+             "nl": {"title": "Films met Engelse ondertiteling",
+                    "text": "Voorstellingen met Engelse ondertiteling, met filmtijden en kaartjes bij jou in de buurt. Kies je plaats."}}
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": intro["en"]["title"], "url": url, "inLanguage": "en",
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": times.titles[f], "url": f"{SITE_URL}{FILM_DIR}/{f}/"}
+                              for i, f in enumerate(order, 1)]}
+    big = [OFFICIAL_EN.get(p[1], p[1]).split(" (")[0] for p in sorted(places, key=lambda p: (-p[0], p[1]))[:3]]
+    where = f", in {', '.join(big)} and elsewhere" if len(places) > 3 else ""
+    return app_page(template, base="../", url=url, title="Films with English subtitles in the Netherlands: showtimes | Bioscoopradar",
+                    description=(f"Cinema showings with English subtitles this week: {count_en(len(order), 'film')} at {count_en(len(cinemas), 'cinema')}{where}. "
+                                 f"Showtimes and direct ticket links, free and without ads."),
+                    intro=intro, section=section, preset={"subs": True, "lang": "en"}, ld=ld, lang="en")
+
+
 def test_page():
     """proef/ was the test version with posters; posters are now on every page, so it sends
     visitors who still have the link to the home page."""
@@ -851,6 +964,7 @@ Bioscoopradar (Dutch for "cinema radar") covers {n_cinemas} cinemas, from Pathé
 - A cinema's programme for the week, with times: {SITE_URL}{PAGES_DIR}/<town>/<cinema>/
 - Where a film plays: {SITE_URL}{FILM_DIR}/<film>/
 - Children's films this week, by age and by town: {SITE_URL}{KIDS_DIR}/
+- Showings with English subtitles this week (in English): {SITE_URL}{SUBS_DIR}/
 - Every page: {SITE_URL}sitemap.xml
 
 "NL" or "Nederlands gesproken" means spoken in Dutch; "OV" or "ondertiteld" means the original language, usually with Dutch subtitles.
@@ -893,8 +1007,9 @@ def build(root=ROOT):
     template = replace_marked(unversioned(index_path.read_text()), "TOWNS", home_section(towns))
     index_path.write_text(versioned(template, versions))
 
-    urls = [SITE_URL, f"{SITE_URL}{KIDS_DIR}/"]
+    urls = [SITE_URL, f"{SITE_URL}{KIDS_DIR}/", f"{SITE_URL}{SUBS_DIR}/"]
     write_if_changed(root / KIDS_DIR / "index.html", versioned(kids_page(template, films, kids, towns, times, poster_of), versions))
+    write_if_changed(root / SUBS_DIR / "index.html", versioned(subs_page(template, films, towns, times, poster_of), versions))
     out = root / PAGES_DIR
     remove_dirs_except(out, {t["slug"] for t in towns})
     for town in towns:

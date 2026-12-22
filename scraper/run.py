@@ -32,7 +32,7 @@ from pathlib import Path
 import requests
 
 from .adapters import ccinema, cinemagouda, cineville, indie, jsonld, kinepolis, luxor, pathe, pauly, rsb, tricket, vista, vue
-from .common import (TZ, SourceResult, clean_title, haversine_km, slugify, special_label, strip_edition, strip_series,
+from .common import (TZ, SourceResult, clean_title, haversine_km, slugify, special_label, english_subs_label, ENGLISH_SUBS, strip_edition, strip_series,
                      title_keys, window)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,7 +54,7 @@ DIRECT = {"vue", "pathe", "cineville", "kinepolis", "rsb", "luxor", "ccinema", "
 PAUSED = {"kinepolis": "Kinepolis' firewall refuses plain requests to its API and its web pages, from home "
                        "connections too (Dec 2026); waiting for permission from Kinepolis"}
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
-FILM_FIELDS = ("title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "still", "isKids", "ratings", "url", "year",
+FILM_FIELDS = ("spoken", "title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "still", "isKids", "ratings", "url", "year",
                "trailer")  # trailer: a YouTube video id from the cinema's own listing
 
 
@@ -193,7 +193,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
     def film_for(meta: dict, fallback: str) -> str:
         # The id this title had before edition labels were ignored ('la-la-land-10th-anniversary'):
         # its old address redirects to the film's page.
-        before = slugify(clean_title(meta.get("title") or "")[0]) or fallback
+        meta = {**meta, "title": english_subs_label(meta.get("title") or "")[0]}
+        before = slugify(clean_title(meta["title"])[0]) or fallback
         if before in rules["separate"]:  # matched only by exactly this title, edition label and all
             own = before
             keys = [before]
@@ -233,7 +234,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
         film_ids, film_tags = {}, {}
         for ref, meta in res.films.items():
             film_ids[ref] = film_for(meta, slugify(ref))
-            film_tags[ref] = special_label(meta.get("title") or "")[1]
+            title, english_subs = english_subs_label(meta.get("title") or "")
+            film_tags[ref] = special_label(title)[1] + ([ENGLISH_SUBS] if english_subs else [])
 
         claimed = {cid for cid in mapping.values() if cid and cid not in cinema_source}
         added, cinemas_used = 0, set()

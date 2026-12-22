@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, time, timedelta, timezone
 
-from ..common import TZ, PoliteSession, Screening, SourceResult, clean_title, today_nl, window
+from ..common import ENGLISH_SUBS, TZ, PoliteSession, Screening, SourceResult, clean_title, today_nl, window
 from . import ticketlinks
 
 API = "https://api.cineville.nl"
@@ -27,7 +27,7 @@ HEADERS = {
     "Accept": "application/json",
     "Content-Type": "application/json",
 }
-FLAGS = {"70mm": "70mm"}
+FLAGS = {"70mm": "70mm", "englishSubs": ENGLISH_SUBS}
 _YEAR_OR_RERELEASE = re.compile(r"\s*\((?:\d{4}|re-?release|restored|restauratie|4k)\)\s*$", re.I)
 
 
@@ -117,6 +117,7 @@ def film_meta(p: dict) -> dict:
         "originalTitle": "",
         "kijkwijzer": None,
         "runtime": attrs.get("duration") or None,
+        "spoken": list(dict.fromkeys(_lang(c) for c in attrs.get("spokenLanguages") or [] if c)),   # what you hear, most first
         "genres": [],
         "synopsis": synopsis,
         "poster": imgix(poster, 480),
@@ -154,7 +155,8 @@ def add_screenings(events: list, venues: dict, productions: dict, days: set, res
         _, title_version = film_title(prod.get("title") or "")
         version = screening_version(title_version, (prod.get("attributes") or {}).get("spokenLanguages"),
                                     attrs.get("subtitles"))
-        flags = tuple(sorted({FLAGS[t] for t in attrs.get("tags") or [] if t in FLAGS}))
+        flags = tuple(sorted({FLAGS[t] for t in attrs.get("tags") or [] if t in FLAGS}
+                             | ({ENGLISH_SUBS} if any(_lang(s) == "en" for s in attrs.get("subtitles") or []) else set())))
         # No ticket link: leave it empty, so the page links the cinema's own site and says "Website".
         # (Cineville's film page has information only; you can't buy tickets there.)
         url = e.get("ticketingUrl") or ""

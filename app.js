@@ -6,7 +6,8 @@
 // Posters and review scores show on every page; a page with { images: false } would leave them out.
 // Film pages (film/<id>/) carry { film: id } and show only that film; cinema pages
 // (bioscoop/<town>/<cinema>/) carry { cinema: id } and show only that cinema, whatever the radius.
-// kinderfilms/ carries { kids: true }: the home page with only children's films.
+// kinderfilms/ carries { kids: true }: the home page with only children's films; english-subtitles/ { subs: true },
+// only showings with English subtitles, in English ({ lang: 'en' }) unless the visitor chose Dutch.
 // It is data, not code, so the Content-Security-Policy can forbid inline scripts.
 const PAGE = (() => {
   const el = document.getElementById('br-page');
@@ -18,6 +19,7 @@ const APP_VERSION = new URL(document.currentScript.src).search;   // '?v=…', f
 const FOCUS_FILM = (PAGE && PAGE.film) || null;
 const FOCUS_CINEMA = (PAGE && PAGE.cinema) || null;
 const KIDS_PAGE = !!(PAGE && PAGE.kids);
+const SUBS_PAGE = !!(PAGE && PAGE.subs);
 
 const CONFIG = {
   cinemasUrl: BASE + 'data/cinemas.json',
@@ -169,6 +171,7 @@ const STRINGS = {
     allOfNL: 'All of NL',
     kidsOnly: 'Kids Films Only', kidsShort: 'Kids films',
     langAll: 'All',
+    enSubs: 'English subs', enSubsTitle: 'With English subtitles', subsLink: 'Films with English subtitles',
     nlSpoken: 'Dutch spoken',
     nlSpokenTitle: 'Dutch spoken: dubbed, or a Dutch film',
     ovSubtitled: 'Original language (OV)',
@@ -337,6 +340,7 @@ const STRINGS = {
     allOfNL: 'Heel Nederland',
     kidsOnly: 'Alleen kinderfilms', kidsShort: 'Kinderfilms',
     langAll: 'Alle',
+    enSubs: 'Engels ondertiteld', enSubsTitle: 'Met Engelse ondertiteling', subsLink: 'Films met Engelse ondertiteling',
     nlSpoken: 'Nederlands gesproken',
     nlSpokenTitle: 'Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film',
     ovSubtitled: 'Ondertiteld (OV)',
@@ -505,7 +509,7 @@ function initialUiLang() {
   if (saved === 'nl' || saved === 'en') return saved;
   // Dutch for everyone until they pick English: many Dutch people run their phone or
   // browser in English, so the browser language says little. Search engines get Dutch too.
-  return 'nl';
+  return PAGE && PAGE.lang === 'en' ? 'en' : 'nl';
 }
 let uiLang = initialUiLang();
 
@@ -632,7 +636,7 @@ const state = {
   daypart: '',                    // '' or a DAYPARTS key, on whatever day is chosen
   kidsOnly: KIDS_PAGE,
   age: '',          // with kidsOnly: '' (up to 9), 'AL', '6', '9' or '12': the oldest Kijkwijzer age shown
-  language: 'ALL',
+  language: SUBS_PAGE ? 'EN' : 'ALL',
   favsOnly: false,
   pass: '',                       // '' or a PASSES key; remembered
   format: '',                     // '' or a screen format such as 'IMAX'
@@ -668,8 +672,8 @@ function isInRange(cinemaId) {
   return km != null && km <= state.radiusKm;
 }
 
-// The home page (and kinderfilms/) is about the visitor's own cinemas too, however far away; a town page is about its town.
-const HOME = !PAGE || KIDS_PAGE;
+// The home page (and kinderfilms/, english-subtitles/) is about the visitor's own cinemas too, however far away; a town page is about its town.
+const HOME = !PAGE || KIDS_PAGE || SUBS_PAGE;
 
 // Without a place, the home page opens on the starred cinemas instead of asking for one. Decided when
 // the page opens or the place is cleared, so the first star does not turn the list upside down.
@@ -1359,7 +1363,14 @@ function goAttr(ticket, cinema, movie = null) {
 // (scraper/common.py special_label): a sneak preview, a preview before the release, a première, a Q&A
 // or an introduction. The special ones get an amber badge and their own group in the format menu.
 const SPECIALS = ['sneak', 'voorpremiere', 'premiere', 'qa', 'intro'];
-function formatsOf(s) { return (s.flags || []).filter(f => !SPECIALS.includes(f)); }
+const ENGLISH_SUBS = 'ensub';       // the cinema says this showing has English subtitles
+function formatsOf(s) { return (s.flags || []).filter(f => !SPECIALS.includes(f) && f !== ENGLISH_SUBS); }
+function hasEnglishSubs(s) { return (s.flags || []).includes(ENGLISH_SUBS); }
+// Not when only those showings are listed: then every one would carry it.
+function englishSubsBadge(s) {
+  return hasEnglishSubs(s) && state.language !== 'EN'
+    ? `<span class="inline-flex items-center px-1.5 rounded bg-sky-500/15 border border-sky-400/40 text-[11px] font-bold text-sky-300 leading-4 whitespace-nowrap" title="${esc(t('enSubsTitle'))}">${esc(t('enSubs'))}</span>` : '';
+}
 function specialsOf(s) { return (s.flags || []).filter(f => SPECIALS.includes(f)); }
 function formatName(f) { return f === '*' ? t('specialAll') : SPECIALS.includes(f) ? t('special_' + f) : f; }
 function matchesFormat(s) {
@@ -1385,7 +1396,8 @@ function timePills(cinema, slots, byVersion = false, movie = null, day = state.d
 function timePill(cinema, s, movie) {
   const formats = formatsOf(s);
   const markHtml = (formats.length ? ` <span class="text-[11px] font-bold opacity-70">${esc(formats.join(' · '))}</span>` : '')
-    + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '');
+    + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '')
+    + (englishSubsBadge(s) ? ` ${englishSubsBadge(s)}` : '');
   const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
   const ticket = !!s.url && safeUrl(s.url) !== '#';
   const href = ticket ? safeUrl(s.url) : cinemaLink(cinema);
@@ -1393,8 +1405,9 @@ function timePill(cinema, s, movie) {
 }
 
 // Someone who picks a language wants to be sure of it, so an unknown version matches neither.
-function versionMatches(version) {
-  return state.language === 'ALL' || version === 'AL' || version === state.language;
+function versionMatches(s) {
+  if (state.language === 'EN') return hasEnglishSubs(s);
+  return state.language === 'ALL' || s.version === 'AL' || s.version === state.language;
 }
 
 // =========================================================================
@@ -1429,7 +1442,7 @@ function getFilteredMovies(date = state.date, anywhere = false) {
 
     const byCinema = new Map();
     for (const s of movie.showtimes) {
-      if (s.day !== date || !versionMatches(s.version)) continue;
+      if (s.day !== date || !versionMatches(s)) continue;
       if (!matchesFormat(s)) continue;
       if (!inDaypart(s.time, state.daypart)) continue;
       const cinema = getCinema(s.cinemaId);
@@ -1510,7 +1523,7 @@ function updateControlStyles() {
   document.getElementById('passDot').classList.toggle('hidden', !pass);
   // The Filters button counts the filters behind it: on phones that is all of them, on wide screens
   // the kids films and "Mijn bioscopen" have a button of their own. (The search has its own field.)
-  const nActive = [state.language !== 'ALL', !!state.format, !!state.daypart, ...(isPhone() ? [state.kidsOnly && !KIDS_PAGE, state.favsOnly, !!pass] : [])].filter(Boolean).length;
+  const nActive = [languageFilterSet(), !!state.format, !!state.daypart, ...(isPhone() ? [state.kidsOnly && !KIDS_PAGE, state.favsOnly, !!pass] : [])].filter(Boolean).length;
   document.getElementById('filtersBtn').className = `max-[379px]:px-2.5 ${menuBtn(nActive)}`;
   const filterCount = document.getElementById('filterCount');
   filterCount.textContent = nActive;
@@ -1534,6 +1547,7 @@ function updateControlStyles() {
   formatSelect.value = state.format;
   formatSelect.className = `select ${formatSelect.options.length > 1 ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-3 py-2 sm:h-10 focus:outline-none focus:border-amber-400 cursor-pointer ${state.format ? 'bg-cinema-950 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
 
+  document.querySelectorAll('.film-language').forEach(el => el.classList.toggle('hidden', SUBS_PAGE));
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const active = btn.dataset.lang === state.language;
     btn.className = `lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
@@ -1811,8 +1825,12 @@ function renderEmptyState() {
 // On kinderfilms/ children's films are what the page is about; only an age is a filter there.
 function kidsFilterSet() { return KIDS_PAGE ? !!state.age : state.kidsOnly; }
 
+// The same for english-subtitles/ and its language.
+const PAGE_LANGUAGE = SUBS_PAGE ? 'EN' : 'ALL';
+function languageFilterSet() { return state.language !== PAGE_LANGUAGE; }
+
 function filtersOn() {
-  return kidsFilterSet() || state.language !== 'ALL' || state.favsOnly || (!!state.pass && !FOCUS_CINEMA) || !!state.format || !!state.daypart || !!state.search.trim();
+  return kidsFilterSet() || languageFilterSet() || state.favsOnly || (!!state.pass && !FOCUS_CINEMA) || !!state.format || !!state.daypart || !!state.search.trim();
 }
 
 // A film page with nothing on the chosen day near the visitor: where and when the film is on next.
@@ -1918,7 +1936,7 @@ function timelineRow(r, live) {
   const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
   const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
   const flags = (formatsOf(s).length ? `<span class="text-[11px] font-bold text-zinc-400">${esc(formatsOf(s).join(' · '))}</span>` : '')
-    + specialBadges(s);
+    + specialBadges(s) + (englishSubsBadge(s) ? ` ${englishSubsBadge(s)}` : '');
   const scores = scoreChipsHtml(r.movie.ratings);
   const age = r.movie.kijkwijzer ? `<span class="text-xs font-bold text-zinc-400" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : '';
   const label = `${r.movie.title}, ${s.time}, ${r.cinema.name}: ${t(hasTicket ? 'tickets' : 'website')}`;
@@ -2090,7 +2108,7 @@ function renderResults(keepTimelineLimit) {
   // Every filter in use is a chip above the results; tapping one removes that filter only.
   const chips = [];
   if (kidsFilterSet()) chips.push(['kids', state.age ? `${t('hintKids')} · ${t('kidsAgeHint', { r: kidsAgeRange(state.age) })}` : t('hintKids')]);
-  if (state.language !== 'ALL') chips.push(['lang', t(state.language === 'NL' ? 'hintNL' : 'hintOV')]);
+  if (languageFilterSet()) chips.push(['lang', t({ NL: 'hintNL', OV: 'hintOV', EN: 'enSubsTitle' }[state.language])]);
   if (state.favsOnly) chips.push(['favs', t('hintFavs', { n: favoriteTheaterIds.size })]);
   if (state.pass && !FOCUS_CINEMA) chips.push(['pass', t('hintPass', { name: PASSES[state.pass].short })]);
   if (state.format) chips.push(['format', state.format === '*' ? t('specialGroup') : t('hintFormat', { name: formatName(state.format) })]);
@@ -2293,7 +2311,7 @@ function clearSearch() {
 function resetAllFilters() {
   state.search = '';
   clearKidsFilter();
-  state.language = 'ALL';
+  state.language = PAGE_LANGUAGE;
   state.favsOnly = false;
   state.format = '';
   state.daypart = '';
@@ -2304,7 +2322,7 @@ function resetAllFilters() {
 
 function removeFilter(id) {
   if (id === 'kids') clearKidsFilter();
-  else if (id === 'lang') state.language = 'ALL';
+  else if (id === 'lang') state.language = PAGE_LANGUAGE;
   else if (id === 'favs') state.favsOnly = false;
   else if (id === 'pass') setPass('');
   else if (id === 'format') state.format = '';
@@ -2724,7 +2742,7 @@ function actionButtons(slot, cinema, primaryShare, movie = null) {
 function renderShowing() {
   const { movie, cinema, day, slots, time } = showing;
   const slot = slots.find(s => s.time === time) || slots[0];
-  const marks = [versionName(slot.version), ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
+  const marks = [versionName(slot.version), ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f)), hasEnglishSubs(slot) ? t('enSubsTitle') : ''].filter(Boolean).join(' · ');
   const timeChips = slots.length > 1 ? `
     <div class="mt-4">
       <p class="text-xs font-semibold text-zinc-400 mb-1.5">${esc(t('pickTime'))}</p>
@@ -2875,7 +2893,7 @@ function renderSharedShowing() {
   }
   sharedParams.found = { movie, cinema, day: sharedParams.day, slots, time: slot.time };
   const km = distanceTo(cinema.id);
-  const marks = [versionName(slot.version), ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
+  const marks = [versionName(slot.version), ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f)), hasEnglishSubs(slot) ? t('enSubsTitle') : ''].filter(Boolean).join(' · ');
   box.innerHTML = `
     <section class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/30 shadow-lg" aria-labelledby="sharedTitle">
       <p class="text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2">${esc(t('sharedShowing'))}</p>
@@ -3154,7 +3172,8 @@ async function init() {
     await Promise.all([cinemasLoaded, films, applyUrlParams()]);
     decideOwnStart();   // the address may name a place
     readSharedParams();
-    const first = FOCUS_FILM || FOCUS_CINEMA ? focusDays() : [state.date];
+    // Few showings have English subtitles: near the visitor, today may well have none.
+    const first = FOCUS_FILM || FOCUS_CINEMA ? focusDays() : SUBS_PAGE ? DATE_OPTIONS.map(o => o.iso) : [state.date];
     // A film or cinema page: when it has showings on its first day, the other days can come later.
     const enough = async () => {
       if (first.length < 2 || sharedParams || first[0] !== state.date) return false;
@@ -3174,7 +3193,7 @@ async function init() {
   if (state.location) saveLocation();
   renderAgeChips();
   renderFormatOptions();
-  if ((FOCUS_FILM || FOCUS_CINEMA || KIDS_PAGE) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
+  if ((FOCUS_FILM || FOCUS_CINEMA || KIDS_PAGE || SUBS_PAGE) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
   renderFooter();
   render();
   loadOtherDays();

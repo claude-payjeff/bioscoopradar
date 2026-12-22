@@ -70,7 +70,7 @@ def slugify(text: str) -> str:
 
 
 _VERSION_SUFFIX = re.compile(
-    r"\s*[\(\[]\s*(nl|ov|nederlandse versie|originele versie|ondertiteld|3d|imax|engels ondertiteld|english subtitles)\s*[\)\]]\s*$",
+    r"\s*[\(\[]\s*(nl|ov|nederlandse versie|originele versie|ondertiteld|3d|imax)\s*[\)\]]\s*$",
     re.I,
 )
 
@@ -90,6 +90,23 @@ def clean_title(title: str) -> tuple[str, str]:
             version = version or "OV"
         title = title[: m.start()].strip()
     return title, version
+
+
+# English subtitles: a flag on the screening (Screening.flags), only where the cinema says so itself.
+ENGLISH_SUBS = "ensub"
+_EN_SUBS = r"(?:english|engelse?|eng?\.?)[\s-]*(?:subs?|subtitle[sd]|subtitling|ondertiteld|ondertiteling|ondertitels)"
+_EN_SUBS_SUFFIX = re.compile(rf"\s*(?:[\(\[][^()\[\]]*\b{_EN_SUBS}\b[^()\[\]]*[\)\]]|[-–:|+]\s*(?:with |met |incl\.? )?{_EN_SUBS})\s*$", re.I)
+_EN_SUBS_PREFIX = re.compile(rf"^\s*{_EN_SUBS}\s*[:|–-]\s*(?=\S)", re.I)
+
+
+def english_subs_label(title: str) -> tuple[str, bool]:
+    """'Godzilla Minus Zero (Japanese, English subs)' -> ('Godzilla Minus Zero', True)."""
+    title = title or ""
+    for pattern in (_EN_SUBS_SUFFIX, _EN_SUBS_PREFIX):
+        rest = pattern.sub("", title).strip()
+        if rest and rest != title.strip():
+            return rest, True
+    return title, False
 
 
 # A release's edition or screen, not a different film: 'La La Land (10th Anniversary)',

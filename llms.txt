@@ -10,6 +10,7 @@ Bioscoopradar (Dutch for "cinema radar") covers 207 cinemas, from Pathé and Vue
 - A cinema's programme for the week, with times: https://bioscoopradar.nl/bioscoop/<town>/<cinema>/
 - Where a film plays: https://bioscoopradar.nl/film/<film>/
 - Children's films this week, by age and by town: https://bioscoopradar.nl/kinderfilms/
+- Showings with English subtitles this week (in English): https://bioscoopradar.nl/english-subtitles/
 - Every page: https://bioscoopradar.nl/sitemap.xml
 
 "NL" or "Nederlands gesproken" means spoken in Dutch; "OV" or "ondertiteld" means the original language, usually with Dutch subtitles.

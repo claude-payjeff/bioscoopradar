@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=13019a314d" />
+  <link rel="stylesheet" href="../../assets/site.css?v=a68d375073" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bioscopen in Doetinchem","url":"https://bioscoopradar.nl/bioscoop/doetinchem/","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MovieTheater","name":"Amphion","geo":{"@type":"GeoCoordinates","latitude":51.968345,"longitude":6.287841},"address":{"@type":"PostalAddress","addressLocality":"Doetinchem","addressCountry":"NL","streetAddress":"Hofstraat 159","postalCode":"7001JD"},"url":"https://www.amphion.nl/film/"}},{"@type":"ListItem","position":2,"item":{"@type":"MovieTheater","name":"Vue Doetinchem","geo":{"@type":"GeoCoordinates","latitude":51.968176,"longitude":6.286992},"address":{"@type":"PostalAddress","addressLocality":"Doetinchem","addressCountry":"NL","streetAddress":"Hofstraat 155","postalCode":"7001JD"},"url":"https://www.vuecinemas.nl/cinema/doetinchem/nu-in-de-bioscoop"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -235,11 +235,12 @@
             </div>
 
             <div id="filterPop" class="menu-pop">
-              <p class="menu-label" data-i18n="filmLanguage">Taal van de film</p>
-              <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
+              <p class="menu-label film-language" data-i18n="filmLanguage">Taal van de film</p>
+              <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg film-language max-sm:flex-wrap" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
                 <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
                 <button data-lang="NL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film" data-i18n="nlSpoken" data-i18n-title="nlSpokenTitle">Nederlands gesproken</button>
                 <button data-lang="OV" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Originele versie (OV): in de eigen taal van de film, meestal met Nederlandse ondertiteling" data-i18n="ovSubtitled" data-i18n-title="ovSubtitledTitle">Ondertiteld (OV)</button>
+                <button data-lang="EN" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Met Engelse ondertiteling" data-i18n="enSubs" data-i18n-title="enSubsTitle">Engels ondertiteld</button>
               </div>
               <p class="menu-label" data-i18n="dayparts">Tijd van de dag</p>
               <div id="dayparts" class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Tijd van de dag" data-i18n-aria="dayparts">
@@ -648,6 +649,7 @@
       <div class="shrink-0 sm:text-right space-y-1">
         <p id="dataUpdatedLabel" class="text-zinc-400 font-medium"></p>
         <p><a href="../../kinderfilms/" class="tap text-zinc-400 hover:text-amber-400 underline" data-i18n="kidsLink">Kinderfilms in de bioscoop</a></p>
+        <p><a href="../../english-subtitles/" class="tap text-zinc-400 hover:text-amber-400 underline" data-i18n="subsLink">Films met Engelse ondertiteling</a></p>
         <p><a href="../../privacy/" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="privacyLink">Privacy en cookies</a> · <a href="https://github.com/claude-payjeff/bioscoopradar" rel="noopener" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="sourceLink">Broncode (AGPL)</a></p>
         <p><button data-action="openTransfer" class="tap text-zinc-400 hover:text-amber-400 underline" data-i18n="transferLink">Instellingen overzetten</button></p>
       </div>
@@ -719,6 +721,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "slug": "doetinchem", "place": {"label": "Doetinchem", "lat": 51.96826, "lon": 6.28742}, "intro": {"nl": {"title": "Bioscoop Doetinchem: films en filmtijden", "text": "Alle films en voorstellingen in en rond Doetinchem, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Cinemas in Doetinchem: films and showtimes", "text": "Every film and screening in and around Doetinchem, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../app.js?v=0d29355ba7"></script>
+  <script src="../../app.js?v=8b4a3e9414"></script>
 </body>
 </html>

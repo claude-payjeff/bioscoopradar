@@ -34,6 +34,7 @@ FILM_KEYS = ("title", "originalTitle", "runtime", "kijkwijzer", "genres", "isKid
 RATING_KEYS = ("imdb", "metacritic", "rt")
 # Screening labels, not screen formats (scraper/common.py SPECIALS): listed apart for the filter.
 SPECIALS = ("sneak", "voorpremiere", "premiere", "qa", "intro")
+ENGLISH_SUBS = "ensub"   # its own choice under "Taal van de film"
 
 
 def read_json(path: Path, default):
@@ -111,7 +112,7 @@ def build(root: Path = ROOT, log=print) -> dict:
                                  bool(schedule["films"][fid].get("isKids")))
         by_day[start[:10]][cinema].append((fid, start, version, url, flags))
         versions[fid].add(version)
-        formats.update(f for f in str(flags or "").split(",") if f and f not in SPECIALS)
+        formats.update(f for f in str(flags or "").split(",") if f and f not in SPECIALS and f != ENGLISH_SUBS)
         specials.update(f for f in str(flags or "").split(",") if f in SPECIALS)
 
     films = {}
