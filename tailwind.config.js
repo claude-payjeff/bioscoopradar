@@ -1,7 +1,7 @@
 // Builds assets/site.css: python tools/build_css.py (also run by the daily workflow).
 module.exports = {
   darkMode: 'class',
-  content: ['./index.html', './app.js', './privacy/index.html', './tools/build_pages.py'],
+  content: ['./index.html', './app.js', './assets/transfer.js', './privacy/index.html', './tools/build_pages.py'],
   theme: {
     extend: {
       fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },

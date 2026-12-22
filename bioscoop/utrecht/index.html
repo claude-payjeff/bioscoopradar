@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=0be72e6a4b" />
+  <link rel="stylesheet" href="../../assets/site.css?v=9c8fd1b84f" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bioscopen in Utrecht","url":"https://bioscoopradar.nl/bioscoop/utrecht/","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MovieTheater","name":"De Sien","geo":{"@type":"GeoCoordinates","latitude":52.071868,"longitude":5.109441},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Kanaalweg 30","postalCode":"3526KM"},"url":"https://desienfilm.nl"}},{"@type":"ListItem","position":2,"item":{"@type":"MovieTheater","name":"Kinepolis Jaarbeurs","geo":{"@type":"GeoCoordinates","latitude":52.086264,"longitude":5.104854},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Jaarbeursboulevard 300","postalCode":"3521BC"},"url":"https://kinepolis.nl/bioscopen/kinepolis-jaarbeurs-utrecht/info"}},{"@type":"ListItem","position":3,"item":{"@type":"MovieTheater","name":"Louis Hartloopercomplex","geo":{"@type":"GeoCoordinates","latitude":52.081788,"longitude":5.124193},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Tolsteegbrug 1","postalCode":"3511ZN"},"url":"https://www.hartlooper.nl/"}},{"@type":"ListItem","position":4,"item":{"@type":"MovieTheater","name":"Pathé Rembrandt Utrecht","geo":{"@type":"GeoCoordinates","latitude":52.093946,"longitude":5.116273},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Oudegracht 73","postalCode":"3511AD"},"url":"https://www.pathe.nl/nl/bioscopen/pathe-rembrandt-utrecht"}},{"@type":"ListItem","position":5,"item":{"@type":"MovieTheater","name":"Pathé Utrecht Leidsche Rijn","geo":{"@type":"GeoCoordinates","latitude":52.096663,"longitude":5.070009},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Berlijnplein 100","postalCode":"3541CM"},"url":"https://www.pathe.nl/bioscoop/utrechtleidscherijn"}},{"@type":"ListItem","position":6,"item":{"@type":"MovieTheater","name":"Slachtstraat","geo":{"@type":"GeoCoordinates","latitude":52.093092,"longitude":5.119666},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Slachtstraat 5","postalCode":"3512BC"},"url":"https://www.slachtstraat.nl/"}},{"@type":"ListItem","position":7,"item":{"@type":"MovieTheater","name":"Springhaver","geo":{"@type":"GeoCoordinates","latitude":52.088146,"longitude":5.119188},"address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL","streetAddress":"Springweg 50","postalCode":"3511VS"},"url":"https://www.springhaver.nl/"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -417,6 +417,7 @@
       <div class="shrink-0 sm:text-right space-y-1">
         <p id="dataUpdatedLabel" class="text-zinc-400 font-medium"></p>
         <p><a href="../../privacy/" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="privacyLink">Privacy en cookies</a> · <a href="https://github.com/claude-payjeff/bioscoopradar" rel="noopener" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="sourceLink">Broncode (AGPL)</a></p>
+        <p><button data-action="openTransfer" class="tap text-zinc-400 hover:text-amber-400 underline" data-i18n="transferLink">Instellingen overzetten</button></p>
       </div>
     </div>
   </footer>
@@ -462,7 +463,7 @@
         <div id="theaterModalList" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
         <div class="px-6 py-4 border-t border-cinema-800 bg-cinema-950/60 flex items-center justify-between">
-          <span id="modalFavSummary" class="text-xs text-zinc-400 font-medium"></span>
+          <div class="min-w-0 text-xs text-zinc-400 font-medium"><span id="modalFavSummary"></span><br><button data-action="openTransfer" class="tap mt-1 text-left underline hover:text-white" data-i18n="transferLink">Instellingen overzetten</button></div>
           <button data-action="closeTheaterModal" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="done">Klaar</button>
         </div>
       </div>
@@ -486,6 +487,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "slug": "utrecht", "place": {"label": "Utrecht", "lat": 52.0907, "lon": 5.1214}, "intro": {"nl": {"title": "Bioscoop Utrecht: films en filmtijden", "text": "Alle films en voorstellingen in en rond Utrecht, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Cinemas in Utrecht: films and showtimes", "text": "Every film and screening in and around Utrecht, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../app.js?v=501c14b414"></script>
+  <script src="../../app.js?v=1cba93c86b"></script>
 </body>
 </html>

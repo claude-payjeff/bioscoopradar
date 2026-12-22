@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=0be72e6a4b" />
+  <link rel="stylesheet" href="../../assets/site.css?v=9c8fd1b84f" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","name":"Behemoth!","url":"https://bioscoopradar.nl/film/behemoth/","description":"In een legendarische studio waar filmmuziek wordt opgenomen, blikt cellist en womanizer Alex (Pedro Pascal) terug op zijn leven tot nu toe, en begint tegelijkertijd een bizar nieuw hoofdstuk.","duration":"PT126M","genre":["Drama","Music"],"dateCreated":"2026","image":"https://bioscoopradar.nl/posters/2e1b4ef9b6f286b3.jpg"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -483,6 +483,7 @@
       <div class="shrink-0 sm:text-right space-y-1">
         <p id="dataUpdatedLabel" class="text-zinc-400 font-medium"></p>
         <p><a href="../../privacy/" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="privacyLink">Privacy en cookies</a> · <a href="https://github.com/claude-payjeff/bioscoopradar" rel="noopener" class="text-zinc-400 hover:text-amber-400 underline" data-i18n="sourceLink">Broncode (AGPL)</a></p>
+        <p><button data-action="openTransfer" class="tap text-zinc-400 hover:text-amber-400 underline" data-i18n="transferLink">Instellingen overzetten</button></p>
       </div>
     </div>
   </footer>
@@ -528,7 +529,7 @@
         <div id="theaterModalList" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
         <div class="px-6 py-4 border-t border-cinema-800 bg-cinema-950/60 flex items-center justify-between">
-          <span id="modalFavSummary" class="text-xs text-zinc-400 font-medium"></span>
+          <div class="min-w-0 text-xs text-zinc-400 font-medium"><span id="modalFavSummary"></span><br><button data-action="openTransfer" class="tap mt-1 text-left underline hover:text-white" data-i18n="transferLink">Instellingen overzetten</button></div>
           <button data-action="closeTheaterModal" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="done">Klaar</button>
         </div>
       </div>
@@ -552,6 +553,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "film": "behemoth", "intro": {"nl": {"title": "Behemoth! in de bioscoop", "text": "Alle voorstellingen van Behemoth!, de dichtstbijzijnde bioscoop eerst. Kies je plaats voor de bioscopen bij jou in de buurt."}, "en": {"title": "Behemoth! in cinemas", "text": "Every screening of Behemoth!, nearest cinema first. Choose your town to see the cinemas near you."}}}</script>
-  <script src="../../app.js?v=501c14b414"></script>
+  <script src="../../app.js?v=1cba93c86b"></script>
 </body>
 </html>

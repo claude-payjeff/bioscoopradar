@@ -162,6 +162,10 @@ Film and cinema pages open on the first day with screenings when today has none.
 
 The site lives at https://bioscoopradar.nl (the `CNAME` file connects it to GitHub Pages; DNS is at mijn.host). `SITE_URL` in `tools/build_pages.py` must match it. The sitemap is submitted in Google Search Console and Bing Webmaster Tools.
 
+### Moving settings to another device
+
+`assets/transfer.js` puts favourites, saved films and the film pass in a link (`/#overzetten=…`) or QR code. Everything is behind the `#`, so it never reaches a server; the place is left out. It is loaded only when opened, together with `assets/vendor/qrcode.js` ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4 by Kazuhiko Arase, MIT, unchanged).
+
 ## Film posters
 
 The sources give a poster URL for about two-thirds of the films (those cover 99% of the screenings). The site loads nothing from other servers (see the privacy page), so `python tools/fetch_posters.py` keeps small copies on our own site:

@@ -13,6 +13,7 @@ const PAGE = (() => {
   try { return JSON.parse(el.textContent); } catch (e) { console.error(e); return null; }
 })();
 const BASE = (PAGE && PAGE.base) || './';
+const APP_VERSION = new URL(document.currentScript.src).search;   // '?v=…', for the scripts loaded later
 const FOCUS_FILM = (PAGE && PAGE.film) || null;
 const FOCUS_CINEMA = (PAGE && PAGE.cinema) || null;
 
@@ -212,7 +213,7 @@ const STRINGS = {
     show: 'Show',
     resetFilters: 'Reset filters',
     searchWider: 'Search wider',
-    privacyLink: 'Privacy & cookies', sourceLink: 'Source code (AGPL)',
+    privacyLink: 'Privacy & cookies', transferLink: 'Move settings to another device', transferFailed: 'Could not open this. Please try again.', sourceLink: 'Source code (AGPL)',
     credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location is not stored by us.',
     starHint: 'Star the cinemas you visit most. Saved in this browser.',
     close: 'Close',
@@ -379,7 +380,7 @@ const STRINGS = {
     show: 'Toon',
     resetFilters: 'Filters wissen',
     searchWider: 'Zoek verder weg',
-    privacyLink: 'Privacy en cookies', sourceLink: 'Broncode (AGPL)',
+    privacyLink: 'Privacy en cookies', transferLink: 'Instellingen overzetten', transferFailed: 'Dit kon niet geopend worden. Probeer het nog eens.', sourceLink: 'Broncode (AGPL)',
     credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie wordt niet door ons opgeslagen.',
     starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
     close: 'Sluiten',
@@ -3011,11 +3012,52 @@ function openPoster(id) {
 // the bottom of the page; this keeps that bar away. The browser's own menu still has the option.
 window.addEventListener('beforeinstallprompt', e => e.preventDefault());
 
+// Favourites, saved films and pass to or from another device: assets/transfer.js, fetched when needed.
+// A link with settings has them behind the "#". They leave the address at once, so that they are not
+// in the history or in a copied address.
+const TRANSFER_MARK = '#overzetten=';
+let arrivedTransfer = '';
+function takeTransfer() {
+  if (!location.hash.startsWith(TRANSFER_MARK)) return;
+  arrivedTransfer = location.hash.slice(TRANSFER_MARK.length);
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
+const scripts = new Map();
+function loadScript(path) {
+  if (!scripts.has(path)) {
+    scripts.set(path, new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = BASE + path + APP_VERSION;
+      el.onload = resolve;
+      el.onerror = () => { scripts.delete(path); el.remove(); reject(new Error(`${path} could not be loaded`)); };
+      document.head.append(el);
+    }));
+  }
+  return scripts.get(path);
+}
+
+async function openTransfer(code = '') {
+  try {
+    await Promise.all([loadScript('assets/transfer.js'), code ? null : loadScript('assets/vendor/qrcode.js')]);
+  } catch (e) { showToast(t('transferFailed')); return; }
+  closeTheaterModal();
+  showTransfer(code);
+}
+
+// The settings of a link that was opened, once cinemas and films are known.
+function openArrivedTransfer() {
+  if (!arrivedTransfer) return;
+  openTransfer(arrivedTransfer);
+  arrivedTransfer = '';
+}
+
 async function init() {
   // The week programme under a cinema's times was written when they were collected: hide days gone by.
   const today = toLocalIsoDate(new Date());
   document.querySelectorAll('[data-programme-day]').forEach(el => { if (el.dataset.programmeDay < today) el.remove(); });
   takeHandoff();
+  takeTransfer();
   countVisit();
   applyStaticText();
   loadPersistedState();
@@ -3049,7 +3091,7 @@ async function init() {
   }));
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (document.querySelector('#posterDialog[open]')) return;   // the dialog closes itself
+    if (document.querySelector('dialog[open]')) return;   // the dialog closes itself
     if (showing) closeShowing();
     else if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
     else if (filterSheetOpen) setFilterSheet(false);
@@ -3093,6 +3135,9 @@ async function init() {
   renderFooter();
   render();
   loadOtherDays();
+  openArrivedTransfer();
+  // Such a link opened where the site already is: only the part behind the "#" changes.
+  window.addEventListener('hashchange', () => { takeTransfer(); openArrivedTransfer(); });
 }
 
 // A film or cinema page opens on the first day it has screenings (near the visitor), not on an empty today.
@@ -3118,6 +3163,7 @@ const ACTIONS = {
   openFilterSheet: () => openFilters(),
   openShowing: el => openShowing(el),
   openPoster: el => openPoster(el.dataset.id),
+  openTransfer: () => openTransfer(),
   openTheaterModal: () => openTheaterModal(),
   pickShowingTime: el => pickShowingTime(el),
   removeFilter: el => removeFilter(el.dataset.id),

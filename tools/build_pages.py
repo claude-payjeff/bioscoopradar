@@ -667,8 +667,10 @@ _ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css))(?:\?v=[0-9a-f]+)?"'
 def asset_versions(root):
     """A short hash of app.js and assets/site.css, so a changed file gets a new URL and browsers
     fetch it at once instead of using the copy they keep (GitHub Pages lets them keep it 10 minutes)."""
-    return {name: hashlib.sha1((Path(root) / name).read_bytes()).hexdigest()[:10]
-            for name in ("app.js", "assets/site.css") if (Path(root) / name).exists()}
+    # app.js passes its own version on to the scripts it loads later, so those count too.
+    parts = {"app.js": ["app.js", "assets/transfer.js", "assets/vendor/qrcode.js"], "assets/site.css": ["assets/site.css"]}
+    return {name: hashlib.sha1(b"".join((Path(root) / f).read_bytes() for f in files if (Path(root) / f).exists())).hexdigest()[:10]
+            for name, files in parts.items() if (Path(root) / name).exists()}
 
 
 def unversioned(page):
