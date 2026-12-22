@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=965b6d3df7" />
+  <link rel="stylesheet" href="../../../assets/site.css?v=55da0970ef" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"NatLab","url":"https://bioscoopradar.nl/bioscoop/eindhoven/natlab-eindhoven/","geo":{"@type":"GeoCoordinates","latitude":51.445873,"longitude":5.454469},"address":{"@type":"PostalAddress","addressLocality":"Eindhoven","addressCountry":"NL","streetAddress":"Kastanjelaan 500","postalCode":"5616LZ"},"sameAs":"https://www.natlab.nl/"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -32,83 +32,75 @@
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="lg:sticky lg:top-0 z-30 bg-cinema-950/85 backdrop-blur-md border-b border-cinema-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
-
-        <!-- Logo & Title -->
-        <div class="flex items-center justify-between shrink-0">
-          <a href="../../../" class="flex items-center gap-2.5 sm:gap-3" aria-label="Bioscoopradar">
-            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
-              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
-                Bioscoop<span class="text-amber-400">radar</span>
-              </div>
-              <p class="hidden sm:block text-xs text-zinc-400" data-i18n="tagline">Films bij jou in de buurt, overal in Nederland</p>
-            </div>
-          </a>
-          <div class="flex items-center gap-1.5 sm:gap-2 ml-2 sm:ml-4">
-            <!-- Phones: the search field folds away behind this button once a place is chosen -->
-            <button id="searchToggle" data-action="toggleSearch" class="hidden p-2 rounded-xl bg-cinema-900 border border-cinema-700 text-zinc-300 hover:text-white" aria-controls="searchBox" aria-expanded="false" aria-label="Zoeken" data-i18n-aria="searchToggle">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-            </button>
-            <div class="inline-flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1" role="group" aria-label="Taal / Language">
-              <button data-ui-lang="nl" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="nl" title="Nederlands">NL</button>
-              <button data-ui-lang="en" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="en" title="English">EN</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Search & 7-Day Date Controls -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 lg:max-w-4xl lg:justify-end">
-          <div id="searchBox" class="relative flex-1 min-w-[180px]">
-            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+  <!-- Header: the site itself (logo, search, language) -->
+  <header class="bg-cinema-950 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
+        <a href="../../../" class="flex items-center gap-2.5 sm:gap-3" aria-label="Bioscoopradar">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
             </svg>
-            <label for="searchInput" class="sr-only" data-i18n="searchLabel">Zoek films, bioscopen, genres</label>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Zoek films, bioscopen, genres..."
-              data-i18n-placeholder="searchPlaceholder"
-              class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
-            />
-            <button id="clearSearchBtn" data-action="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1" aria-label="Zoekopdracht wissen" data-i18n-aria="clearSearch">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
           </div>
-
-          <div id="dateSelector" class="flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5"></div>
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              Bioscoop<span class="text-amber-400">radar</span>
+            </div>
+            <p class="hidden lg:block text-xs text-zinc-400" data-i18n="tagline">Films bij jou in de buurt, overal in Nederland</p>
+          </div>
+        </a>
+        <div id="searchBox" class="relative max-sm:order-last max-sm:basis-full sm:flex-1 sm:max-w-md sm:ml-auto">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <label for="searchInput" class="sr-only" data-i18n="searchLabel">Zoek films, bioscopen, genres</label>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Zoek een film of bioscoop"
+            data-i18n-placeholder="searchPlaceholder"
+            class="w-full pl-10 pr-8 py-2 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+          />
+          <button id="clearSearchBtn" data-action="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1" aria-label="Zoekopdracht wissen" data-i18n-aria="clearSearch">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
         </div>
-
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Phones: the search field folds away behind this button once a place is chosen -->
+          <button id="searchToggle" data-action="toggleSearch" class="hidden p-2 rounded-xl bg-cinema-900 border border-cinema-700 text-zinc-300 hover:text-white" aria-controls="searchBox" aria-expanded="false" aria-label="Zoeken" data-i18n-aria="searchToggle">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </button>
+          <div class="inline-flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1" role="group" aria-label="Taal / Language">
+            <button data-ui-lang="nl" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="nl" title="Nederlands">NL</button>
+            <button data-ui-lang="en" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="en" title="English">EN</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Location Bar -->
-  <section id="locationBar" class="bg-gradient-to-r from-amber-500/10 via-cinema-900/70 to-cinema-900/70 border-b border-cinema-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3.5">
-      <!-- Phones, once a place is chosen: one line that opens the location controls below -->
-      <button id="locationChip" data-action="toggleLocationPanel" class="hidden w-full items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-cinema-950 border border-cinema-700 text-left" aria-controls="locationPanel" aria-expanded="false">
+  <!-- Where and when: the place and the day. Stays in reach on computers. -->
+  <section id="locationBar" class="lg:sticky lg:top-0 z-30 bg-cinema-900 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-start sm:justify-between gap-2 sm:gap-3">
+        <div class="relative min-w-0">
+      <!-- Once a place is chosen: one button that opens the location controls. Phones: a full-width
+           line with the controls below it. Wide screens: the controls drop down from it (.place-pop). -->
+      <button id="locationChip" data-action="toggleLocationPanel" class="hidden w-full sm:w-auto sm:h-10 items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-cinema-950 border border-cinema-700 sm:hover:border-zinc-500 text-left transition" aria-controls="locationPanel" aria-expanded="false">
         <span class="flex items-center gap-2 min-w-0">
           <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span id="locationChipText" class="text-sm font-semibold text-white truncate"></span>
         </span>
         <span class="flex items-center gap-1 shrink-0 text-xs font-semibold text-zinc-300">
-          <span data-i18n="change">Wijzigen</span>
+          <span class="sm:hidden" data-i18n="change">Wijzigen</span>
           <svg id="locationChipArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </span>
       </button>
-      <div id="locationPanel" class="flex flex-col md:flex-row md:items-center gap-2.5">
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+      <div id="locationPanel" class="flex flex-col gap-2.5">
+        <div class="place-fields flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
 
           <!-- Postcode / city input with suggestions -->
-          <div class="relative flex-1 sm:max-w-sm">
+          <div class="relative flex-1 sm:w-[22rem] sm:flex-none">
             <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <label for="locationInput" class="sr-only" data-i18n="locationLabel">Postcode of plaats</label>
             <input
@@ -139,7 +131,7 @@
           <!-- Radius -->
           <div class="flex items-center gap-2 shrink-0">
             <label for="radiusSelect" class="text-xs font-semibold text-zinc-400" data-i18n="within">Binnen</label>
-            <select id="radiusSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-400 cursor-pointer">
+            <select id="radiusSelect" class="select bg-cinema-950 border border-cinema-700 text-zinc-200 text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-400 cursor-pointer">
               <option value="1">1 km</option>
               <option value="3">3 km</option>
               <option value="5">5 km</option>
@@ -154,111 +146,141 @@
           </div>
         </div>
 
-        <p id="locationSummary" class="text-xs text-zinc-400 font-medium md:text-right md:max-w-xs"></p>
+        <p id="locationSummary" class="text-xs text-zinc-400 font-medium"></p>
+      </div>
+        </div>
+        <div id="dateSelector" class="max-sm:order-first flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5 sm:h-10"></div>
       </div>
     </div>
   </section>
 
-  <!-- Filter Bar (hidden on phones until a place is chosen, so the start card comes first).
-       Wide screens: one row of filters. Phones: a Filters button that opens the same controls
-       as a sheet from the bottom of the screen (.filter-panel in assets/tailwind.in.css). -->
-  <section id="filterBar" class="bg-cinema-900/70 border-b border-cinema-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3.5">
+  <!-- How and what: the view on the left, the filters on the right (hidden on phones until a place
+       is chosen, so the start card comes first).
+       Wide screens: Kinderfilms, "Mijn bioscopen" and Filters, the last two with a menu (.menu-pop).
+       Phones: one Filters button that opens all of it as a sheet from the bottom of the screen
+       (.filter-panel in assets/tailwind.in.css; placeControls in app.js moves the age chips and the
+       sorting into the sheet). -->
+  <section id="filterBar" class="relative z-20 bg-cinema-900/70 border-b border-cinema-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3">
       <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
 
-        <button id="filtersBtn" data-action="openFilterSheet" class="sm:hidden shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 max-[379px]:px-2.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300" aria-controls="filterPanel" aria-expanded="false">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
-          <span class="max-[379px]:sr-only" data-i18n="filters">Filters</span>
-          <span id="filterCount" class="hidden min-w-[1.25rem] px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-amber-500 text-zinc-950 font-bold text-center"></span>
-        </button>
-        <div id="filterBackdrop" class="hidden fixed inset-0 z-40 bg-black/70 sm:hidden" data-action="closeFilterSheet"></div>
-
-        <div id="filterPanel" class="filter-panel sm:flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0" aria-labelledby="filterSheetTitle">
-          <div class="sheet-only sheet-head">
-            <h2 id="filterSheetTitle" class="text-base font-bold text-white" data-i18n="filters">Filters</h2>
-            <button data-action="closeFilterSheet" class="p-2 -mr-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="Sluiten" data-i18n-aria="close">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-
-          <div id="kidsGroup" class="kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl">
-            <button id="kidsToggle" data-action="toggleKidsFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
-              <span class="text-base leading-none" aria-hidden="true">🧸</span>
-              <span class="sm:hidden" data-i18n="kidsShort">Kinderfilms</span><span class="hidden sm:inline" data-i18n="kidsOnly">Alleen kinderfilms</span>
-              <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
-            </button>
-            <div id="kidsAges" class="kids-ages hidden items-center gap-1 pr-1" role="group" aria-labelledby="kidsAgesLabel">
-              <span id="kidsAgesLabel" class="text-xs font-semibold text-amber-200/80 px-1 whitespace-nowrap" data-i18n="kidsAgeAsk">Hoe oud?</span>
-              <button type="button" class="age-chip" data-age="">Alle</button>
-              <button type="button" class="age-chip" data-age="AL">2–5</button>
-              <button type="button" class="age-chip" data-age="6">6–8</button>
-              <button type="button" class="age-chip" data-age="9">9–11</button>
-              <button type="button" class="age-chip" data-age="12">12+</button>
-            </div>
-          </div>
-
-
-          <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
-            <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
-            <button data-lang="NL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film" data-i18n="nlSpoken" data-i18n-title="nlSpokenTitle">Nederlands gesproken</button>
-            <button data-lang="OV" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Originele versie (OV): in de eigen taal van de film, meestal met Nederlandse ondertiteling" data-i18n="ovSubtitled" data-i18n-title="ovSubtitledTitle">Ondertiteld (OV)</button>
-          </div>
-
-          <div id="dayparts" class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Tijd van de dag" data-i18n-aria="dayparts">
-            <button data-part="" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Hele dag</button>
-            <button data-part="morning" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Ochtend</button>
-            <button data-part="afternoon" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Middag</button>
-            <button data-part="evening" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Avond</button>
-            <button data-part="late" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Laat</button>
-          </div>
-
-          <button id="favToggle" data-action="toggleFavFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span class="sm:hidden" data-i18n="favsShort">Favorieten</span><span class="hidden sm:inline" data-i18n="favsOnly">Alleen favorieten</span>
-            <span id="favCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-cinema-800 text-amber-400 font-bold">0</span>
-          </button>
-
-          <label for="formatSelect" class="sr-only" data-i18n="formatLabel">Zaalformaat</label>
-          <select id="formatSelect" class="hidden bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer"></select>
-
-          <button id="cinemasBtn" data-action="openTheaterModal" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-            <span id="cinemasBtnLabel">Bioscopen</span>
-            <span id="passDot" class="hidden w-2 h-2 rounded-full bg-amber-400"></span>
-          </button>
-
-          <label for="sortSelect" class="sr-only" data-i18n="sortLabel">Sorteer films op</label>
-          <select id="sortSelect" class="bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer">
-            <option value="distance" data-i18n="sortDistance">Sorteer: dichtstbij</option>
-            <option value="rating" data-i18n="sortRating">Sorteer: best beoordeeld</option>
-            <option value="showtimes" data-i18n="sortShowtimes">Sorteer: meeste voorstellingen</option>
-            <option value="title" data-i18n="sortTitle">Sorteer: titel (A–Z)</option>
-          </select>
-
-          <div class="sheet-only sheet-foot">
-            <button data-action="resetAllFilters" class="px-4 py-3 rounded-xl border border-cinema-700 text-sm font-semibold text-zinc-300 hover:text-white" data-i18n="resetFilters">Filters wissen</button>
-            <button id="showResultsBtn" data-action="closeFilterSheet" class="flex-1 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-bold"></button>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 sm:gap-3">
-          <span id="resultSummary" class="text-xs text-zinc-400 font-medium hidden sm:inline"></span>
+        <div class="max-sm:order-last flex items-center gap-3 min-w-0">
           <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
             <button data-view="now" class="view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-              <svg class="max-sm:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <svg class="max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
               <span data-i18n="byTime">Op tijd</span>
             </button>
             <button data-view="movie" class="view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-              <svg class="max-sm:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
+              <svg class="max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
               <span data-i18n="byFilm">Per film</span>
             </button>
             <button data-view="theater" class="view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-              <svg class="max-sm:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <svg class="max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
               <span data-i18n="byCinema">Per bioscoop</span>
             </button>
           </div>
+          <span id="resultSummary" class="text-xs text-zinc-400 font-medium hidden sm:inline whitespace-nowrap"></span>
+          <div id="sortWide" class="contents"></div>
         </div>
 
+        <div class="contents sm:flex sm:items-center sm:gap-2.5 sm:relative sm:ml-auto">
+          <div id="filterBackdrop" class="hidden fixed inset-0 z-40 bg-black/70 sm:hidden" data-action="closeFilterSheet"></div>
+          <div id="filterPanel" class="filter-panel sm:flex items-center gap-2.5" aria-labelledby="filterSheetTitle">
+            <div class="sheet-only sheet-head">
+              <h2 id="filterSheetTitle" class="text-base font-bold text-white" data-i18n="filters">Filters</h2>
+              <button data-action="closeFilterSheet" class="p-2 -mr-2 rounded-lg text-zinc-400 hover:text-white hover:bg-cinema-800" aria-label="Sluiten" data-i18n-aria="close">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div id="kidsGroup" class="kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl">
+              <button id="kidsToggle" data-action="toggleKidsFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
+                <span class="text-base leading-none" aria-hidden="true">🧸</span>
+                <span data-i18n="kidsShort">Kinderfilms</span>
+                <span id="kidsStatusDot" class="sm:hidden w-2 h-2 rounded-full bg-zinc-600 transition"></span>
+              </button>
+              <div id="kidsAges" class="kids-ages hidden items-center gap-1 pr-1" role="group" aria-labelledby="kidsAgesLabel">
+                <span id="kidsAgesLabel" class="text-xs font-semibold text-amber-200/80 px-1 whitespace-nowrap" data-i18n="kidsAgeAsk">Hoe oud?</span>
+                <button type="button" class="age-chip" data-age="">Alle</button>
+                <button type="button" class="age-chip" data-age="AL">2–5</button>
+                <button type="button" class="age-chip" data-age="6">6–8</button>
+                <button type="button" class="age-chip" data-age="9">9–11</button>
+                <button type="button" class="age-chip" data-age="12">12+</button>
+              </div>
+            </div>
+
+            <div class="menu-anchor">
+              <button id="myCinemasBtn" data-action="toggleCinemasMenu" aria-controls="cinemasPop" aria-expanded="false">
+                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span data-i18n="myCinemas">Mijn bioscopen</span>
+                <svg id="cinemasArrow" class="w-4 h-4 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="cinemasPop" class="menu-pop">
+              <button id="favToggle" data-action="toggleFavFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="sm:hidden" data-i18n="favsShort">Favorieten</span><span class="hidden sm:inline" data-i18n="favsOnly">Alleen favorieten</span>
+                <span id="favCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-cinema-800 text-amber-400 font-bold">0</span>
+              </button>
+              <p class="menu-label" data-i18n="passLabel">Jouw filmpas</p>
+              <div class="max-sm:hidden flex flex-wrap gap-2">
+                <button data-pass="" class="pass-btn" data-i18n="passNone">Alle bioscopen</button>
+                <button data-pass="cineville" class="pass-btn">Cineville</button>
+                <button data-pass="pathe" class="pass-btn">Pathé Unlimited</button>
+              </div>
+              <button id="cinemasBtn" data-action="openTheaterModal" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                <span id="cinemasBtnLabel" class="sm:hidden">Bioscopen</span><span class="max-sm:hidden" data-i18n="chooseCinemas">Bioscopen kiezen</span>
+                <span id="passDot" class="sm:hidden hidden w-2 h-2 rounded-full bg-amber-400"></span>
+              </button>
+              </div>
+            </div>
+
+            <div id="filterPop" class="menu-pop">
+              <p class="menu-label" data-i18n="filmLanguage">Taal van de film</p>
+              <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
+                <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
+                <button data-lang="NL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film" data-i18n="nlSpoken" data-i18n-title="nlSpokenTitle">Nederlands gesproken</button>
+                <button data-lang="OV" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" title="Originele versie (OV): in de eigen taal van de film, meestal met Nederlandse ondertiteling" data-i18n="ovSubtitled" data-i18n-title="ovSubtitledTitle">Ondertiteld (OV)</button>
+              </div>
+              <p class="menu-label" data-i18n="dayparts">Tijd van de dag</p>
+              <div id="dayparts" class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Tijd van de dag" data-i18n-aria="dayparts">
+                <button data-part="" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Hele dag</button>
+                <button data-part="morning" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Ochtend</button>
+                <button data-part="afternoon" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Middag</button>
+                <button data-part="evening" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Avond</button>
+                <button data-part="late" class="part-btn px-1.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition">Laat</button>
+              </div>
+              <label for="formatSelect" class="menu-label max-sm:sr-only" data-i18n="formatLabel">Zaal of voorstelling</label>
+              <select id="formatSelect" class="select hidden bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+              <div class="menu-foot max-sm:hidden">
+                <button data-action="resetAllFilters" class="h-10 px-4 rounded-xl border border-cinema-700 text-sm font-semibold text-zinc-300 hover:text-white hover:border-zinc-500" data-i18n="resetFilters">Filters wissen</button>
+                <button data-action="closeFilterSheet" class="show-results flex-1 h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-bold"></button>
+              </div>
+            </div>
+
+            <div id="sortNarrow" class="contents">
+              <label for="sortSelect" class="sr-only" data-i18n="sortLabel">Sorteer films op</label>
+              <select id="sortSelect" class="select text-ellipsis sm:max-xl:w-[10.5rem] bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer">
+                <option value="distance" data-i18n="sortDistance">Sorteer: dichtstbij</option>
+                <option value="rating" data-i18n="sortRating">Sorteer: beste score</option>
+                <option value="showtimes" data-i18n="sortShowtimes">Sorteer: meeste tijden</option>
+                <option value="title" data-i18n="sortTitle">Sorteer: titel (A–Z)</option>
+              </select>
+            </div>
+
+            <div class="sheet-only sheet-foot">
+              <button data-action="resetAllFilters" class="px-4 py-3 rounded-xl border border-cinema-700 text-sm font-semibold text-zinc-300 hover:text-white" data-i18n="resetFilters">Filters wissen</button>
+              <button data-action="closeFilterSheet" class="show-results flex-1 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-bold"></button>
+            </div>
+          </div>
+          <button id="filtersBtn" data-action="openFilterSheet" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 max-[379px]:px-2.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer select-none bg-cinema-950 border-cinema-700 text-zinc-300" aria-controls="filterPop" aria-expanded="false">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+            <span class="max-[379px]:sr-only" data-i18n="filters">Filters</span>
+            <span id="filterCount" class="hidden min-w-[1.25rem] px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-amber-500 text-zinc-950 font-bold text-center"></span>
+            <svg id="filtersArrow" class="max-sm:hidden w-4 h-4 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+
+        <div id="agesWide" class="hidden basis-full justify-end"></div>
       </div>
     </div>
   </section>
@@ -440,6 +462,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "natlab-eindhoven", "intro": {"nl": {"title": "NatLab: filmagenda", "text": "Het programma van NatLab in Eindhoven, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "NatLab: what's on", "text": "The programme of NatLab in Eindhoven, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=df2101e135"></script>
+  <script src="../../../app.js?v=d4fc390063"></script>
 </body>
 </html>
