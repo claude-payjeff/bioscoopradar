@@ -36,7 +36,9 @@ def main() -> int:
     r = requests.get(url, params={"action": "status", "batch": "status-check"},
                      headers={"X-Relay-Key": key, "User-Agent": "bioscoopradar-scraper"}, timeout=60)
     if r.status_code != 200:
-        print(f"Mailbox answered HTTP {r.status_code}.")
+        body = " ".join(r.text.split())[:200]
+        print(f"Mailbox answered HTTP {r.status_code} (server: {r.headers.get('server', '?')}, "
+              f"retry-after: {r.headers.get('retry-after', '-')}): {body}")
         return 1
     d = r.json()
     print(describe(d.get("device_seen"), int(d.get("now") or 0)))
