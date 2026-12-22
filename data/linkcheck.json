@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-22",
- "links": 145,
- "ok": 126,
+ "links": 144,
+ "ok": 125,
  "unchecked": [
   "cinema-de-winsinghhof-roden",
   "cinema-gouda",
@@ -11,6 +11,7 @@
   "de-koornbeurs-franeker",
   "de-lieve-vrouw-amersfoort",
   "de-molenberg-delfzijl",
+  "de-nieuwe-kolk-assen",
   "filmhuis-botanique-breda",
   "filmhuis-en-poppodium-gigant-apeldoorn",
   "forum-groningen",
@@ -22,16 +23,6 @@
   "theater-de-muze-noordwijk",
   "visum-mundi-wageningen"
  ],
- "failing": {
-  "de-nieuwe-kolk-assen": {
-   "url": "https://denieuwekolk.nl/bios/agenda/dune-part-three/bestel/c8e6330b-a420-b12f-400e-7def15d28827",
-   "result": "broken",
-   "status": 404,
-   "final": "",
-   "nights": 1,
-   "since": "2026-12-22",
-   "lastNight": "2026-12-22"
-  }
- },
+ "failing": {},
  "broken": []
 }

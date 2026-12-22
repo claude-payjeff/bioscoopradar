@@ -46,6 +46,7 @@
   "carol": "en",
   "chateau-moordland": "nl",
   "city-of-god": "pt",
+  "clayface": "en",
   "cleopatra": "en",
   "club-kid": "en",
   "coffee-and-cigarettes": "en",
@@ -376,6 +377,10 @@
    "language": "ml",
    "checked": "2026-12-22"
   },
+  "audiotourtuschinski|2024": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
   "autumnmoon|1992": {
    "language": "cn",
    "checked": "2026-12-22"
@@ -490,6 +495,10 @@
   },
   "cityofgod|2002": {
    "language": "pt",
+   "checked": "2026-12-22"
+  },
+  "clayface|2026": {
+   "language": "en",
    "checked": "2026-12-22"
   },
   "cleopatra|1963": {
@@ -726,6 +735,10 @@
   },
   "godfather|1972": {
    "language": "en",
+   "checked": "2026-12-22"
+  },
+  "godzillaminuszerojapaneseenglishsubs|2026": {
+   "language": null,
    "checked": "2026-12-22"
   },
   "goodthebadandtheugly|1966": {
@@ -977,6 +990,10 @@
    "checked": "2026-12-22"
   },
   "luxminixgoshort|2023": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "maatrubhumimaywarrestinpeace|2026": {
    "language": null,
    "checked": "2026-12-22"
   },

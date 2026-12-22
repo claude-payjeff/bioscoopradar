@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-22T14:14:14Z",
+ "updatedAt": "2026-12-22T15:36:07Z",
  "cinemasWithShowtimes": 207,
  "cinemasInRegistry": 250,
  "films": 340,
- "screenings": 24474,
+ "screenings": 28172,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 5650,
+   "screenings": 5551,
    "carriedOver": 0,
    "films": 62,
    "requests": 22,
@@ -16,36 +16,20 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 71.9
+   "seconds": 80.6
   },
   "pathe": {
-   "ok": false,
-   "cinemas": 0,
-   "screenings": 0,
-   "carriedOver": 5858,
-   "films": 42,
-   "requests": 894,
+   "ok": true,
+   "cinemas": 31,
+   "screenings": 9726,
+   "carriedOver": 0,
+   "films": 59,
+   "requests": 4007,
    "via": "relay",
    "unmappedCinemas": [],
-   "errors": [
-    "matrix pathe-amsterdam-noord: relay time budget used up",
-    "matrix pathe-arena: relay time budget used up",
-    "matrix koninklijk-theater-tuschinski: relay time budget used up",
-    "matrix pathe-city: relay time budget used up",
-    "matrix pathe-de-munt: relay time budget used up",
-    "matrix pathe-de-kuip: relay time budget used up",
-    "matrix pathe-schouwburgplein: relay time budget used up",
-    "matrix pathe-spuimarkt: relay time budget used up",
-    "matrix pathe-buitenhof: relay time budget used up",
-    "matrix pathe-scheveningen: relay time budget used up",
-    "matrix pathe-rembrandt-utrecht: relay time budget used up",
-    "matrix pathe-utrecht-leidsche-rijn: relay time budget used up",
-    "matrix pathe-amersfoort: relay time budget used up",
-    "matrix pathe-arnhem: relay time budget used up",
-    "matrix pathe-breda: relay time budget used up"
-   ],
-   "errorCount": 26,
-   "seconds": 4209.3
+   "errors": [],
+   "errorCount": 0,
+   "seconds": 2955.1
   },
   "cineville": {
    "ok": true,
@@ -60,7 +44,7 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 10.0
+   "seconds": 13.4
   },
   "kinepolis": {
    "ok": false,
@@ -80,20 +64,20 @@
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 1017,
+   "screenings": 1002,
    "carriedOver": 0,
-   "films": 78,
+   "films": 76,
    "requests": 5,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 6.6
+   "seconds": 6.9
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 447,
+   "screenings": 436,
    "carriedOver": 0,
    "films": 20,
    "requests": 1,
@@ -101,25 +85,25 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.2
+   "seconds": 3.4
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 538,
+   "screenings": 523,
    "carriedOver": 0,
    "films": 17,
-   "requests": 2,
+   "requests": 3,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 244.1
+   "seconds": 369.2
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 522,
+   "screenings": 517,
    "carriedOver": 0,
    "films": 36,
    "requests": 3,
@@ -127,7 +111,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.0
+   "seconds": 4.0
   },
   "tricket": {
    "ok": true,
@@ -140,7 +124,7 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.3
+   "seconds": 1.6
   },
   "pauly": {
    "ok": true,
@@ -153,12 +137,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.2
+   "seconds": 2.5
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 397,
+   "screenings": 399,
    "carriedOver": 0,
    "films": 20,
    "requests": 2,
@@ -166,12 +150,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.9
+   "seconds": 4.3
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 218,
+   "screenings": 216,
    "carriedOver": 0,
    "films": 29,
    "requests": 1,
@@ -179,15 +163,15 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.2
+   "seconds": 2.2
   },
   "indie": {
    "ok": true,
-   "cinemas": 38,
-   "screenings": 1018,
+   "cinemas": 37,
+   "screenings": 993,
    "carriedOver": 0,
-   "films": 264,
-   "requests": 157,
+   "films": 262,
+   "requests": 156,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [
@@ -197,8 +181,8 @@
    "sites": {
     "quatro-cinema-heerlen": {
      "module": "scraper/adapters/indie/quatro.py",
-     "parsed": 116,
-     "inWindow": 100,
+     "parsed": 112,
+     "inWindow": 96,
      "error": "",
      "requests": 1
     },
@@ -232,15 +216,15 @@
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 82,
-     "inWindow": 82,
+     "parsed": 79,
+     "inWindow": 79,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 316,
-     "inWindow": 179,
+     "parsed": 309,
+     "inWindow": 174,
      "error": "",
      "requests": 1
     },
@@ -260,8 +244,8 @@
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 76,
-     "inWindow": 66,
+     "parsed": 74,
+     "inWindow": 64,
      "error": "",
      "requests": 1
     },
@@ -288,8 +272,8 @@
     },
     "museon-omniversum-den-haag": {
      "module": "scraper/adapters/indie/omniversum.py",
-     "parsed": 64,
-     "inWindow": 64,
+     "parsed": 63,
+     "inWindow": 63,
      "error": "",
      "requests": 8
     },
@@ -386,8 +370,8 @@
     },
     "filmhuis-het-doek-lichtenvoorde": {
      "module": "scraper/adapters/indie/hetdoek.py",
-     "parsed": 27,
-     "inWindow": 1,
+     "parsed": 26,
+     "inWindow": 0,
      "error": "",
      "requests": 1
     },
@@ -407,8 +391,8 @@
     },
     "cinecitta-tilburg": {
      "module": "scraper/adapters/indie/cinecitta.py",
-     "parsed": 215,
-     "inWindow": 215,
+     "parsed": 209,
+     "inWindow": 209,
      "error": "",
      "requests": 40
     },
@@ -505,10 +489,10 @@
     },
     "theater-de-fransche-school-culemborg": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 11,
-     "inWindow": 11,
+     "parsed": 10,
+     "inWindow": 10,
      "error": "",
-     "requests": 12
+     "requests": 11
     },
     "theater-de-leest-waalwijk": {
      "module": "scraper/adapters/indie/peppered.py",
@@ -519,8 +503,8 @@
     },
     "westland-theater-de-naald-naaldwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 48,
-     "inWindow": 48,
+     "parsed": 46,
+     "inWindow": 46,
      "error": "",
      "requests": 3
     },
@@ -595,7 +579,7 @@
      "requests": 1
     }
    },
-   "seconds": 180.5
+   "seconds": 182.3
   }
  },
  "possibleDuplicateFilms": [

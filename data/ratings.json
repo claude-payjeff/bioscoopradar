@@ -163,6 +163,12 @@
    "metacritic": 79,
    "rt": 91
   },
+  "clayface": {
+   "imdbId": "tt34890576",
+   "imdb": 7.4,
+   "metacritic": 58,
+   "rt": 77
+  },
   "cleopatra": {
    "imdbId": "tt0056937",
    "imdb": 7.0,
@@ -1443,6 +1449,11 @@
    },
    "checked": "2026-12-20"
   },
+  "audiotourtuschinski|2024": {
+   "match": null,
+   "checked": "2026-12-22",
+   "search": 3
+  },
   "autumnmoon|1992": {
    "match": {
     "imdbId": "tt0105198",
@@ -1659,6 +1670,16 @@
    "checked": "2026-12-22",
    "search": 3,
    "via": "tmdb"
+  },
+  "clayface|2026": {
+   "match": {
+    "imdbId": "tt34890576",
+    "imdb": 7.4,
+    "metacritic": 58,
+    "rt": 77
+   },
+   "checked": "2026-12-22",
+   "search": 3
   },
   "cleopatra|1963": {
    "match": {
@@ -2134,6 +2155,11 @@
     "metacritic": 100,
     "rt": 97
    },
+   "checked": "2026-12-22",
+   "search": 3
+  },
+  "godzillaminuszerojapaneseenglishsubs|2026": {
+   "match": null,
    "checked": "2026-12-22",
    "search": 3
   },
@@ -2646,6 +2672,11 @@
   "luxminixgoshort|2023": {
    "match": null,
    "checked": "2026-12-21",
+   "search": 3
+  },
+  "maatrubhumimaywarrestinpeace|2026": {
+   "match": null,
+   "checked": "2026-12-22",
    "search": 3
   },
   "machinegirl|2008": {
