@@ -15,7 +15,7 @@ the tools keep using it. The browser only needs the day it shows, so this writes
 A page loads films.json and the day it shows, then the other days in the background, so the
 first screen needs a sixth of the data. A film or cinema page loads the days of its film or cinema. Day files of days that are gone are removed.
 
-Run after fetch_posters, fetch_ratings and fetch_trailers: python tools/build_web_data.py
+Run after fetch_posters, fetch_ratings, fetch_languages and fetch_trailers: python tools/build_web_data.py
 """
 import json
 import os
@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = 3
+ASSUMED_OV = "OV?"   # as in scraper/common.py
 DAY_FILE = re.compile(r"\d{4}-\d{2}-\d{2}\.json")
 POSTER = re.compile(r"posters/([0-9a-f]{16})\.webp")
 TRAILER = re.compile(r"[A-Za-z0-9_-]{11}")
@@ -46,10 +47,30 @@ def compact(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
+def settle_version(version: str, stated: set, original: str, kids: bool) -> str:
+    """What the page says about one screening: "NL", "OV", or "" when nobody really knows.
+
+    version   what the cinema says ("OV?": it only marks dubbed screenings, and this isn't marked)
+    stated    the "NL" and "OV" that cinemas state themselves for this film
+    original  the film's original language ("nl", "en", ...; "" when not known)
+
+    A wrong label is worse than none, because people buy tickets on it.
+    """
+    if original == "nl":
+        return "NL"   # several cinemas call a Dutch film with Dutch subtitles "OV"
+    if version in ("NL", "OV"):
+        return version
+    if version == ASSUMED_OV:
+        return "OV" if "NL" not in stated and (original or stated) else ""
+    if stated == {"NL"}:
+        return "NL"
+    # Films for grown-ups are never dubbed here; a children's film may well be.
+    return "OV" if "NL" not in stated and not kids and (original or stated) else ""
+
+
 def language(versions: set) -> str:
-    """Same rule as the page: one version for every screening, else MIX; nothing known: OV."""
-    versions = {v for v in versions if v}
-    return next(iter(versions)) if len(versions) == 1 else ("OV" if not versions else "MIX")
+    """Over all of a film's screenings: the one version, "" when none is known, else MIX."""
+    return next(iter(versions)) if len(versions) == 1 else "MIX"
 
 
 def url_prefix(urls: list) -> str:
@@ -72,6 +93,11 @@ def build(root: Path = ROOT, log=print) -> dict:
     ratings_file = read_json(root / "data" / "ratings.json", {})
     ratings = ratings_file.get("films") or {}
     trailers = read_json(root / "data" / "trailers.json", {}).get("films") or {}
+    originals = read_json(root / "data" / "languages.json", {}).get("films") or {}
+    stated = defaultdict(set)
+    for r in schedule.get("screenings") or []:
+        if isinstance(r, list) and len(r) > 3 and r[3] in ("NL", "OV"):
+            stated[r[0]].add(r[3])
 
     by_day = defaultdict(lambda: defaultdict(list))
     versions, formats, specials = defaultdict(set), set(), set()
@@ -81,8 +107,10 @@ def build(root: Path = ROOT, log=print) -> dict:
         fid, cinema, start, version, url, flags = (list(r) + ["", "", ""])[:6]
         if fid not in (schedule.get("films") or {}):
             continue
+        version = settle_version(version, stated[fid], originals.get(fid) or "",
+                                 bool(schedule["films"][fid].get("isKids")))
         by_day[start[:10]][cinema].append((fid, start, version, url, flags))
-        versions[fid].add(version or "")
+        versions[fid].add(version)
         formats.update(f for f in str(flags or "").split(",") if f and f not in SPECIALS)
         specials.update(f for f in str(flags or "").split(",") if f in SPECIALS)
 
@@ -98,7 +126,8 @@ def build(root: Path = ROOT, log=print) -> dict:
         scores = {k: ratings[fid][k] for k in RATING_KEYS if k in (ratings.get(fid) or {})}
         if scores:
             out["ratings"] = scores
-        out["language"] = language(versions[fid])
+        if language(versions[fid]):
+            out["language"] = language(versions[fid])
         films[fid] = out
 
     days = sorted(by_day)

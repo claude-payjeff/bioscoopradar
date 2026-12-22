@@ -292,14 +292,6 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
         if res.sites:
             status[name]["sites"] = res.sites
 
-    # Fill unknown versions when every known screening of the film (at any cinema) agrees.
-    known: dict[str, set] = {}
-    for r in rows:
-        if r[3]:
-            known.setdefault(r[0], set()).add(r[3])
-    rows = {(r[0], r[1], r[2], next(iter(known[r[0]])), *r[4:]) if not r[3] and len(known.get(r[0], ())) == 1 else r
-            for r in rows}
-
     used_films = {r[0] for r in rows}
     films = {fid: {k: v for k, v in f.items() if v not in (None, "", [], {})} for fid, f in films.items() if fid in used_films}
     for fid, f in films.items():

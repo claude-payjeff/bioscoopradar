@@ -39,7 +39,7 @@ def test_vue_parse_films():
     for s in res.screenings:
         by_film.setdefault(res.films[s.film]["title"], []).append(s)
     assert {s.version for s in by_film["Juf Braaksel en het Meesterbrein"]} == {"NL"}
-    assert {s.version for s in by_film["Avengers: Doomsday"]} == {"OV"}
+    assert {s.version for s in by_film["Avengers: Doomsday"]} == {"OV?"}   # Vue only marks dubbed screenings
     assert all(s.url.startswith("https://www.vuecinemas.nl/kopen/") for s in res.screenings)
     assert any("Infinity Vision" in s.flags for s in by_film["Avengers: Doomsday"])
     assert all(len(s.start) == 16 and s.start[10] == "T" for s in res.screenings)

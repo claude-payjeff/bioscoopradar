@@ -39,7 +39,7 @@ def test_films_and_day_files(tmp_path):
     a, b = meta["films"]["a"], meta["films"]["b"]
     assert a == {"title": "A", "runtime": 100, "synopsis": "S", "poster": "0123456789abcdef",
                  "ratings": {"imdb": 7.4, "rt": 90}, "language": "OV", "on": [0]}   # no source URLs, no IMDb id
-    assert b == {"title": "B", "isKids": True, "language": "NL", "on": [1]}       # bad poster path dropped
+    assert b == {"title": "B", "isKids": True, "language": "NL", "on": [1]}   # "lab" doesn't say, the other cinema does; bad poster path dropped
     assert meta["cinemaDays"] == {"kino": [0, 1], "lab": [1]}
 
     d1 = json.loads((tmp_path / "data" / "days" / "2026-12-21.json").read_text())
@@ -48,7 +48,7 @@ def test_films_and_day_files(tmp_path):
     d2 = json.loads((tmp_path / "data" / "days" / "2026-12-22.json").read_text())
     assert d2["urlPrefix"] == {}                                             # one link: nothing to share
     assert d2["shows"] == {"kino": [["b", "10:00", "NL"]],
-                           "lab": [["b", "11:00", "", "https://lab.example/", "IMAX,3D"], ["b", "14:00", "", None, "qa,voorpremiere"]]}
+                           "lab": [["b", "11:00", "NL", "https://lab.example/", "IMAX,3D"], ["b", "14:00", "NL", None, "qa,voorpremiere"]]}
     assert not (tmp_path / "data" / "days" / "2026-12-01.json").exists()
     assert (tmp_path / "data" / "days" / "notes.txt").exists()
 
@@ -61,11 +61,38 @@ def test_no_ticket_link_but_flags_keeps_its_place(tmp_path):
     build_web_data.build(tmp_path, log=lambda *a: None)
     day = json.loads((tmp_path / "data" / "days" / "2026-12-21.json").read_text())
     assert day["shows"]["kino"] == [["a", "20:30", "", None, "IMAX"], ["a", "22:00", "", "1"], ["a", "23:00", "", "2"]]
-    assert json.loads((tmp_path / "data" / "films.json").read_text())["films"]["a"]["language"] == "OV"
+    assert json.loads((tmp_path / "data" / "films.json").read_text())["films"]["a"].get("language") is None
 
 
 def test_language_over_the_week():
     assert build_web_data.language({"NL"}) == "NL"
     assert build_web_data.language({"NL", "OV"}) == "MIX"
-    assert build_web_data.language({""}) == "OV"
-    assert build_web_data.language({"", "AL"}) == "AL"
+    assert build_web_data.language({"NL", ""}) == "MIX"
+    assert build_web_data.language({""}) == ""
+
+
+def test_what_a_showing_is_labelled():
+    settle = build_web_data.settle_version
+    # A Dutch film is Dutch spoken, also where the cinema says "OV" (Skeer at Vue).
+    assert settle("OV?", {"NL", "OV"}, "nl", False) == settle("OV", {"OV"}, "nl", False) == settle("", set(), "nl", True) == "NL"
+    # What a cinema states itself is kept.
+    assert settle("NL", {"NL", "OV"}, "en", True) == "NL" and settle("OV", {"NL", "OV"}, "en", True) == "OV"
+    # Vue doesn't mark it as dubbed: the original version, unless other cinemas show it dubbed.
+    assert settle("OV?", set(), "en", False) == "OV"
+    assert settle("OV?", {"NL"}, "no", True) == ""
+    assert settle("OV?", set(), "", False) == ""        # nobody knows the film: no guess
+    # The cinema doesn't say.
+    assert settle("", {"NL"}, "en", True) == "NL"
+    assert settle("", {"OV"}, "fr", False) == settle("", set(), "fr", False) == "OV"
+    assert settle("", {"OV"}, "fr", True) == ""         # a children's film may be dubbed
+    assert settle("", {"NL", "OV"}, "en", False) == settle("", set(), "", False) == ""
+
+
+def test_the_original_language_reaches_the_pages(tmp_path):
+    rows = [["skeer", "vue", "2026-12-21T20:30", "OV?", "", ""], ["skeer", "take-ten", "2026-12-21T20:30", "OV", "", ""]]
+    write(tmp_path, "schedule.json", {"films": {"skeer": {"title": "Skeer"}}, "screenings": rows})
+    write(tmp_path, "languages.json", {"films": {"skeer": "nl"}})
+    build_web_data.build(tmp_path, log=lambda *a: None)
+    assert json.loads((tmp_path / "data" / "films.json").read_text())["films"]["skeer"]["language"] == "NL"
+    day = json.loads((tmp_path / "data" / "days" / "2026-12-21.json").read_text())
+    assert day["shows"] == {"vue": [["skeer", "20:30", "NL"]], "take-ten": [["skeer", "20:30", "NL"]]}

@@ -62,21 +62,6 @@ def test_carried_over_film_merges_with_the_same_film_from_a_later_source():
     assert {s[0] for s in screenings} == {"home-alone"}
 
 
-def test_unknown_versions_are_filled_from_agreeing_sources():
-    day = window()[1]
-    vue_res = SourceResult("vue", cinemas={"1003": {"name": "Vue Hilversum", "city": "Hilversum", "chain": "Vue"}},
-                           films={"HO2": {"title": "Dikkie Dik 3"}},
-                           screenings=[Screening("HO2", "1003", f"{day}T10:00", "NL", "", ())])
-    small_res = SourceResult("rsb", cinemas={"filmhuis-bussum": {"legacyId": "filmhuis-bussum"}},
-                               films={"dd": {"title": "Dikkie Dik 3"}, "other": {"title": "Other"}},
-                               screenings=[Screening("dd", "filmhuis-bussum", f"{day}T11:00", "", "", ()),
-                                           Screening("other", "filmhuis-bussum", f"{day}T12:00", "", "", ())])
-    _, screenings, _, _ = run.build({"vue": vue_res, "rsb": small_res}, run.Registry(REG))
-    versions = {(s[0], s[1]): s[3] for s in screenings}
-    assert versions[("dikkie-dik-3", "filmhuis-bussum")] == "NL"
-    assert versions[("other", "filmhuis-bussum")] == ""
-
-
 def test_a_failed_cinema_of_a_working_source_carries_over():
     day = window()[2]
     previous = {"cinemaSources": {"filmhuis-bussum": "rsb", "vue-hilversum": "rsb"}, "films": {"dune": {"title": "Dune"}},

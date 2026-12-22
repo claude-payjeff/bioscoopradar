@@ -44,7 +44,10 @@ class Screening:
     film: str          # film ref within the source
     cinema: str        # cinema ref within the source
     start: str         # local time, "YYYY-MM-DDTHH:MM"
-    version: str = ""  # "NL" = Dutch spoken (dub or Dutch film), "OV" = original with Dutch subtitles, "" = unknown
+    # "NL" = Dutch spoken (dub or Dutch film), "OV" = original version with subtitles, "" = unknown,
+    # ASSUMED_OV = the source only marks dubbed screenings and this one isn't marked.
+    # tools/build_web_data.py turns the last two into what the page shows.
+    version: str = ""
     url: str = ""      # booking / detail link
     flags: tuple = ()  # e.g. ("3D",), ("IMAX",)
 
@@ -56,6 +59,9 @@ def today_nl() -> date:
 def window(days: int = DAYS_AHEAD) -> list[str]:
     start = today_nl()
     return [(start + timedelta(days=i)).isoformat() for i in range(days)]
+
+
+ASSUMED_OV = "OV?"
 
 
 def slugify(text: str) -> str:

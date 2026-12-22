@@ -155,8 +155,8 @@ class Tmdb:
             print(f"  TMDB request failed ({type(e).__name__})")
             return {}
 
-    def movie_id(self, film: dict) -> int | None:
-        """TMDB's number for the film: exactly the same title, year within one."""
+    def movie(self, film: dict) -> dict | None:
+        """TMDB's search result for the film: exactly the same title, year within one."""
         year = film.get("year")
         if not year:
             return None
@@ -171,8 +171,12 @@ class Tmdb:
                     if best is None or abs(cy - year) < abs(best[0] - year):
                         best = (cy, c)
             if best:
-                return int(best[1]["id"])
+                return best[1]
         return None
+
+    def movie_id(self, film: dict) -> int | None:
+        found = self.movie(film)
+        return int(found["id"]) if found else None
 
     def imdb_id(self, film: dict) -> str | None:
         tmdb_id = self.movie_id(film)

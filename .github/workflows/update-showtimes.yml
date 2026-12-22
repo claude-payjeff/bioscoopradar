@@ -82,6 +82,13 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python tools/fetch_ratings.py || echo "::warning::Ratings could not be updated"
 
+      # Each film's original language via TMDB (once per film): a Dutch film is Dutch spoken,
+      # whatever a cinema calls it.
+      - name: Languages
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python tools/fetch_languages.py || echo "::warning::Languages could not be updated"
+
       # A YouTube trailer per film: the cinema's own link, else TMDB (only new films are looked up).
       - name: Trailers
         env:
@@ -136,6 +143,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config core.hooksPath /dev/null   # ignore any hook a scraper run might have left
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          [ -f data/languages.json ] && git add data/languages.json
           git add data/schedule.json data/status.json data/health.json data/linkcheck.json data/posters.json data/ratings.json data/trailers.json data/films.json data/days data/film_redirects.json posters index.html bioscoop film proef privacy/index.html sitemap.xml robots.txt assets/site.css
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"

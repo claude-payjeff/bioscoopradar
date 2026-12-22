@@ -165,11 +165,11 @@ const STRINGS = {
     allOfNL: 'All of NL',
     kidsOnly: 'Kids Films Only', kidsShort: 'Kids films',
     langAll: 'All',
-    nlSpoken: 'NL Spoken',
+    nlSpoken: 'Dutch spoken',
     nlSpokenTitle: 'Dutch spoken: dubbed, or a Dutch film',
-    ovSubtitled: 'OV Subtitled',
-    ovSubtitledTitle: 'Original version with Dutch subtitles',
-    mixTitle: 'Both dubbed (NL) and original-version (OV) screenings',
+    ovSubtitled: 'Original language (OV)',
+    ovSubtitledTitle: 'Original version (OV): in its own language, usually with Dutch subtitles',
+    bothVersions: 'Dutch spoken and original language', versionUnknown: 'Language not stated',
     noDialogue: 'No Dialogue',
     favsOnly: 'Favourites Only', favsShort: 'Favourites',
     cinemas: 'Cinemas',
@@ -267,7 +267,7 @@ const STRINGS = {
     nextFar: v => `Not within ${v.km} km of ${v.place} in the coming days. It is on here:`,
     noMatch: 'No showtimes match your filters',
     noMatchText: 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.',
-    hintKids: 'Kids films only', hintNL: 'NL spoken', hintOV: 'OV subtitled',
+    hintKids: 'Kids films only', hintNL: 'Dutch spoken', hintOV: 'Original language (OV)',
     hintFavs: v => `Favourites (${v.n})`,
     hintPass: v => `${v.name} cinemas`, hintFormat: v => `${v.name} only`,
     passLabel: 'Your film pass', passNone: 'All cinemas',
@@ -322,11 +322,11 @@ const STRINGS = {
     allOfNL: 'Heel Nederland',
     kidsOnly: 'Alleen kinderfilms', kidsShort: 'Kinderfilms',
     langAll: 'Alle',
-    nlSpoken: 'NL gesproken',
+    nlSpoken: 'Nederlands gesproken',
     nlSpokenTitle: 'Nederlands gesproken: nagesynchroniseerd, of een Nederlandse film',
-    ovSubtitled: 'OV ondertiteld',
-    ovSubtitledTitle: 'Originele versie met Nederlandse ondertiteling',
-    mixTitle: 'Zowel Nederlands gesproken (NL) als originele versie (OV)',
+    ovSubtitled: 'Ondertiteld (OV)',
+    ovSubtitledTitle: 'Originele versie (OV): in de eigen taal van de film, meestal met Nederlandse ondertiteling',
+    bothVersions: 'Nederlands gesproken en ondertiteld', versionUnknown: 'Taal niet vermeld',
     noDialogue: 'Zonder dialoog',
     favsOnly: 'Alleen favorieten', favsShort: 'Favorieten',
     cinemas: 'Bioscopen',
@@ -424,7 +424,7 @@ const STRINGS = {
     nextFar: v => `De komende dagen niet binnen ${v.km} km van ${v.place}. Hier draait de film wel:`,
     noMatch: 'Geen voorstellingen met deze filters',
     noMatchText: 'Zet het kinder-, taal- of favorietenfilter uit, zoek verder weg, of kies een andere dag.',
-    hintKids: 'Alleen kinderfilms', hintNL: 'NL gesproken', hintOV: 'OV ondertiteld',
+    hintKids: 'Alleen kinderfilms', hintNL: 'Nederlands gesproken', hintOV: 'Ondertiteld (OV)',
     hintFavs: v => `Favorieten (${v.n})`,
     hintPass: v => `${v.name}-bioscopen`, hintFormat: v => `Alleen ${v.name}`,
     passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
@@ -567,7 +567,8 @@ let DATE_OPTIONS = buildDateOptions();
 const LESS_MOTION = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 function withTransition(update) {
   if (!document.startViewTransition || (LESS_MOTION && LESS_MOTION.matches) || document.hidden) return update();
-  document.startViewTransition(update);
+  // A quick second press skips the first animation; that is fine, not an error.
+  document.startViewTransition(update).ready.catch(() => {});
 }
 
 function renderDateButtons() {
@@ -654,7 +655,8 @@ function compareCinemas(a, b) {
 
 // Internal shape: movies [{ id, title, genres, kijkwijzer, isKids, language, duration, synopsis, url,
 //   ratings, showtimes: [{ cinemaId, day, time, version, url, flags }] }]
-// language is 'NL' / 'OV' / 'AL' when every screening of the week agrees, 'MIX' otherwise
+// language is 'NL' / 'OV' / 'AL' when every screening of the week agrees, 'MIX' when they differ
+// and '' when no cinema says; a screening's version is '' when its language isn't known
 // (worked out by tools/build_web_data.py, since a page may not have loaded every day).
 
 // Schema 3, written by tools/build_web_data.py:
@@ -708,7 +710,7 @@ function movieFor(fid) {
     genres: Array.isArray(f.genres) ? f.genres : [],
     kijkwijzer: f.kijkwijzer || null,
     isKids: !!f.isKids,
-    language: ['NL', 'OV', 'AL', 'MIX'].includes(f.language) ? f.language : 'OV',   // over the whole week
+    language: ['NL', 'OV', 'AL', 'MIX'].includes(f.language) ? f.language : '',   // over the whole week
     duration: Number(f.runtime) || null,
     synopsis: f.synopsis || '',
     url: f.url || '',
@@ -1136,11 +1138,21 @@ function getKijkwijzerBadge(rating) {
   return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}" title="${esc(ageTitle(rating))}">${esc(ageLabel(rating))}</span>`;
 }
 
-function getLanguageBadge(lang) {
-  if (lang === 'NL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/35" title="${esc(t('nlSpokenTitle'))}">${esc(t('nlSpoken'))}</span>`;
-  if (lang === 'MIX') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35" title="${esc(t('mixTitle'))}">NL + OV</span>`;
-  if (lang === 'AL') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/35">${esc(t('noDialogue'))}</span>`;
-  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700" title="${esc(t('ovSubtitledTitle'))}">${esc(t('ovSubtitled'))}</span>`;
+// The language of a showing, in words. Dutch spoken stands out: it is what families look for, and
+// most other showings are subtitled, so that is quiet text. Nothing when the language isn't known.
+function versionName(version) {
+  return version === 'NL' ? t('nlSpoken') : version === 'OV' ? t('ovSubtitled') : version === 'AL' ? t('noDialogue') : '';
+}
+function languageBadge(version) {
+  const name = versionName(version);
+  if (!name) return '';
+  if (version !== 'NL') return `<span class="text-xs text-zinc-400 font-medium whitespace-nowrap"${version === 'OV' ? ` title="${esc(t('ovSubtitledTitle'))}"` : ''}>${esc(name)}</span>`;
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold whitespace-nowrap bg-sky-500/20 text-sky-300 border border-sky-500/35" title="${esc(t('nlSpokenTitle'))}">${esc(name)}</span>`;
+}
+// The one version these showings share, or 'MIX'.
+function languageOf(slots) {
+  const versions = new Set(slots.map(s => s.version || ''));
+  return versions.size > 1 ? 'MIX' : [...versions][0] || '';
 }
 
 function getNormalizedScore(movie) {
@@ -1270,27 +1282,31 @@ function specialBadges(s, short = false) {
   return specialsOf(s).map(f => `<span class="inline-flex items-center px-1.5 rounded bg-amber-500/15 border border-amber-400/40 text-[10px] font-bold text-amber-300 leading-4" title="${esc(t('special_' + f))}">${esc(t((short ? 'specialShort_' : 'special_') + f))}</span>`).join(' ');
 }
 
-// slots: [{ time, version, url, flags }]. The version is marked on a pill only
-// when the film shows in both versions, so single-version films stay clean.
-function timePills(cinema, slots, showVersion = false, movie = null, day = state.date) {
-  const fallback = cinemaLink(cinema);
-  return slots.map(s => {
-    const marks = [];
-    if (showVersion && s.version && s.version !== 'AL') marks.push(s.version);
-    marks.push(...formatsOf(s));
-    const markHtml = (marks.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(marks.join(' · '))}</span>` : '')
-      + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '');
-    const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
-    const ticket = !!s.url && safeUrl(s.url) !== '#';
-    const href = ticket ? safeUrl(s.url) : fallback;
-    return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
-  }).join('') + (movie ? shareButton(movie, cinema, day, '', '-my-1') : '');
+// slots: [{ time, version, url, flags }]. byVersion: the film shows in more than one version, so
+// its times are grouped under the language they are in; otherwise the film's own label says it.
+function timePills(cinema, slots, byVersion = false, movie = null, day = state.date) {
+  const share = movie ? shareButton(movie, cinema, day, '', '-my-1') : '';
+  if (!byVersion) return slots.map(s => timePill(cinema, s, movie)).join('') + share;
+  const groups = ['NL', 'OV', 'AL', ''].map(v => [v, slots.filter(s => (s.version || '') === v)]).filter(([, list]) => list.length);
+  return `<div class="flex flex-col gap-2 min-w-0">${groups.map(([v, list]) => `
+    <div data-version="${v}" class="flex flex-wrap items-center gap-2">
+      ${languageBadge(v) || `<span class="text-xs text-zinc-400 font-medium">${esc(t('versionUnknown'))}</span>`}
+      ${list.map(s => timePill(cinema, s, movie)).join('')}
+    </div>`).join('')}</div>${share}`;
+}
+function timePill(cinema, s, movie) {
+  const formats = formatsOf(s);
+  const markHtml = (formats.length ? ` <span class="text-[10px] font-bold opacity-70">${esc(formats.join(' · '))}</span>` : '')
+    + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '');
+  const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
+  const ticket = !!s.url && safeUrl(s.url) !== '#';
+  const href = ticket ? safeUrl(s.url) : cinemaLink(cinema);
+  return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
 }
 
-// An unknown version counts as OV: almost every film without a marker is.
+// Someone who picks a language wants to be sure of it, so an unknown version matches neither.
 function versionMatches(version) {
-  if (state.language === 'ALL' || version === 'AL') return true;
-  return (version || 'OV') === state.language;
+  return state.language === 'ALL' || version === 'AL' || version === state.language;
 }
 
 // =========================================================================
@@ -1347,8 +1363,7 @@ function getFilteredMovies(date = state.date, anywhere = false) {
     for (const [cid, slots] of byCinema) {
       byCinema.set(cid, [...slots.values()].sort((a, b) => a.time.localeCompare(b.time)));
     }
-    const shown = new Set([...byCinema.values()].flat().map(s => s.version).filter(v => v && v !== 'AL'));
-    const shownLanguage = shown.size > 1 ? 'MIX' : (shown.size === 1 ? [...shown][0] : movie.language);
+    const shownLanguage = languageOf([...byCinema.values()].flat());
 
     let nearestKm = null;
     if (state.location) {
@@ -1357,7 +1372,9 @@ function getFilteredMovies(date = state.date, anywhere = false) {
         if (km != null && (nearestKm == null || km < nearestKm)) nearestKm = km;
       }
     }
-    return { ...movie, language: shownLanguage, byCinema, nearestKm };
+    const versions = [...byCinema.values()].flat().map(s => s.version);
+    const bothVersions = versions.includes('NL') && versions.includes('OV');
+    return { ...movie, language: shownLanguage, bothVersions, byCinema, nearestKm };
   }).filter(Boolean).sort((a, b) => {
     const sortBy = (state.sortBy === 'distance' && !state.location) ? 'rating' : state.sortBy;
     if (sortBy === 'distance') {
@@ -1557,8 +1574,9 @@ function renderMovieCard(movie) {
   const metaHtml = `
             <div class="flex flex-wrap items-center gap-2 mt-2">
               ${getKijkwijzerBadge(movie.kijkwijzer)}
-              ${getLanguageBadge(movie.language)}
+              ${languageBadge(movie.language)}
               ${durationHtml}
+              ${movie.language === 'MIX' && movie.bothVersions ? `<span class="text-xs text-zinc-400 font-medium">${esc(t('bothVersions'))}</span>` : ''}
               <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
             </div>${about}`;
   const sideHtml = `
@@ -1626,7 +1644,9 @@ function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, r
 function renderTheaterCard({ cinema, items }) {
   const rows = items.map(({ movie, times }) => {
     const meta = [];
+    const language = languageOf(times);   // at this cinema
     if (movie.duration) meta.push(t('minutes', { n: movie.duration }));
+    if (language === 'OV') meta.push(t('ovSubtitled'));
     if (movie.genres.length) meta.push(movie.genres.map(genreLabel).join(', '));
     const page = FOCUS_FILM ? '' : filmPageHref(movie);
     const linkTitle = page ? ` title="${esc(t('filmPageLink', { title: movie.title }))}"` : '';
@@ -1645,12 +1665,12 @@ function renderTheaterCard({ cinema, items }) {
             ${title}
             ${scoreChipsHtml(movie.ratings)}
             ${getKijkwijzerBadge(movie.kijkwijzer)}
-            ${getLanguageBadge(movie.language)}
+            ${language === 'NL' ? languageBadge(language) : ''}
           </div>
           ${meta.length ? `<p class="text-xs text-zinc-400 mt-0.5">${esc(meta.join(' · '))}</p>` : ''}
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, movie.language === 'MIX', movie)}</div>
+        <div class="flex flex-wrap items-center gap-2 min-w-0 sm:flex-1 sm:justify-end">${timePills(cinema, times, language === 'MIX', movie)}</div>
       </div>`;
   }).join('');
 
@@ -1793,12 +1813,6 @@ function relativeLabel(at, now = Date.now()) {
   return mins > 180 ? '' : t('inMinutes', { n: mins });
 }
 
-function versionChip(version) {
-  if (version === 'NL') return `<span class="px-1.5 py-px rounded bg-sky-500/20 text-sky-300 border border-sky-500/35 text-[10px] font-bold" title="${esc(t('nlSpokenTitle'))}">NL</span>`;
-  if (version === 'OV') return `<span class="px-1.5 py-px rounded bg-zinc-800 text-zinc-300 border border-zinc-700 text-[10px] font-bold" title="${esc(t('ovSubtitledTitle'))}">OV</span>`;
-  return '';
-}
-
 const SHARE_ICON = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
 const SMALL_STAR = '<svg class="inline w-3 h-3 -mt-0.5 mr-0.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
 
@@ -1837,7 +1851,7 @@ function timelineRow(r, live) {
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-zinc-400">
           <span>${r.fav ? SMALL_STAR : ''}<span class="text-zinc-200 font-medium">${esc(r.cinema.name)}</span>${city ? ` <span class="text-zinc-400">${esc(city)}</span>` : ''}</span>
           ${r.km != null ? `<span class="text-amber-300/80 font-semibold tabular-nums">${formatKm(r.km)}</span>` : ''}
-          ${versionChip(s.version)}
+          ${languageBadge(s.version)}
           ${r.movie.kijkwijzer ? `<span class="text-[10px] font-bold text-zinc-400" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : ''}
           ${flags}
         </div>
@@ -2441,7 +2455,7 @@ function actionButtons(slot, cinema, primaryShare, movie = null) {
 function renderShowing() {
   const { movie, cinema, day, slots, time } = showing;
   const slot = slots.find(s => s.time === time) || slots[0];
-  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
+  const marks = [versionName(slot.version), ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
   const timeChips = slots.length > 1 ? `
     <div class="mt-4">
       <p class="text-xs font-semibold text-zinc-400 mb-1.5">${esc(t('pickTime'))}</p>
@@ -2589,7 +2603,7 @@ function renderSharedShowing() {
   }
   sharedParams.found = { movie, cinema, day: sharedParams.day, slots, time: slot.time };
   const km = distanceTo(cinema.id);
-  const marks = [slot.version && slot.version !== 'AL' ? slot.version : '', ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
+  const marks = [versionName(slot.version), ...formatsOf(slot), ...specialsOf(slot).map(f => t('special_' + f))].filter(Boolean).join(' · ');
   box.innerHTML = `
     <section class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/30 shadow-lg" aria-labelledby="sharedTitle">
       <p class="text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2">${esc(t('sharedShowing'))}</p>

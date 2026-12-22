@@ -9,7 +9,7 @@ later special screenings).
 """
 from __future__ import annotations
 
-from ..common import (PoliteSession, Screening, SourceResult, clean_title, looks_like_kids_film,
+from ..common import (ASSUMED_OV, PoliteSession, Screening, SourceResult, clean_title, looks_like_kids_film,
                       normalize_genres, normalize_kijkwijzer, window)
 
 BASE = "https://www.vuecinemas.nl"
@@ -27,9 +27,10 @@ def parse_cinemas(payload) -> dict:
 
 def session_version(session) -> str:
     langs = {a.get("name") for a in session.get("attributes") or [] if a.get("attributeType") == "Language"}
-    # "Nederlandse Versie" = Dutch spoken (dubbed or a Dutch film). Anything else is
-    # the original version; "Netherlands" there means Dutch subtitles.
-    return "NL" if "Nederlandse Versie" in langs else "OV"
+    # "Nederlandse Versie" = Dutch spoken (dubbed or a Dutch film). "Netherlands" means Dutch
+    # subtitles, but Vue also gives it to Dutch films ('Skeer') and forgets the mark on some dubbed
+    # ones ('Missie Muizenjacht'), so the rest is only probably the original version.
+    return "NL" if "Nederlandse Versie" in langs else ASSUMED_OV
 
 
 def parse_films(cinema_ref: str, payload, days: set, result: SourceResult):
@@ -59,7 +60,7 @@ def parse_films(cinema_ref: str, payload, days: set, result: SourceResult):
                 if start[:10] not in days:
                     continue
                 flags = tuple(sorted({FLAG_NAMES[a["name"]] for a in s.get("attributes") or [] if a.get("name") in FLAG_NAMES}))
-                version = session_version(s) if title_version != "NL" else "NL"
+                version = title_version or session_version(s)
                 url = BASE + s["bookingUrl"] if s.get("bookingUrl") else (f.get("filmUrl") or "")
                 result.screenings.append(Screening(film_ref, cinema_ref, start, version, url, flags))
 
