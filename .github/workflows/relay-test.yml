@@ -1,0 +1,32 @@
+name: Relay test
+
+# Gives the home board real work and says where it gets stuck (scraper/relaytest.py).
+# Run it by hand from the Actions tab; it changes nothing on the site. Takes 5 to 15 minutes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-showtimes   # never at the same time as a scan
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Give the board work
+        shell: bash
+        env:
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
+        run: python -u -m scraper.relaytest | tee -a "$GITHUB_STEP_SUMMARY"
