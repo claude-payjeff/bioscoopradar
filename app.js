@@ -257,8 +257,6 @@ const STRINGS = {
     noCinemasWithin: v => `No cinemas within ${v.km} km`,
     stillAdding: v => `There ${v.n === 1 ? 'is 1 cinema' : `are ${v.n} cinemas`} within ${v.km} km, but we're still adding their programmes. Try a wider radius in the meantime.`,
     tryWider: 'Try a wider radius.',
-    tonight: 'Tonight', tonightTitle: 'Tonight: from 17:00', tonightHead: 'On tonight', tonightText: v => `Screenings ${v.where} from 17:00 that haven't started yet. Tap one for tickets.`,
-    noneTonight: 'Nothing on tonight', nextNearTonight: 'Not tonight. Next showings:',
     dayparts: 'Time of day', part_: 'All day', part_morning: 'Morning', part_afternoon: 'Afternoon', part_evening: 'Evening', part_late: 'Late',
     partTitle_: 'At any time', partTitle_morning: 'Before 12:00', partTitle_afternoon: '12:00 to 17:00', partTitle_evening: 'From 17:00', partTitle_late: 'From 21:00',
     promise: 'Arthouse and small cinemas too · No ads · No account',
@@ -416,8 +414,6 @@ const STRINGS = {
     noCinemasWithin: v => `Geen bioscopen binnen ${v.km} km`,
     stillAdding: v => `Er ${v.n === 1 ? 'is 1 bioscoop' : `zijn ${v.n} bioscopen`} binnen ${v.km} km, maar hun programma’s voegen we nog toe. Probeer intussen een grotere straal.`,
     tryWider: 'Probeer een grotere straal.',
-    tonight: 'Vanavond', tonightTitle: 'Vanavond: vanaf 17:00', tonightHead: 'Vanavond te zien', tonightText: v => `Voorstellingen ${v.where} vanaf 17:00 die nog niet begonnen zijn. Tik erop voor kaartjes.`,
-    noneTonight: 'Vanavond geen voorstellingen', nextNearTonight: 'Niet vanavond. Eerstvolgende voorstellingen:',
     dayparts: 'Tijd van de dag', part_: 'Hele dag', part_morning: 'Ochtend', part_afternoon: 'Middag', part_evening: 'Avond', part_late: 'Laat',
     partTitle_: 'Op elk tijdstip', partTitle_morning: 'Voor 12:00', partTitle_afternoon: '12:00 tot 17:00', partTitle_evening: 'Vanaf 17:00', partTitle_late: 'Vanaf 21:00',
     promise: 'Ook filmhuizen en kleine bioscopen · Geen reclame · Geen account',
@@ -576,16 +572,12 @@ function withTransition(update) {
 
 function renderDateButtons() {
   const container = document.getElementById('dateSelector');
-  // "Vanavond" comes right after "Vandaag": today, from 17:00.
-  container.innerHTML = DATE_OPTIONS.map((opt, i) =>
-    `<button data-date="${opt.iso}" title="${esc(opt.fullLabel)}" class="date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(opt.label)}</button>`
-    + (i === 0 ? `<button data-date="${opt.iso}" data-tonight title="${esc(t('tonightTitle'))}" class="date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(t('tonight'))}</button>` : '')
+  container.innerHTML = DATE_OPTIONS.map(opt =>
+    `<button data-date="${opt.iso}" title="${esc(opt.fullLabel)}" class="date-btn max-sm:flex-auto max-sm:px-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">${esc(opt.label)}</button>`
   ).join('');
   container.querySelectorAll('.date-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       state.date = btn.dataset.date;
-      state.tonight = 'tonight' in btn.dataset;
-      if (state.tonight) state.daypart = '';
       if (dayStatus.get(state.date) === 'failed') dayStatus.delete(state.date);   // try again
       withTransition(render);
     });
@@ -610,7 +602,6 @@ let distanceCache = new Map();    // cinemaId -> km for the current location
 const state = {
   search: '',
   date: DATE_OPTIONS[0].iso,
-  tonight: false,                 // the "Vanavond" button: today, from 17:00
   daypart: '',                    // '' or a DAYPARTS key, on whatever day is chosen
   kidsOnly: false,
   age: '',          // with kidsOnly: '' (up to 9), 'AL', '6', '9' or '12': the oldest Kijkwijzer age shown
@@ -632,7 +623,6 @@ function inDaypart(time, part) {
   const at = time < '05:00' ? `${Number(time.slice(0, 2)) + 24}${time.slice(2)}` : time;
   return at >= DAYPARTS[part][0] && at < DAYPARTS[part][1];
 }
-function tonightOn() { return state.tonight && isToday(state.date); }
 
 function getCinema(id) { return cinemaById.get(id); }
 
@@ -1338,8 +1328,6 @@ function getFilteredMovies(date = state.date, anywhere = false) {
       if (s.day !== date || !versionMatches(s.version)) continue;
       if (!matchesFormat(s)) continue;
       if (!inDaypart(s.time, state.daypart)) continue;
-      // Tonight: not what has started. A film's next showings elsewhere or later may be at any time.
-      if (!anywhere && tonightOn() && (!inDaypart(s.time, 'evening') || (date === state.date && startMs(date, s.time) < Date.now() - STARTED_GRACE_MS))) continue;
       const cinema = getCinema(s.cinemaId);
       if (!cinema) continue;
       if (FOCUS_CINEMA ? cinema.id !== FOCUS_CINEMA : !anywhere && !isInRange(cinema.id)) continue;
@@ -1394,8 +1382,8 @@ function updateControlStyles() {
   document.getElementById('radiusSelect').value = String(state.radiusKm);
 
   document.querySelectorAll('.date-btn').forEach(btn => {
-    const active = btn.dataset.date === state.date && ('tonight' in btn.dataset) === tonightOn();
-    btn.className = `date-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
+    const active = btn.dataset.date === state.date;
+    btn.className = `date-btn max-sm:flex-auto max-sm:px-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'}`;
   });
 
   const toggleOn = 'shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer select-none bg-amber-500/20 border-amber-400 text-amber-300 shadow-lg shadow-amber-500/10';
@@ -1437,7 +1425,7 @@ function updateControlStyles() {
     btn.className = `lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
   });
   document.querySelectorAll('.part-btn').forEach(btn => {
-    const active = btn.dataset.part === (tonightOn() ? 'evening' : state.daypart);
+    const active = btn.dataset.part === state.daypart;
     btn.textContent = t('part_' + btn.dataset.part);
     btn.title = t('partTitle_' + btn.dataset.part);
     btn.setAttribute('aria-pressed', String(active));
@@ -1706,7 +1694,7 @@ function renderEmptyState() {
     title.textContent = t('filmOver');
     text.textContent = t('filmOverText');
   } else {
-    title.textContent = t(tonightOn() ? 'noneTonight' : 'noneThisDay');
+    title.textContent = t('noneThisDay');
     text.textContent = t(canWiden && !FOCUS_CINEMA ? 'noneThisDayWider' : 'noneThisDayText');
   }
   // Only offer what can help: a wider search doesn't change a cinema's own page or a film that
@@ -1737,7 +1725,7 @@ function nextShowingsHtml() {
   const items = [...byCinema.values()]
     .sort((a, b) => (near.length ? a.day.localeCompare(b.day) : 0) || compareCinemas(a.cinema, b.cinema))
     .slice(0, NEXT_CINEMAS);
-  const title = near.length ? tonightOn() ? t('nextNearTonight') : t('nextNear', { day: dayLong(state.date) })
+  const title = near.length ? t('nextNear', { day: dayLong(state.date) })
     : t('nextFar', { km: state.radiusKm, place: placeName(state.location) });
   return `
     <section id="nextShowings" class="bg-cinema-900 border border-cinema-800 rounded-2xl p-4 sm:p-6">
@@ -1795,7 +1783,7 @@ function buildTimeline() {
   const rows = timelineRows(state.date, today ? Date.now() - STARTED_GRACE_MS : null);
   const next = nextDayIso(state.date);
   if (today && rows.length < 8 && !dayLoaded(next)) loadDay(next).then(() => { if (isToday(state.date)) render(true); });
-  const tomorrow = today && !state.tonight && rows.length < 8 ? timelineRows(next, null) : [];
+  const tomorrow = today && rows.length < 8 ? timelineRows(next, null) : [];
   return { today, rows, tomorrow };
 }
 
@@ -1863,7 +1851,7 @@ function renderTimeline({ today, rows, tomorrow }) {
   const where = state.radiusKm ? t('nearPlace', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
   const dayLabel = (DATE_OPTIONS.find(o => o.iso === state.date) || {}).fullLabel || state.date;
   const head = today
-    ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t(tonightOn() ? 'tonightHead' : 'upNext'))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t(tonightOn() ? 'tonightText' : 'upNextText', { where }))}</p>`
+    ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t('upNext'))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('upNextText', { where }))}</p>`
     : `<h2 class="text-xl font-extrabold text-white tracking-tight first-letter:uppercase">${esc(t('dayByTime', { day: dayLabel }))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('dayByTimeText', { where }))}</p>`;
 
   const divider = text => `<div class="pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-zinc-400">${esc(text)}</div>`;
@@ -1917,7 +1905,7 @@ function tickTimeline() {
   if (DATE_OPTIONS[0].iso !== todayIso) {
     const wasToday = state.date === DATE_OPTIONS[0].iso;
     DATE_OPTIONS = buildDateOptions();
-    if (wasToday || !DATE_OPTIONS.some(o => o.iso === state.date)) { state.date = todayIso; state.tonight = false; }
+    if (wasToday || !DATE_OPTIONS.some(o => o.iso === state.date)) state.date = todayIso;
     renderDateButtons();
     render();
     return;
@@ -2075,7 +2063,7 @@ let list = { key: '', items: [], shown: 0, page: CARD_PAGE, byId: new Map() };
 
 function listKey() {
   const loc = state.location ? `${state.location.lat},${state.location.lon}` : '';
-  return JSON.stringify([effectiveView(), state.date, state.tonight, state.daypart, state.search, loc, state.radiusKm, state.language, state.kidsOnly, state.age,
+  return JSON.stringify([effectiveView(), state.date, state.daypart, state.search, loc, state.radiusKm, state.language, state.kidsOnly, state.age,
                          state.favsOnly, state.pass, state.format, state.sortBy, uiLang]);
 }
 
@@ -2777,7 +2765,7 @@ async function init() {
   document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
   document.getElementById('formatSelect').addEventListener('change', e => { state.format = e.target.value; render(); });
   document.querySelectorAll('#kidsAges .age-chip').forEach(btn => btn.addEventListener('click', () => setKidsAge(btn.dataset.age)));
-  document.querySelectorAll('.part-btn').forEach(btn => btn.addEventListener('click', () => { state.daypart = btn.dataset.part; state.tonight = false; render(); }));
+  document.querySelectorAll('.part-btn').forEach(btn => btn.addEventListener('click', () => { state.daypart = btn.dataset.part; render(); }));
   document.querySelectorAll('.pass-btn').forEach(btn => btn.addEventListener('click', () => {
     setPass(btn.dataset.pass);
     renderTheaterModalList();

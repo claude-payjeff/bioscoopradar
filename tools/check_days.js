@@ -1,5 +1,5 @@
-// Checks "Vanavond" and the time-of-day buttons with a made-up programme and a fixed clock.
-// Usage: node tools/check_tonight.js http://localhost:8000   (tests/test_tonight.py runs it)
+// Checks that the seven days fit a phone, and the time-of-day buttons, with a made-up programme and a fixed clock.
+// Usage: node tools/check_days.js http://localhost:8000   (tests/test_days.py runs it)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -33,15 +33,16 @@ const path = require('path');
   const press = async (page, sel) => { await page.evaluate(s => document.querySelector(s).click(), sel); await page.waitForTimeout(300); };
 
   let page = await open('09:00');
-  await press(page, '[data-tonight]');
-  same(await shown(page), '17:00 20:15 21:00 22:30', 'tonight, asked in the morning');
-  check(/Vanavond te zien/.test(await page.locator('main').innerText()), 'the heading says tonight');
-  same(await page.locator('#dateSelector .bg-amber-500').innerText(), 'Vanavond', 'the highlighted day');
-  if (shots) await page.screenshot({ path: `${shots}/tonight.png` });
+  for (const width of [390, 375, 360]) {
+    await page.setViewportSize({ width, height: 664 });
+    const over = await page.evaluate(() => { const d = document.getElementById('dateSelector'); return d.scrollWidth - d.clientWidth; });
+    check(over <= 0, `all seven days fit at ${width}px (${over}px over)`);
+  }
+  await page.setViewportSize({ width: 390, height: 664 });
+  if (shots) await page.screenshot({ path: `${shots}/dates.png` });
   await press(page, '.view-btn[data-view="theater"]');
-  same(await shown(page), '17:00 20:15 21:00 22:30', 'tonight, per cinema');
   await press(page, `[data-date="${days[1]}"]`);
-  same(await shown(page), '00:15 09:00 19:00', 'another day is the whole day again');
+  same(await shown(page), '00:15 09:00 19:00', 'the whole day');
   for (const [part, want] of [['morning', '09:00'], ['afternoon', ''], ['evening', '00:15 19:00'], ['late', '00:15']]) {
     await press(page, `[data-part="${part}"]`);
     same(await shown(page), want, `tomorrow, ${part}`);
@@ -52,19 +53,11 @@ const path = require('path');
   await press(page, '#activeFilterText button');
   same(await shown(page), times[0].join(' '), 'removing the chip shows the whole day');
   await press(page, '#filtersBtn');
-  if (shots) await page.screenshot({ path: `${shots}/tonight-sheet.png` });
+  if (shots) await page.screenshot({ path: `${shots}/days-sheet.png` });
   const wide = await page.evaluate(() => { const g = document.getElementById('dayparts'); return g.scrollWidth - g.clientWidth; });
   check(wide <= 0, `the buttons fit the sheet (${wide}px over)`);
 
-  page = await open('20:30');
-  await press(page, '[data-tonight]');
-  same(await shown(page), '21:00 22:30', 'tonight at 20:30: only what is still to come, nothing of tomorrow');
-  await press(page, '.view-btn[data-view="movie"]');
-  same(await shown(page), '21:00 22:30', 'the same per film');
-  page = await open('23:30');
-  await press(page, '[data-tonight]');
-  check(/Vanavond geen voorstellingen/.test(await page.locator('#emptyState').innerText()), 'nothing left tonight');
   await browser.close();
   if (failures.length) { console.error(failures.map(f => `- ${f}`).join('\n')); process.exit(1); }
-  console.log('tonight ok');
+  console.log('days ok');
 })().catch(e => { console.error(e); process.exit(1); });

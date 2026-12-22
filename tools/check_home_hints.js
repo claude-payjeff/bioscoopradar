@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
   await shot('hint-home');
 
   await page.goto(base + '/bioscoop/amsterdam/', { waitUntil: 'networkidle' });
-  await page.locator('[data-date]:not([data-tonight])').nth(1).click();   // tomorrow: a full day at any hour
+  await page.locator('[data-date]').nth(1).click();   // tomorrow: a full day at any hour
   await page.waitForTimeout(500);
   const tip = page.locator('#favTip');
   const before = () => page.evaluate(() => { let n = 0; for (let e = document.getElementById('favTip'); e; e = e.previousElementSibling) if (e.matches('article, [data-result]')) n++; return n; });
