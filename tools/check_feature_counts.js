@@ -86,6 +86,13 @@ const { chromium } = require('playwright');
       await page.waitForLoadState('networkidle');
       await expect([], 'the next page is not another start');
     }),
+    visit('switch on the privacy page', '/#toggle-goatcounter', {}, async ({ page, expect, click, hits }) => {
+      if (hits.length) failures.push(`the visit that turns counting off was counted: ${JSON.stringify(hits)}`);
+      if (await page.evaluate(() => localStorage.getItem('skipgc')) !== 't') failures.push('counting not turned off');
+      if (page.url().includes('#')) failures.push('the switch stays in the address');
+      await click('footer [data-action="openTransfer"]');
+      await expect([], 'turned off');
+    }),
     visit('owner', film + '?bioscoop=kriterion-amsterdam&dag=2026-12-23&tijd=20:30', { stored: { skipgc: 't' } }, async ({ expect, click }) => {
       await click('#contentContainer [data-action="toggleSaved"]');
       await expect([], 'switched off');

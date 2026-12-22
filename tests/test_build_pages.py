@@ -136,3 +136,22 @@ def test_web_url_only_http():
     assert build_pages.web_url({"website": "javascript:alert(1)"}) == ""
     assert build_pages.web_url({"website": " JavaScript:alert(1)"}) == ""
     assert build_pages.web_url({}) == ""
+
+
+def test_about_and_privacy_say_who_and_how():
+    """What the law and the data's licences ask for: who runs the site, how to object, whom to credit."""
+    about, privacy = ((ROOT / d / "index.html").read_text() for d in ("over", "privacy"))
+    for page in (about, privacy):
+        assert "Jeff" in page and "mailto:info@bioscoopradar.nl" in page and page.count('id="english"') == 1
+    assert about.count("../assets/credits/tmdb.svg") == 2 and (ROOT / "assets/credits/tmdb.svg").exists()
+    assert about.count("not endorsed, certified, or otherwise approved by TMDB") == 2
+    assert about.count("openstreetmap.org/copyright") == 2 and about.count("CC BY-NC 4.0") == 2
+    assert privacy.count("#toggle-goatcounter") == 2 and "artikel 6 lid 1 onder f" in privacy and "Article 6(1)(f)" in privacy
+
+
+def test_every_page_links_to_about(tmp_path):
+    site = make_site(tmp_path)
+    build_pages.build(site)
+    assert '<a href="over/"' in (site / "index.html").read_text()
+    assert '<a href="../../over/"' in (site / "bioscoop/oss/index.html").read_text()
+    assert "<loc>https://bioscoopradar.nl/over/</loc>" in (site / "sitemap.xml").read_text()

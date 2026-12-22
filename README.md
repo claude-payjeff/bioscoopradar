@@ -264,6 +264,10 @@ Then open http://localhost:8000. Opening the file directly (`file://`) won't wor
 - **Privacy page** (`privacy/`, Dutch and English): no cookies, no tracking, anonymous visit counts through GoatCounter, settings kept in the browser's localStorage, location only on click, lookups through PDOK, hosting on GitHub Pages. Keep it accurate when anything changes. It gives info@bioscoopradar.nl as the contact address.
 - **Language:** the site is in Dutch for everyone until a visitor picks English, which is remembered. `?lang=en` also works.
 
+## About and privacy pages
+
+`over/` and `privacy/` are written by hand, in Dutch and English on one page. `over/` says who makes the site and why, where to send corrections or removal requests, and credits the sources (TMDB's terms ask for their logo: `assets/credits/tmdb.svg`, unchanged). `privacy/` names who is responsible, the legal basis for the visitor counts and the switch to turn them off (`#toggle-goatcounter`). Update both when the data or its sources change.
+
 ## Data and licences
 
 - Code: AGPL-3.0 (see `LICENSE`). Anyone may reuse and change it; whoever runs a changed version as a public website must offer its visitors the source code of that version, as this site does with the "Broncode" link in its footer. (Until 21 Dec 2026 the code was GPL-3.0.) The licence covers the code only, not the data and images below.

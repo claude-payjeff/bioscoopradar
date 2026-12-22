@@ -218,6 +218,8 @@ const STRINGS = {
     show: 'Show',
     resetFilters: 'Reset filters',
     searchWider: 'Search wider',
+    countingOff: 'Your visits are no longer counted in this browser.', countingBackOn: 'Your visits are counted again in this browser.',
+    aboutLink: 'About this site',
     kidsLink: 'Kids films in cinemas', kidsPromo: 'Going with children? See all kids films, by age and by town',
     privacyLink: 'Privacy & cookies', transferLink: 'Move settings to another device', transferFailed: 'Could not open this. Please try again.', sourceLink: 'Source code (AGPL)',
     credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location is not stored by us.',
@@ -249,7 +251,7 @@ const STRINGS = {
     imdbTitle: v => `IMDb rating ${v.n}/10: the average of IMDb users' votes`,
     rtTitle: v => `Rotten Tomatoes: ${v.n}% of critics' reviews are positive`,
     scoresCredit: 'Review scores (Metacritic, IMDb, Rotten Tomatoes) via',
-    tmdbCredit: 'This product uses the TMDB API but is not endorsed or certified by',
+    tmdbCredit: 'This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by',
     addFav: 'Add to favourites', removeFav: 'Remove from favourites',
     bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
     cinemasNationwide: v => `${v.n} cinemas across the Netherlands`,
@@ -387,6 +389,8 @@ const STRINGS = {
     show: 'Toon',
     resetFilters: 'Filters wissen',
     searchWider: 'Zoek verder weg',
+    countingOff: 'Je bezoeken worden in deze browser niet meer geteld.', countingBackOn: 'Je bezoeken worden in deze browser weer geteld.',
+    aboutLink: 'Over deze site',
     kidsLink: 'Kinderfilms in de bioscoop', kidsPromo: 'Met kinderen naar de film? Bekijk alle kinderfilms, per leeftijd en per plaats',
     privacyLink: 'Privacy en cookies', transferLink: 'Instellingen overzetten', transferFailed: 'Dit kon niet geopend worden. Probeer het nog eens.', sourceLink: 'Broncode (AGPL)',
     credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie wordt niet door ons opgeslagen.',
@@ -418,7 +422,7 @@ const STRINGS = {
     imdbTitle: v => `IMDb-score ${v.n}/10: het gemiddelde van stemmen door IMDb-gebruikers`,
     rtTitle: v => `Rotten Tomatoes: ${v.n}% van de recensies door critici is positief`,
     scoresCredit: 'Recensiescores (Metacritic, IMDb, Rotten Tomatoes) via',
-    tmdbCredit: 'Dit product gebruikt de TMDB-API maar is niet goedgekeurd of gecertificeerd door',
+    tmdbCredit: 'Deze website gebruikt TMDB en de TMDB-API’s, maar is niet goedgekeurd of gecertificeerd door',
     addFav: 'Toevoegen aan favorieten', removeFav: 'Verwijderen uit favorieten',
     bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
     cinemasNationwide: v => `${v.n} bioscopen in heel Nederland`,
@@ -2932,8 +2936,8 @@ async function applyUrlParams() {
 // One count per page view: the page's path only (no ?plaats=…), the website the visitor came from
 // (its address only), the page title and the screen size. No cookies, nothing stored in the browser.
 // Only on bioscoopradar.nl itself, and never for automated browsers (our own tests).
-// The site owner's own visits: open any page with #toggle-goatcounter at the end of the address to stop
-// counting this browser (and again to start). Same switch and storage key as GoatCounter's own script.
+// Not counted: the privacy page links to #toggle-goatcounter, which stops counting this browser (and
+// starts it again); the site owner uses it too. Same switch and storage key as GoatCounter's own script.
 function storedSkip() {
   try { return localStorage.getItem('skipgc') === 't'; } catch (e) { return false; }
 }
@@ -2943,7 +2947,7 @@ function ownerSwitch() {
     const wasOff = storedSkip();
     if (wasOff) localStorage.removeItem('skipgc'); else localStorage.setItem('skipgc', 't');
     history.replaceState(null, '', location.pathname + location.search);
-    alert(wasOff ? 'GoatCounter telt deze browser weer mee.' : 'GoatCounter telt deze browser niet meer mee.');
+    alert(t(wasOff ? 'countingBackOn' : 'countingOff'));
   } catch (e) { /* no storage */ }
   return true;   // the switching visit itself is never counted
 }

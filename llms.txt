@@ -32,5 +32,6 @@ Bioscoopradar (Dutch for "cinema radar") covers 207 cinemas, from Pathé and Vue
 
 ## About
 
+- [About](https://bioscoopradar.nl/over/): who makes the site and why, and where the data comes from
 - [Privacy](https://bioscoopradar.nl/privacy/): what the site does and doesn't keep
 - [Source code](https://github.com/claude-payjeff/bioscoopradar) (AGPL)

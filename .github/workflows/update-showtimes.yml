@@ -144,7 +144,7 @@ jobs:
           git config core.hooksPath /dev/null   # ignore any hook a scraper run might have left
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           [ -f data/languages.json ] && git add data/languages.json
-          git add data/schedule.json data/status.json data/health.json data/linkcheck.json data/posters.json data/ratings.json data/trailers.json data/films.json data/days data/film_redirects.json posters index.html bioscoop film kinderfilms english-subtitles proef privacy/index.html sitemap.xml robots.txt llms.txt assets/site.css
+          git add data/schedule.json data/status.json data/health.json data/linkcheck.json data/posters.json data/ratings.json data/trailers.json data/films.json data/days data/film_redirects.json posters index.html bioscoop film kinderfilms english-subtitles proef privacy/index.html over/index.html sitemap.xml robots.txt llms.txt assets/site.css
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update showtimes $(date -u +%Y-%m-%d)"
           # If data changed upstream meanwhile, this run's data is the newest: on a

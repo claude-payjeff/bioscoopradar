@@ -390,7 +390,7 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
                         f'<link rel="stylesheet" href="{base}assets/site.css" />')
     page = replace_once(page, '<a href="privacy/"', f'<a href="{base}privacy/"')
-    for folder in (KIDS_DIR, SUBS_DIR):
+    for folder in (KIDS_DIR, SUBS_DIR, "over"):
         page = replace_once(page, f'<a href="{folder}/"', f'<a href="{base}{folder}/"')
     return page
 
@@ -975,6 +975,7 @@ Bioscoopradar (Dutch for "cinema radar") covers {n_cinemas} cinemas, from Pathé
 
 ## About
 
+- [About]({SITE_URL}over/): who makes the site and why, and where the data comes from
 - [Privacy]({SITE_URL}privacy/): what the site does and doesn't keep
 - [Source code](https://github.com/claude-payjeff/bioscoopradar) (AGPL)
 """
@@ -1050,15 +1051,16 @@ def build(root=ROOT):
     test_target = root / TEST_DIR / "index.html"
     test_target.parent.mkdir(exist_ok=True)
     test_target.write_text(test_page())
-    privacy = root / "privacy" / "index.html"
-    if privacy.exists():
-        privacy.write_text(versioned(privacy.read_text(), versions))
+    for page in (root / "privacy" / "index.html", root / "over" / "index.html"):   # written by hand
+        if page.exists():
+            page.write_text(versioned(page.read_text(), versions))
 
     # Every page shows this week's times, so each really changes when they are collected again.
     lastmod = f'<lastmod>{times.updated.isoformat(timespec="seconds")}</lastmod>' if times.updated else ""
     (root / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc>{lastmod}</url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"  <url><loc>{u}</loc>{lastmod}</url>\n" for u in urls)
+        + f"  <url><loc>{SITE_URL}over/</loc></url>\n</urlset>\n")
     (root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
     (root / "llms.txt").write_text(llms_txt(towns, covered, len(playing), times))
     return {"towns": len(towns), "cinemas": sum(1 for u in urls if u.count("/") == 6), "films": len(playing)}
