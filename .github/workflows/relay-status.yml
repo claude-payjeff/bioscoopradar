@@ -1,0 +1,27 @@
+name: Relay status
+
+# Asks the relay mailbox when the home board last checked in (scraper/relaystatus.py).
+# Run it by hand from the Actions tab; it changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Board last seen
+        env:
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
+        run: python -m scraper.relaystatus | tee -a "$GITHUB_STEP_SUMMARY"

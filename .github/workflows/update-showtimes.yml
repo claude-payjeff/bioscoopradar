@@ -108,7 +108,11 @@ jobs:
 
       - name: Summary
         if: always()
+        env:
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
         run: |
+          if [ -n "$RELAY_URL" ]; then python -m scraper.relaystatus >> "$GITHUB_STEP_SUMMARY" || true; echo >> "$GITHUB_STEP_SUMMARY"; fi
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           s = json.load(open("data/status.json"))
