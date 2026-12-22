@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=557df5e381" />
+  <link rel="stylesheet" href="../../assets/site.css?v=05a2e19eb4" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","name":"City of God","url":"https://bioscoopradar.nl/film/city-of-god/","description":"Gewelddadig en flitsend gefilmd epos over het harde leven in de sloppenwijken van Rio de Janeiro.","duration":"PT124M","dateCreated":"2002","image":"https://bioscoopradar.nl/posters/dbe4e1c94d233527.jpg"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -277,6 +277,7 @@
     <div id="setLocationHint" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/25 shadow-lg">
       <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight" data-i18n="whereTitle">Wat draait er bij jou in de buurt?</h2>
       <p class="text-sm text-zinc-300 mt-1 max-w-2xl" data-i18n="whereText">Tik op je stad, gebruik je locatie of typ je postcode. Dan zie je meteen wat er straks begint.</p>
+      <p class="text-xs font-semibold text-amber-200/90 mt-2.5" data-i18n="promise">Ook filmhuizen en kleine bioscopen · Geen reclame · Geen account</p>
       <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
         <button data-action="useMyLocation" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
@@ -291,11 +292,12 @@
     <!-- Active filters: one chip each, tap to remove -->
     <div id="activeFilterNotice" class="hidden mb-4 sm:mb-5 flex flex-wrap items-center gap-1.5 text-xs">
       <span id="activeFilterText" class="contents"></span>
+      <span id="hiddenCinemas" class="hidden px-1 text-zinc-300"></span>
       <button data-action="resetAllFilters" class="px-2 py-1 underline text-zinc-300 hover:text-white font-semibold" data-i18n="resetFilters">Filters wissen</button>
     </div>
 
     <!-- Until a cinema has a star: how to get your own cinemas first -->
-    <div id="favTip" class="hidden mb-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 text-sm text-zinc-300">
+    <div id="favTip" class="hidden flex items-center gap-3 px-4 py-3 rounded-xl bg-cinema-900 border border-cinema-800 text-sm text-zinc-300">
       <svg class="w-5 h-5 shrink-0 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       <p class="flex-1 min-w-0" data-i18n="favTip">Geef de bioscopen waar je vaak komt een ster: dan staan ze voortaan bovenaan.</p>
       <button data-action="openTheaterModal" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition" data-i18n="favTipBtn">Kies bioscopen</button>
@@ -431,6 +433,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "film": "city-of-god", "intro": {"nl": {"title": "City of God in de bioscoop", "text": "Alle voorstellingen van City of God, de dichtstbijzijnde bioscoop eerst. Kies je plaats voor de bioscopen bij jou in de buurt."}, "en": {"title": "City of God in cinemas", "text": "Every screening of City of God, nearest cinema first. Choose your town to see the cinemas near you."}}}</script>
-  <script src="../../app.js?v=99cc43d927"></script>
+  <script src="../../app.js?v=9ba1b735be"></script>
 </body>
 </html>

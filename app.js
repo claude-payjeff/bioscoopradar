@@ -257,6 +257,8 @@ const STRINGS = {
     noCinemasWithin: v => `No cinemas within ${v.km} km`,
     stillAdding: v => `There ${v.n === 1 ? 'is 1 cinema' : `are ${v.n} cinemas`} within ${v.km} km, but we're still adding their programmes. Try a wider radius in the meantime.`,
     tryWider: 'Try a wider radius.',
+    promise: 'Arthouse and small cinemas too · No ads · No account',
+    cinemasHidden: v => `${v.n} cinema${v.n === 1 ? '' : 's'} hidden`,
     noneThisDay: 'No showtimes on this day', noneThisDayText: 'Pick another day.', noneThisDayWider: 'Pick another day, or search wider.',
     filmOver: 'No more showtimes known', filmOverText: 'No cinema has this film in its programme for the coming days.',
     nextNear: v => `Not on ${v.day}. Next showings:`,
@@ -410,6 +412,8 @@ const STRINGS = {
     noCinemasWithin: v => `Geen bioscopen binnen ${v.km} km`,
     stillAdding: v => `Er ${v.n === 1 ? 'is 1 bioscoop' : `zijn ${v.n} bioscopen`} binnen ${v.km} km, maar hun programma’s voegen we nog toe. Probeer intussen een grotere straal.`,
     tryWider: 'Probeer een grotere straal.',
+    promise: 'Ook filmhuizen en kleine bioscopen · Geen reclame · Geen account',
+    cinemasHidden: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'} verborgen`,
     noneThisDay: 'Geen voorstellingen op deze dag', noneThisDayText: 'Kies een andere dag.', noneThisDayWider: 'Kies een andere dag, of zoek verder weg.',
     filmOver: 'Geen voorstellingen meer bekend', filmOverText: 'Geen bioscoop heeft deze film de komende dagen op het programma.',
     nextNear: v => `Niet op ${v.day}. Eerstvolgende voorstellingen:`,
@@ -1794,7 +1798,7 @@ function timelineRow(r, live) {
   const scores = scoreChipsHtml(r.movie.ratings);
   const label = `${r.movie.title}, ${s.time}, ${r.cinema.name}: ${t(hasTicket ? 'tickets' : 'website')}`;
   return `
-    <div data-at="${r.at}" ${live ? 'data-live="1"' : ''}
+    <div data-result data-at="${r.at}" ${live ? 'data-live="1"' : ''}
        class="timeline-row group relative flex items-center gap-3 sm:gap-4 pl-3 sm:pl-4 pr-1.5 sm:pr-2 py-3 rounded-xl bg-cinema-900 border ${r.fav ? 'border-amber-500/30' : 'border-cinema-800'} hover:border-amber-400/70 hover:bg-cinema-850 transition">
       <div class="w-[4.5rem] shrink-0">
         <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
@@ -1920,6 +1924,27 @@ function waitForDay(day, keepTimelineLimit) {
   return false;
 }
 
+// How many cinemas the pass and favourites filters leave out: those that would otherwise be in this
+// list. The pass is remembered between visits, so a cinema must not seem missing because of it.
+function hiddenCinemas() {
+  if (FOCUS_CINEMA || !(state.pass || state.favsOnly)) return 0;
+  const { pass, favsOnly } = state;
+  const inList = () => {
+    // The list by time leaves out what has started; the others show the whole day.
+    const from = effectiveView() === 'now' && isToday(state.date) ? Date.now() - STARTED_GRACE_MS : null;
+    return new Set(timelineRows(state.date, from).map(r => r.cinema.id));
+  };
+  const shown = inList();
+  try {
+    state.pass = '';
+    state.favsOnly = false;
+    return [...inList()].filter(id => !shown.has(id)).length;
+  } finally {
+    state.pass = pass;
+    state.favsOnly = favsOnly;
+  }
+}
+
 function renderResults(keepTimelineLimit) {
   if (!keepTimelineLimit) timelineLimit = TIMELINE_PAGE;
   updateControlStyles();
@@ -1943,6 +1968,11 @@ function renderResults(keepTimelineLimit) {
   document.getElementById('activeFilterText').innerHTML = chips.map(([id, label]) =>
     `<button data-action="removeFilter" data-id="${id}" class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 hover:text-white font-semibold transition" aria-label="${esc(t('removeFilter', { name: label }))}">${esc(label)}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>`
   ).join('');
+
+  const nHidden = hiddenCinemas();
+  const hiddenNote = document.getElementById('hiddenCinemas');
+  hiddenNote.textContent = nHidden ? t('cinemasHidden', { n: nHidden }) : '';
+  hiddenNote.classList.toggle('hidden', !nHidden);
 
   const showEmpty = () => {
     const next = FOCUS_FILM ? nextShowingsHtml() : '';
@@ -2036,9 +2066,10 @@ function showMoreList() {
   list.shown = Math.min(list.items.length, from + list.page);
   const pressed = old && old.contains(document.activeElement);
   if (old) old.remove();
+  const last = container.lastElementChild;
   container.insertAdjacentHTML('beforeend', list.items.slice(from, list.shown).map(f => f()).join('') + moreButton());
   // Pressed with the keyboard: go on at the first new card.
-  if (pressed) { const first = container.children[from]; const link = first && first.querySelector('a, button'); if (link) link.focus(); }
+  if (pressed) { const first = last && last.nextElementSibling; const link = first && first.querySelector('a, button'); if (link) link.focus(); }
   watchMoreButton();
 }
 
@@ -2278,10 +2309,21 @@ function clearAllTheaters() {
 // =========================================================================
 const STORAGE_KEY_FAVTIP = 'bioscoopradar_favtip_v1';
 
+// The tip sits among the results, after the first few, so showtimes come first. The list is drawn
+// anew at every change, which takes the tip out of the page: this keeps hold of it.
+const favTipBox = document.getElementById('favTip');
 function updateFavTip() {
-  const show = !!state.location && !FOCUS_CINEMA && !document.getElementById('nextShowings') && favoriteTheaterIds.size === 0
+  const wanted = !!state.location && !FOCUS_CINEMA && favoriteTheaterIds.size === 0
     && safeStorage.getItem(STORAGE_KEY_FAVTIP) !== 'hidden';
-  document.getElementById('favTip').classList.toggle('hidden', !show);
+  const results = wanted ? document.querySelectorAll('#contentContainer > article, #contentContainer > [data-result]') : [];
+  favTipBox.remove();
+  if (!results.length) return;
+  const after = effectiveView() === 'now' ? 3 : 1;
+  results[Math.min(after, results.length) - 1].after(favTipBox);
+  // Its text may have missed a language switch while it was out of the page.
+  favTipBox.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  favTipBox.querySelector('[data-i18n-aria]').setAttribute('aria-label', t('close'));
+  favTipBox.classList.remove('hidden');
 }
 
 function dismissFavTip() {
