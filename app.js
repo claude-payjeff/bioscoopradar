@@ -282,7 +282,9 @@ const STRINGS = {
     specialShort_sneak: 'Sneak', specialShort_voorpremiere: 'Preview', specialShort_premiere: 'Premiere',
     specialShort_qa: 'Q&A', specialShort_intro: 'Intro',
     filmPageLink: v => `All showtimes of ${v.title}`,
-    yourCinemas: 'Your cinemas', alsoNearby: 'Also nearby',
+    yourCinemas: 'Your cinemas', alsoNearby: 'Also nearby', otherCinemas: 'Other cinemas',
+    inYourCinemas: 'In your cinemas', elsewhere: 'Elsewhere in the Netherlands', atYours: 'in your cinemas',
+    choosePlace: 'Choose a place for films nearby',
     favTip: "Star the cinemas you go to most: they'll be shown first from now on.", favTipBtn: 'Choose cinemas',
     shareShowing: v => `Share or add to calendar: ${v.title} ${v.time}`, share: 'Share', addToCalendar: 'Calendar',
     linkCopied: 'Link copied', pickTime: 'Time',
@@ -447,7 +449,9 @@ const STRINGS = {
     specialShort_sneak: 'Sneak', specialShort_voorpremiere: 'Voorpremière', specialShort_premiere: 'Première',
     specialShort_qa: 'Q&A', specialShort_intro: 'Inleiding',
     filmPageLink: v => `Alle voorstellingen van ${v.title}`,
-    yourCinemas: 'Jouw bioscopen', alsoNearby: 'Ook in de buurt',
+    yourCinemas: 'Jouw bioscopen', alsoNearby: 'Ook in de buurt', otherCinemas: 'Andere bioscopen',
+    inYourCinemas: 'In jouw bioscopen', elsewhere: 'Elders in Nederland', atYours: 'in jouw bioscopen',
+    choosePlace: 'Kies je plaats voor films in de buurt',
     favTip: 'Geef de bioscopen waar je vaak komt een ster: dan staan ze voortaan bovenaan.', favTipBtn: 'Kies bioscopen',
     shareShowing: v => `Delen of in je agenda zetten: ${v.title} ${v.time}`, share: 'Delen', addToCalendar: 'In agenda',
     linkCopied: 'Link gekopieerd', pickTime: 'Tijd',
@@ -657,6 +661,30 @@ function isInRange(cinemaId) {
   if (!state.location || !state.radiusKm) return true;
   const km = distanceTo(cinemaId);
   return km != null && km <= state.radiusKm;
+}
+
+// The home page is about the visitor's own cinemas too, however far away; a town page is about its town.
+const HOME = !PAGE;
+
+// Without a place, the home page opens on the starred cinemas instead of asking for one. Decided when
+// the page opens or the place is cleared, so the first star does not turn the list upside down.
+let openedOnFavorites = false;
+function decideOwnStart() {
+  openedOnFavorites = HOME && !state.location && favoriteTheaterIds.size > 0;
+}
+function ownStart() {
+  return openedOnFavorites && !state.location
+    && (cinemaById.size ? [...favoriteTheaterIds].some(id => cinemaById.has(id)) : favoriteTheaterIds.size > 0);
+}
+// Whether the page has something to show without asking for a place first.
+function placeSettled() { return !!state.location || ownStart(); }
+
+// Whether a cinema belongs in the list: near the chosen place, or starred. By start time without a
+// place only the starred ones (the whole country would be thousands of rows), unless searching.
+function isListed(cinemaId) {
+  if (HOME && favoriteTheaterIds.has(cinemaId)) return true;
+  if (ownStart() && effectiveView() === 'now' && !state.search.trim()) return false;
+  return isInRange(cinemaId);
 }
 
 function compareCinemas(a, b) {
@@ -960,6 +988,7 @@ function setLocation(loc) {
   nextLocationRequest();
   state.location = loc;
   distanceCache = new Map();
+  decideOwnStart();
   locationOpen = false;
   document.getElementById('locationInput').value = displayLabel(loc);
   saveLocation();
@@ -968,13 +997,14 @@ function setLocation(loc) {
 
 function clearLocation() {
   setLocation(null);
+  if (placeSettled()) toggleLocationPanel(true);
   document.getElementById('locationInput').focus();
 }
 
 // Once a place is chosen: one button ("Utrecht · 15 km") that opens the controls, below it on
 // phones and as a menu on wide screens.
 function foldPlace() {
-  const folded = !!state.location;
+  const folded = placeSettled();
   const chip = document.getElementById('locationChip');
   chip.classList.toggle('hidden', !folded);
   chip.classList.toggle('flex', folded);
@@ -986,7 +1016,8 @@ function foldPlace() {
   panel.classList.toggle('place-pop', folded && locationOpen);
   panel.classList.toggle('max-sm:mt-2', folded && locationOpen);
   if (folded) {
-    document.getElementById('locationChipText').textContent =
+    document.getElementById('locationChipChange').classList.toggle('hidden', !state.location);
+    document.getElementById('locationChipText').textContent = !state.location ? t('choosePlace') :
       `${placeName(state.location)} · ${state.radiusKm ? `${state.radiusKm} km` : t('allOfNL')}`;
   }
 }
@@ -999,7 +1030,7 @@ function toggleLocationPanel(open = !locationOpen) {
 }
 
 function focusLocationInput() {
-  if (state.location && !locationOpen) toggleLocationPanel(true);
+  if (placeSettled() && !locationOpen) toggleLocationPanel(true);
   const input = document.getElementById('locationInput');
   input.scrollIntoView({ block: 'center', behavior: 'smooth' });
   input.focus();
@@ -1398,7 +1429,7 @@ function getFilteredMovies(date = state.date, anywhere = false) {
       if (!inDaypart(s.time, state.daypart)) continue;
       const cinema = getCinema(s.cinemaId);
       if (!cinema) continue;
-      if (FOCUS_CINEMA ? cinema.id !== FOCUS_CINEMA : !anywhere && !isInRange(cinema.id)) continue;
+      if (FOCUS_CINEMA ? cinema.id !== FOCUS_CINEMA : !anywhere && !isListed(cinema.id)) continue;
       if (state.favsOnly && !favoriteTheaterIds.has(cinema.id)) continue;
       // A cinema page is about that cinema, whatever pass the visitor has.
       if (state.pass && !FOCUS_CINEMA && !PASSES[state.pass].test(cinema)) continue;
@@ -1511,7 +1542,7 @@ function updateControlStyles() {
   const view = effectiveView();
   document.querySelectorAll('.view-btn').forEach(btn => {
     const active = btn.dataset.view === view;
-    const unavailable = btn.dataset.view === 'now' && !state.location;
+    const unavailable = btn.dataset.view === 'now' && !placeSettled();
     btn.disabled = unavailable;
     btn.title = unavailable ? t('byTimeNeedsLocation') : '';
     btn.className = `view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : unavailable ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-white'}`;
@@ -1527,8 +1558,8 @@ function renderLocationSummary() {
   const summary = document.getElementById('locationSummary');
   const hint = document.getElementById('setLocationHint');
   const coverage = document.getElementById('coverageNotice');
-  hint.classList.toggle('hidden', !!state.location);
-  document.getElementById('filterBar').classList.toggle('max-sm:hidden', !state.location);
+  hint.classList.toggle('hidden', placeSettled());
+  document.getElementById('filterBar').classList.toggle('max-sm:hidden', !placeSettled());
 
   foldPlace();
 
@@ -1821,7 +1852,7 @@ const STARTED_GRACE_MS = 5 * 60 * 1000;   // trailers run first, so a film that 
 let timelineLimit = TIMELINE_PAGE;
 
 // Needs a place: a by-time list of the whole country is no use to anyone.
-function effectiveView() { return state.view === 'now' && !state.location ? 'movie' : state.view; }
+function effectiveView() { return state.view === 'now' && !placeSettled() ? 'movie' : state.view; }
 function isToday(iso) { return iso === toLocalIsoDate(new Date()); }
 function startMs(day, time) { return new Date(`${day}T${time}:00`).getTime(); }
 function nextDayIso(iso) {
@@ -1913,7 +1944,7 @@ function timelineRow(r, live) {
 }
 
 function renderTimeline({ today, rows, tomorrow }) {
-  const where = state.radiusKm ? t('nearPlace', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+  const where = !state.location ? t(state.search.trim() ? 'inNL' : 'atYours') : state.radiusKm ? t('nearPlace', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
   const dayLabel = (DATE_OPTIONS.find(o => o.iso === state.date) || {}).fullLabel || state.date;
   const head = today
     ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t('upNext'))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('upNextText', { where }))}</p>`
@@ -1934,12 +1965,12 @@ function renderTimeline({ today, rows, tomorrow }) {
   };
   // Starred cinemas first, each part in time order. Only when there is something in both parts.
   const favRows = rows.filter(r => r.fav);
-  if (favRows.length && favRows.length < rows.length) {
+  if (favRows.length && (favRows.length < rows.length || !state.location)) {
     const section = text => `<h3 class="pt-4 text-base font-extrabold text-white">${esc(text)}</h3>`;
     parts.push(section(t('yourCinemas')));
     add(favRows, today);
-    if (shown < timelineLimit) {
-      parts.push(`<div class="mt-4 border-t border-cinema-800"></div>`, section(t('alsoNearby')));
+    if (shown < timelineLimit && favRows.length < rows.length) {
+      parts.push(`<div class="mt-4 border-t border-cinema-800"></div>`, section(t(state.location ? 'alsoNearby' : 'otherCinemas')));
       lastHour = null;
       add(rows.filter(r => !r.fav), today);
     }
@@ -2034,6 +2065,8 @@ function hiddenCinemas() {
   }
 }
 
+const listHeading = text => `<h2 class="text-lg font-extrabold text-white tracking-tight">${esc(text)}</h2>`;
+
 function renderResults(keepTimelineLimit) {
   if (!keepTimelineLimit) timelineLimit = TIMELINE_PAGE;
   updateControlStyles();
@@ -2094,7 +2127,14 @@ function renderResults(keepTimelineLimit) {
 
   if (view === 'movie') {
     summary.textContent = t('nFilms', { n: filtered.length });
-    showList(container, filtered.map(movie => () => renderMovieCard(movie)), CARD_PAGE, filtered);
+    // Without a place: what is on in the visitor's own cinemas first, then the rest of the country.
+    const isOwn = movie => [...movie.byCinema.keys()].some(id => favoriteTheaterIds.has(id));
+    const own = ownStart() ? filtered.filter(isOwn) : [];
+    const films = own.length ? [...own, ...filtered.filter(m => !isOwn(m))] : filtered;
+    const split = own.length > 0 && own.length < films.length;
+    showList(container, films.map((movie, i) => () =>
+      (split && i === 0 ? listHeading(t('inYourCinemas')) : '') + (split && i === own.length ? listHeading(t('elsewhere')) : '') + renderMovieCard(movie)
+    ), CARD_PAGE, films);
   } else {
     const byCinema = new Map();
     for (const movie of filtered) {
@@ -2108,9 +2148,8 @@ function renderResults(keepTimelineLimit) {
     // Starred cinemas come first (compareCinemas); name both parts when there are both.
     const nFav = grouped.filter(g => favoriteTheaterIds.has(g.cinema.id)).length;
     const split = nFav > 0 && nFav < grouped.length;
-    const heading = text => `<h2 class="text-lg font-extrabold text-white tracking-tight">${esc(text)}</h2>`;
     showList(container, grouped.map((g, i) => () =>
-      (split && i === 0 ? heading(t('yourCinemas')) : '') + (split && i === nFav ? heading(t('alsoNearby')) : '') + renderTheaterCard(g)
+      (split && i === 0 ? listHeading(t('yourCinemas')) : '') + (split && i === nFav ? listHeading(t(state.location ? 'alsoNearby' : 'otherCinemas')) : '') + renderTheaterCard(g)
     ), THEATER_PAGE, filtered);
   }
 }
@@ -2299,7 +2338,7 @@ let openMenu = '';
 function setMenu(name, refocus = false) {
   const was = openMenu;
   openMenu = name;
-  if (name && locationOpen && state.location) toggleLocationPanel(false);
+  if (name && locationOpen && placeSettled()) toggleLocationPanel(false);
   for (const [key, [pop, btn, arrow]] of Object.entries(MENUS)) {
     document.getElementById(pop).classList.toggle('is-open', key === name);
     document.getElementById(btn).setAttribute('aria-expanded', String(key === name));
@@ -2316,7 +2355,7 @@ function closeMenusOutside(e) {
   if (isPhone()) return;
   const inside = ids => ids.some(id => e.composedPath().includes(document.getElementById(id)));
   if (openMenu && !inside(MENUS[openMenu].slice(0, 2))) setMenu('');
-  if (locationOpen && state.location && !inside(['locationPanel', 'locationChip']) && !e.target.closest('[data-action="focusLocationInput"]')) toggleLocationPanel(false);
+  if (locationOpen && placeSettled() && !inside(['locationPanel', 'locationChip']) && !e.target.closest('[data-action="focusLocationInput"]')) toggleLocationPanel(false);
 }
 
 // The age chips and the sorting sit in the sheet on phones, and in the bar on wide screens.
@@ -2329,7 +2368,7 @@ function placeControls() {
 
 // On phones the search field folds away once a place is chosen; it stays open while it holds a search.
 function updateSearchBox() {
-  const foldable = !!state.location;
+  const foldable = placeSettled();
   const shown = !foldable || searchOpen || !!state.search;
   document.getElementById('searchBox').classList.toggle('max-sm:hidden', !shown);
   const toggle = document.getElementById('searchToggle');
@@ -2365,7 +2404,7 @@ function renderTheaterModalList() {
   const rangeOnly = document.getElementById('modalInRangeOnly').checked && state.location && state.radiusKm;
   const list = cinemas
     .filter(c => !q || c.name.toLowerCase().includes(q) || (c.city || '').toLowerCase().includes(q))
-    .filter(c => q || !rangeOnly || isInRange(c.id))
+    .filter(c => q || !rangeOnly || isInRange(c.id) || favoriteTheaterIds.has(c.id))
     .filter(c => !state.pass || PASSES[state.pass].test(c))
     .sort(compareCinemas);
   const shown = list.slice(0, 150);
@@ -2980,6 +3019,7 @@ async function init() {
   countVisit();
   applyStaticText();
   loadPersistedState();
+  decideOwnStart();
   placeControls();
   foldPlace();
   renderDateButtons();
@@ -3014,7 +3054,7 @@ async function init() {
     else if (!document.getElementById('theaterModal').classList.contains('hidden')) closeTheaterModal();
     else if (filterSheetOpen) setFilterSheet(false);
     else if (openMenu) setMenu('', true);
-    else if (locationOpen && state.location) { toggleLocationPanel(false); document.getElementById('locationChip').focus({ preventScroll: true }); }
+    else if (locationOpen && placeSettled()) { toggleLocationPanel(false); document.getElementById('locationChip').focus({ preventScroll: true }); }
   });
   // Turning a phone sideways can make the screen wide enough for the filter bar.
   window.matchMedia(PHONE_QUERY).addEventListener('change', () => { setFilterSheet(false); setMenu(''); placeControls(); updateControlStyles(); });
@@ -3027,6 +3067,7 @@ async function init() {
     const films = loadFilms();
     askDayEarly(state.date);
     await Promise.all([cinemasLoaded, films, applyUrlParams()]);
+    decideOwnStart();   // the address may name a place
     readSharedParams();
     const first = FOCUS_FILM || FOCUS_CINEMA ? focusDays() : [state.date];
     // A film or cinema page: when it has showings on its first day, the other days can come later.
