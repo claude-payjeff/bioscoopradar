@@ -19,8 +19,8 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=8f76bd241d" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"City of Wesopa","url":"https://bioscoopradar.nl/bioscoop/weesp/city-of-wesopa-weesp/","geo":{"@type":"GeoCoordinates","latitude":52.308857,"longitude":5.039817},"address":{"@type":"PostalAddress","addressLocality":"Weesp","addressCountry":"NL","streetAddress":"Herengracht 23","postalCode":"1382AG"},"sameAs":"https://wesopa.nl/programma/"}</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=0be72e6a4b" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bioscoopradar.nl/bioscoop/weesp/city-of-wesopa-weesp/#bioscoop","@type":"MovieTheater","name":"City of Wesopa","url":"https://bioscoopradar.nl/bioscoop/weesp/city-of-wesopa-weesp/","geo":{"@type":"GeoCoordinates","latitude":52.308857,"longitude":5.039817},"address":{"@type":"PostalAddress","addressLocality":"Weesp","addressCountry":"NL","streetAddress":"Herengracht 23","postalCode":"1382AG"},"sameAs":"https://wesopa.nl/programma/"},{"@type":"ScreeningEvent","name":"Toutes directions in City of Wesopa","startDate":"2026-12-27T15:00:00+01:00","workPresented":{"@type":"Movie","name":"Toutes directions","url":"https://bioscoopradar.nl/film/toutes-directions/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/weesp/city-of-wesopa-weesp/#bioscoop","name":"City of Wesopa","address":{"@type":"PostalAddress","addressLocality":"Weesp","addressCountry":"NL","streetAddress":"Herengracht 23","postalCode":"1382AG"}},"offers":{"@type":"Offer","url":"https://secure.ticketunie.com/Widgets/408/357/TicketShop/277786/?lang=nl&theme=Wesopa"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -378,8 +378,14 @@
         <h2 class="text-lg font-bold text-white mb-2">City of Wesopa</h2>
         <p class="text-zinc-400">Herengracht 23, 1382AG Weesp</p>
         <p class="mt-1"><a href="https://wesopa.nl/programma/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Website van City of Wesopa</a></p>
-        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in City of Wesopa</h2>
-        <p class="text-zinc-400 leading-relaxed max-sm:leading-9"><a href="../../../film/toutes-directions/" class="text-zinc-300 hover:text-amber-400">Toutes directions</a></p>
+        <h2 class="text-lg font-bold text-white mt-8 mb-1">Programma deze week</h2>
+        <details data-programme-day="2026-12-27" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Zondag 27 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/toutes-directions/" class="text-zinc-200 hover:text-amber-400">Toutes directions</a>: <span class="tabular-nums">15:00</span></li>
+          </ul>
+        </details>
+        <p class="mt-2 text-zinc-400 text-xs">Filmtijden bijgewerkt op <time datetime="2026-12-22T16:36+01:00">dinsdag 22 december 2026 om 16:36</time>. Kijk voor kaartjes en wijzigingen bij de bioscoop.</p>
       </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Bioscopen in de buurt</h2>
@@ -470,6 +476,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "city-of-wesopa-weesp", "intro": {"nl": {"title": "City of Wesopa: filmagenda", "text": "Het programma van City of Wesopa in Weesp, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "City of Wesopa: what's on", "text": "The programme of City of Wesopa in Weesp, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=27bfe07b28"></script>
+  <script src="../../../app.js?v=aa6916eea6"></script>
 </body>
 </html>

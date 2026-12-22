@@ -19,8 +19,8 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=8f76bd241d" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"Arto Theater","url":"https://bioscoopradar.nl/bioscoop/schoonhoven/arto-theater-schoonhoven/","geo":{"@type":"GeoCoordinates","latitude":51.944765,"longitude":4.853738},"address":{"@type":"PostalAddress","addressLocality":"Schoonhoven","addressCountry":"NL","streetAddress":"Het Klooster 5","postalCode":"2871BJ"},"sameAs":"https://artotheater.nl/programma/"}</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=0be72e6a4b" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bioscoopradar.nl/bioscoop/schoonhoven/arto-theater-schoonhoven/#bioscoop","@type":"MovieTheater","name":"Arto Theater","url":"https://bioscoopradar.nl/bioscoop/schoonhoven/arto-theater-schoonhoven/","geo":{"@type":"GeoCoordinates","latitude":51.944765,"longitude":4.853738},"address":{"@type":"PostalAddress","addressLocality":"Schoonhoven","addressCountry":"NL","streetAddress":"Het Klooster 5","postalCode":"2871BJ"},"sameAs":"https://artotheater.nl/programma/"},{"@type":"ScreeningEvent","name":"Buurman & Buurman - Experimenteren Er Op Los in Arto Theater","startDate":"2026-12-27T14:00:00+01:00","workPresented":{"@type":"Movie","name":"Buurman & Buurman - Experimenteren Er Op Los","url":"https://bioscoopradar.nl/film/buurman-buurman-experimenteren-er-op-los/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/schoonhoven/arto-theater-schoonhoven/#bioscoop","name":"Arto Theater","address":{"@type":"PostalAddress","addressLocality":"Schoonhoven","addressCountry":"NL","streetAddress":"Het Klooster 5","postalCode":"2871BJ"}},"offers":{"@type":"Offer","url":"https://tickets.artotheater.nl/nl-NL/Show/Details/Buurman-Buurman-Experimenteren-Er-Op-Los--Buurman-Buurman-Experimenteren-Er-Op-Los--27-dec-917"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -378,8 +378,14 @@
         <h2 class="text-lg font-bold text-white mb-2">Arto Theater</h2>
         <p class="text-zinc-400">Het Klooster 5, 2871BJ Schoonhoven</p>
         <p class="mt-1"><a href="https://artotheater.nl/programma/" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Website van Arto Theater</a></p>
-        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in Arto Theater</h2>
-        <p class="text-zinc-400 leading-relaxed max-sm:leading-9"><a href="../../../film/buurman-buurman-experimenteren-er-op-los/" class="text-zinc-300 hover:text-amber-400">Buurman &amp; Buurman - Experimenteren Er Op Los</a></p>
+        <h2 class="text-lg font-bold text-white mt-8 mb-1">Programma deze week</h2>
+        <details data-programme-day="2026-12-27" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Zondag 27 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/buurman-buurman-experimenteren-er-op-los/" class="text-zinc-200 hover:text-amber-400">Buurman &amp; Buurman - Experimenteren Er Op Los</a>: <span class="tabular-nums">14:00</span></li>
+          </ul>
+        </details>
+        <p class="mt-2 text-zinc-400 text-xs">Filmtijden bijgewerkt op <time datetime="2026-12-22T16:36+01:00">dinsdag 22 december 2026 om 16:36</time>. Kijk voor kaartjes en wijzigingen bij de bioscoop.</p>
       </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Bioscopen in de buurt</h2>
@@ -470,6 +476,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "arto-theater-schoonhoven", "intro": {"nl": {"title": "Arto Theater: filmagenda", "text": "Het programma van Arto Theater in Schoonhoven, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Arto Theater: what's on", "text": "The programme of Arto Theater in Schoonhoven, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=27bfe07b28"></script>
+  <script src="../../../app.js?v=aa6916eea6"></script>
 </body>
 </html>

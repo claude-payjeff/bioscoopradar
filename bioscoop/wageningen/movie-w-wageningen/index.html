@@ -19,8 +19,8 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=8f76bd241d" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"Movie W","url":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/","geo":{"@type":"GeoCoordinates","latitude":51.966327,"longitude":5.672578},"address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"},"sameAs":"https://movie-w.nl"}</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=0be72e6a4b" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/#bioscoop","@type":"MovieTheater","name":"Movie W","url":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/","geo":{"@type":"GeoCoordinates","latitude":51.966327,"longitude":5.672578},"address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"},"sameAs":"https://movie-w.nl"},{"@type":"ScreeningEvent","name":"Minotaur in Movie W","startDate":"2026-12-22T20:00:00+01:00","workPresented":{"@type":"Movie","name":"Minotaur","url":"https://bioscoopradar.nl/film/minotaur/","duration":"PT142M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/#bioscoop","name":"Movie W","address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"}}},{"@type":"ScreeningEvent","name":"All of a Sudden in Movie W","startDate":"2026-12-23T20:00:00+01:00","workPresented":{"@type":"Movie","name":"All of a Sudden","url":"https://bioscoopradar.nl/film/all-of-a-sudden/","duration":"PT196M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/#bioscoop","name":"Movie W","address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"}}},{"@type":"ScreeningEvent","name":"Minotaur in Movie W","startDate":"2026-12-26T20:00:00+01:00","workPresented":{"@type":"Movie","name":"Minotaur","url":"https://bioscoopradar.nl/film/minotaur/","duration":"PT142M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/#bioscoop","name":"Movie W","address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"}}},{"@type":"ScreeningEvent","name":"As It Is in Heaven in Movie W","startDate":"2026-12-27T20:00:00+01:00","workPresented":{"@type":"Movie","name":"As It Is in Heaven","url":"https://bioscoopradar.nl/film/as-it-is-in-heaven/","duration":"PT132M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/#bioscoop","name":"Movie W","address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"}}},{"@type":"ScreeningEvent","name":"Minotaur in Movie W","startDate":"2026-12-29T20:00:00+01:00","workPresented":{"@type":"Movie","name":"Minotaur","url":"https://bioscoopradar.nl/film/minotaur/","duration":"PT142M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/wageningen/movie-w-wageningen/#bioscoop","name":"Movie W","address":{"@type":"PostalAddress","addressLocality":"Wageningen","addressCountry":"NL","streetAddress":"Wilhelminaweg 3A","postalCode":"6703CC"}}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -378,8 +378,38 @@
         <h2 class="text-lg font-bold text-white mb-2">Movie W</h2>
         <p class="text-zinc-400">Wilhelminaweg 3A, 6703CC Wageningen</p>
         <p class="mt-1"><a href="https://movie-w.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Website van Movie W</a></p>
-        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in Movie W</h2>
-        <p class="text-zinc-400 leading-relaxed max-sm:leading-9"><a href="../../../film/all-of-a-sudden/" class="text-zinc-300 hover:text-amber-400">All of a Sudden</a> · <a href="../../../film/as-it-is-in-heaven/" class="text-zinc-300 hover:text-amber-400">As It Is in Heaven</a> · <a href="../../../film/minotaur/" class="text-zinc-300 hover:text-amber-400">Minotaur</a></p>
+        <h2 class="text-lg font-bold text-white mt-8 mb-1">Programma deze week</h2>
+        <details data-programme-day="2026-12-22" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Dinsdag 22 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/minotaur/" class="text-zinc-200 hover:text-amber-400">Minotaur</a>: <span class="tabular-nums">20:00 (ondertiteld)</span></li>
+          </ul>
+        </details>
+        <details data-programme-day="2026-12-23" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Woensdag 23 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/all-of-a-sudden/" class="text-zinc-200 hover:text-amber-400">All of a Sudden</a>: <span class="tabular-nums">20:00 (ondertiteld)</span></li>
+          </ul>
+        </details>
+        <details data-programme-day="2026-12-26" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Zaterdag 26 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/minotaur/" class="text-zinc-200 hover:text-amber-400">Minotaur</a>: <span class="tabular-nums">20:00 (ondertiteld)</span></li>
+          </ul>
+        </details>
+        <details data-programme-day="2026-12-27" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Zondag 27 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/as-it-is-in-heaven/" class="text-zinc-200 hover:text-amber-400">As It Is in Heaven</a>: <span class="tabular-nums">20:00 (ondertiteld)</span></li>
+          </ul>
+        </details>
+        <details data-programme-day="2026-12-29" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Dinsdag 29 december <span class="font-normal text-zinc-400">· 1 film</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/minotaur/" class="text-zinc-200 hover:text-amber-400">Minotaur</a>: <span class="tabular-nums">20:00 (ondertiteld)</span></li>
+          </ul>
+        </details>
+        <p class="mt-2 text-zinc-400 text-xs">Filmtijden bijgewerkt op <time datetime="2026-12-22T16:36+01:00">dinsdag 22 december 2026 om 16:36</time>. Kijk voor kaartjes en wijzigingen bij de bioscoop.</p>
       </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Andere bioscopen in Wageningen</h2>
@@ -471,6 +501,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "movie-w-wageningen", "intro": {"nl": {"title": "Movie W: filmagenda", "text": "Het programma van Movie W in Wageningen, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Movie W: what's on", "text": "The programme of Movie W in Wageningen, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=27bfe07b28"></script>
+  <script src="../../../app.js?v=aa6916eea6"></script>
 </body>
 </html>

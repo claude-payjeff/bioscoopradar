@@ -19,8 +19,8 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=8f76bd241d" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"DRU Cultuurfabriek","url":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/","geo":{"@type":"GeoCoordinates","latitude":51.895183,"longitude":6.383739},"address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"},"sameAs":"https://www.dru-industriepark.nl/agenda"}</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=0be72e6a4b" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/#bioscoop","@type":"MovieTheater","name":"DRU Cultuurfabriek","url":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/","geo":{"@type":"GeoCoordinates","latitude":51.895183,"longitude":6.383739},"address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"},"sameAs":"https://www.dru-industriepark.nl/agenda"},{"@type":"ScreeningEvent","name":"Bings Kerstfeest en andere verhalen in DRU Cultuurfabriek","startDate":"2026-12-23T10:30:00+01:00","workPresented":{"@type":"Movie","name":"Bings Kerstfeest en andere verhalen","url":"https://bioscoopradar.nl/film/bings-kerstfeest-en-andere-verhalen/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/#bioscoop","name":"DRU Cultuurfabriek","address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"}},"offers":{"@type":"Offer","url":"https://websitedru.shop.eventgoose.com/events/L3DYVM4rKKgOBJn4"}},{"@type":"ScreeningEvent","name":"Midden in de Winternacht in DRU Cultuurfabriek","startDate":"2026-12-23T15:00:00+01:00","workPresented":{"@type":"Movie","name":"Midden in de Winternacht","url":"https://bioscoopradar.nl/film/midden-in-de-winternacht/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/#bioscoop","name":"DRU Cultuurfabriek","address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"}},"offers":{"@type":"Offer","url":"https://websitedru.shop.eventgoose.com/events/5r6PGEob00eMLvKw"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -378,8 +378,15 @@
         <h2 class="text-lg font-bold text-white mb-2">DRU Cultuurfabriek</h2>
         <p class="text-zinc-400">Hutteweg 24, 7071BV Ulft</p>
         <p class="mt-1"><a href="https://www.dru-industriepark.nl/agenda" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Website van DRU Cultuurfabriek</a></p>
-        <h2 class="text-lg font-bold text-white mt-8 mb-3">Films deze week in DRU Cultuurfabriek</h2>
-        <p class="text-zinc-400 leading-relaxed max-sm:leading-9"><a href="../../../film/bings-kerstfeest-en-andere-verhalen/" class="text-zinc-300 hover:text-amber-400">Bings Kerstfeest en andere verhalen</a> · <a href="../../../film/midden-in-de-winternacht/" class="text-zinc-300 hover:text-amber-400">Midden in de Winternacht</a></p>
+        <h2 class="text-lg font-bold text-white mt-8 mb-1">Programma deze week</h2>
+        <details data-programme-day="2026-12-23" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Woensdag 23 december <span class="font-normal text-zinc-400">· 2 films</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/bings-kerstfeest-en-andere-verhalen/" class="text-zinc-200 hover:text-amber-400">Bings Kerstfeest en andere verhalen</a>: <span class="tabular-nums">10:30</span></li>
+            <li><a href="../../../film/midden-in-de-winternacht/" class="text-zinc-200 hover:text-amber-400">Midden in de Winternacht</a>: <span class="tabular-nums">15:00</span></li>
+          </ul>
+        </details>
+        <p class="mt-2 text-zinc-400 text-xs">Filmtijden bijgewerkt op <time datetime="2026-12-22T16:36+01:00">dinsdag 22 december 2026 om 16:36</time>. Kijk voor kaartjes en wijzigingen bij de bioscoop.</p>
       </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Bioscopen in de buurt</h2>
@@ -470,6 +477,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "dru-cultuurfabriek-ulft", "intro": {"nl": {"title": "DRU Cultuurfabriek: filmagenda", "text": "Het programma van DRU Cultuurfabriek in Ulft, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "DRU Cultuurfabriek: what's on", "text": "The programme of DRU Cultuurfabriek in Ulft, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=27bfe07b28"></script>
+  <script src="../../../app.js?v=aa6916eea6"></script>
 </body>
 </html>

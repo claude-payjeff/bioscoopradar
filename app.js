@@ -2973,6 +2973,9 @@ function openPoster(id) {
 window.addEventListener('beforeinstallprompt', e => e.preventDefault());
 
 async function init() {
+  // The week programme under a cinema's times was written when they were collected: hide days gone by.
+  const today = toLocalIsoDate(new Date());
+  document.querySelectorAll('[data-programme-day]').forEach(el => { if (el.dataset.programmeDay < today) el.remove(); });
   takeHandoff();
   countVisit();
   applyStaticText();

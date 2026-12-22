@@ -1,0 +1,34 @@
+# Bioscoopradar
+
+> Dutch cinema listings: which films play near you, in the 142 towns in the Netherlands that have a cinema, with showtimes and direct ticket links. Free, no ads, no cookies, no account. In Dutch, with an English switch.
+
+Bioscoopradar (Dutch for "cinema radar") covers 207 cinemas, from Pathé and Vue to independent film houses, and 340 films this week. Showtimes come from the cinemas' own programmes and are normally collected once a day. Last collected: 2026-12-22 16:36 (Dutch time). Each page says when its times were collected. Programmes can change: the cinema's own site decides.
+
+## Where to find what
+
+- What plays in a town: https://bioscoopradar.nl/bioscoop/<town>/ (for example https://bioscoopradar.nl/bioscoop/utrecht/)
+- A cinema's programme for the week, with times: https://bioscoopradar.nl/bioscoop/<town>/<cinema>/
+- Where a film plays: https://bioscoopradar.nl/film/<film>/
+- Every page: https://bioscoopradar.nl/sitemap.xml
+
+"NL" or "Nederlands gesproken" means spoken in Dutch; "OV" or "ondertiteld" means the original language, usually with Dutch subtitles.
+
+## Largest towns
+
+- [Bioscoop Amsterdam](https://bioscoopradar.nl/bioscoop/amsterdam/)
+- [Bioscoop Den Haag](https://bioscoopradar.nl/bioscoop/den-haag/)
+- [Bioscoop Rotterdam](https://bioscoopradar.nl/bioscoop/rotterdam/)
+- [Bioscoop Utrecht](https://bioscoopradar.nl/bioscoop/utrecht/)
+- [Bioscoop Eindhoven](https://bioscoopradar.nl/bioscoop/eindhoven/)
+- [Bioscoop Groningen](https://bioscoopradar.nl/bioscoop/groningen/)
+- [Bioscoop Amersfoort](https://bioscoopradar.nl/bioscoop/amersfoort/)
+- [Bioscoop Arnhem](https://bioscoopradar.nl/bioscoop/arnhem/)
+- [Bioscoop Breda](https://bioscoopradar.nl/bioscoop/breda/)
+- [Bioscoop Haarlem](https://bioscoopradar.nl/bioscoop/haarlem/)
+- [Bioscoop Leiden](https://bioscoopradar.nl/bioscoop/leiden/)
+- [Bioscoop Nijmegen](https://bioscoopradar.nl/bioscoop/nijmegen/)
+
+## About
+
+- [Privacy](https://bioscoopradar.nl/privacy/): what the site does and doesn't keep
+- [Source code](https://github.com/claude-payjeff/bioscoopradar) (AGPL)
