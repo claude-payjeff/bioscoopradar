@@ -109,7 +109,7 @@ def fetch(fetcher=None) -> SourceResult:
             catalogue = {}
 
         matrix_paths = {ref: f"/cinema/{ref}/shows" for ref in result.cinemas}
-        matrices = fetcher.get_many(list(matrix_paths.values()))
+        matrices = getattr(fetcher, "get_large", fetcher.get_many)(list(matrix_paths.values()))
         cells = []
         for ref, path in matrix_paths.items():
             try:

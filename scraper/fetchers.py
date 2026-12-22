@@ -67,6 +67,9 @@ class DirectFetcher:
             return dict(pool.map(one, unique))
 
 
+LARGE_AT_ONCE = 5   # cinema programmes the home board fetches in one go, see RelayFetcher.get_large
+
+
 class RelayError(RuntimeError):
     pass
 
@@ -140,6 +143,21 @@ class RelayFetcher:
                 self._call("POST", "clear", params={"batch": batch})
             except RelayError:
                 pass
+
+    def get_large(self, paths: list[str]) -> dict[str, Reply]:
+        """get_many for big answers, a few at a time. The board takes up to 25 requests and keeps the
+        answers on its flash until it has them all: 25 cinema programmes (about 1.8 MB, Dec 2026) don't
+        fit, and then it tries the same 25 again and again. Five are about 360 KB."""
+        unique = list(dict.fromkeys(paths))
+        out: dict[str, Reply] = {}
+        for i in range(0, len(unique), LARGE_AT_ONCE):
+            got = self.get_many(unique[i:i + LARGE_AT_ONCE])
+            out.update(got)
+            if not any(r.status for r in got.values()):   # the board has gone quiet: don't wait for the rest
+                why = next(iter(got.values())).error
+                out.update({p: Reply(error=why) for p in unique if p not in out})
+                break
+        return out
 
     def _collect(self, batch, by_url, gave_up: str = "") -> dict[str, Reply]:
         out, after = {}, 0
