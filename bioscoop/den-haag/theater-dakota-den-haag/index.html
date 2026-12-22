@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=946669b927" />
+  <link rel="stylesheet" href="../../../assets/site.css?v=5129fe1798" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"Theater Dakota","url":"https://bioscoopradar.nl/bioscoop/den-haag/theater-dakota-den-haag/","geo":{"@type":"GeoCoordinates","latitude":52.051789,"longitude":4.269891},"address":{"@type":"PostalAddress","addressLocality":"Den Haag","addressCountry":"NL","streetAddress":"Zuidlarenstraat 57","postalCode":"2545VP"},"sameAs":"http://www.theaterdakota.nl"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -181,14 +181,22 @@
             </button>
           </div>
 
-          <button id="kidsToggle" data-action="toggleKidsFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
-            <span class="text-base leading-none" aria-hidden="true">🧸</span>
-            <span class="sm:hidden" data-i18n="kidsShort">Kinderfilms</span><span class="hidden sm:inline" data-i18n="kidsOnly">Alleen kinderfilms</span>
-            <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
-          </button>
+          <div id="kidsGroup" class="kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl">
+            <button id="kidsToggle" data-action="toggleKidsFilter" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap font-semibold border transition cursor-pointer select-none">
+              <span class="text-base leading-none" aria-hidden="true">🧸</span>
+              <span class="sm:hidden" data-i18n="kidsShort">Kinderfilms</span><span class="hidden sm:inline" data-i18n="kidsOnly">Alleen kinderfilms</span>
+              <span id="kidsStatusDot" class="w-2 h-2 rounded-full bg-zinc-600 transition"></span>
+            </button>
+            <div id="kidsAges" class="kids-ages hidden items-center gap-1 pr-1" role="group" aria-labelledby="kidsAgesLabel">
+              <span id="kidsAgesLabel" class="text-xs font-semibold text-amber-200/80 px-1 whitespace-nowrap" data-i18n="kidsAgeAsk">Hoe oud?</span>
+              <button type="button" class="age-chip" data-age="">Alle</button>
+              <button type="button" class="age-chip" data-age="AL">2–5</button>
+              <button type="button" class="age-chip" data-age="6">6–8</button>
+              <button type="button" class="age-chip" data-age="9">9–11</button>
+              <button type="button" class="age-chip" data-age="12">12+</button>
+            </div>
+          </div>
 
-          <label for="ageSelect" class="sr-only" data-i18n="ageLabel">Leeftijd</label>
-          <select id="ageSelect" class="hidden bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer"></select>
 
           <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
             <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
@@ -425,6 +433,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "theater-dakota-den-haag", "intro": {"nl": {"title": "Theater Dakota: filmagenda", "text": "Het programma van Theater Dakota in Den Haag, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Theater Dakota: what's on", "text": "The programme of Theater Dakota in Den Haag, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=ad4c722bd7"></script>
+  <script src="../../../app.js?v=ecd4899d39"></script>
 </body>
 </html>

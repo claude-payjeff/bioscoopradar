@@ -35,6 +35,7 @@ const STORAGE_KEY_FAVS = 'bioscoopradar_favorites_v1';
 const STORAGE_KEY_LOC = 'bioscoopradar_location_v1';
 const STORAGE_KEY_VIEW = 'bioscoopradar_view_v1';
 const STORAGE_KEY_PASS = 'bioscoopradar_pass_v1';
+const STORAGE_KEY_KIDS_AGE = 'bioscoopradar_kids_age_v1';
 
 // Film passes: a visitor with one only wants the cinemas where it works.
 const PASSES = {
@@ -264,9 +265,8 @@ const STRINGS = {
     passLabel: 'Your film pass', passNone: 'All cinemas',
     passHint: 'Only show cinemas where your pass works. Saved in this browser.',
     formatLabel: 'Screen format', formatAll: 'All formats',
-    ageLabel: 'Age', ageAny: 'Any age', ageAL: 'All ages (AL)', ageUpTo: v => `Suitable for age ${v.n}`,
-    ageUnknown: 'Age unknown',
-    ageSelectTitle: 'Kijkwijzer age rating. Kids films without one are included.',
+    kidsAgeAsk: 'How old?', kidsAgeAll: 'All', kidsAgeHint: v => `age ${v.r}`,
+    kidsAgeTitle: v => v.k ? `Kids films rated Kijkwijzer ${v.k}, and those without a rating` : 'Kids films up to Kijkwijzer 9, and those without a rating',
     specialGroup: 'Special screenings', specialAll: 'All special screenings',
     special_sneak: 'Sneak preview', special_voorpremiere: 'Preview', special_premiere: 'Premiere',
     special_qa: 'With Q&A', special_intro: 'With introduction',
@@ -414,9 +414,8 @@ const STRINGS = {
     passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
     passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
     formatLabel: 'Zaalformaat', formatAll: 'Alle formaten',
-    ageLabel: 'Leeftijd', ageAny: 'Elke leeftijd', ageAL: 'Voor iedereen (AL)', ageUpTo: v => `Geschikt voor ${v.n} jaar`,
-    ageUnknown: 'Leeftijd onbekend',
-    ageSelectTitle: 'Kijkwijzer-leeftijd. Kinderfilms zonder leeftijd tellen mee.',
+    kidsAgeAsk: 'Hoe oud?', kidsAgeAll: 'Alle', kidsAgeHint: v => `${v.r} jaar`,
+    kidsAgeTitle: v => v.k ? `Kinderfilms met Kijkwijzer ${v.k}, en die zonder leeftijd` : 'Kinderfilms tot en met Kijkwijzer 9, en die zonder leeftijd',
     specialGroup: 'Bijzondere voorstellingen', specialAll: 'Alle bijzondere voorstellingen',
     special_sneak: 'Sneak preview', special_voorpremiere: 'Voorpremière', special_premiere: 'Première',
     special_qa: 'Met Q&A', special_intro: 'Met inleiding',
@@ -519,7 +518,7 @@ function setUiLang(lang) {
   renderDateButtons();
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (!document.getElementById('loadingState').classList.contains('hidden')) return;
-  renderAgeOptions();
+  renderAgeChips();
   renderFormatOptions();
   renderFooter();
   render();
@@ -588,7 +587,7 @@ const state = {
   search: '',
   date: DATE_OPTIONS[0].iso,
   kidsOnly: false,
-  age: '',          // '' any, 'AL', '6' ... '16' (at most that Kijkwijzer age), '?' (no age known)
+  age: '',          // with kidsOnly: '' (up to 9), 'AL', '6', '9' or '12': the oldest Kijkwijzer age shown
   language: 'ALL',
   favsOnly: false,
   pass: '',                       // '' or a PASSES key; remembered
@@ -829,6 +828,8 @@ function loadPersistedState() {
   if (PAGE && PAGE.place) state.location = { ...PAGE.place, source: 'town' };
   const savedPass = safeStorage.getItem(STORAGE_KEY_PASS);
   if (savedPass && PASSES[savedPass]) state.pass = savedPass;
+  const savedAge = safeStorage.getItem(STORAGE_KEY_KIDS_AGE);
+  if (KID_AGES.some(([k]) => k === savedAge)) state.age = savedAge;
   const savedView = safeStorage.getItem(STORAGE_KEY_VIEW);
   if (['now', 'movie', 'theater'].includes(savedView)) state.view = savedView;
   // A film page lists its cinemas, a cinema page its programme (not saved as the visitor's choice).
@@ -1269,19 +1270,18 @@ function versionMatches(version) {
 // =========================================================================
 // FILTERING
 // =========================================================================
-// Kijkwijzer ages in order. A film fits an age choice when its rating is at most that age.
-// Many films have no rating at any cinema; one the cinema itself calls a kids film still
-// counts (otherwise half the children's programme would vanish), the rest are under '?'.
+// The kids films filter. Kijkwijzer ages in order; the chips under "Kinderfilms" ask the child's
+// age and show films rated up to the matching age: 2–5 AL, 6–8 up to 6, 9–11 up to 9, 12+ up to 12.
+// With no age picked a kids film is rated 9 at most, so a family film rated 12 or 16 by a cinema
+// never shows up as a children's film. Kids films that no cinema rates stay in at every age.
 const AGES = ['AL', '6', '9', '12', '14', '16'];
-const AGE_CHOICES = ['AL', '6', '9', '12'];   // the menu sits with the kids films filter
+const KID_AGES = [['AL', '2–5'], ['6', '6–8'], ['9', '9–11'], ['12', '12+']];
 function suitsAge(movie, age) {
-  const rated = AGES.indexOf(String(movie.kijkwijzer || ''));
-  const has = movie.kijkwijzer != null && movie.kijkwijzer !== '';
-  if (age === '?') return !has;
-  if (!has) return !!movie.isKids;
-  return rated >= 0 && rated <= AGES.indexOf(age);
+  if (movie.kijkwijzer == null || movie.kijkwijzer === '') return true;
+  const rated = AGES.indexOf(String(movie.kijkwijzer));
+  return rated >= 0 && rated <= AGES.indexOf(age || '9');
 }
-function ageName(age) { return age === '?' ? t('ageUnknown') : age === 'AL' ? t('ageAL') : t('ageUpTo', { n: age }); }
+function kidsAgeRange(age) { const hit = KID_AGES.find(([k]) => k === age); return hit ? hit[1] : ''; }
 function getFilteredMovies(date = state.date) {
   const q = state.search.trim().toLowerCase();
 
@@ -1289,8 +1289,7 @@ function getFilteredMovies(date = state.date) {
     if (FOCUS_FILM && movie.id !== FOCUS_FILM) return null;
     const isKidsRating = ['AL', '6', '9'].includes(String(movie.kijkwijzer));
     const isKidsGenre = movie.genres.some(g => ['family', 'kids', 'animation'].includes(g.toLowerCase()));
-    if (state.kidsOnly && !(movie.isKids || (isKidsRating && isKidsGenre))) return null;
-    if (state.age && !suitsAge(movie, state.age)) return null;
+    if (state.kidsOnly && !((movie.isKids || (isKidsRating && isKidsGenre)) && suitsAge(movie, state.age))) return null;
 
     const movieMatch = !q ||
       movie.title.toLowerCase().includes(q) ||
@@ -1372,16 +1371,23 @@ function updateControlStyles() {
   document.getElementById('cinemasBtnLabel').textContent = pass ? pass.short : t('cinemas');
   document.getElementById('passDot').classList.toggle('hidden', !pass);
   // Phones: the Filters button counts the filters in use (the search has its own field).
-  const nActive = [state.kidsOnly, !!state.age, state.language !== 'ALL', state.favsOnly, !!pass, !!state.format].filter(Boolean).length;
+  const nActive = [state.kidsOnly, state.language !== 'ALL', state.favsOnly, !!pass, !!state.format].filter(Boolean).length;
   document.getElementById('filtersBtn').className = `sm:hidden max-[379px]:px-2.5 ${nActive ? toggleOn : toggleOff}`;
   const filterCount = document.getElementById('filterCount');
   filterCount.textContent = nActive;
   filterCount.classList.toggle('hidden', !nActive);
   updateSearchBox();
 
-  const ageSelect = document.getElementById('ageSelect');
-  ageSelect.value = state.age;
-  ageSelect.className = `${state.kidsOnly ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer ${state.age ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
+  const kidsGroup = document.getElementById('kidsGroup');
+  kidsGroup.className = `kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl ${state.kidsOnly ? 'bg-amber-500/10 ring-1 ring-amber-400/40 p-1' : ''}`;
+  const kidsAges = document.getElementById('kidsAges');
+  kidsAges.classList.toggle('hidden', !state.kidsOnly);
+  kidsAges.classList.toggle('flex', state.kidsOnly);
+  kidsAges.querySelectorAll('.age-chip').forEach(btn => {
+    const on = btn.dataset.age === state.age;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.className = `age-chip px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition ${on ? 'bg-amber-500 text-zinc-950' : 'text-amber-100/80 hover:text-white hover:bg-amber-500/20'}`;
+  });
   const formatSelect = document.getElementById('formatSelect');
   formatSelect.value = state.format;
   formatSelect.className = `${formatSelect.options.length > 1 ? '' : 'hidden '}border text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer ${state.format ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-cinema-950 border-cinema-700 text-zinc-200'}`;
@@ -1867,8 +1873,7 @@ function renderResults(keepTimelineLimit) {
 
   // Every filter in use is a chip above the results; tapping one removes that filter only.
   const chips = [];
-  if (state.kidsOnly) chips.push(['kids', t('hintKids')]);
-  if (state.age) chips.push(['age', ageName(state.age)]);
+  if (state.kidsOnly) chips.push(['kids', state.age ? `${t('hintKids')} · ${t('kidsAgeHint', { r: kidsAgeRange(state.age) })}` : t('hintKids')]);
   if (state.language !== 'ALL') chips.push(['lang', t(state.language === 'NL' ? 'hintNL' : 'hintOV')]);
   if (state.favsOnly) chips.push(['favs', t('hintFavs', { n: favoriteTheaterIds.size })]);
   if (state.pass && !FOCUS_CINEMA) chips.push(['pass', t('hintPass', { name: PASSES[state.pass].short })]);
@@ -2016,8 +2021,15 @@ function renderFooter() {
 // =========================================================================
 // INTERACTIONS
 // =========================================================================
-// The age menu belongs to the kids films filter: it shows only while that is on, and goes with it.
-function toggleKidsFilter() { state.kidsOnly = !state.kidsOnly; if (!state.kidsOnly) state.age = ''; render(); }
+// The age chips belong to the kids films filter and show only while it is on. The age picked is
+// kept in this browser (localStorage), so a parent finds it set the next time.
+function toggleKidsFilter() { state.kidsOnly = !state.kidsOnly; render(); }
+function setKidsAge(age) {
+  state.age = age;
+  if (age) safeStorage.setItem(STORAGE_KEY_KIDS_AGE, age);
+  else safeStorage.removeItem(STORAGE_KEY_KIDS_AGE);
+  render();
+}
 function toggleFavFilter() { state.favsOnly = !state.favsOnly; render(); }
 
 function toggleFavorite(cinemaId) {
@@ -2043,7 +2055,6 @@ function clearSearch() {
 function resetAllFilters() {
   state.search = '';
   state.kidsOnly = false;
-  state.age = '';
   state.language = 'ALL';
   state.favsOnly = false;
   state.format = '';
@@ -2053,8 +2064,7 @@ function resetAllFilters() {
 }
 
 function removeFilter(id) {
-  if (id === 'kids') { state.kidsOnly = false; state.age = ''; }
-  else if (id === 'age') state.age = '';
+  if (id === 'kids') state.kidsOnly = false;
   else if (id === 'lang') state.language = 'ALL';
   else if (id === 'favs') state.favsOnly = false;
   else if (id === 'pass') setPass('');
@@ -2167,11 +2177,12 @@ function setPass(pass) {
 }
 
 // The format menu lists only formats that have screenings in this week's schedule.
-function renderAgeOptions() {
-  const el = document.getElementById('ageSelect');
-  el.title = t('ageSelectTitle');
-  el.innerHTML = ['', ...AGE_CHOICES, '?'].map(a => `<option value="${a}">${esc(a ? ageName(a) : t('ageAny'))}</option>`).join('');
-  el.value = state.age;
+function renderAgeChips() {
+  document.querySelectorAll('#kidsAges .age-chip').forEach(btn => {
+    const age = btn.dataset.age;
+    btn.textContent = age ? kidsAgeRange(age) : t('kidsAgeAll');
+    btn.title = t('kidsAgeTitle', { k: age === 'AL' ? 'AL' : age ? `AL–${age}` : '' });
+  });
 }
 
 function renderFormatOptions() {
@@ -2619,7 +2630,7 @@ async function init() {
   document.addEventListener('visibilitychange', tickTimeline);
   document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; render(); });
   document.getElementById('formatSelect').addEventListener('change', e => { state.format = e.target.value; render(); });
-  document.getElementById('ageSelect').addEventListener('change', e => { state.age = e.target.value; render(); });
+  document.querySelectorAll('#kidsAges .age-chip').forEach(btn => btn.addEventListener('click', () => setKidsAge(btn.dataset.age)));
   document.querySelectorAll('.pass-btn').forEach(btn => btn.addEventListener('click', () => {
     setPass(btn.dataset.pass);
     renderTheaterModalList();
@@ -2653,7 +2664,7 @@ async function init() {
   document.getElementById('loadingState').classList.add('hidden');
   document.getElementById('locationInput').value = displayLabel(state.location);
   if (state.location) saveLocation();
-  renderAgeOptions();
+  renderAgeChips();
   renderFormatOptions();
   if ((FOCUS_FILM || FOCUS_CINEMA) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
   renderFooter();

@@ -59,6 +59,10 @@ details > summary::-webkit-details-marker { display: none; }
   .filter-panel.is-open > button,
   .filter-panel.is-open > select { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
   .filter-panel.is-open > .seg { display: flex; }
+  .filter-panel.is-open > .kids-group { display: flex; flex-direction: column; align-items: stretch; }
+  .filter-panel.is-open > .kids-group > button { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
+  .filter-panel.is-open .kids-ages.flex { padding: .125rem .25rem .25rem; }
+  .filter-panel.is-open .kids-ages .age-chip { flex: 1 1 0; padding-top: .5rem; padding-bottom: .5rem; }
   .filter-panel.is-open > .seg > button { flex: 1 1 0; padding-top: .625rem; padding-bottom: .625rem; }
   .filter-panel.is-open .sheet-foot {
     position: sticky; bottom: 0; gap: .625rem; margin: .25rem -1rem 0;
