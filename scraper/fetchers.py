@@ -95,6 +95,10 @@ class RelayFetcher:
                 r = self.http.request(method, self.mailbox, params=params, timeout=60, **kw)
                 if r.status_code == 200:
                     return r
+                # The web host answers 429 now and then when calls come quickly: wait and ask again.
+                if r.status_code in (429, 502, 503, 504) and attempt < 2:
+                    time.sleep(float(r.headers.get("Retry-After") or 0) or 5 * (attempt + 1))
+                    continue
                 raise RelayError(f"mailbox {action}: HTTP {r.status_code} {r.text[:200]}")
             except requests.RequestException as e:
                 if attempt == 2:
