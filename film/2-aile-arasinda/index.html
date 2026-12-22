@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=00037fabea" />
+  <link rel="stylesheet" href="../../assets/site.css?v=a56728d45e" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","name":"2 Aile Arasında","url":"https://bioscoopradar.nl/film/2-aile-arasinda/","description":"Fikret (Fiko) en Solmaz zijn na de gebeurtenissen uit de eerste film een echte familie geworden.","duration":"PT138M","genre":["Comedy","Family"],"dateCreated":"2026","image":"https://bioscoopradar.nl/posters/f314c47e501035bd.jpg"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -150,7 +150,7 @@
         <p id="locationSummary" class="text-xs text-zinc-400 font-medium"></p>
       </div>
         </div>
-        <div id="dateSelector" class="max-sm:order-first flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5 sm:h-10"></div>
+        <div id="dateSelector" class="max-sm:order-first flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5 min-h-[2.375rem] sm:h-10"></div>
       </div>
     </div>
   </section>
@@ -301,7 +301,8 @@
     </div>
 
     <!-- Loading -->
-    <div id="loadingState" class="py-20 text-center text-sm text-zinc-400" data-i18n="loading">Bioscopen en voorstellingen laden…</div>
+    <!-- A screen high while loading, so the text below it does not jump when the showtimes arrive -->
+    <div id="loadingState" class="min-h-screen py-20 text-center text-sm text-zinc-400" data-i18n="loading">Bioscopen en voorstellingen laden…</div>
 
     <!-- No location yet -->
     <div id="setLocationHint" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/25 shadow-lg">
@@ -477,6 +478,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "film": "2-aile-arasinda", "intro": {"nl": {"title": "2 Aile Arasında in de bioscoop", "text": "Alle voorstellingen van 2 Aile Arasında, de dichtstbijzijnde bioscoop eerst. Kies je plaats voor de bioscopen bij jou in de buurt."}, "en": {"title": "2 Aile Arasında in cinemas", "text": "Every screening of 2 Aile Arasında, nearest cinema first. Choose your town to see the cinemas near you."}}}</script>
-  <script src="../../app.js?v=7c8b7c44ef"></script>
+  <script src="../../app.js?v=01f2bc0a07"></script>
 </body>
 </html>

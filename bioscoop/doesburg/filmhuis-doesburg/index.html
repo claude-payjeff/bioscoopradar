@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../../assets/site.css?v=00037fabea" />
+  <link rel="stylesheet" href="../../../assets/site.css?v=a56728d45e" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"Filmhuis Doesburg","url":"https://bioscoopradar.nl/bioscoop/doesburg/filmhuis-doesburg/","geo":{"@type":"GeoCoordinates","latitude":52.013176,"longitude":6.134217},"address":{"@type":"PostalAddress","addressLocality":"Doesburg","addressCountry":"NL","streetAddress":"Kloostertuin 10","postalCode":"6981DT"},"sameAs":"https://filmhuis-doesburg.nl/"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -149,7 +149,7 @@
         <p id="locationSummary" class="text-xs text-zinc-400 font-medium"></p>
       </div>
         </div>
-        <div id="dateSelector" class="max-sm:order-first flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5 sm:h-10"></div>
+        <div id="dateSelector" class="max-sm:order-first flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0 gap-0.5 min-h-[2.375rem] sm:h-10"></div>
       </div>
     </div>
   </section>
@@ -300,7 +300,8 @@
     </div>
 
     <!-- Loading -->
-    <div id="loadingState" class="py-20 text-center text-sm text-zinc-400" data-i18n="loading">Bioscopen en voorstellingen laden…</div>
+    <!-- A screen high while loading, so the text below it does not jump when the showtimes arrive -->
+    <div id="loadingState" class="min-h-screen py-20 text-center text-sm text-zinc-400" data-i18n="loading">Bioscopen en voorstellingen laden…</div>
 
     <!-- No location yet -->
     <div id="setLocationHint" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/25 shadow-lg">
@@ -469,6 +470,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "filmhuis-doesburg", "intro": {"nl": {"title": "Filmhuis Doesburg: filmagenda", "text": "Het programma van Filmhuis Doesburg in Doesburg, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Filmhuis Doesburg: what's on", "text": "The programme of Filmhuis Doesburg in Doesburg, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=7c8b7c44ef"></script>
+  <script src="../../../app.js?v=01f2bc0a07"></script>
 </body>
 </html>

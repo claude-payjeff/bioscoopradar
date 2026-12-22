@@ -807,6 +807,16 @@ function addDay(day, data) {
 }
 
 // Fetches a day once (again after a failure). A day without a file has no screenings.
+// Asks for a day's file before the list of films says it exists. Today's nearly always does, and on a
+// slow connection this saves a round trip; loadDay() uses the answer.
+const earlyDays = new Map();
+const fetchDay = day => fetch(`${CONFIG.daysUrl}${day}.json`, { cache: 'no-cache' });
+function askDayEarly(day) {
+  const answer = fetchDay(day);
+  answer.catch(() => {});   // loadDay() reports it
+  earlyDays.set(day, answer);
+}
+
 function loadDay(day) {
   if (dayLoads.has(day)) return dayLoads.get(day);
   const load = (async () => {
@@ -815,13 +825,15 @@ function loadDay(day) {
     try {
       // 'no-cache' keeps a copy but asks the server every time: an unchanged file comes back as
       // "304 Not Modified" (no download), a new one straight away. Never older than the server's.
-      const [res] = await Promise.all([fetch(`${CONFIG.daysUrl}${day}.json`, { cache: 'no-cache' }), cinemasLoaded]);
+      const [res] = await Promise.all([earlyDays.get(day) || fetchDay(day), cinemasLoaded]);
+      earlyDays.delete(day);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       addDay(day, await res.json());
       dayStatus.set(day, 'loaded');
     } catch (e) {
       console.warn('Showtimes could not be loaded:', day, e);
       dayStatus.set(day, 'failed');
+      earlyDays.delete(day);
       dayLoads.delete(day);
     }
   })();
@@ -3010,9 +3022,17 @@ async function init() {
     // Everything at once: the registry, the films, and the days this page shows first.
     cinemasLoaded = loadCinemas();
     const films = loadFilms();
+    askDayEarly(state.date);
     await Promise.all([cinemasLoaded, films, applyUrlParams()]);
     readSharedParams();
     const first = FOCUS_FILM || FOCUS_CINEMA ? focusDays() : [state.date];
+    // A film or cinema page: when it has showings on its first day, the other days can come later.
+    const enough = async () => {
+      if (first.length < 2 || sharedParams || first[0] !== state.date) return false;
+      await loadDay(first[0]);
+      return dayLoaded(first[0]) && getFilteredMovies(first[0]).length > 0;
+    };
+    if (await enough()) first.length = 1;
     await Promise.all(first.map(loadDay));
     if (first.some(d => dayStatus.get(d) === 'failed')) throw new Error('showtimes could not be loaded');
   } catch (e) {
