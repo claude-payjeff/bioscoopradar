@@ -74,10 +74,13 @@
   "good-will-hunting": "ReIJ1lbL-Q8",
   "gremlins": "PXXZx6skXrw",
   "hadoota": "ISPqPzVa9go",
+  "heart-of-the-beast": "gX4B2c0m4Ww",
   "het-lied-van-de-zee": "VrhoOzW8oF8",
   "home-alone": "dzdpqRGA1qc",
+  "home-alone-2-lost-in-new-york": "k0kJieJ1k6k",
   "hoop-in-de-hoep": "GUBCl8WWf3M",
   "how-the-grinch-stole-christmas": "UnyPPS1Z-Vs",
+  "how-to-rob-a-bank": "MVvWKh336m4",
   "human-nature": "KuR0sHuhK_o",
   "i-play-rocky": "jq5oCjhQtIc",
   "i-swear": "10ynpduiRpM",
@@ -126,6 +129,7 @@
   "obsession": "gMC8kkwbIQQ",
   "oliver": "PKKLLm715iw",
   "orlando": "MorOaD61KUI",
+  "other-mommy": "-mnTITqqiT0",
   "paddington-2": "07Um1PY_P4o",
   "paper-tiger": "dUxQ3ltEEwU",
   "paradies-glaube": "ZLkavqzwZF8",
@@ -211,6 +215,7 @@
   "trainspotting": "bKrbNruyFVE",
   "turist": "skQk2nVaAsI",
   "verhalen-uit-de-magische-tuin": "v1XKnHM9JZw",
+  "verity": "xdPMKhjMSFs",
   "victorian-psycho": "sDiFol_2j2I",
   "violent-night-2": "FTi5ztUTYWM",
   "violette": "ibCmP-OqBdQ",
@@ -308,6 +313,10 @@
   "apollo13|1995": {
    "youtube": "B1KJ9XeZuxA",
    "checked": "2026-12-21"
+  },
+  "arewealone|2026": {
+   "youtube": null,
+   "checked": "2026-12-22"
   },
   "arrietty|2010": {
    "youtube": null,
@@ -681,6 +690,10 @@
    "youtube": "4Wi28Vsi_ZU",
    "checked": "2026-12-21"
   },
+  "heartofthebeast|2026": {
+   "youtube": "gX4B2c0m4Ww",
+   "checked": "2026-12-22"
+  },
   "holdovers|2023": {
    "youtube": "kDlCQoC7A1I",
    "checked": "2026-12-21"
@@ -689,9 +702,9 @@
    "youtube": "NLVLsyE4uUA",
    "checked": "2026-12-21"
   },
-  "homealone2lostinnewyork|2026": {
-   "youtube": null,
-   "checked": "2026-12-21"
+  "homealone2lostinnewyork|1992": {
+   "youtube": "k0kJieJ1k6k",
+   "checked": "2026-12-22"
   },
   "homealone|1990": {
    "youtube": "dzdpqRGA1qc",
@@ -704,6 +717,10 @@
   "howthegrinchstolechristmas|2000": {
    "youtube": "UnyPPS1Z-Vs",
    "checked": "2026-12-21"
+  },
+  "howtorobabank|2026": {
+   "youtube": "MVvWKh336m4",
+   "checked": "2026-12-22"
   },
   "humannature|2026": {
    "youtube": "KuR0sHuhK_o",
@@ -997,6 +1014,10 @@
    "youtube": "MorOaD61KUI",
    "checked": "2026-12-21"
   },
+  "othermommy|2026": {
+   "youtube": "-mnTITqqiT0",
+   "checked": "2026-12-22"
+  },
   "paddington2|2017": {
    "youtube": "07Um1PY_P4o",
    "checked": "2026-12-21"
@@ -1056,6 +1077,10 @@
   "queenatsea|2026": {
    "youtube": "AyYaNvtC2i0",
    "checked": "2026-12-21"
+  },
+  "rafadantayfagordion|2026": {
+   "youtube": null,
+   "checked": "2026-12-22"
   },
   "reisnaarhetnoorden|2015": {
    "youtube": "-BKfd_ly5SA",
@@ -1223,6 +1248,10 @@
   },
   "verhalenuitdemagischetuin|2025": {
    "youtube": "v1XKnHM9JZw",
+   "checked": "2026-12-22"
+  },
+  "verity|2026": {
+   "youtube": "xdPMKhjMSFs",
    "checked": "2026-12-22"
   },
   "verloederingvandeswieps|1967": {

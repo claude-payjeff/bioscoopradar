@@ -1,0 +1,1472 @@
+{
+ "source": "TMDB (themoviedb.org)",
+ "films": {
+  "101-dalmatiers": "en",
+  "12-angry-men": "en",
+  "13-going-on-30": "en",
+  "2-aile-arasinda": "tr",
+  "500-miles": "en",
+  "a-connecticut-yankee-in-king-arthur-s-court": "en",
+  "a-hard-day-s-night": "en",
+  "a-little-gray-wolf-will-come": "hr",
+  "a-talent-for-murder": "en",
+  "about-time": "en",
+  "aftersun": "en",
+  "all-of-a-sudden": "ja",
+  "all-that-jazz": "en",
+  "amadeus": "en",
+  "amarga-navidad": "es",
+  "amour": "fr",
+  "amsterdam-wildlife-by-night": "en",
+  "andre-rieu-s-2026-christmas-concert-let-it-snow": "en",
+  "angry-birds-3": "en",
+  "apollo-13": "en",
+  "are-we-alone": "nl",
+  "as-it-is-in-heaven": "sv",
+  "asterix-het-koninkrijk-van-nubie": "fr",
+  "athimanoharam": "ml",
+  "autumn-moon": "cn",
+  "avengers-doomsday": "en",
+  "becoming": "ja",
+  "behemoth": "en",
+  "bergman-a-year-in-a-life": "sv",
+  "billie-eilish-hit-me-hard-and-soft-the-tour": "en",
+  "billy-preston-that-s-the-way-god-planned-it": "en",
+  "breve-storia-d-amore": "it",
+  "bridget-jones-mad-about-the-boy": "en",
+  "bridget-jones-s-baby": "en",
+  "bridget-jones-the-edge-of-reason": "en",
+  "broken-english": "en",
+  "bts-world-tour-arirang-in-jakarta-live-viewing": "ko",
+  "buddha-s-lost-children": "en",
+  "buddy": "en",
+  "cabaret": "en",
+  "camembert-family-quiz": "fr",
+  "carnaval": "nl",
+  "carol": "en",
+  "chateau-moordland": "nl",
+  "city-of-god": "pt",
+  "cleopatra": "en",
+  "club-kid": "en",
+  "coffee-and-cigarettes": "en",
+  "conte-d-hiver": "fr",
+  "control": "en",
+  "coward": "fr",
+  "coyote-vs-acme": "en",
+  "dada": "pt",
+  "daughters-of-the-dust": "en",
+  "de-avonden": "nl",
+  "de-eerste-zone": "nl",
+  "de-gaulle-liberte": "fr",
+  "de-gaulle-resistance": "fr",
+  "de-kerst-van-ernest-celestine": "fr",
+  "de-manager": "nl",
+  "de-tatta-s-daan": "nl",
+  "de-verloedering-van-de-swieps": "nl",
+  "de-waarde-van-het-warenhuis": "nl",
+  "delicatessen": "fr",
+  "die-hard": "en",
+  "dieren-vieren-kerst": "fr",
+  "digger": "en",
+  "dikkie-dik-3-dikkie-dik-krijgt-bezoek": "nl",
+  "disney-s-hexed": "en",
+  "donnie-darko": "en",
+  "dressed-to-kill": "en",
+  "dune-part-three": "en",
+  "ebenezer": "en",
+  "edward-scissorhands": "en",
+  "elizabeth": "en",
+  "everybody-digs-bill-evans": "en",
+  "everybody-to-kenmure-street": "en",
+  "excalibur": "en",
+  "eyes-wide-shut": "en",
+  "fanny-and-alexander": "sv",
+  "fantastic-mr-fox": "en",
+  "fargo": "en",
+  "fatherland": "en",
+  "feestelijk-plezier-met-peppa-de-bioscoopbelevenis": "en",
+  "festen": "da",
+  "fjord": "ro",
+  "foret-ivre": "fr",
+  "george-michael-the-faith-tour": "en",
+  "get-carter": "en",
+  "ghost-dog-the-way-of-the-samurai": "en",
+  "ghost-elephants": "en",
+  "good-will-hunting": "en",
+  "gremlins": "en",
+  "hadoota": "ar",
+  "heart-of-the-beast": "en",
+  "het-geheim-van-hotel-new-york": "nl",
+  "het-lied-van-de-zee": "en",
+  "home-alone": "en",
+  "home-alone-2-lost-in-new-york": "en",
+  "hoop-in-de-hoep": "nl",
+  "how-the-grinch-stole-christmas": "en",
+  "how-to-rob-a-bank": "en",
+  "human-nature": "en",
+  "i-play-rocky": "en",
+  "i-swear": "en",
+  "im-keller": "de",
+  "import-export": "de",
+  "in-the-mood-for-love": "cn",
+  "incendies": "fr",
+  "ink": "en",
+  "it-s-a-wonderful-life": "en",
+  "joyeux-noel": "fr",
+  "juf-braaksel-en-het-meesterbrein": "nl",
+  "jumanji-open-world": "en",
+  "kiki-s-delivery-service": "ja",
+  "killer-of-sheep": "en",
+  "la-bola-negra": "es",
+  "la-haine": "fr",
+  "la-la-land": "en",
+  "la-vie-d-une-femme": "fr",
+  "laatbloeier": "nl",
+  "lang-leve-de-koningin": "nl",
+  "le-fabuleux-destin-d-amelie-poulain": "fr",
+  "les-amants-du-pont-neuf": "fr",
+  "little-women": "en",
+  "lola-rennt": "de",
+  "lone-star": "en",
+  "love-actually": "en",
+  "ma-nuit-chez-maud": "fr",
+  "magische-jungle": "lv",
+  "mamma-mia": "en",
+  "manchester-by-the-sea": "en",
+  "marie-antoinette": "en",
+  "matilda": "en",
+  "mean-girls": "en",
+  "meet-the-parents-focker-in-law": "en",
+  "merlusse": "fr",
+  "minotaur": "fr",
+  "missie-muizenjacht": "no",
+  "models": "de",
+  "moonrise-kingdom": "en",
+  "mouse": "en",
+  "murder-by-death": "en",
+  "my-brother-s-wedding": "en",
+  "my-generation": "en",
+  "mysterious-skin": "en",
+  "nagi-notes": "ja",
+  "national-theatre-live-fleabag": "en",
+  "naza": "en",
+  "network": "en",
+  "nosferatu": "en",
+  "obsession": "en",
+  "oliver": "en",
+  "orlando": "en",
+  "other-mommy": "en",
+  "paddington-2": "en",
+  "paper-tiger": "en",
+  "paradies-glaube": "de",
+  "paradies-hoffnung": "de",
+  "paradies-liebe": "de",
+  "paris-texas": "en",
+  "pearls-of-the-deep": "cs",
+  "perfect-days": "ja",
+  "persona": "sv",
+  "point-break": "en",
+  "ponyo": "ja",
+  "primavera": "it",
+  "primetime": "en",
+  "queen-at-sea": "en",
+  "racing-johnny": "nl",
+  "rafadan-tayfa-gordion": "tr",
+  "reis-naar-het-noorden": "fr",
+  "rimini": "de",
+  "rockers": "en",
+  "rocky": "en",
+  "rose": "de",
+  "scenes-from-a-marriage": "sv",
+  "secrets-lies": "en",
+  "sense-and-sensibility": "en",
+  "shaun-het-schaap-het-beest-van-de-boerderij": "en",
+  "singin-in-the-rain": "en",
+  "sjakie-en-de-chocoladefabriek": "en",
+  "skeer": "nl",
+  "sparta": "de",
+  "spinoza": "nl",
+  "stand-up": "nl",
+  "still-alice": "en",
+  "strange-days": "en",
+  "summer-with-monika": "sv",
+  "supermarket-woman": "ja",
+  "tales-from-the-hood": "en",
+  "taxi-driver": "en",
+  "the-annihilation-of-fish": "en",
+  "the-beloved": "es",
+  "the-bridges-of-madison-county": "en",
+  "the-cat-in-the-hat": "en",
+  "the-court-jester": "en",
+  "the-cycle-of-love": "en",
+  "the-dark-knight": "en",
+  "the-debut": "en",
+  "the-devils": "en",
+  "the-favourite": "en",
+  "the-godfather": "en",
+  "the-godfather-part-ii": "en",
+  "the-godfather-part-iii": "en",
+  "the-good-the-bad-and-the-ugly": "it",
+  "the-grand-budapest-hotel": "en",
+  "the-great-escaper": "en",
+  "the-green-knight": "en",
+  "the-holdovers": "en",
+  "the-holiday": "en",
+  "the-hunger-games-sunrise-on-the-reaping": "en",
+  "the-ice-storm": "en",
+  "the-incomer": "en",
+  "the-italian-job": "en",
+  "the-kids-are-all-right": "en",
+  "the-last-emperor": "en",
+  "the-lighthouse": "en",
+  "the-long-kiss-goodnight": "en",
+  "the-lord-of-the-rings-the-fellowship-of-the-ring": "en",
+  "the-machine-girl": "ja",
+  "the-man-who-would-be-king": "en",
+  "the-masque-of-the-red-death": "en",
+  "the-muppet-christmas-carol": "en",
+  "the-name-of-the-rose": "en",
+  "the-nightmare-before-christmas": "en",
+  "the-northman": "en",
+  "the-odyssey": "en",
+  "the-only-living-pickpocket-in-new-york": "en",
+  "the-portrait-of-a-lady": "en",
+  "the-seventh-seal": "sv",
+  "the-witch": "en",
+  "the-wizard-of-oz": "en",
+  "the-year-of-the-ghost": "zh",
+  "through-a-glass-darkly": "sv",
+  "time-and-water": "en",
+  "tin-castle": "en",
+  "to-sleep-with-anger": "en",
+  "todo-sobre-mi-madre": "es",
+  "tokyo-godfathers": "ja",
+  "tommy": "en",
+  "trainspotting": "en",
+  "tristan-forever": "fr",
+  "turist": "sv",
+  "two-mountains-weighing-down-my-chest": "zh",
+  "verhalen-uit-de-magische-tuin": "cs",
+  "verity": "en",
+  "victorian-psycho": "en",
+  "violent-night-2": "en",
+  "violette": "fr",
+  "wen-er-maar-aan": "nl",
+  "whisper-of-the-heart": "ja",
+  "whispers-in-may": "cn",
+  "whispers-in-the-woods": "fr",
+  "white-christmas": "en",
+  "wicker": "en",
+  "wild-horse-nine": "en",
+  "wildwood": "en",
+  "winter-light": "sv",
+  "wonka": "en",
+  "wr-mysteries-of-the-organism": "sh",
+  "yi-yi": "zh",
+  "you-can-see-everything": "en",
+  "youri": "nl",
+  "youth": "it"
+ },
+ "lookups": {
+  "101dalmatiers|1961": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "12angrymen|1957": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "13goingon30|2004": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "2ailearasnda|2026": {
+   "language": "tr",
+   "checked": "2026-12-22"
+  },
+  "3x3eyes|1991": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "500miles|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "981225otokotachinowakare|2005": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "abouttime|2013": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "aftersun|2022": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "alkmaaropfilm|2025": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "allofasudden|2026": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "allthatjazz|1979": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "amadeus|1984": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "amantsdupontneuf|1991": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "amarganavidad|2026": {
+   "language": "es",
+   "checked": "2026-12-22"
+  },
+  "amour|2012": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "amsterdamwildlifebynight|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "andrerieus2026christmasconcertletitsnow|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "angrybirdsmovie3|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "annihilationoffish|1999": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "apollo13|1995": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "arewealone|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "arrietty|2010": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "asitisinheaven|2004": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "asterixleroyaumedenubie|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "atelierpoppenfilms|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "athimanoharam|2026": {
+   "language": "ml",
+   "checked": "2026-12-22"
+  },
+  "autumnmoon|1992": {
+   "language": "cn",
+   "checked": "2026-12-22"
+  },
+  "avengersdoomsday|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "avonden|1989": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "becoming|2025": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "behemoth|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "bergmanayearinalife|2018": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "billieeilishhitmehardandsoftthetour|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "billyprestonthatsthewaygodplannedit|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "bolanegra|2026": {
+   "language": "es",
+   "checked": "2026-12-22"
+  },
+  "brevestoriadamore|2025": {
+   "language": "it",
+   "checked": "2026-12-22"
+  },
+  "bridgesofmadisoncounty|1995": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "bridgetjonesdiary|2001": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "bridgetjonesmadabouttheboy|2025": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "bridgetjonessbaby|2016": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "bridgetjonestheedgeofreason|2004": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "brokenenglish|2025": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "btsworldtourariranginjakartaliveviewing|2026": {
+   "language": "ko",
+   "checked": "2026-12-22"
+  },
+  "buddhaslostchildren|2006": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "buddy|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "cabaret|1972": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "camembert|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "carnaval|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "carol|2015": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "catinthehat|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "chateaumoordland|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "cineminikareltjekat|2023": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "cineminimannetjetak|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "cineminispelenmeteten|2025": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "cityofgod|2002": {
+   "language": "pt",
+   "checked": "2026-12-22"
+  },
+  "cleopatra|1963": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "clubkid|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "coffeeandcigarettes|2003": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "connecticutyankeeinkingarthurscourt|1949": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "contedhiver|1992": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "control|2007": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "courtjester|1955": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "coward|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "coyotevsacme|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "cycleoflove|2025": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "dada|2026": {
+   "language": "pt",
+   "checked": "2026-12-22"
+  },
+  "dagvandekortefilm2026europeeskinderprogramma|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "dagvandekortefilm2026nederlandskinderprogramma|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "dagvandekortefilm2026|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "darkknight|2008": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "daughtersofthedust|1991": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "debut|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "delicatessen|1991": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "devils|1971": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "diaryofachambermaid|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "dierenvierenkerst|2025": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "digger|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "dikkiedik3dikkiedikkrijgtbezoek|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "disintegrationloops|2001": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "displacementfilmfund|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "donniedarko|2001": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "dressedtokill|1980": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "dunepartthree|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "ebenezerachristmascarol|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "edwardscissorhands|1990": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "eerstezone|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "elizabeth|1998": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "everybodydigsbillevans|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "everybodytokenmurestreet|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "excalibur|1981": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "eyeswideshut|1999": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "fabuleuxdestindameliepoulain|2001": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "fannyochalexander|1982": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "fantasia2000|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "fantasticmrfox|2009": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "fargo|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "fatherland|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "favourite|2018": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "festen|1998": {
+   "language": "da",
+   "checked": "2026-12-22"
+  },
+  "festivefunwithpeppacinemaexperience|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "fivevenoms|1978": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "fjord|2026": {
+   "language": "ro",
+   "checked": "2026-12-22"
+  },
+  "fockerinlaw|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "foretivre|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "gaulleliberte|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "gaulleresistance|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "geheimvanhotelnewyork|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "georgemichaelthefaithtour|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "getcarter|1971": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "ghostdogthewayofthesamurai|1999": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "ghostelephants|2025": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "godfatherpartiii|1990": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "godfatherpartii|1974": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "godfather|1972": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "goodthebadandtheugly|1966": {
+   "language": "it",
+   "checked": "2026-12-22"
+  },
+  "goodwillhunting|1997": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "grandbudapesthotel|2014": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "greatescaper|2024": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "greenknight|2020": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "gremlins|1984": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "hadoota|2026": {
+   "language": "ar",
+   "checked": "2026-12-22"
+  },
+  "haine|1995": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "harddaysnight|1964": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "hard|1988": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "heartofthebeast|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "hexed|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "holdovers|2023": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "holiday|2006": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "homealone2lostinnewyork|1992": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "homealone|1990": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "hoopindehoep|2025": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "howthegrinchstolechristmas|2000": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "howtorobabank|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "humannature|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "hungergamessotr|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "hungergamessunriseonthereaping|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "hvisingengarifella|2025": {
+   "language": "no",
+   "checked": "2026-12-22"
+  },
+  "icestorm|1997": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "imkeller|2014": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "importexport|2007": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "incendies|2010": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "incomer|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "ink|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "inthemoodforlove|2000": {
+   "language": "cn",
+   "checked": "2026-12-22"
+  },
+  "iplayrocky|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "iswear|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "italianjob|1969": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "itsawonderfullife|1946": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "iwantherdead|2025": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "joyeuxnoel|2005": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "jufbraakselenhetmeesterbrein|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "julyrhapsody|2022": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "jumanjiopenworld|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "kerstvanernestandcelestine|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "kidsareallright|2010": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "kikisdeliveryservice|1989": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "killerofsheep|1978": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "king|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "klimaatgeneraalendejongeren|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "laatbloeier|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "laland|2016": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "langlevedekoningin|1995": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "lastemperor|1987": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "liedvandezee|2014": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "lighthouse|2019": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "littlegraywolfwillcome|2026": {
+   "language": "hr",
+   "checked": "2026-12-22"
+  },
+  "littlewomen|2019": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "lolarennt|1998": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "lonestar|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "longkissgoodnight|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "lordoftheringsmarathon|2001": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "lordoftheringsthefellowshipofthering|2001": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "lordoftheringsthereturnofthekingextendededition|2003": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "lordoftheringsthetwotowersextendededition|2002": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "louishothothottwofamilyportraits|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "loveactually|2003": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "luxminixgoshort|2023": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "machinegirl|2008": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "magischejungle|2026": {
+   "language": "lv",
+   "checked": "2026-12-22"
+  },
+  "mammamia|2008": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "manager|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "manchesterbythesea|2016": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "manuitchezmaud|1969": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "manwhowouldbeking|1975": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "marieantoinette|2006": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "masqueofthereddeath|1964": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "matilda|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "meangirls|2004": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "merlusse|1935": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "minotaur|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "models|1999": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "moonrisekingdom|2012": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "mouse|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "movieskerstquiz|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "muppetchristmascarol|1992": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "murderbydeath|1976": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "mybrotherswedding|1983": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "mygeneration|2018": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "mysteriousskin|2004": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "naginotes|2026": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "nameoftherose|1986": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "nationaltheatrelivefleabag|2019": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "naza|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "network|1976": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "nightmarebeforechristmas|1993": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "northman|2022": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "nosferatu|2024": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "obsession|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "odyssey|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "oliver|1968": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "onlylivingpickpocketinnewyork|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "orlando|1992": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "othermommy|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "paddington2|2017": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "papertiger|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "paradiesglaube|2012": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "paradieshoffnung|2013": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "paradiesliebe|2012": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "paristexas|1984": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "pearlsofthedeep|1965": {
+   "language": "cs",
+   "checked": "2026-12-22"
+  },
+  "perfectdays|2023": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "persona|1966": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "pointbreak|1991": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "ponyo|2009": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "portraitofalady|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "primavera|2026": {
+   "language": "it",
+   "checked": "2026-12-22"
+  },
+  "primetime|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "queenatsea|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "racingjohnny|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "rafadantayfagordion|2026": {
+   "language": "tr",
+   "checked": "2026-12-22"
+  },
+  "reisnaarhetnoorden|2015": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "rimini|2022": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "rockers|1978": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "rocky|1976": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "rose|2026": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "royalballetandoperadenotenkraker|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "saintnicholasandthelostletter|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "scenesfromamarriage|1974": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "secretsandlies|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "senseandsensibility|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "serquerido|2026": {
+   "language": "es",
+   "checked": "2026-12-22"
+  },
+  "seventhseal|1957": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "shaunhetschaaphetbeestvandeboerderij|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "singinintherain|1952": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "sjakieendechocoladefabriek|2005": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "skeer|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "smultronstalletwildstrawberries|1957": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "sneakpreview|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "solanandludwigendesneeuwmachine|2013": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "sparta|2022": {
+   "language": "de",
+   "checked": "2026-12-22"
+  },
+  "spinoza|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "spruitcinema|2025": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "standup|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "stillalice|2014": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "strangedays|1995": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "summerwithmonika|1953": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "supermarketwoman|1996": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "talentformurder|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "talesfromthehood|1995": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "tattasdaan|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "taxidriver|1976": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "throughaglassdarkly|1961": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "timeandwater|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "tincastle|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "todosobremimadre|1999": {
+   "language": "es",
+   "checked": "2026-12-22"
+  },
+  "tokyogodfathers|2003": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "tommy|1975": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "tosleepwithanger|1990": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "trainspotting|1996": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "tristanforever|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "turist|2014": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "twomountainsweighingdownmychest|2026": {
+   "language": "zh",
+   "checked": "2026-12-22"
+  },
+  "verhalenuitdemagischetuin|2025": {
+   "language": "cs",
+   "checked": "2026-12-22"
+  },
+  "verity|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "verloederingvandeswieps|1967": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "victorianpsycho|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "viedunefemme|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "violentnight2|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "violette|2026": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "waardevanhetwarenhuis|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "wenermaaraan|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "wereldineindhoven|2026": {
+   "language": null,
+   "checked": "2026-12-22"
+  },
+  "whisperoftheheart|1995": {
+   "language": "ja",
+   "checked": "2026-12-22"
+  },
+  "whispersinmay|2026": {
+   "language": "cn",
+   "checked": "2026-12-22"
+  },
+  "whispersinthewoods|2025": {
+   "language": "fr",
+   "checked": "2026-12-22"
+  },
+  "whitechristmas|1954": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "wicker|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "wildhorsenine|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "wildwood|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "winterlight|1963": {
+   "language": "sv",
+   "checked": "2026-12-22"
+  },
+  "witch|2015": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "wizardofoz|1939": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "wonka|2023": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "wrmysteriesoftheorganism|1971": {
+   "language": "sh",
+   "checked": "2026-12-22"
+  },
+  "yearoftheghost|2026": {
+   "language": "zh",
+   "checked": "2026-12-22"
+  },
+  "yiyi|2000": {
+   "language": "zh",
+   "checked": "2026-12-22"
+  },
+  "youcanseeeverything|2026": {
+   "language": "en",
+   "checked": "2026-12-22"
+  },
+  "youri|2026": {
+   "language": "nl",
+   "checked": "2026-12-22"
+  },
+  "youth|2015": {
+   "language": "it",
+   "checked": "2026-12-22"
+  }
+ }
+}
