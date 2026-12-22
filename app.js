@@ -36,6 +36,7 @@ const STORAGE_KEY_LOC = 'bioscoopradar_location_v1';
 const STORAGE_KEY_VIEW = 'bioscoopradar_view_v1';
 const STORAGE_KEY_PASS = 'bioscoopradar_pass_v1';
 const STORAGE_KEY_KIDS_AGE = 'bioscoopradar_kids_age_v1';
+const STORAGE_KEY_SAVED = 'bioscoopradar_saved_films_v1';
 
 // Film passes: a visitor with one only wants the cinemas where it works.
 const PASSES = {
@@ -297,6 +298,14 @@ const STRINGS = {
     cinemaFallback: 'cinema',
     addedFav: v => `Added ${v.name} to favourites`,
     removedFav: v => `Removed ${v.name} from favourites`,
+    save: 'Save', saved: 'Saved',
+    saveFilm: v => `Save ${v.title}`, unsaveFilm: v => `Remove ${v.title} from your saved films`,
+    savedToast: v => `${v.title} saved. Your saved films are above the list.`, unsavedToast: v => `${v.title} removed from your saved films`,
+    savedFilms: v => `Saved films (${v.n})`, savedNear: v => `${v.n} near you`,
+    savedNone: 'Not showing anywhere this week. It stays here in case it comes back.',
+    savedFar: v => `Not within ${v.km} km. Nearest: ${v.cinema} (${v.where}), ${v.when}`,
+    savedMore: v => v.n === 1 ? '1 more showing this week' : `${v.n} more showings this week`,
+    savedPlaces: v => `This week in ${v.n === 1 ? '1 cinema' : `${v.n} cinemas`}. Choose a place to see what is near you.`,
     hasShowtimes: '● Programme available', notCoveredYet: '○ Not covered yet',
     nMore: v => `${v.n} more — type to filter.`,
     noCinemasMatch: 'No cinemas match.',
@@ -454,6 +463,14 @@ const STRINGS = {
     cinemaFallback: 'bioscoop',
     addedFav: v => `${v.name} toegevoegd aan favorieten`,
     removedFav: v => `${v.name} verwijderd uit favorieten`,
+    save: 'Bewaar', saved: 'Bewaard',
+    saveFilm: v => `Bewaar ${v.title}`, unsaveFilm: v => `Haal ${v.title} uit je bewaarde films`,
+    savedToast: v => `${v.title} bewaard. Je bewaarde films staan boven de lijst.`, unsavedToast: v => `${v.title} uit je bewaarde films gehaald`,
+    savedFilms: v => `Bewaarde films (${v.n})`, savedNear: v => `${v.n} bij jou in de buurt`,
+    savedNone: 'Draait deze week nergens. Hij blijft hier staan, voor als hij terugkomt.',
+    savedFar: v => `Niet binnen ${v.km} km. Dichtstbij: ${v.cinema} (${v.where}), ${v.when}`,
+    savedMore: v => v.n === 1 ? 'nog 1 voorstelling deze week' : `nog ${v.n} voorstellingen deze week`,
+    savedPlaces: v => `Deze week in ${v.n === 1 ? '1 bioscoop' : `${v.n} bioscopen`}. Kies een plaats om te zien wat er bij jou in de buurt draait.`,
     hasShowtimes: '● Programma beschikbaar', notCoveredYet: '○ Nog niet beschikbaar',
     nMore: v => `Nog ${v.n}. Typ om te filteren.`,
     noCinemasMatch: 'Geen bioscopen gevonden.',
@@ -829,7 +846,7 @@ function dayLoaded(day) { return dayStatus.get(day) === 'loaded' || (scheduleDay
 function loadOtherDays() {
   const rest = DATE_OPTIONS.map(o => o.iso).filter(d => !dayLoads.has(d) && dayStatus.get(d) !== 'failed');
   if (!rest.length) return;
-  const go = () => rest.reduce((p, d) => p.then(() => loadDay(d)), Promise.resolve());
+  const go = () => rest.reduce((p, d) => p.then(() => loadDay(d)), Promise.resolve()).then(renderSavedFilms);
   if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 500);
 }
 
@@ -854,6 +871,7 @@ function loadPersistedState() {
   } catch (e) { /* ignore */ }
   // A town page is about that town, whatever place was used last time.
   if (PAGE && PAGE.place) state.location = { ...PAGE.place, source: 'town' };
+  loadSavedFilms();
   const savedPass = safeStorage.getItem(STORAGE_KEY_PASS);
   if (savedPass && PASSES[savedPass]) state.pass = savedPass;
   const savedAge = safeStorage.getItem(STORAGE_KEY_KIDS_AGE);
@@ -1597,7 +1615,7 @@ function renderMovieCard(movie) {
               ${movie.language === 'MIX' && movie.bothVersions ? `<span class="text-xs text-zinc-400 font-medium">${esc(t('bothVersions'))}</span>` : ''}
               <div class="flex flex-wrap gap-1.5">${genresHtml}</div>
             </div>${about}`;
-  const sideHtml = `
+  const sideHtml = `${saveButton(movie, true)}
             ${movie.isKids ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
             ${movie.nearestKm != null ? `<span class="text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}`;
   if (CONFIG.showImages) return renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows });
@@ -1680,7 +1698,7 @@ function renderTheaterCard({ cinema, items }) {
           ${poster}
           <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            ${title}
+            ${title}${saveButton(movie)}
             ${scoreChipsHtml(movie.ratings)}
             ${getKijkwijzerBadge(movie.kijkwijzer)}
             ${language === 'NL' ? languageBadge(language) : ''}
@@ -1875,7 +1893,10 @@ function timelineRow(r, live) {
         </div>
       </div>
       <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}" aria-hidden="true">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
-      ${shareButton(r.movie, r.cinema, toLocalIsoDate(new Date(r.at)), s.time, 'relative z-10')}
+      <div class="shrink-0 flex flex-col sm:flex-row items-center">
+        ${saveButton(r.movie, false, 'relative z-10')}
+        ${shareButton(r.movie, r.cinema, toLocalIsoDate(new Date(r.at)), s.time, 'relative z-10')}
+      </div>
     </div>`;
 }
 
@@ -1953,6 +1974,7 @@ function render(keepTimelineLimit = false) {
   if (!waitForDay(state.date, keepTimelineLimit)) return;
   renderResults(keepTimelineLimit);
   renderSharedShowing();
+  renderSavedFilms();
   updateFavTip();
   // The phone filter sheet closes with a button that says how much there is to see.
   document.querySelectorAll('.show-results').forEach(btn => {
@@ -2428,6 +2450,130 @@ function dismissFavTip() {
   safeStorage.setItem(STORAGE_KEY_FAVTIP, 'hidden');
   updateFavTip();
 }
+
+// =========================================================================
+// SAVED FILMS
+// =========================================================================
+// Films to see one day, kept in this browser only: [{ id, title }], newest first. The title is kept
+// too, for when the film is on nowhere and so not in the data. A star is for a cinema, a bookmark
+// for a film.
+const MAX_SAVED = 200;
+let savedFilms = [];
+let filmRedirects = null;     // old film id -> new one, asked for only when a saved film is missing
+
+function loadSavedFilms() {
+  try {
+    const list = JSON.parse(safeStorage.getItem(STORAGE_KEY_SAVED) || '[]');
+    savedFilms = (Array.isArray(list) ? list : []).filter(f => f && typeof f.id === 'string' && typeof f.title === 'string').slice(0, MAX_SAVED);
+  } catch (e) { savedFilms = []; }
+}
+function storeSavedFilms() { safeStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(savedFilms)); }
+function isSaved(id) { return savedFilms.some(f => f.id === id); }
+
+const BOOKMARK_PATH = 'M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z';
+function saveButton(film, labelled = false, extraClass = '') {
+  const on = isSaved(film.id);
+  const name = esc(t(on ? 'unsaveFilm' : 'saveFilm', { title: film.title }));
+  const cls = labelled
+    ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${on ? 'text-amber-300 bg-amber-500/15 border-amber-400/50' : 'text-zinc-300 bg-cinema-950/60 border-cinema-700 hover:border-zinc-500 hover:text-white'}`
+    : `shrink-0 p-2 rounded-lg hover:bg-cinema-800 ${on ? 'text-amber-400' : 'text-zinc-400 hover:text-white'}`;
+  return `<button data-action="toggleSaved" data-id="${esc(film.id)}" data-title="${esc(film.title)}" data-extra="${esc(extraClass)}"${labelled ? ' data-labelled' : ''} class="${cls} transition ${extraClass}" aria-pressed="${on}" aria-label="${name}" title="${name}"><svg class="w-4 h-4" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${BOOKMARK_PATH}"/></svg>${labelled ? `<span>${esc(t(on ? 'saved' : 'save'))}</span>` : ''}</button>`;
+}
+
+function toggleSaved(el) {
+  const film = { id: el.dataset.id, title: el.dataset.title };
+  const on = !isSaved(film.id);
+  savedFilms = on ? [film, ...savedFilms].slice(0, MAX_SAVED) : savedFilms.filter(f => f.id !== film.id);
+  storeSavedFilms();
+  const inList = !!el.closest('#savedList');
+  const was = el.getBoundingClientRect().top;
+  // Only this film's buttons change, so the list isn't drawn again under the visitor's finger.
+  let pressed = el;
+  document.querySelectorAll('[data-action="toggleSaved"]').forEach(btn => {
+    if (btn.dataset.id !== film.id) return;
+    const holder = document.createElement('template');
+    holder.innerHTML = saveButton(film, 'labelled' in btn.dataset, btn.dataset.extra);
+    if (btn === el) pressed = holder.content.firstElementChild;
+    btn.replaceWith(holder.content);
+  });
+  renderSavedFilms();
+  if (inList) {
+    (document.querySelector('#savedList button') || document.getElementById('filtersBtn')).focus({ preventScroll: true });
+  } else {
+    pressed.focus({ preventScroll: true });
+    // The line with saved films appears above the list: what was pressed stays where it was.
+    window.scrollBy({ top: pressed.getBoundingClientRect().top - was, behavior: 'instant' });
+  }
+  showToast(t(on ? 'savedToast' : 'unsavedToast', { title: film.title }));
+}
+
+// A film whose page moved (two copies became one) is saved under its new id from then on.
+async function followRedirects() {
+  if (filmRedirects || !scheduleDays.length || !savedFilms.some(f => !filmMeta[f.id])) return;
+  filmRedirects = {};
+  try {
+    const res = await fetch(`${BASE}data/film_redirects.json`);
+    if (res.ok) filmRedirects = await res.json();
+  } catch (e) { return; }
+  const seen = new Set();
+  const moved = savedFilms.map(f => {
+    let id = f.id;
+    for (let i = 0; i < 5 && !filmMeta[id] && typeof filmRedirects[id] === 'string'; i++) id = filmRedirects[id];
+    return filmMeta[id] ? { id, title: filmMeta[id].title || f.title } : f;
+  }).filter(f => !seen.has(f.id) && seen.add(f.id));
+  if (JSON.stringify(moved) !== JSON.stringify(savedFilms)) { savedFilms = moved; storeSavedFilms(); renderSavedFilms(); }
+}
+
+// What is left of a film's week, whatever filters are on: near the visitor, or else the nearest.
+function savedOutlook(id) {
+  const movie = movies.find(m => m.id === id);
+  const from = Date.now() - STARTED_GRACE_MS;
+  const shows = (movie ? movie.showtimes : []).map(s => ({ at: startMs(s.day, s.time), slot: s, cinema: getCinema(s.cinemaId) }))
+    .filter(s => s.cinema && s.at >= from).sort((a, b) => a.at - b.at);
+  if (!shows.length) return { rank: 3 };
+  if (!state.location) return { rank: 2, places: new Set(shows.map(s => s.cinema.id)).size };
+  const near = shows.filter(s => isInRange(s.cinema.id));
+  if (near.length) return { rank: 0, next: near[0], more: near.length - 1 };
+  const km = s => distanceTo(s.cinema.id) ?? Infinity;
+  return { rank: 1, next: shows.reduce((best, s) => km(s) < km(best) ? s : best) };
+}
+
+function renderSavedFilms() {
+  const box = document.getElementById('savedFilms');
+  const wanted = savedFilms.length > 0 && !FOCUS_FILM && !FOCUS_CINEMA;
+  box.classList.toggle('hidden', !wanted);
+  if (!wanted) { box.open = false; return; }
+  followRedirects();
+  // Only when every day is in can the page say where a film plays; until then just how many there are.
+  const ready = DATE_OPTIONS.every(o => dayLoaded(o.iso) || dayStatus.get(o.iso) === 'failed');
+  const items = savedFilms.map(f => ({ film: f, ...(ready ? savedOutlook(f.id) : { rank: 0 }) }))
+    .sort((a, b) => a.rank - b.rank || (a.next && b.next ? a.next.at - b.next.at : 0));
+  const nNear = ready && state.location ? items.filter(i => i.rank === 0).length : 0;
+  document.getElementById('savedSummary').innerHTML = esc(t('savedFilms', { n: savedFilms.length }))
+    + (nNear ? ` · <span class="text-amber-300">${esc(t('savedNear', { n: nNear }))}</span>` : '');
+  const when = ({ slot }) => `${(DATE_OPTIONS.find(o => o.iso === slot.day) || {}).label || slot.day} ${slot.time}`;
+  document.getElementById('savedList').innerHTML = items.map(({ film, rank, next, more, places }) => {
+    const meta = filmMeta[film.id];
+    const title = (meta && meta.title) || film.title;
+    const page = meta ? filmPageHref(film) : '';
+    const text = !ready ? ''
+      : rank === 0 ? `<span class="font-bold text-amber-300 tabular-nums">${esc(when(next))}</span> · <span class="text-zinc-200">${esc(next.cinema.name)}</span> · ${formatKm(distanceTo(next.cinema.id))}${more ? ` · ${esc(t('savedMore', { n: more }))}` : ''}`
+      : rank === 1 ? esc(t('savedFar', { km: state.radiusKm, cinema: next.cinema.name, where: [next.cinema.city, formatKm(distanceTo(next.cinema.id))].filter(Boolean).join(', '), when: when(next) }))
+      : esc(rank === 2 ? t('savedPlaces', { n: places }) : t('savedNone'));
+    return `
+      <div data-saved="${esc(film.id)}" class="flex items-center gap-3 py-2.5 border-t border-cinema-800">
+        ${posterHtml({ ...film, title }, 'row')}
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold text-white">${page ? `<a href="${esc(page)}" class="hover:text-amber-400 transition">${esc(title)}</a>` : esc(title)}</p>
+          <p class="text-xs text-zinc-400 mt-0.5">${text}</p>
+        </div>
+        ${saveButton({ id: film.id, title })}
+      </div>`;
+  }).join('');
+}
+
+// Back from a film's page with the back button: the browser may show this page as it was left.
+window.addEventListener('pageshow', e => { if (e.persisted) { loadSavedFilms(); render(true); } });
 
 // =========================================================================
 // SHARING A SCREENING AND ADDING IT TO A CALENDAR
@@ -2920,6 +3066,7 @@ const ACTIONS = {
   toggleFavFilter: () => toggleFavFilter(),
   toggleFavorite: el => toggleFavorite(el.dataset.id),
   toggleKidsFilter: () => toggleKidsFilter(),
+  toggleSaved: el => toggleSaved(el),
   toggleLocationPanel: () => toggleLocationPanel(),
   toggleSearch: () => toggleSearch(),
   useMyLocation: () => useMyLocation(),

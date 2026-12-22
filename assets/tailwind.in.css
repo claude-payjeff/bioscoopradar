@@ -34,6 +34,7 @@ body {
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
+details[open] > summary .saved-arrow { transform: rotate(180deg); }
 
 /* Privacy page text */
 .prose-page h2 { font-size: 1.125rem; font-weight: 700; color: #fff; margin: 2rem 0 .5rem; }

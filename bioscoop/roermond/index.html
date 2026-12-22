@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=55da0970ef" />
+  <link rel="stylesheet" href="../../assets/site.css?v=00037fabea" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bioscopen in Roermond","url":"https://bioscoopradar.nl/bioscoop/roermond/","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MovieTheater","name":"ECI Cultuurfabriek","geo":{"@type":"GeoCoordinates","latitude":51.189489,"longitude":5.979829},"address":{"@type":"PostalAddress","addressLocality":"Roermond","addressCountry":"NL","streetAddress":"Het Steel 2","postalCode":"6041MM"},"url":"https://ecicultuurfabriek.nl/"}},{"@type":"ListItem","position":2,"item":{"@type":"MovieTheater","name":"Foroxity Filmarena","geo":{"@type":"GeoCoordinates","latitude":51.198276,"longitude":5.985964},"address":{"@type":"PostalAddress","addressLocality":"Roermond","addressCountry":"NL","streetAddress":"Kazerneplein 4","postalCode":"6041TH"},"url":"https://foroxity.nl/Browsing/Cinemas/Details/0000000002"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -335,6 +335,16 @@
       </button>
     </div>
 
+    <!-- Films the visitor saved (kept in the browser): one line that opens the list -->
+    <details id="savedFilms" class="hidden mb-4 sm:mb-5 rounded-xl bg-cinema-900 border border-cinema-800">
+      <summary class="flex items-center gap-2.5 px-4 py-2.5 cursor-pointer text-sm font-semibold text-zinc-200 hover:text-white">
+        <svg class="w-4 h-4 shrink-0 text-amber-400" fill="currentColor" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+        <span id="savedSummary" class="flex-1 min-w-0"></span>
+        <svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <div id="savedList" class="px-4 pb-1"></div>
+    </details>
+
     <div id="contentContainer" class="space-y-5"></div>
 
     <!-- Coverage notice -->
@@ -468,6 +478,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "slug": "roermond", "place": {"label": "Roermond", "lat": 51.19388, "lon": 5.9829}, "intro": {"nl": {"title": "Bioscoop Roermond: films en filmtijden", "text": "Alle films en voorstellingen in en rond Roermond, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Cinemas in Roermond: films and showtimes", "text": "Every film and screening in and around Roermond, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../app.js?v=d4fc390063"></script>
+  <script src="../../app.js?v=7c8b7c44ef"></script>
 </body>
 </html>
