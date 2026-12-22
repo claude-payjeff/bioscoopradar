@@ -6,6 +6,7 @@
 // Posters and review scores show on every page; a page with { images: false } would leave them out.
 // Film pages (film/<id>/) carry { film: id } and show only that film; cinema pages
 // (bioscoop/<town>/<cinema>/) carry { cinema: id } and show only that cinema, whatever the radius.
+// kinderfilms/ carries { kids: true }: the home page with only children's films.
 // It is data, not code, so the Content-Security-Policy can forbid inline scripts.
 const PAGE = (() => {
   const el = document.getElementById('br-page');
@@ -16,6 +17,7 @@ const BASE = (PAGE && PAGE.base) || './';
 const APP_VERSION = new URL(document.currentScript.src).search;   // '?v=…', for the scripts loaded later
 const FOCUS_FILM = (PAGE && PAGE.film) || null;
 const FOCUS_CINEMA = (PAGE && PAGE.cinema) || null;
+const KIDS_PAGE = !!(PAGE && PAGE.kids);
 
 const CONFIG = {
   cinemasUrl: BASE + 'data/cinemas.json',
@@ -213,6 +215,7 @@ const STRINGS = {
     show: 'Show',
     resetFilters: 'Reset filters',
     searchWider: 'Search wider',
+    kidsLink: 'Kids films in cinemas', kidsPromo: 'Going with children? See all kids films, by age and by town',
     privacyLink: 'Privacy & cookies', transferLink: 'Move settings to another device', transferFailed: 'Could not open this. Please try again.', sourceLink: 'Source code (AGPL)',
     credits: 'Cinema locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap contributors</a> (ODbL). Postcode lookup by <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Your location is not stored by us.',
     starHint: 'Star the cinemas you visit most. Saved in this browser.',
@@ -380,6 +383,7 @@ const STRINGS = {
     show: 'Toon',
     resetFilters: 'Filters wissen',
     searchWider: 'Zoek verder weg',
+    kidsLink: 'Kinderfilms in de bioscoop', kidsPromo: 'Met kinderen naar de film? Bekijk alle kinderfilms, per leeftijd en per plaats',
     privacyLink: 'Privacy en cookies', transferLink: 'Instellingen overzetten', transferFailed: 'Dit kon niet geopend worden. Probeer het nog eens.', sourceLink: 'Broncode (AGPL)',
     credits: 'Locaties van bioscopen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-amber-400 hover:underline">OpenStreetMap-bijdragers</a> (ODbL). Postcodes via <a href="https://www.pdok.nl" target="_blank" rel="noopener" class="text-amber-400 hover:underline">PDOK</a>. Je locatie wordt niet door ons opgeslagen.',
     starHint: 'Geef de bioscopen waar je het vaakst komt een ster. Wordt bewaard in deze browser.',
@@ -626,7 +630,7 @@ const state = {
   search: '',
   date: DATE_OPTIONS[0].iso,
   daypart: '',                    // '' or a DAYPARTS key, on whatever day is chosen
-  kidsOnly: false,
+  kidsOnly: KIDS_PAGE,
   age: '',          // with kidsOnly: '' (up to 9), 'AL', '6', '9' or '12': the oldest Kijkwijzer age shown
   language: 'ALL',
   favsOnly: false,
@@ -664,8 +668,8 @@ function isInRange(cinemaId) {
   return km != null && km <= state.radiusKm;
 }
 
-// The home page is about the visitor's own cinemas too, however far away; a town page is about its town.
-const HOME = !PAGE;
+// The home page (and kinderfilms/) is about the visitor's own cinemas too, however far away; a town page is about its town.
+const HOME = !PAGE || KIDS_PAGE;
 
 // Without a place, the home page opens on the starred cinemas instead of asking for one. Decided when
 // the page opens or the place is cleared, so the first star does not turn the list upside down.
@@ -1506,7 +1510,7 @@ function updateControlStyles() {
   document.getElementById('passDot').classList.toggle('hidden', !pass);
   // The Filters button counts the filters behind it: on phones that is all of them, on wide screens
   // the kids films and "Mijn bioscopen" have a button of their own. (The search has its own field.)
-  const nActive = [state.language !== 'ALL', !!state.format, !!state.daypart, ...(isPhone() ? [state.kidsOnly, state.favsOnly, !!pass] : [])].filter(Boolean).length;
+  const nActive = [state.language !== 'ALL', !!state.format, !!state.daypart, ...(isPhone() ? [state.kidsOnly && !KIDS_PAGE, state.favsOnly, !!pass] : [])].filter(Boolean).length;
   document.getElementById('filtersBtn').className = `max-[379px]:px-2.5 ${menuBtn(nActive)}`;
   const filterCount = document.getElementById('filterCount');
   filterCount.textContent = nActive;
@@ -1514,10 +1518,11 @@ function updateControlStyles() {
   updateSearchBox();
 
   const kidsGroup = document.getElementById('kidsGroup');
-  kidsGroup.className = `kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl ${state.kidsOnly ? 'max-sm:bg-amber-500/10 max-sm:ring-1 max-sm:ring-amber-400/40 max-sm:p-1' : ''}`;
+  kidsGroup.className = `kids-group inline-flex flex-wrap items-center gap-1.5 rounded-xl ${KIDS_PAGE ? 'hidden' : state.kidsOnly ? 'max-sm:bg-amber-500/10 max-sm:ring-1 max-sm:ring-amber-400/40 max-sm:p-1' : ''}`;
   const kidsAges = document.getElementById('kidsAges');
   const agesWide = document.getElementById('agesWide');
-  agesWide.classList.toggle('sm:flex', state.kidsOnly);
+  agesWide.classList.toggle('sm:flex', state.kidsOnly && !KIDS_PAGE);
+  document.getElementById('kidsToggle').classList.toggle('hidden', KIDS_PAGE);
   kidsAges.classList.toggle('hidden', !state.kidsOnly);
   kidsAges.classList.toggle('flex', state.kidsOnly);
   kidsAges.querySelectorAll('.age-chip').forEach(btn => {
@@ -1803,8 +1808,11 @@ function renderEmptyState() {
   document.getElementById('resetFiltersBtn').classList.toggle('hidden', !filtersOn());
 }
 
+// On kinderfilms/ children's films are what the page is about; only an age is a filter there.
+function kidsFilterSet() { return KIDS_PAGE ? !!state.age : state.kidsOnly; }
+
 function filtersOn() {
-  return state.kidsOnly || state.language !== 'ALL' || state.favsOnly || (!!state.pass && !FOCUS_CINEMA) || !!state.format || !!state.daypart || !!state.search.trim();
+  return kidsFilterSet() || state.language !== 'ALL' || state.favsOnly || (!!state.pass && !FOCUS_CINEMA) || !!state.format || !!state.daypart || !!state.search.trim();
 }
 
 // A film page with nothing on the chosen day near the visitor: where and when the film is on next.
@@ -2081,7 +2089,7 @@ function renderResults(keepTimelineLimit) {
 
   // Every filter in use is a chip above the results; tapping one removes that filter only.
   const chips = [];
-  if (state.kidsOnly) chips.push(['kids', state.age ? `${t('hintKids')} · ${t('kidsAgeHint', { r: kidsAgeRange(state.age) })}` : t('hintKids')]);
+  if (kidsFilterSet()) chips.push(['kids', state.age ? `${t('hintKids')} · ${t('kidsAgeHint', { r: kidsAgeRange(state.age) })}` : t('hintKids')]);
   if (state.language !== 'ALL') chips.push(['lang', t(state.language === 'NL' ? 'hintNL' : 'hintOV')]);
   if (state.favsOnly) chips.push(['favs', t('hintFavs', { n: favoriteTheaterIds.size })]);
   if (state.pass && !FOCUS_CINEMA) chips.push(['pass', t('hintPass', { name: PASSES[state.pass].short })]);
@@ -2252,12 +2260,13 @@ function renderFooter() {
 // The age chips belong to the kids films filter and show only while it is on. The age picked is
 // kept in this browser (localStorage), so a parent finds it set the next time.
 function toggleKidsFilter() { state.kidsOnly = !state.kidsOnly; render(); }
-function setKidsAge(age) {
+function keepKidsAge(age) {
   state.age = age;
   if (age) safeStorage.setItem(STORAGE_KEY_KIDS_AGE, age);
   else safeStorage.removeItem(STORAGE_KEY_KIDS_AGE);
-  render();
 }
+function setKidsAge(age) { keepKidsAge(age); render(); }
+function clearKidsFilter() { if (KIDS_PAGE) keepKidsAge(''); else state.kidsOnly = false; }
 function toggleFavFilter() { state.favsOnly = !state.favsOnly; render(); }
 
 function toggleFavorite(cinemaId) {
@@ -2283,7 +2292,7 @@ function clearSearch() {
 
 function resetAllFilters() {
   state.search = '';
-  state.kidsOnly = false;
+  clearKidsFilter();
   state.language = 'ALL';
   state.favsOnly = false;
   state.format = '';
@@ -2294,7 +2303,7 @@ function resetAllFilters() {
 }
 
 function removeFilter(id) {
-  if (id === 'kids') state.kidsOnly = false;
+  if (id === 'kids') clearKidsFilter();
   else if (id === 'lang') state.language = 'ALL';
   else if (id === 'favs') state.favsOnly = false;
   else if (id === 'pass') setPass('');
@@ -2363,7 +2372,8 @@ function closeMenusOutside(e) {
 // The age chips and the sorting sit in the sheet on phones, and in the bar on wide screens.
 function placeControls() {
   const phone = isPhone();
-  document.getElementById(phone ? 'kidsGroup' : 'agesWide').append(document.getElementById('kidsAges'));
+  // On kinderfilms/ the ages stand under the page's title: the first thing a parent picks.
+  document.getElementById(KIDS_PAGE ? 'pageAges' : phone ? 'kidsGroup' : 'agesWide').append(document.getElementById('kidsAges'));
   const sort = document.getElementById(phone ? 'sortNarrow' : 'sortWide');
   sort.append(document.querySelector('label[for="sortSelect"]'), document.getElementById('sortSelect'));
 }
@@ -3135,6 +3145,8 @@ async function init() {
   document.addEventListener('click', onActionClick);
 
   try {
+    // From six in the evening nearly every children's film has been on: kinderfilms/ then opens on tomorrow.
+    if (KIDS_PAGE && new Date().getHours() >= 18 && DATE_OPTIONS[1]) { state.date = DATE_OPTIONS[1].iso; renderDateButtons(); }
     // Everything at once: the registry, the films, and the days this page shows first.
     cinemasLoaded = loadCinemas();
     const films = loadFilms();
@@ -3162,7 +3174,7 @@ async function init() {
   if (state.location) saveLocation();
   renderAgeChips();
   renderFormatOptions();
-  if ((FOCUS_FILM || FOCUS_CINEMA) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
+  if ((FOCUS_FILM || FOCUS_CINEMA || KIDS_PAGE) && !(sharedParams && state.date === sharedParams.day)) openOnFirstDayWithShows();
   renderFooter();
   render();
   loadOtherDays();

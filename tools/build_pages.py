@@ -3,6 +3,7 @@
   bioscoop/<town>/index.html           one per town with a cinema
   bioscoop/<town>/<cinema>/index.html  one per cinema we have times for
   film/<film>/index.html               one per film playing this week
+  kinderfilms/index.html               this week's children's films, by age and by town
 
 Each page is the full app (index.html + app.js) opened on that town, film or cinema, plus
 plain HTML that search engines read without running scripts: a Dutch title and description,
@@ -24,14 +25,16 @@ import re
 import shutil
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://bioscoopradar.nl/"
 PAGES_DIR = "bioscoop"
 FILM_DIR = "film"
+KIDS_DIR = "kinderfilms"
 SAFE_ID = re.compile(r"[a-z0-9][a-z0-9-]*")   # film and cinema ids become folder names
 TEST_DIR = "proef"         # the former test version: now forwards to the home page
 RADIUS_KM = 15          # the app's default radius: the page's film list matches what the app shows
@@ -262,7 +265,7 @@ def film_times_html(fid, places, times):
                 f'          <ul class="pb-3 text-zinc-400 leading-relaxed">\n{rows}          </ul>\n')
 
 
-def town_section(town, towns, films, covered, times):
+def town_section(town, towns, films, covered, times, kids=()):
     name = esc(town["name"])
     cards = []
     for c in town["cinemas"]:
@@ -291,6 +294,8 @@ def town_section(town, towns, films, covered, times):
     if listed and len(listed) <= TOWN_PROGRAMME_CINEMAS:
         films_html = "".join(f'        <h2 class="text-lg font-bold text-white mt-8 mb-1">Programma van {esc(c["name"])} deze week</h2>\n{programme}'
                              for c, programme in listed) + times.updated_html() + films_html
+    kids_html = (f'        <p class="mt-5"><a href="../../{KIDS_DIR}/?plaats={quote(town["name"])}" class="text-amber-400 hover:underline font-semibold">'
+                 f'Kinderfilms in {name}</a></p>\n' if any(s["film"] in kids for c in town["cinemas"] for s in times.by_cinema.get(c["id"]) or []) else "")
     return f"""  <section id="plaats-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3 text-sm">
       <div class="lg:col-span-2">
@@ -304,7 +309,7 @@ def town_section(town, towns, films, covered, times):
         <ul class="space-y-1.5 max-sm:space-y-0 max-sm:leading-9">
 {nearby_html}
         </ul>
-        <p class="mt-5"><a href="../../#plaatsen" class="text-amber-400 hover:underline font-semibold">Alle plaatsen</a></p>
+{kids_html}        <p class="mt-5"><a href="../../#plaatsen" class="text-amber-400 hover:underline font-semibold">Alle plaatsen</a></p>
       </div>
     </div>
   </section>"""
@@ -317,6 +322,7 @@ def home_section(towns):
     return f"""  <section id="plaatsen" class="border-t border-cinema-800 bg-cinema-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm">
       <h2 class="text-lg font-bold text-white" data-i18n="townsTitle">Bioscopen per plaats</h2>
+      <p class="mt-1"><a href="{KIDS_DIR}/" class="tap text-amber-400 hover:underline font-semibold" data-i18n="kidsPromo">Met kinderen naar de film? Bekijk alle kinderfilms, per leeftijd en per plaats</a></p>
       <p class="text-zinc-400 mt-1 mb-4" data-i18n="townsText">Alle bioscopen en filmtijden in een plaats, op één pagina.</p>
       <ul class="columns-2 sm:columns-3 lg:columns-6 gap-6">
 {links}
@@ -341,7 +347,7 @@ def film_links(films, base):
                       for fid, title in films)
 
 
-def app_page(template, *, base, url, title, description, intro, section, preset, ld=None, image=None):
+def app_page(template, *, base, url, title, description, intro, section, preset, ld=None, image=None, under_intro=""):
     """The app (index.html) as a page of its own: its title and description, an h1 intro, a section of
     plain HTML in place of the home page's town list, and a preset that opens the app on this page."""
     page = template
@@ -366,7 +372,7 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     nl = intro["nl"]
     page = replace_marked(page, "PAGE_INTRO",
                           f'    <div class="mb-3 sm:mb-5"><h1 id="pageIntroTitle" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">{esc(nl["title"])}</h1>'
-                          f'<p id="pageIntroText" class="hidden sm:block text-sm text-zinc-400 mt-1 max-w-3xl">{esc(nl["text"])}</p></div>')
+                          f'<p id="pageIntroText" class="hidden sm:block text-sm text-zinc-400 mt-1 max-w-3xl">{esc(nl["text"])}</p>{under_intro}</div>')
     page = replace_marked(page, "TOWNS", section)
     # A JSON data block, not a script: the Content-Security-Policy allows no inline code.
     preset_json = json.dumps({"base": base, **preset, "intro": intro}, ensure_ascii=False).replace("</", "<\\/")
@@ -375,14 +381,15 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
                         f'<link rel="stylesheet" href="{base}assets/site.css" />')
     page = replace_once(page, '<a href="privacy/"', f'<a href="{base}privacy/"')
+    page = replace_once(page, f'<a href="{KIDS_DIR}/"', f'<a href="{base}{KIDS_DIR}/"')
     return page
 
 
-def town_page(template, town, towns, cinemas, schedule, covered, times):
+def town_page(template, town, towns, cinemas, schedule, covered, times, kids=()):
     url = f"{SITE_URL}{PAGES_DIR}/{town['slug']}/"
     texts = town_texts(town, covered)
     return app_page(template, base="../../", url=url, title=texts["title"], description=texts["description"],
-                    intro=texts["intro"], section=town_section(town, towns, films_near(town, cinemas, schedule), covered, times),
+                    intro=texts["intro"], section=town_section(town, towns, films_near(town, cinemas, schedule), covered, times, kids),
                     preset={"slug": town["slug"], "place": {"label": town["name"], "lat": town["lat"], "lon": town["lon"]}},
                     ld=json_ld(town, url))
 
@@ -642,6 +649,121 @@ def cinema_page(template, c, town, schedule, covered, times):
                     preset={"cinema": c["id"]}, ld=ld)
 
 
+# ---------------------------------------------------------------- children's films
+
+# rijksoverheid.nl, schoolvakanties 2026-2027: (name, first day, last day, when). Add the next school year here;
+# without a holiday near, the page is about "deze week".
+HOLIDAYS = [
+    ("kerstvakantie", "2026-12-19", "2027-01-03", "19 december 2026 t/m 3 januari 2027, in heel Nederland"),
+    ("voorjaarsvakantie", "2027-02-13", "2027-02-28", "13 t/m 21 februari 2027 (regio Zuid) en 20 t/m 28 februari 2027 (regio Noord en Midden)"),
+    ("meivakantie", "2027-04-24", "2027-05-09", "24 april t/m 2 mei 2027, bij veel scholen t/m 9 mei"),
+    ("zomervakantie", "2027-07-10", "2027-09-05", "10 juli t/m 22 augustus 2027 (Noord), 17 juli t/m 29 augustus (Midden) en 24 juli t/m 5 september (Zuid)"),
+]
+HOLIDAYS_EN = {"kerstvakantie": "Christmas holidays", "voorjaarsvakantie": "spring holidays",
+               "meivakantie": "May holidays", "zomervakantie": "summer holidays"}
+HOLIDAY_AHEAD = timedelta(days=7)   # the week before, parents are already looking
+KIDS_GROUPS = [("AL", "Voor alle leeftijden"), ("6", "Vanaf 6 jaar"), ("9", "Vanaf 9 jaar"), ("", "Zonder leeftijdsadvies")]
+
+
+def is_kids_film(film):
+    """Same rule as the app's "Kinderfilms" filter without an age (getFilteredMovies and suitsAge in app.js)."""
+    age = str(film.get("kijkwijzer") or "")
+    genres = {g.lower() for g in film.get("genres") or []}
+    return age in ("", "AL", "6", "9") and bool(film.get("isKids") or (age and genres & {"family", "kids", "animation"}))
+
+
+def holiday_at(day):
+    return next((h for h in HOLIDAYS if date.fromisoformat(h[1]) - HOLIDAY_AHEAD <= day <= date.fromisoformat(h[2])), None)
+
+
+def some_of(titles, most=5):
+    """'A, B, C, D en 6 andere': big towns show much the same films, so not every title every time."""
+    return ", ".join(titles) if len(titles) <= most else f"{', '.join(titles[:most - 1])} en {len(titles) - most + 1} andere"
+
+
+def shorten(text, limit=190):
+    text = " ".join((text or "").split())
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "…"
+
+
+def kids_film_html(fid, film, shows, poster):
+    title = esc(film.get("title") or fid)
+    n = len({s["cinema"] for s in shows})
+    versions = {s["version"] for s in shows}
+    spoken = " en ".join(VERSION_NL[v] for v in ("NL", "OV") if v in versions)
+    facts = [f'{film["runtime"]} min' if film.get("runtime") else "", spoken, f'in {n} {"bioscoop" if n == 1 else "bioscopen"}']
+    picture = (f'<img src="../{esc(poster)}" alt="" width="360" height="540" loading="lazy" class="w-16 sm:w-20 h-auto rounded-lg ring-1 ring-white/10 shrink-0" />'
+               if poster else '<span class="w-16 sm:w-20 aspect-[2/3] rounded-lg bg-cinema-800 shrink-0 flex items-center justify-center text-2xl" aria-hidden="true">🧸</span>')
+    about = f'<p class="mt-1.5 text-zinc-300 leading-relaxed">{esc(shorten(film["synopsis"]))}</p>' if film.get("synopsis") else ""
+    return (f'          <li class="flex gap-3.5 p-3.5 rounded-xl bg-cinema-900 border border-cinema-800 min-w-0">{picture}'
+            f'<div class="min-w-0"><h4 class="font-semibold"><a href="../{FILM_DIR}/{esc(fid)}/" class="tap text-white hover:text-amber-400">{title}</a></h4>'
+            f'<p class="text-xs text-zinc-400 mt-0.5">{esc(" · ".join(x for x in facts if x))}</p>{about}</div></li>')
+
+
+def kids_page(template, films, kids, towns, times, poster_of):
+    """kinderfilms/: the app with only children's films, and this week's films by age and by town in plain HTML."""
+    url = f"{SITE_URL}{KIDS_DIR}/"
+    order = sorted((f for f in kids if times.by_film.get(f)), key=lambda f: (-len(times.by_film[f]), times.titles[f].lower()))
+    start = times.updated.date() if times.updated else None
+    holiday = holiday_at(start) if start else None
+    last_day = max((s["day"] for f in order for s in times.by_film[f]), default=None)
+    label = f"{holiday[0]} {holiday[1][:4]}" if holiday else ""
+    when = f"in de {holiday[0]}" if holiday else "deze week"
+
+    by_town = []
+    for t in towns:
+        here = {s["film"] for c in t["cinemas"] for s in times.by_cinema.get(c["id"]) or []}
+        if any(f in here for f in order):
+            by_town.append((t["name"], [times.titles[f] for f in order if f in here]))
+    by_town.sort(key=lambda x: x[0].lower().lstrip("'"))
+
+    groups = ""
+    for age, heading in KIDS_GROUPS:
+        members = [f for f in order if str(films[f].get("kijkwijzer") or "") == age]
+        if members:
+            groups += (f'        <h3 class="font-bold text-amber-300 mt-6 mb-3">{heading}</h3>\n        <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">\n'
+                       + "\n".join(kids_film_html(f, films[f], times.by_film[f], poster_of(f)[0]) for f in members) + "\n        </ul>\n")
+    if not groups:
+        groups = '        <p class="text-zinc-400">Er staan nu geen kinderfilms op het programma.</p>\n'
+    town_rows = "\n".join(
+        f'          <li class="break-inside-avoid py-1.5"><a href="?plaats={quote(name)}" class="tap font-semibold text-zinc-200 hover:text-amber-400">{esc(name)}</a>'
+        f'<span class="block text-zinc-400">{esc(some_of(titles))}</span></li>' for name, titles in by_town)
+    know = [f'De {holiday[0]} is van {holiday[3]}.' if holiday else "",
+            f"Je ziet hier de voorstellingen tot en met {day_nl(last_day)}. Bioscopen maken hun programma per week bekend; nieuwe dagen komen er vanzelf bij." if last_day else "",
+            "De leeftijd is die van Kijkwijzer, zoals de bioscoop hem opgeeft. “Alle leeftijden” zegt dat een film niet schadelijk is, niet dat een peuter hem al kan volgen.",
+            "Let bij kleine kinderen op “Nederlands gesproken”: van sommige films draait ook de ondertitelde versie."]
+    section = f"""  <section id="kinderfilms-info" lang="nl" class="border-t border-cinema-800 bg-cinema-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm">
+        <h2 class="text-lg font-bold text-white">Welke kinderfilms draaien er {when}?</h2>
+{groups}{times.updated_html()}        <h2 class="text-lg font-bold text-white mt-10 mb-1">Kinderfilms per plaats</h2>
+        <p class="text-zinc-400 mb-3">Tik op je plaats voor de filmtijden en kaartjes.</p>
+        <ul class="sm:columns-2 lg:columns-3 gap-8">
+{town_rows}
+        </ul>
+        <h2 class="text-lg font-bold text-white mt-10 mb-3">Goed om te weten</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-zinc-300 leading-relaxed max-w-3xl">
+{chr(10).join(f"          <li>{esc(k)}</li>" for k in know if k)}
+        </ul>
+        <p class="mt-6"><a href="../" class="tap text-amber-400 hover:underline font-semibold">Alle films, ook voor volwassenen</a></p>
+    </div>
+  </section>"""
+    en_when = f"in the {HOLIDAYS_EN[holiday[0]]}" if holiday else "this week"
+    intro = {"nl": {"title": f"Kinderfilms in de bioscoop{': ' + label if label else ''}",
+                    "text": f"Alle kinderfilms {when}, met filmtijden en kaartjes bij jou in de buurt. Kies je plaats en hoe oud je kind is."},
+             "en": {"title": f"Kids films in Dutch cinemas {en_when}",
+                    "text": f"Every kids film {en_when}, with showtimes and tickets near you. Choose your town and your child's age."}}
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": intro["nl"]["title"], "url": url,
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": times.titles[f], "url": f"{SITE_URL}{FILM_DIR}/{f}/"}
+                              for i, f in enumerate(order, 1)]}
+    preview = next((poster_of(f)[1] for f in order if poster_of(f)[1]), None)
+    n_towns = len(by_town)
+    return app_page(template, base="../", url=url, title=f"Kinderfilms in de bioscoop{' ' + when if holiday else ''}: alle filmtijden | Bioscoopradar",
+                    description=(f"Welke kinderfilms draaien er {when}? {len(order)} films in {n_towns} {'plaats' if n_towns == 1 else 'plaatsen'}, met leeftijd, "
+                                 f"filmtijden en directe links naar kaartjes. Kies je plaats en hoe oud je kind is."),
+                    intro=intro, section=section, preset={"kids": True}, ld=ld, image=f"{SITE_URL}{preview}" if preview else None,
+                    under_intro='<div id="pageAges" class="page-ages mt-2 min-h-[2.5rem] flex items-center"></div>')
+
+
 def test_page():
     """proef/ was the test version with posters; posters are now on every page, so it sends
     visitors who still have the link to the home page."""
@@ -728,6 +850,7 @@ Bioscoopradar (Dutch for "cinema radar") covers {n_cinemas} cinemas, from Pathé
 - What plays in a town: {SITE_URL}{PAGES_DIR}/<town>/ (for example {SITE_URL}{PAGES_DIR}/utrecht/)
 - A cinema's programme for the week, with times: {SITE_URL}{PAGES_DIR}/<town>/<cinema>/
 - Where a film plays: {SITE_URL}{FILM_DIR}/<film>/
+- Children's films this week, by age and by town: {SITE_URL}{KIDS_DIR}/
 - Every page: {SITE_URL}sitemap.xml
 
 "NL" or "Nederlands gesproken" means spoken in Dutch; "OV" or "ondertiteld" means the original language, usually with Dutch subtitles.
@@ -756,18 +879,27 @@ def build(root=ROOT):
 
     titles = {fid: f.get("title") or fid for fid, f in (schedule.get("films") or {}).items()}
     times = Times(root, titles)
+    films = schedule.get("films") or {}
+    kids = {fid for fid, f in films.items() if SAFE_ID.fullmatch(fid) and is_kids_film(f)}
+
+    def poster_of(fid):
+        """(the poster, its JPEG copy for link previews), each None when there is none."""
+        poster = posters.get(fid) if re.fullmatch(r"posters/[0-9a-f]+\.webp", posters.get(fid) or "") else None
+        preview = poster[:-len(".webp")] + ".jpg" if poster else None
+        return poster, preview if preview and (root / preview).exists() else None
 
     versions = asset_versions(root)
     index_path = root / "index.html"
     template = replace_marked(unversioned(index_path.read_text()), "TOWNS", home_section(towns))
     index_path.write_text(versioned(template, versions))
 
-    urls = [SITE_URL]
+    urls = [SITE_URL, f"{SITE_URL}{KIDS_DIR}/"]
+    write_if_changed(root / KIDS_DIR / "index.html", versioned(kids_page(template, films, kids, towns, times, poster_of), versions))
     out = root / PAGES_DIR
     remove_dirs_except(out, {t["slug"] for t in towns})
     for town in towns:
         write_if_changed(out / town["slug"] / "index.html",
-                         versioned(town_page(template, town, towns, cinemas, schedule, covered, times), versions))
+                         versioned(town_page(template, town, towns, cinemas, schedule, covered, times, kids), versions))
         urls.append(f"{SITE_URL}{PAGES_DIR}/{town['slug']}/")
         mine = [c for c in town["cinemas"] if c["id"] in covered and SAFE_ID.fullmatch(c["id"])]
         remove_dirs_except(out / town["slug"], {c["id"] for c in mine})
@@ -794,9 +926,7 @@ def build(root=ROOT):
         write_if_changed(root / FILM_DIR / alias / "index.html",
                          redirect_page(f"{SITE_URL}{FILM_DIR}/{fid}/", schedule["films"][fid].get("title")))
     for fid in playing:
-        poster = posters.get(fid) if re.fullmatch(r"posters/[0-9a-f]+\.webp", posters.get(fid) or "") else None
-        preview = poster[:-len(".webp")] + ".jpg" if poster else None
-        preview = preview if preview and (root / preview).exists() else None
+        poster, preview = poster_of(fid)
         write_if_changed(root / FILM_DIR / fid / "index.html",
                          versioned(film_page(template, fid, schedule["films"][fid], schedule, cinema_by_id,
                                              ratings.get(fid), poster, times, preview, trailers.get(fid)), versions))

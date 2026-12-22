@@ -112,7 +112,7 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   .time-pill.time-pill { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.5rem; font-size: .875rem; }
   .icon-btn.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; }
   .save-btn.save-btn, .filter-chip.filter-chip { min-height: 2.5rem; }
-  .filter-panel.is-open .kids-ages .age-chip { min-height: 2.5rem; }
+  .filter-panel.is-open .kids-ages .age-chip, .page-ages .age-chip { min-height: 2.5rem; }
   .filter-panel.is-open .seg > button { min-height: 2.5rem; }
   .tap:not(.absolute) { position: relative; }
   .tap::after { content: ''; position: absolute; inset: -.5rem; }
