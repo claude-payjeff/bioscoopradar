@@ -55,7 +55,7 @@ const { chromium } = require('playwright');
       check(/Kies je plaats/.test(s.chip), 'a line to choose a place', s.chip);
       check(s.heads.includes('Jouw bioscopen') && s.results.length > 0 && s.results.every(r => /Kriterion/.test(r)), 'only the starred cinema', s.heads);
       // Searching looks in the whole country.
-      await page.evaluate(() => { const i = document.getElementById('searchInput'); i.value = 'dune'; i.dispatchEvent(new Event('input')); });
+      await page.evaluate(() => { const i = document.getElementById('searchInput'); i.value = 'pathé'; i.dispatchEvent(new Event('input')); });
       await page.waitForTimeout(300);
       const found = await look();
       check(found.results.some(r => !/Kriterion/.test(r)), 'a search finds other cinemas', found.results.length);

@@ -2267,6 +2267,7 @@ function toggleFavorite(cinemaId) {
     showToast(t('removedFav', { name: cinema ? cinema.name : t('cinemaFallback') }));
   } else {
     favoriteTheaterIds.add(cinemaId);
+    countUse('favoriet');
     showToast(t('addedFav', { name: cinema ? cinema.name : t('cinemaFallback') }));
   }
   saveFavorites();
@@ -2556,6 +2557,7 @@ function toggleSaved(el) {
     // The line with saved films appears above the list: what was pressed stays where it was.
     window.scrollBy({ top: pressed.getBoundingClientRect().top - was, behavior: 'instant' });
   }
+  if (on) countUse('film-bewaard');
   showToast(t(on ? 'savedToast' : 'unsavedToast', { title: film.title }));
 }
 
@@ -2750,11 +2752,12 @@ async function shareShowing() {
   const day = dayLong(sh.day);
   const text = t('shareText', { title: sh.movie.title, day: day.charAt(0).toUpperCase() + day.slice(1), time: sh.time, cinema: sh.cinema.name });
   if (navigator.share) {
-    try { await navigator.share({ title: sh.movie.title, text, url }); } catch (e) { /* cancelled */ }
+    try { await navigator.share({ title: sh.movie.title, text, url }); countUse('delen'); } catch (e) { /* cancelled */ }
     return;
   }
   try {
     await navigator.clipboard.writeText(`${text} ${url}`);
+    countUse('delen');
     showToast(t('linkCopied'));
   } catch (e) {
     window.prompt(t('share'), url);
@@ -2831,6 +2834,7 @@ function calendarShowing() {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  countUse('agenda');
 }
 
 // ---- The card on top of a film page opened from a shared link.
@@ -2842,6 +2846,7 @@ function readSharedParams() {
   const time = params.get('tijd');
   if (!cinemaId || !/^\d{4}-\d{2}-\d{2}$/.test(day || '') || !/^\d{2}:\d{2}$/.test(time || '')) return;
   sharedParams = { cinemaId: aliasToCinemaId.get(cinemaId) || cinemaId, day, time, found: null };
+  countUse('gedeelde-link');
   if (DATE_OPTIONS.some(o => o.iso === day)) { state.date = day; renderDateButtons(); }
 }
 
@@ -2984,6 +2989,31 @@ function countClick(e) {
 document.addEventListener('click', countClick, true);
 document.addEventListener('auxclick', countClick, true);
 
+// Which features get used, as events "gebruik/<what>": only that it happened, never which film, cinema
+// or settings. At most once per page opened. The same cookie-free request as a click on a ticket link.
+const USES = {
+  'delen': 'Voorstelling gedeeld',
+  'agenda': 'In agenda gezet',
+  'gedeelde-link': 'Gedeelde link geopend',
+  'film-bewaard': 'Film bewaard',
+  'favoriet': 'Bioscoop een ster gegeven',
+  'beginscherm': 'Geopend vanaf het beginscherm',
+  'overzetten': 'Instellingen overzetten geopend',
+  'overgezet': 'Instellingen toegevoegd',
+};
+const usesCounted = new Set();
+function countUse(what) {
+  if (usesCounted.has(what) || !countingOn() || storedSkip()) return;
+  usesCounted.add(what);
+  sendCount(new URLSearchParams({ p: `gebruik/${what}`, t: USES[what], e: 'true' }));
+}
+
+// Started from the icon on the home screen: the first page then, not those opened from it.
+function countHomeScreen() {
+  const app = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  if (app && !document.referrer.startsWith(location.origin)) countUse('beginscherm');
+}
+
 // The poster at its full size (360 px wide), over the page. A native <dialog>: Escape closes it
 // and focus goes back to the poster.
 function openPoster(id) {
@@ -3059,6 +3089,7 @@ async function init() {
   takeHandoff();
   takeTransfer();
   countVisit();
+  countHomeScreen();
   applyStaticText();
   loadPersistedState();
   decideOwnStart();

@@ -195,6 +195,7 @@ function showTransferIn(found) {
       </div>`);
   dialog.querySelector('[data-add]')?.addEventListener('click', () => {
     applyTransfer(found);
+    countUse('overgezet');
     dialog.close();
     showToast(tt('added', { what: transferSummary(isNew) }));
   });
@@ -202,7 +203,7 @@ function showTransferIn(found) {
 
 // code: what came behind the "#", or '' to send.
 function showTransfer(code) {
-  if (!code) { showTransferOut(); return; }
+  if (!code) { countUse('overzetten'); showTransferOut(); return; }
   const found = readTransferCode(code);
   if (found) showTransferIn(found); else showToast(tt('wrong'));
 }

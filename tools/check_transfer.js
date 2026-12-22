@@ -6,6 +6,9 @@ const { chromium } = require('playwright');
   const base = process.argv[2] || 'http://localhost:8000';
   const shots = process.argv[3];
   const failures = [];
+  // A film that is on now: titles come and go.
+  const { films } = await (await fetch(`${base}/data/films.json`)).json();
+  const [FILM, { title: TITLE }] = Object.entries(films).find(([, f]) => f.on.length > 5 && !/[<>&]/.test(f.title));
   const browser = await chromium.launch();
   const FAVS = 'bioscoopradar_favorites_v1', SAVED = 'bioscoopradar_saved_films_v1', PASS = 'bioscoopradar_pass_v1', LOC = 'bioscoopradar_location_v1';
 
@@ -34,7 +37,7 @@ const { chromium } = require('playwright');
   // The first device: from the footer of a town page.
   const a = await device('sender', {
     [FAVS]: JSON.stringify(['kriterion-amsterdam', 'verkadefabriek-den-bosch-gone', 'slachtstraat-utrecht']),
-    [SAVED]: JSON.stringify([{ id: 'dune-part-three', title: 'Dune: Part Three' }, { id: 'nowhere-now', title: "L'été_à. ~Paris~ & <b>zo</b>" }]),
+    [SAVED]: JSON.stringify([{ id: FILM, title: TITLE }, { id: 'nowhere-now', title: "L'été_à. ~Paris~ & <b>zo</b>" }]),
     [PASS]: 'cineville', [LOC]: JSON.stringify({ location: { label: 'Geheimdorp', lat: 52.1, lon: 5.1, source: 'gps' }, radiusKm: 15 }),
   });
   await a.open('/bioscoop/utrecht/');
@@ -51,19 +54,19 @@ const { chromium } = require('playwright');
   a.check(!await a.dialog.isVisible(), 'closed after copying');
 
   // The second: something of its own, opens the link.
-  const b = await device('receiver', { [FAVS]: '["lab111-amsterdam"]', [SAVED]: '[{"id":"dune-part-three","title":"Dune: Part Three"}]' });
+  const b = await device('receiver', { [FAVS]: '["lab111-amsterdam"]', [SAVED]: JSON.stringify([{ id: FILM, title: TITLE }]) });
   await b.open(link.slice(base.length));
   await b.dialog.waitFor();
   b.check(!(await b.page.evaluate(() => location.href)).includes('overzetten'), 'out of the address at once');
   b.check(!b.asked.some(u => u.includes('overzetten') || u.includes('nowhere-now')), 'in no request at all');
   const shown = await b.dialog.innerText();
-  b.check(/Kriterion/.test(shown) && /Dune: Part Three/.test(shown) && shown.includes("L'été_à. ~Paris~ & <b>zo</b>") && /Cineville/.test(shown), 'shows what is in it', shown);
+  b.check(/Kriterion/.test(shown) && shown.includes(TITLE) && shown.includes("L'été_à. ~Paris~ & <b>zo</b>") && /Cineville/.test(shown), 'shows what is in it', shown);
   await b.shot('receive');
   b.check((await b.kept()).favs.length === 1, 'nothing added yet');
   await b.dialog.locator('[data-add]').click();
   const now = await b.kept();
   b.check(now.favs.sort().join() === 'kriterion-amsterdam,lab111-amsterdam,slachtstraat-utrecht', 'favourites added to its own', now.favs);
-  b.check(now.films.map(f => f.id).join() === 'dune-part-three,nowhere-now' && now.films[1].title === "L'été_à. ~Paris~ & <b>zo</b>", 'films added once', now.films);
+  b.check(now.films.map(f => f.id).join() === `${FILM},nowhere-now` && now.films[1].title === "L'été_à. ~Paris~ & <b>zo</b>", 'films added once', now.films);
   b.check(now.pass === 'cineville', 'the pass');
   b.check(!await b.page.locator('#setLocationHint').isVisible() && /Kriterion|LAB111|Slachtstraat/.test(await b.page.locator('#contentContainer').innerText()), 'the home page shows the own cinemas at once');
 
@@ -74,7 +77,7 @@ const { chromium } = require('playwright');
   await b.dialog.locator('[data-close]').last().click();
 
   const c = await device('home screen');
-  await c.open('/film/dune-part-three/');
+  await c.open(`/film/${FILM}/`);
   await c.page.locator('footer [data-action="openTransfer"]').click();
   c.check(/nog geen favoriete bioscopen/.test(await c.dialog.innerText()), 'nothing to send yet');
   await c.shot('empty');
