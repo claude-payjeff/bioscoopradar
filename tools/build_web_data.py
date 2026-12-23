@@ -5,7 +5,7 @@ the tools keep using it. The browser only needs the day it shows, so this writes
 
   data/films.json        every film with a screening: title, runtime, synopsis, poster, scores,
                          language over the whole week, and the days it plays ("on": places in
-                         "days"); plus the days, the days each cinema has screenings
+                         "days") and the choices of the genre filter it belongs to ("kinds"); plus the days, the days each cinema has screenings
                          ("cinemaDays"), the cinemas we have the programme of, and the screen formats
   data/days/<day>.json   that day's screenings, by cinema:
                          {"urlPrefix": {cinema: prefix}, "shows": {cinema: [[film, "HH:MM", version, url, flags]]}}
@@ -34,6 +34,20 @@ FILM_KEYS = ("title", "originalTitle", "runtime", "kijkwijzer", "genres", "isKid
 RATING_KEYS = ("imdb", "metacritic", "rt")
 # Screening labels, not screen formats (scraper/common.py SPECIALS): listed apart for the filter.
 SPECIALS = ("sneak", "voorpremiere", "premiere", "qa", "intro")
+# The genre filter's choices, in the site's order (GENRE_CHOICES in app.js), with the names that
+# cinemas and TMDB use. Children's films have a button of their own.
+KINDS = {
+    "action": {"action", "actie", "adventure", "avontuur", "western"},
+    "comedy": {"comedy", "komedie", "romantische komedie", "romantic comedy"},
+    "romance": {"romance", "romantiek", "romantische komedie", "romantic comedy"},
+    "drama": {"drama"},
+    "scifi": {"sci-fi", "science fiction", "sciencefiction", "fantasy"},
+    "thriller": {"thriller", "crime", "misdaad", "mystery"},
+    "horror": {"horror"},
+    "animation": {"animation", "animatie", "stop-motion animatie", "anime"},
+    "documentary": {"documentary", "documentaire"},
+    "music": {"music", "muziek", "musical"},
+}
 ENGLISH_SUBS = "ensub"   # its own choice under "Taal van de film"
 
 
@@ -74,6 +88,11 @@ def language(versions: set) -> str:
     return next(iter(versions)) if len(versions) == 1 else "MIX"
 
 
+def kinds_of(*genre_lists) -> list:
+    names = {str(g).strip().lower() for genres in genre_lists for g in genres or []}
+    return [kind for kind, known in KINDS.items() if names & known]
+
+
 def url_prefix(urls: list) -> str:
     """The start the ticket links of one cinema on one day share (often all but a number)."""
     urls = [u for u in urls if u]
@@ -94,7 +113,8 @@ def build(root: Path = ROOT, log=print) -> dict:
     ratings_file = read_json(root / "data" / "ratings.json", {})
     ratings = ratings_file.get("films") or {}
     trailers = read_json(root / "data" / "trailers.json", {}).get("films") or {}
-    originals = read_json(root / "data" / "languages.json", {}).get("films") or {}
+    from_tmdb = read_json(root / "data" / "languages.json", {})
+    originals, tmdb_genres = from_tmdb.get("films") or {}, from_tmdb.get("genres") or {}
     stated = defaultdict(set)
     for r in schedule.get("screenings") or []:
         if isinstance(r, list) and len(r) > 3 and r[3] in ("NL", "OV"):
@@ -129,6 +149,9 @@ def build(root: Path = ROOT, log=print) -> dict:
             out["ratings"] = scores
         if language(versions[fid]):
             out["language"] = language(versions[fid])
+        kinds = kinds_of(f.get("genres"), tmdb_genres.get(fid))
+        if kinds:
+            out["kinds"] = kinds
         films[fid] = out
 
     days = sorted(by_day)

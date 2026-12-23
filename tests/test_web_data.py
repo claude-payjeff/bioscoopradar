@@ -96,3 +96,18 @@ def test_the_original_language_reaches_the_pages(tmp_path):
     assert json.loads((tmp_path / "data" / "films.json").read_text())["films"]["skeer"]["language"] == "NL"
     day = json.loads((tmp_path / "data" / "days" / "2026-12-21.json").read_text())
     assert day["shows"] == {"vue": [["skeer", "20:30", "NL"]], "take-ten": [["skeer", "20:30", "NL"]]}
+
+
+def test_genre_choices_from_the_cinemas_and_tmdb(tmp_path):
+    films = {"a": {"title": "A", "genres": ["Romantische komedie", "Turkse Film"]}, "b": {"title": "B"}, "c": {"title": "C", "genres": ["Family"]}}
+    write(tmp_path, "schedule.json", {"films": films, "screenings": [[f, "kino", "2026-12-21T20:30"] for f in films]})
+    write(tmp_path, "languages.json", {"films": {}, "genres": {"b": ["Science Fiction", "Crime"], "a": ["Comedy", "Drama"]}})
+    out = build_web_data.build(tmp_path, log=lambda *a: None)["films"]
+    assert out["a"]["kinds"] == ["comedy", "romance", "drama"] and out["b"]["kinds"] == ["scifi", "thriller"]
+    assert "kinds" not in out["c"] and "genres" not in out["b"]   # children's films have their own button
+
+
+def test_the_page_knows_every_genre_choice():
+    app = (build_web_data.ROOT / "app.js").read_text()
+    assert "const GENRE_CHOICES = [" + ", ".join(f"'{k}'" for k in build_web_data.KINDS) + "];" in app
+    assert all(app.count(f"genre_{k}: '") == 2 for k in build_web_data.KINDS)   # English and Dutch

@@ -22,7 +22,7 @@ class FakeTmdb:
         path = url.split("/3", 1)[1]
         self.asked.append(path)
         if path == "/find/tt1":
-            return Reply({"movie_results": [{"id": 1, "original_language": "en"}]})
+            return Reply({"movie_results": [{"id": 1, "original_language": "en", "genre_ids": [878, 12, 10770]}]})
         if path == "/search/movie" and params["query"] == "Skeer":
             return Reply({"results": [{"id": 2, "title": "Skeer", "original_title": "Skeer", "original_language": "nl",
                                        "release_date": "2026-11-05"},
@@ -52,3 +52,20 @@ def test_each_film_is_looked_up_once_and_misses_again_later(tmp_path):
 
 def test_without_a_key_nothing_happens(tmp_path):
     assert fetch_languages.run(tmp_path, tmdb_key="", log=lambda *a: None) is None
+
+
+def test_genres_come_along_and_known_languages_stay(tmp_path):
+    (tmp_path / "data").mkdir()
+    films = {"dune": {"title": "Dune", "year": 2026}, "weg": {"title": "Weg", "year": 2026}}
+    (tmp_path / "data" / "schedule.json").write_text(json.dumps(
+        {"films": films, "screenings": [[f, "kino", "2026-12-22T20:00"] for f in films]}))
+    (tmp_path / "data" / "ratings.json").write_text(json.dumps({"lookups": {"dune|2026": {"match": {"imdbId": "tt1"}}}}))
+    # From before genres were kept: looked up once more, and a language TMDB doesn't give now isn't lost.
+    old = {"language": "en", "checked": "2026-12-20"}
+    (tmp_path / "data" / "languages.json").write_text(json.dumps({"lookups": {"dune|2026": old, "weg|2026": {**old, "language": "nl"}}}))
+    http = FakeTmdb()
+    out = fetch_languages.run(tmp_path, tmdb_key="k", http=http, today=date(2026, 12, 22), log=lambda *a: None)
+    assert out["films"] == {"dune": "en", "weg": "nl"} and out["genres"] == {"dune": ["Science Fiction", "Adventure"]}
+    http.asked.clear()
+    fetch_languages.run(tmp_path, tmdb_key="k", http=http, today=date(2026, 12, 23), log=lambda *a: None)
+    assert http.asked == []

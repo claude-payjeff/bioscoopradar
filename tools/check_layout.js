@@ -29,10 +29,15 @@ const { chromium } = require('playwright');
       check(await seen(page, '#sortSelect') === (view === 'movie'), `sorting shows only by film (view "${view}")`);
     }
     await page.setViewportSize({ width: 1280, height: 800 });
-    for (const sel of ['#locationInput', '.lang-btn', '#favToggle', '#formatSelect', '#kidsAges']) check(!await seen(page, sel), `${sel} is out of sight until asked for`);
+    for (const sel of ['#locationInput', '.lang-btn', '#favToggle', '#genreSelect', '#formatSelect', '#kidsAges']) check(!await seen(page, sel), `${sel} is out of sight until asked for`);
 
     await page.click('#filtersBtn');
-    check(await seen(page, '.lang-btn') && await seen(page, '.part-btn') && await seen(page, '#formatSelect'), 'Filters opens language, time of day and format');
+    check(await seen(page, '.lang-btn') && await seen(page, '.part-btn') && await seen(page, '#formatSelect') && await seen(page, '#genreSelect'), 'Filters opens genre, language, time of day and format');
+    await page.selectOption('#genreSelect', 'comedy');
+    check(await page.evaluate(() => { const l = getFilteredMovies(); return l.length > 0 && l.length < movies.length && l.every(m => m.kinds.includes('comedy')); }), 'a genre leaves only its films');
+    check(await page.locator('#activeFilterText').innerText() === 'Komedie' && await page.locator('#filterCount').innerText() === '1', 'the genre shows as a chip and counts');
+    await page.evaluate(() => removeFilter('genre'));
+    check(await page.locator('#genreSelect').inputValue() === '' && await page.evaluate(() => !filtersOn()), 'its chip takes it away');
     await page.click('[data-lang="NL"]');
     check(await seen(page, '.lang-btn'), 'the menu stays open while filters are picked');
     check(await page.locator('#filterCount').innerText() === '1', 'the Filters button counts');
@@ -61,7 +66,7 @@ const { chromium } = require('playwright');
     await page.setViewportSize({ width: 390, height: 844 });
     check(!await seen(page, '#kidsToggle') && await page.locator('#filterCount').innerText() === '3', 'phones: everything behind Filters, all counted');
     await page.click('#filtersBtn');
-    for (const sel of ['#kidsToggle', '#kidsGroup #kidsAges', '#favToggle', '#cinemasBtn', '.lang-btn', '.part-btn', '#formatSelect']) check(await seen(page, sel), `phones: ${sel} is in the sheet`);
+    for (const sel of ['#kidsToggle', '#kidsGroup #kidsAges', '#favToggle', '#cinemasBtn', '#genreSelect', '.lang-btn', '.part-btn', '#formatSelect']) check(await seen(page, sel), `phones: ${sel} is in the sheet`);
     for (const sel of ['#myCinemasBtn', '.menu-foot', '#cinemasPop [data-pass]', '.menu-label']) check(!await seen(page, sel), `phones: ${sel} is not`);
   };
 
