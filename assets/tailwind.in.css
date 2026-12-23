@@ -134,7 +134,7 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
 @media (max-width: 639.98px) {
   #searchToggle, #searchInput, #locationChip, #filtersBtn, .city-btn.city-btn { min-height: 2.5rem; }
   #searchToggle { min-width: 2.5rem; display: inline-flex; align-items: center; justify-content: center; }
-  #searchToggle.hidden { display: none; }
+  #searchToggle.hidden:not(.max-sm\:block) { display: none; }   /* updateSearchBox shows it once a place is chosen */
   .ui-lang-btn.ui-lang-btn { min-height: 2.125rem; min-width: 2.5rem; }
   .date-btn.date-btn, .view-btn.view-btn { min-height: 2.375rem; }
   #dateSelector, :has(> .view-btn) { padding: .125rem; }
