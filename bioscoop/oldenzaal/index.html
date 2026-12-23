@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=c44d7f726a" />
+  <link rel="stylesheet" href="../../assets/site.css?v=d3aae74324" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bioscopen in Oldenzaal","url":"https://bioscoopradar.nl/bioscoop/oldenzaal/","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MovieTheater","name":"Filmhuis Oldenzaal","geo":{"@type":"GeoCoordinates","latitude":52.315864,"longitude":6.931977},"address":{"@type":"PostalAddress","addressLocality":"Oldenzaal","addressCountry":"NL","streetAddress":"Molenstraat 25","postalCode":"7573BJ"},"url":"https://filmhuisoldenzaal.nl/"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -235,8 +235,15 @@
             </div>
 
             <div id="filterPop" class="menu-pop">
-              <label for="genreSelect" class="menu-label film-genre max-sm:sr-only" data-i18n="genreLabel">Genre</label>
-              <select id="genreSelect" class="film-genre select hidden bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+              <p class="menu-label film-genre"><span data-i18n="genreLabel">Genre</span> <span class="font-normal text-zinc-400" data-i18n="genrePick">kies er een of meer</span></p>
+              <div id="genreGroup" class="film-genre genre-group hidden">
+                <button id="genreToggle" data-action="toggleGenres" aria-controls="genreChips" aria-expanded="false">
+                  <span data-i18n="genreLabel">Genre</span>
+                  <span id="genreSummary">Alle genres</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div id="genreChips" role="group" aria-label="Genre" data-i18n-aria="genreLabel"></div>
+              </div>
               <p class="menu-label film-language" data-i18n="filmLanguage">Taal van de film</p>
               <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg film-language max-sm:flex-wrap" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
                 <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
@@ -495,6 +502,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "slug": "oldenzaal", "place": {"label": "Oldenzaal", "lat": 52.31586, "lon": 6.93198}, "intro": {"nl": {"title": "Bioscoop Oldenzaal: films en filmtijden", "text": "Alle films en voorstellingen in en rond Oldenzaal, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Cinemas in Oldenzaal: films and showtimes", "text": "Every film and screening in and around Oldenzaal, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../app.js?v=9752da4b2d"></script>
+  <script src="../../app.js?v=09d9661d0a"></script>
 </body>
 </html>

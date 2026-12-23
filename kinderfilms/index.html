@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../assets/site.css?v=c44d7f726a" />
+  <link rel="stylesheet" href="../assets/site.css?v=d3aae74324" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Kinderfilms in de bioscoop: kerstvakantie 2026","url":"https://bioscoopradar.nl/kinderfilms/","itemListElement":[{"@type":"ListItem","position":1,"name":"Dikkie Dik 3: Dikkie Dik krijgt bezoek","url":"https://bioscoopradar.nl/film/dikkie-dik-3-dikkie-dik-krijgt-bezoek/"},{"@type":"ListItem","position":2,"name":"Disney's Hexed","url":"https://bioscoopradar.nl/film/disney-s-hexed/"},{"@type":"ListItem","position":3,"name":"Juf Braaksel en het Meesterbrein","url":"https://bioscoopradar.nl/film/juf-braaksel-en-het-meesterbrein/"},{"@type":"ListItem","position":4,"name":"Angry Birds 3","url":"https://bioscoopradar.nl/film/angry-birds-3/"},{"@type":"ListItem","position":5,"name":"Skeer","url":"https://bioscoopradar.nl/film/skeer/"},{"@type":"ListItem","position":6,"name":"Racing Johnny","url":"https://bioscoopradar.nl/film/racing-johnny/"},{"@type":"ListItem","position":7,"name":"The Cat in the Hat","url":"https://bioscoopradar.nl/film/the-cat-in-the-hat/"},{"@type":"ListItem","position":8,"name":"Asterix: Het Koninkrijk van Nubië","url":"https://bioscoopradar.nl/film/asterix-het-koninkrijk-van-nubie/"},{"@type":"ListItem","position":9,"name":"Missie Muizenjacht","url":"https://bioscoopradar.nl/film/missie-muizenjacht/"},{"@type":"ListItem","position":10,"name":"Home Alone 2: Lost in New York","url":"https://bioscoopradar.nl/film/home-alone-2-lost-in-new-york/"},{"@type":"ListItem","position":11,"name":"Feestelijk Plezier met Peppa: De Bioscoopbelevenis","url":"https://bioscoopradar.nl/film/feestelijk-plezier-met-peppa-de-bioscoopbelevenis/"},{"@type":"ListItem","position":12,"name":"Home Alone","url":"https://bioscoopradar.nl/film/home-alone/"},{"@type":"ListItem","position":13,"name":"Rafadan Tayfa: Gordion","url":"https://bioscoopradar.nl/film/rafadan-tayfa-gordion/"},{"@type":"ListItem","position":14,"name":"De Tatta's: Daan","url":"https://bioscoopradar.nl/film/de-tatta-s-daan/"},{"@type":"ListItem","position":15,"name":"Coyote vs. Acme","url":"https://bioscoopradar.nl/film/coyote-vs-acme/"},{"@type":"ListItem","position":16,"name":"Verhalen uit de magische tuin","url":"https://bioscoopradar.nl/film/verhalen-uit-de-magische-tuin/"},{"@type":"ListItem","position":17,"name":"Moppervis","url":"https://bioscoopradar.nl/film/moppervis/"},{"@type":"ListItem","position":18,"name":"Buurman & Buurman - Experimenteren Er Op Los","url":"https://bioscoopradar.nl/film/buurman-buurman-experimenteren-er-op-los/"},{"@type":"ListItem","position":19,"name":"Midden in de Winternacht","url":"https://bioscoopradar.nl/film/midden-in-de-winternacht/"},{"@type":"ListItem","position":20,"name":"Monster Mia","url":"https://bioscoopradar.nl/film/monster-mia/"},{"@type":"ListItem","position":21,"name":"Saint Nicholas and the lost letter","url":"https://bioscoopradar.nl/film/saint-nicholas-and-the-lost-letter/"},{"@type":"ListItem","position":22,"name":"Yugly","url":"https://bioscoopradar.nl/film/yugly/"}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -236,8 +236,15 @@
             </div>
 
             <div id="filterPop" class="menu-pop">
-              <label for="genreSelect" class="menu-label film-genre max-sm:sr-only" data-i18n="genreLabel">Genre</label>
-              <select id="genreSelect" class="film-genre select hidden bg-cinema-950 border border-cinema-700 text-zinc-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+              <p class="menu-label film-genre"><span data-i18n="genreLabel">Genre</span> <span class="font-normal text-zinc-400" data-i18n="genrePick">kies er een of meer</span></p>
+              <div id="genreGroup" class="film-genre genre-group hidden">
+                <button id="genreToggle" data-action="toggleGenres" aria-controls="genreChips" aria-expanded="false">
+                  <span data-i18n="genreLabel">Genre</span>
+                  <span id="genreSummary">Alle genres</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div id="genreChips" role="group" aria-label="Genre" data-i18n-aria="genreLabel"></div>
+              </div>
               <p class="menu-label film-language" data-i18n="filmLanguage">Taal van de film</p>
               <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1 shrink-0 seg film-language max-sm:flex-wrap" role="group" aria-label="Taal van de film" data-i18n-aria="filmLanguage">
                 <button data-lang="ALL" class="lang-btn px-2.5 sm:px-3 py-1.5 whitespace-nowrap rounded-lg text-xs font-semibold transition" data-i18n="langAll">Alle</button>
@@ -605,6 +612,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../", "kids": true, "intro": {"nl": {"title": "Kinderfilms in de bioscoop: kerstvakantie 2026", "text": "Alle kinderfilms in de kerstvakantie, met filmtijden en kaartjes bij jou in de buurt. Kies je plaats en hoe oud je kind is."}, "en": {"title": "Kids films in Dutch cinemas in the Christmas holidays", "text": "Every kids film in the Christmas holidays, with showtimes and tickets near you. Choose your town and your child's age."}}}</script>
-  <script src="../app.js?v=9752da4b2d"></script>
+  <script src="../app.js?v=09d9661d0a"></script>
 </body>
 </html>

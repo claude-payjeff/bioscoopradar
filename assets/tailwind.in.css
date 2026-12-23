@@ -71,6 +71,23 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   .menu-label:not(:first-child) { margin-top: .75rem; }
   .menu-foot { display: flex; gap: .625rem; margin-top: .75rem; padding-top: 1rem; border-top: 1px solid #27272a; }
 }
+/* Genre chips: more than one can be on, so a chosen one gets a tick, in room it always has: the
+   chips stay where they are. The group takes no part in how wide the menu gets. */
+#genreChips { display: flex; flex-wrap: wrap; gap: .375rem; }
+.genre-chip {
+  position: relative; padding: .4375rem 1.125rem; border: 1px solid #3f3f46; border-radius: .625rem;
+  background: #09090b; color: #d4d4d8; font-size: .75rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.genre-chip:hover { border-color: #71717a; color: #fff; }
+.genre-chip[aria-pressed="true"] { background: #f59e0b; border-color: #f59e0b; color: #09090b; }
+.genre-chip[aria-pressed="true"]::before {
+  content: ''; position: absolute; left: .4375rem; top: 50%; width: .3125rem; height: .5625rem; margin-top: -.375rem;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+@media (min-width: 640px) {
+  .genre-group { width: 0; min-width: 100%; }
+  #genreToggle { display: none; }
+}
 .sheet-only { display: none; }
 @media (max-width: 639.98px) {
   .menu-anchor, .menu-pop { display: contents; }
@@ -88,6 +105,18 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   .filter-panel.is-open :is(.menu-pop, #sortNarrow) > button,
   .filter-panel.is-open :is(.menu-pop, #sortNarrow) > select { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
   .filter-panel.is-open .seg { display: flex; }
+  #genreToggle {
+    display: flex; align-items: center; gap: .75rem; width: 100%; padding: .75rem;
+    background: #09090b; border: 1px solid #3f3f46; border-radius: .75rem;
+    color: #d4d4d8; font-size: .875rem; font-weight: 600; cursor: pointer;
+  }
+  #genreSummary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: .75rem; color: #a1a1aa; }
+  .genre-group.is-open #genreToggle svg { transform: rotate(180deg); }
+  .genre-group.is-set #genreToggle { background: rgba(245, 158, 11, .2); border-color: #fbbf24; color: #fcd34d; }
+  .genre-group.is-set #genreSummary { color: #fde68a; }
+  .genre-group:not(.is-open) #genreChips { display: none; }
+  .genre-group.is-open #genreChips { padding: .5rem .125rem .125rem; }
+  .genre-chip { min-height: 2.5rem; font-size: .8125rem; flex: 1 0 auto; }
   .filter-panel.is-open > .kids-group { display: flex; flex-direction: column; align-items: stretch; }
   .filter-panel.is-open > .kids-group > button { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
   .filter-panel.is-open .kids-ages.flex { padding: .125rem .25rem .25rem; }
