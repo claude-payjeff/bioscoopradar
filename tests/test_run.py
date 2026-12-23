@@ -188,3 +188,9 @@ def test_special_screening_is_flagged_on_the_film_s_own_page():
     assert flags[("laatbloeier", "vue-hilversum")] == "3D,qa"
     assert flags[("laatbloeier", "filmhuis-bussum")] == ""   # the other cinema's screening has no talk
     assert flags[("sneak-preview", "vue-hilversum")] == "sneak"
+
+
+def test_amelie_is_one_film_under_either_title():
+    rules = run.load_film_rules()
+    long, short = {"title": "Le fabuleux destin d'Amélie Poulain", "year": 2001}, {"title": "Amélie (25th Anniversary)"}
+    assert set(run.film_keys(long, rules, {})) & set(run.film_keys(short, rules, {}))
