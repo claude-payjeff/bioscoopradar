@@ -62,12 +62,6 @@
    "metacritic": 72,
    "rt": 89
   },
-  "amadeus": {
-   "imdbId": "tt0086879",
-   "imdb": 8.4,
-   "metacritic": 87,
-   "rt": 90
-  },
   "amarga-navidad": {
    "imdbId": "tt28088049",
    "imdb": 6.3,
@@ -91,14 +85,15 @@
    "imdb": 7.5,
    "rt": 83
   },
-  "autumn-moon": {
-   "imdbId": "tt0105198",
-   "imdb": 7.2
-  },
   "avengers-doomsday": {
    "imdbId": "tt21357150",
    "imdb": 6.9,
    "metacritic": 38
+  },
+  "backbeat": {
+   "imdbId": "tt0106339",
+   "imdb": 6.6,
+   "rt": 68
   },
   "behemoth": {
    "imdbId": "tt30177506",
@@ -108,6 +103,12 @@
    "imdbId": "tt6109168",
    "imdb": 7.4,
    "rt": 100
+  },
+  "big-fish": {
+   "imdbId": "tt0319061",
+   "imdb": 7.9,
+   "metacritic": 58,
+   "rt": 76
   },
   "billy-preston-that-s-the-way-god-planned-it": {
    "imdbId": "tt15845614",
@@ -144,12 +145,6 @@
    "imdb": 6.6,
    "metacritic": 67,
    "rt": 89
-  },
-  "cabaret": {
-   "imdbId": "tt0068327",
-   "imdb": 7.8,
-   "metacritic": 80,
-   "rt": 91
   },
   "carol": {
    "imdbId": "tt2402927",
@@ -216,10 +211,6 @@
    "metacritic": 81,
    "rt": 94
   },
-  "de-avonden": {
-   "imdbId": "tt0096862",
-   "imdb": 6.7
-  },
   "de-gaulle-liberte": {
    "imdbId": "tt35856133",
    "imdb": 8.0
@@ -266,12 +257,6 @@
    "imdb": 8.0,
    "metacritic": 88,
    "rt": 89
-  },
-  "dressed-to-kill": {
-   "imdbId": "tt0080661",
-   "imdb": 7.0,
-   "metacritic": 74,
-   "rt": 85
   },
   "dune-part-three": {
    "imdbId": "tt31378509",
@@ -365,17 +350,9 @@
    "metacritic": 68,
    "rt": 83
   },
-  "ghost-elephants": {
-   "imdbId": "tt35237771",
-   "imdb": 7.0,
-   "metacritic": 79,
-   "rt": 98
-  },
-  "good-will-hunting": {
-   "imdbId": "tt0119217",
-   "imdb": 8.4,
-   "metacritic": 71,
-   "rt": 97
+  "godzilla-minus-zero": {
+   "imdbId": "tt34384661",
+   "rt": 91
   },
   "gremlins": {
    "imdbId": "tt0087363",
@@ -523,6 +500,16 @@
    "imdb": 7.6,
    "rt": 86
   },
+  "les-uns-et-les-autres": {
+   "imdbId": "tt0083260",
+   "imdb": 7.3
+  },
+  "leviathan": {
+   "imdbId": "tt2802154",
+   "imdb": 7.6,
+   "metacritic": 92,
+   "rt": 97
+  },
   "little-women": {
    "imdbId": "tt3281548",
    "imdb": 7.7,
@@ -534,12 +521,6 @@
    "imdb": 7.6,
    "metacritic": 79,
    "rt": 93
-  },
-  "lone-star": {
-   "imdbId": "tt0116905",
-   "imdb": 7.4,
-   "metacritic": 79,
-   "rt": 91
   },
   "love-actually": {
    "imdbId": "tt0314331",
@@ -600,6 +581,12 @@
    "metacritic": 90,
    "rt": 96
   },
+  "mishima-a-life-in-four-chapters": {
+   "imdbId": "tt0089603",
+   "imdb": 7.9,
+   "metacritic": 84,
+   "rt": 79
+  },
   "missie-muizenjacht": {
    "imdbId": "tt35727399",
    "imdb": 6.0
@@ -607,6 +594,12 @@
   "models": {
    "imdbId": "tt0199776",
    "imdb": 6.5
+  },
+  "monster": {
+   "imdbId": "tt23736044",
+   "imdb": 7.8,
+   "metacritic": 79,
+   "rt": 97
   },
   "moonrise-kingdom": {
    "imdbId": "tt1748122",
@@ -784,11 +777,6 @@
    "metacritic": 81,
    "rt": 100
   },
-  "rockers": {
-   "imdbId": "tt0079815",
-   "imdb": 7.5,
-   "rt": 100
-  },
   "rocky": {
    "imdbId": "tt0075148",
    "imdb": 8.1,
@@ -821,6 +809,11 @@
    "imdbId": "tt36841161",
    "rt": 99
   },
+  "sherman-s-march": {
+   "imdbId": "tt0091943",
+   "imdb": 7.2,
+   "rt": 100
+  },
   "singin-in-the-rain": {
    "imdbId": "tt0045152",
    "imdb": 8.3,
@@ -837,6 +830,11 @@
    "imdbId": "tt18162296",
    "imdb": 6.7,
    "rt": 83
+  },
+  "spring-in-a-small-town": {
+   "imdbId": "tt0189219",
+   "imdb": 7.3,
+   "rt": 100
   },
   "still-alice": {
    "imdbId": "tt3316960",
@@ -870,11 +868,11 @@
    "metacritic": 94,
    "rt": 89
   },
-  "the-annihilation-of-fish": {
-   "imdbId": "tt0212772",
-   "imdb": 6.7,
-   "metacritic": 37,
-   "rt": 76
+  "the-blues-brothers": {
+   "imdbId": "tt0080455",
+   "imdb": 7.9,
+   "metacritic": 60,
+   "rt": 72
   },
   "the-bridges-of-madison-county": {
    "imdbId": "tt0112579",
@@ -887,11 +885,6 @@
    "imdb": 6.5,
    "metacritic": 45,
    "rt": 50
-  },
-  "the-court-jester": {
-   "imdbId": "tt0049096",
-   "imdb": 7.8,
-   "rt": 96
   },
   "the-cycle-of-love": {
    "imdbId": "tt38063160",
@@ -990,12 +983,6 @@
    "metacritic": 70,
    "rt": 86
   },
-  "the-kids-are-all-right": {
-   "imdbId": "tt0842926",
-   "imdb": 7.0,
-   "metacritic": 86,
-   "rt": 93
-  },
   "the-last-emperor": {
    "imdbId": "tt0093389",
    "imdb": 7.7,
@@ -1077,11 +1064,23 @@
    "metacritic": 60,
    "rt": 48
   },
+  "the-princess-diaries": {
+   "imdbId": "tt0247638",
+   "imdb": 6.4,
+   "metacritic": 52,
+   "rt": 50
+  },
   "the-seventh-seal": {
    "imdbId": "tt0050976",
    "imdb": 8.1,
    "metacritic": 88,
    "rt": 93
+  },
+  "the-tree-of-life": {
+   "imdbId": "tt0478304",
+   "imdb": 6.8,
+   "metacritic": 85,
+   "rt": 86
   },
   "the-witch": {
    "imdbId": "tt4263482",
@@ -1150,6 +1149,12 @@
    "metacritic": 87,
    "rt": 94
   },
+  "twelve-monkeys": {
+   "imdbId": "tt0114746",
+   "imdb": 8.0,
+   "metacritic": 75,
+   "rt": 88
+  },
   "verhalen-uit-de-magische-tuin": {
    "imdbId": "tt10312938",
    "imdb": 6.8
@@ -1169,6 +1174,12 @@
    "imdb": 6.4,
    "metacritic": 44,
    "rt": 43
+  },
+  "when-harry-met-sally": {
+   "imdbId": "tt0098635",
+   "imdb": 7.7,
+   "metacritic": 76,
+   "rt": 90
   },
   "whisper-of-the-heart": {
    "imdbId": "tt0113824",
@@ -1338,15 +1349,6 @@
    },
    "checked": "2026-12-20"
   },
-  "amadeus|1984": {
-   "match": {
-    "imdbId": "tt0086879",
-    "imdb": 8.4,
-    "metacritic": 87,
-    "rt": 90
-   },
-   "checked": "2026-12-20"
-  },
   "amantsdupontneuf|1991": {
    "match": {
     "imdbId": "tt0101318",
@@ -1394,15 +1396,6 @@
    },
    "checked": "2026-12-20"
   },
-  "annihilationoffish|1999": {
-   "match": {
-    "imdbId": "tt0212772",
-    "imdb": 6.7,
-    "metacritic": 37,
-    "rt": 76
-   },
-   "checked": "2026-12-20"
-  },
   "apollo13|1995": {
    "match": {
     "imdbId": "tt0112384",
@@ -1411,11 +1404,6 @@
     "rt": 92
    },
    "checked": "2026-12-20"
-  },
-  "arewealone|2026": {
-   "match": null,
-   "checked": "2026-12-22",
-   "search": 3
   },
   "arrietty|2010": {
    "match": null,
@@ -1454,13 +1442,6 @@
    "checked": "2026-12-22",
    "search": 3
   },
-  "autumnmoon|1992": {
-   "match": {
-    "imdbId": "tt0105198",
-    "imdb": 7.2
-   },
-   "checked": "2026-12-20"
-  },
   "avengersdoomsday|2026": {
    "match": {
     "imdbId": "tt21357150",
@@ -1469,14 +1450,14 @@
    },
    "checked": "2026-12-20"
   },
-  "avonden|1989": {
+  "backbeat|1994": {
    "match": {
-    "imdbId": "tt0096862",
-    "imdb": 6.7
+    "imdbId": "tt0106339",
+    "imdb": 6.6,
+    "rt": 68
    },
-   "checked": "2026-12-20",
-   "search": 3,
-   "via": "tmdb"
+   "checked": "2026-12-23",
+   "search": 3
   },
   "becoming|2025": {
    "match": null,
@@ -1498,6 +1479,16 @@
    },
    "checked": "2026-12-20"
   },
+  "bigfish|2003": {
+   "match": {
+    "imdbId": "tt0319061",
+    "imdb": 7.9,
+    "metacritic": 58,
+    "rt": 76
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "billieeilishhitmehardandsoftthetour|2026": {
    "match": null,
    "checked": "2026-12-21",
@@ -1512,6 +1503,16 @@
    "search": 3,
    "via": "tmdb"
   },
+  "bluesbrothers|1980": {
+   "match": {
+    "imdbId": "tt0080455",
+    "imdb": 7.9,
+    "metacritic": 60,
+    "rt": 72
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "bolanegra|2026": {
    "match": {
     "imdbId": "tt35511966",
@@ -1520,6 +1521,13 @@
     "rt": 86
    },
    "checked": "2026-12-20"
+  },
+  "bosespieleriminisparta|2023": {
+   "match": {
+    "imdbId": "tt26083046"
+   },
+   "checked": "2026-12-23",
+   "search": 3
   },
   "brevestoriadamore|2025": {
    "match": {
@@ -1597,15 +1605,6 @@
     "imdb": 6.6,
     "metacritic": 67,
     "rt": 89
-   },
-   "checked": "2026-12-20"
-  },
-  "cabaret|1972": {
-   "match": {
-    "imdbId": "tt0068327",
-    "imdb": 7.8,
-    "metacritic": 80,
-    "rt": 91
    },
    "checked": "2026-12-20"
   },
@@ -1737,14 +1736,6 @@
    },
    "checked": "2026-12-22",
    "search": 3
-  },
-  "courtjester|1955": {
-   "match": {
-    "imdbId": "tt0049096",
-    "imdb": 7.8,
-    "rt": 96
-   },
-   "checked": "2026-12-20"
   },
   "coward|2026": {
    "match": {
@@ -1881,14 +1872,12 @@
    },
    "checked": "2026-12-20"
   },
-  "dressedtokill|1980": {
+  "doyouloveme|2025": {
    "match": {
-    "imdbId": "tt0080661",
-    "imdb": 7.0,
-    "metacritic": 74,
-    "rt": 85
+    "imdbId": "tt32461227"
    },
-   "checked": "2026-12-20"
+   "checked": "2026-12-23",
+   "search": 3
   },
   "dunepartthree|2026": {
    "match": {
@@ -2119,15 +2108,6 @@
    },
    "checked": "2026-12-20"
   },
-  "ghostelephants|2025": {
-   "match": {
-    "imdbId": "tt35237771",
-    "imdb": 7.0,
-    "metacritic": 79,
-    "rt": 98
-   },
-   "checked": "2026-12-20"
-  },
   "godfatherpartiii|1990": {
    "match": {
     "imdbId": "tt0099674",
@@ -2158,9 +2138,12 @@
    "checked": "2026-12-22",
    "search": 3
   },
-  "godzillaminuszerojapaneseenglishsubs|2026": {
-   "match": null,
-   "checked": "2026-12-22",
+  "godzillaminuszero|2026": {
+   "match": {
+    "imdbId": "tt34384661",
+    "rt": 91
+   },
+   "checked": "2026-12-23",
    "search": 3
   },
   "goodthebadandtheugly|1966": {
@@ -2169,15 +2152,6 @@
     "imdb": 8.8,
     "metacritic": 90,
     "rt": 99
-   },
-   "checked": "2026-12-20"
-  },
-  "goodwillhunting|1997": {
-   "match": {
-    "imdbId": "tt0119217",
-    "imdb": 8.4,
-    "metacritic": 71,
-    "rt": 97
    },
    "checked": "2026-12-20"
   },
@@ -2495,15 +2469,6 @@
    "search": 3,
    "via": "tmdb"
   },
-  "kidsareallright|2010": {
-   "match": {
-    "imdbId": "tt0842926",
-    "imdb": 7.0,
-    "metacritic": 86,
-    "rt": 93
-   },
-   "checked": "2026-12-20"
-  },
   "kikisdeliveryservice|1989": {
    "match": {
     "imdbId": "tt0097814",
@@ -2564,6 +2529,16 @@
    "checked": "2026-12-22",
    "search": 3
   },
+  "leviathan|2014": {
+   "match": {
+    "imdbId": "tt2802154",
+    "imdb": 7.6,
+    "metacritic": 92,
+    "rt": 97
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "liedvandezee|2014": {
    "match": {
     "imdbId": "tt1865505",
@@ -2612,15 +2587,6 @@
    "checked": "2026-12-21",
    "search": 3,
    "via": "tmdb"
-  },
-  "lonestar|1996": {
-   "match": {
-    "imdbId": "tt0116905",
-    "imdb": 7.4,
-    "metacritic": 79,
-    "rt": 91
-   },
-   "checked": "2026-12-20"
   },
   "longkissgoodnight|1996": {
    "match": {
@@ -2795,6 +2761,16 @@
    },
    "checked": "2026-12-20"
   },
+  "mishimaalifeinfourchapters|1985": {
+   "match": {
+    "imdbId": "tt0089603",
+    "imdb": 7.9,
+    "metacritic": 84,
+    "rt": 79
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "models|1999": {
    "match": {
     "imdbId": "tt0199776",
@@ -2803,6 +2779,16 @@
    "checked": "2026-12-21",
    "search": 3,
    "via": "tmdb"
+  },
+  "monster|2023": {
+   "match": {
+    "imdbId": "tt23736044",
+    "imdb": 7.8,
+    "metacritic": 79,
+    "rt": 97
+   },
+   "checked": "2026-12-23",
+   "search": 3
   },
   "moonrisekingdom|2012": {
    "match": {
@@ -3085,6 +3071,11 @@
    },
    "checked": "2026-12-20"
   },
+  "peuterfilmpretindekerstvakantie|2026": {
+   "match": null,
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "pointbreak|1991": {
    "match": {
     "imdbId": "tt0102685",
@@ -3129,6 +3120,16 @@
    },
    "checked": "2026-12-20"
   },
+  "princessdiaries|2001": {
+   "match": {
+    "imdbId": "tt0247638",
+    "imdb": 6.4,
+    "metacritic": 52,
+    "rt": 50
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "queenatsea|2026": {
    "match": {
     "imdbId": "tt27541205",
@@ -3166,14 +3167,6 @@
     "imdbId": "tt8956284",
     "imdb": 6.9,
     "metacritic": 81,
-    "rt": 100
-   },
-   "checked": "2026-12-20"
-  },
-  "rockers|1978": {
-   "match": {
-    "imdbId": "tt0079815",
-    "imdb": 7.5,
     "rt": 100
    },
    "checked": "2026-12-20"
@@ -3257,6 +3250,20 @@
    "search": 3,
    "via": "tmdb"
   },
+  "shermansmarch|1985": {
+   "match": {
+    "imdbId": "tt0091943",
+    "imdb": 7.2,
+    "rt": 100
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
+  "silencetystnaden|1963": {
+   "match": null,
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "singinintherain|1952": {
    "match": {
     "imdbId": "tt0045152",
@@ -3293,11 +3300,6 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "solanandludwigendesneeuwmachine|2013": {
-   "match": null,
-   "checked": "2026-12-21",
-   "search": 3
-  },
   "sparta|2022": {
    "match": {
     "imdbId": "tt18162296",
@@ -3309,6 +3311,15 @@
   "spinoza|2026": {
    "match": null,
    "checked": "2026-12-21",
+   "search": 3
+  },
+  "springinasmalltown|1948": {
+   "match": {
+    "imdbId": "tt0189219",
+    "imdb": 7.3,
+    "rt": 100
+   },
+   "checked": "2026-12-23",
    "search": 3
   },
   "spruitcinema|2025": {
@@ -3462,6 +3473,16 @@
    },
    "checked": "2026-12-20"
   },
+  "treeoflife|2011": {
+   "match": {
+    "imdbId": "tt0478304",
+    "imdb": 6.8,
+    "metacritic": 85,
+    "rt": 86
+   },
+   "checked": "2026-12-23",
+   "search": 3
+  },
   "tristanforever|2026": {
    "match": {
     "imdbId": "tt39370293"
@@ -3479,11 +3500,31 @@
    "search": 3,
    "via": "tmdb"
   },
+  "twelvemonkeys|1995": {
+   "match": {
+    "imdbId": "tt0114746",
+    "imdb": 8.0,
+    "metacritic": 75,
+    "rt": 88
+   },
+   "checked": "2026-12-23",
+   "search": 3,
+   "via": "tmdb"
+  },
   "twomountainsweighingdownmychest|2026": {
    "match": {
     "imdbId": "tt39215184"
    },
    "checked": "2026-12-20"
+  },
+  "unsetlesautres|1981": {
+   "match": {
+    "imdbId": "tt0083260",
+    "imdb": 7.3
+   },
+   "checked": "2026-12-23",
+   "search": 3,
+   "via": "tmdb"
   },
   "verhalenuitdemagischetuin|2025": {
    "match": {
@@ -3544,11 +3585,6 @@
    "checked": "2026-12-20",
    "search": 2
   },
-  "waardevanhetwarenhuis|2026": {
-   "match": null,
-   "checked": "2026-12-20",
-   "search": 3
-  },
   "wenermaaraan|2026": {
    "match": {
     "imdbId": "tt41265990"
@@ -3558,6 +3594,16 @@
   "wereldineindhoven|2026": {
    "match": null,
    "checked": "2026-12-20",
+   "search": 3
+  },
+  "whenharrymetsally|1989": {
+   "match": {
+    "imdbId": "tt0098635",
+    "imdb": 7.7,
+    "metacritic": 76,
+    "rt": 90
+   },
+   "checked": "2026-12-23",
    "search": 3
   },
   "whisperoftheheart|1995": {
