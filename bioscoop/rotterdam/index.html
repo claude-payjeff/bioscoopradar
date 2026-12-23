@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=76b8f79ac9" />
+  <link rel="stylesheet" href="../../assets/site.css?v=c44d7f726a" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bioscopen in Rotterdam","url":"https://bioscoopradar.nl/bioscoop/rotterdam/","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MovieTheater","name":"Cinerama","geo":{"@type":"GeoCoordinates","latitude":51.917068,"longitude":4.478745},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Westblaak 18","postalCode":"3012KL"},"url":"https://www.cineramabios.nl/"}},{"@type":"ListItem","position":2,"item":{"@type":"MovieTheater","name":"Islemunda","geo":{"@type":"GeoCoordinates","latitude":51.888144,"longitude":4.548363},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Herenwaard 17","postalCode":"3078AK"},"url":"https://islemunda.nl/programma/"}},{"@type":"ListItem","position":3,"item":{"@type":"MovieTheater","name":"KINO","geo":{"@type":"GeoCoordinates","latitude":51.917129,"longitude":4.469393},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Gouvernestraat 129","postalCode":"3014PM"},"url":"https://kinorotterdam.nl"}},{"@type":"ListItem","position":4,"item":{"@type":"MovieTheater","name":"LantarenVenster","geo":{"@type":"GeoCoordinates","latitude":51.904854,"longitude":4.487022},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Otto Reuchlinweg 996","postalCode":"3072MD"},"url":"https://www.lantarenvenster.nl/"}},{"@type":"ListItem","position":5,"item":{"@type":"MovieTheater","name":"Pathé de Kuip","geo":{"@type":"GeoCoordinates","latitude":51.896861,"longitude":4.523108},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Cor Kieboomplein 501","postalCode":"3077MK"},"url":"https://www.pathe.nl/nl/bioscopen/pathe-de-kuip"}},{"@type":"ListItem","position":6,"item":{"@type":"MovieTheater","name":"Pathé Schouwburgplein","geo":{"@type":"GeoCoordinates","latitude":51.920928,"longitude":4.473251},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Schouwburgplein 101","postalCode":"3012CL"},"url":"https://www.pathe.nl/bioscoop/schouwburgplein"}},{"@type":"ListItem","position":7,"item":{"@type":"MovieTheater","name":"WORM","geo":{"@type":"GeoCoordinates","latitude":51.915643,"longitude":4.476488},"address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL","streetAddress":"Boomgaardsstraat 71","postalCode":"3012XA"},"url":"http://WORM.org"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -306,6 +306,7 @@
 
     <!-- No location yet -->
     <div id="setLocationHint" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/15 via-cinema-900 to-cinema-900 border border-amber-500/25 shadow-lg">
+      <p id="byTimeNeedsPlace" role="status" class="hidden mb-3 px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-sm font-semibold text-amber-200" data-i18n="byTimeNeedsLocation">Kies eerst een plaats om voorstellingen op begintijd te zien</p>
       <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight" data-i18n="whereTitle">Wat draait er bij jou in de buurt?</h2>
       <p class="text-sm text-zinc-300 mt-1 max-w-2xl" data-i18n="whereText">Tik op je stad, gebruik je locatie of typ je postcode. Dan zie je meteen wat er straks begint.</p>
       <p class="text-xs font-semibold text-amber-200/90 mt-2.5" data-i18n="promise">Ook filmhuizen en kleine bioscopen · Geen reclame · Geen account</p>
@@ -368,6 +369,11 @@
       <div class="flex flex-wrap justify-center gap-2">
         <button id="widenRadiusBtn" data-action="widenRadius" class="hidden px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition" data-i18n="searchWider">Zoek verder weg</button>
         <button id="resetFiltersBtn" data-action="resetAllFilters" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="resetFilters">Filters wissen</button>
+        <div id="ownEmptyBtns" class="hidden contents">
+          <button id="nextOwnDayBtn" data-action="goToNextOwnDay" class="hidden px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition"></button>
+          <button data-action="focusLocationInput" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition" data-i18n="chooseAPlace">Kies een plaats</button>
+          <button data-action="showAllFilms" class="px-5 py-2.5 rounded-xl bg-cinema-800 hover:bg-cinema-700 text-zinc-100 font-semibold text-sm transition" data-i18n="allFilmsNL">Alle films in Nederland</button>
+        </div>
       </div>
     </div>
   </main>
@@ -492,6 +498,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "slug": "rotterdam", "place": {"label": "Rotterdam", "lat": 51.9225, "lon": 4.4792}, "intro": {"nl": {"title": "Bioscoop Rotterdam: films en filmtijden", "text": "Alle films en voorstellingen in en rond Rotterdam, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Cinemas in Rotterdam: films and showtimes", "text": "Every film and screening in and around Rotterdam, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../app.js?v=ea48705d04"></script>
+  <script src="../../app.js?v=b0f53dd7cd"></script>
 </body>
 </html>

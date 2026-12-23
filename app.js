@@ -279,6 +279,10 @@ const STRINGS = {
     noMatchText: 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.',
     hintKids: 'Kids films only', hintNL: 'Dutch spoken', hintOV: 'Original language (OV)',
     hintFavs: v => `Favourites (${v.n})`,
+    onlyOwn: v => v.name ? `Only ${v.name}` : `Only your ${v.n} favourites`,
+    noneAtOwn: v => v.name ? `No showtimes at ${v.name} on this day` : 'No showtimes at your favourite cinemas on this day',
+    noneAtOwnText: 'You haven’t chosen a place, so this list has only the cinemas you starred.',
+    toDay: v => `Go to ${v.day}`, chooseAPlace: 'Choose a place', allFilmsNL: 'All films in the Netherlands',
     hintPass: v => `${v.name} cinemas`, hintFormat: v => `${v.name} only`,
     myCinemas: 'My cinemas', chooseCinemas: 'Choose cinemas', passLabel: 'Your film pass', passNone: 'All cinemas',
     passHint: 'Only show cinemas where your pass works. Saved in this browser.',
@@ -450,6 +454,10 @@ const STRINGS = {
     noMatchText: 'Zet het kinder-, taal- of favorietenfilter uit, zoek verder weg, of kies een andere dag.',
     hintKids: 'Alleen kinderfilms', hintNL: 'Nederlands gesproken', hintOV: 'Ondertiteld (OV)',
     hintFavs: v => `Favorieten (${v.n})`,
+    onlyOwn: v => v.name ? `Alleen ${v.name}` : `Alleen je ${v.n} favorieten`,
+    noneAtOwn: v => v.name ? `Geen voorstellingen bij ${v.name} op deze dag` : 'Geen voorstellingen bij je favoriete bioscopen op deze dag',
+    noneAtOwnText: 'Je hebt nog geen plaats gekozen. Daarom zie je hier alleen de bioscopen met jouw ster.',
+    toDay: v => `Naar ${v.day}`, chooseAPlace: 'Kies een plaats', allFilmsNL: 'Alle films in Nederland',
     hintPass: v => `${v.name}-bioscopen`, hintFormat: v => `Alleen ${v.name}`,
     myCinemas: 'Mijn bioscopen', chooseCinemas: 'Bioscopen kiezen', passLabel: 'Jouw filmpas', passNone: 'Alle bioscopen',
     passHint: 'Toon alleen bioscopen waar je pas geldt. Wordt bewaard in deze browser.',
@@ -682,6 +690,7 @@ const HOME = !PAGE || KIDS_PAGE || SUBS_PAGE;
 // Without a place, the home page opens on the starred cinemas instead of asking for one. Decided when
 // the page opens or the place is cleared, so the first star does not turn the list upside down.
 let openedOnFavorites = false;
+let askedByTime = false;   // "Op tijd" pressed before a place was chosen
 function decideOwnStart() {
   openedOnFavorites = HOME && !state.location && favoriteTheaterIds.size > 0;
 }
@@ -691,6 +700,31 @@ function ownStart() {
 }
 // Whether the page has something to show without asking for a place first.
 function placeSettled() { return !!state.location || ownStart(); }
+
+// By start time without a place, the list has only the starred cinemas. The page says so with a chip
+// that takes it away: otherwise a star given once looks like a filter nobody can find.
+function onlyOwnCinemas() { return ownStart() && effectiveView() === 'now' && !state.search.trim() && !state.favsOnly; }
+function ownCinemaName() {
+  const own = [...favoriteTheaterIds].map(getCinema).filter(Boolean);
+  return { n: own.length, name: own.length === 1 ? own[0].name : '' };
+}
+// The next day on which a starred cinema shows anything (known without loading the days themselves).
+function nextOwnDay() {
+  const days = new Set();
+  for (const [ref, places] of Object.entries(cinemaDays)) if (favoriteTheaterIds.has(cinemaIdFor(ref))) for (const i of places) days.add(scheduleDays[i]);
+  return DATE_OPTIONS.find(o => o.iso > state.date && days.has(o.iso));
+}
+function showAllFilms() {
+  state.view = 'movie';
+  safeStorage.setItem(STORAGE_KEY_VIEW, state.view);
+  render();
+}
+function goToNextOwnDay() {
+  const next = nextOwnDay();
+  if (!next) return;
+  state.date = next.iso;
+  render();
+}
 
 // Whether a cinema belongs in the list: near the chosen place, or starred. By start time without a
 // place only the starred ones (the whole country would be thousands of rows), unless searching.
@@ -1567,9 +1601,8 @@ function updateControlStyles() {
   document.querySelectorAll('.view-btn').forEach(btn => {
     const active = btn.dataset.view === view;
     const unavailable = btn.dataset.view === 'now' && !placeSettled();
-    btn.disabled = unavailable;
     btn.title = unavailable ? t('byTimeNeedsLocation') : '';
-    btn.className = `view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : unavailable ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-white'}`;
+    btn.className = `view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
   });
 
   const sortSelect = document.getElementById('sortSelect');
@@ -1583,6 +1616,7 @@ function renderLocationSummary() {
   const hint = document.getElementById('setLocationHint');
   const coverage = document.getElementById('coverageNotice');
   hint.classList.toggle('hidden', placeSettled());
+  document.getElementById('byTimeNeedsPlace').classList.toggle('hidden', !askedByTime || placeSettled());
   document.getElementById('filterBar').classList.toggle('max-sm:hidden', !placeSettled());
 
   foldPlace();
@@ -1804,6 +1838,8 @@ function renderEmptyState() {
   const inRange = cinemas.filter(c => isInRange(c.id));
   const coveredInRange = inRange.filter(c => cinemasWithData.has(c.id));
   const canWiden = state.location && state.radiusKm && state.radiusKm !== 100;
+  const own = onlyOwnCinemas() && !filtersOn();
+  const nextDay = own && nextOwnDay();
 
   if (state.location && state.radiusKm && coveredInRange.length === 0) {
     title.textContent = inRange.length
@@ -1813,6 +1849,9 @@ function renderEmptyState() {
   } else if (filtersOn()) {
     title.textContent = t('noMatch');
     text.textContent = t('noMatchText');
+  } else if (own) {
+    title.textContent = t('noneAtOwn', ownCinemaName());
+    text.textContent = t('noneAtOwnText');
   } else if (FOCUS_FILM) {
     title.textContent = t('filmOver');
     text.textContent = t('filmOverText');
@@ -1824,6 +1863,10 @@ function renderEmptyState() {
   // is on nowhere, and there is nothing to clear without filters.
   widen.classList.toggle('hidden', !canWiden || !!FOCUS_CINEMA || !!FOCUS_FILM);
   document.getElementById('resetFiltersBtn').classList.toggle('hidden', !filtersOn());
+  document.getElementById('ownEmptyBtns').classList.toggle('hidden', !own);
+  const nextBtn = document.getElementById('nextOwnDayBtn');
+  nextBtn.classList.toggle('hidden', !nextDay);
+  if (nextDay) nextBtn.textContent = t('toDay', { day: nextDay.fullLabel });
 }
 
 // On kinderfilms/ children's films are what the page is about; only an age is a filter there.
@@ -2114,11 +2157,13 @@ function renderResults(keepTimelineLimit) {
   if (kidsFilterSet()) chips.push(['kids', state.age ? `${t('hintKids')} · ${t('kidsAgeHint', { r: kidsAgeRange(state.age) })}` : t('hintKids')]);
   if (languageFilterSet()) chips.push(['lang', t({ NL: 'hintNL', OV: 'hintOV', EN: 'enSubsTitle' }[state.language])]);
   if (state.favsOnly) chips.push(['favs', t('hintFavs', { n: favoriteTheaterIds.size })]);
+  if (onlyOwnCinemas()) chips.push(['own', `★ ${t('onlyOwn', ownCinemaName())}`]);
   if (state.pass && !FOCUS_CINEMA) chips.push(['pass', t('hintPass', { name: PASSES[state.pass].short })]);
   if (state.format) chips.push(['format', state.format === '*' ? t('specialGroup') : t('hintFormat', { name: formatName(state.format) })]);
   if (state.daypart) chips.push(['daypart', `${t('part_' + state.daypart)} (${t('partTitle_' + state.daypart).toLowerCase()})`]);
   if (state.search.trim()) chips.push(['search', `"${state.search.trim()}"`]);
   document.getElementById('activeFilterNotice').classList.toggle('hidden', chips.length === 0);
+  document.querySelector('#activeFilterNotice [data-action="resetAllFilters"]').classList.toggle('hidden', !filtersOn());   // the ★ chip alone is cleared by its own cross
   document.getElementById('activeFilterText').innerHTML = chips.map(([id, label]) =>
     `<button data-action="removeFilter" data-id="${id}" class="filter-chip inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 hover:text-white font-semibold transition" aria-label="${esc(t('removeFilter', { name: label }))}">${esc(label)}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>`
   ).join('');
@@ -2328,6 +2373,7 @@ function removeFilter(id) {
   if (id === 'kids') clearKidsFilter();
   else if (id === 'lang') state.language = PAGE_LANGUAGE;
   else if (id === 'favs') state.favsOnly = false;
+  else if (id === 'own') { showAllFilms(); return; }
   else if (id === 'pass') setPass('');
   else if (id === 'format') state.format = '';
   else if (id === 'daypart') state.daypart = '';
@@ -3138,6 +3184,9 @@ async function init() {
   document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
     state.view = btn.dataset.view;
     safeStorage.setItem(STORAGE_KEY_VIEW, state.view);
+    // By start time needs a place: ask for it, and show that list once there is one.
+    askedByTime = state.view === 'now' && !placeSettled();
+    if (askedByTime) { render(); focusLocationInput(); return; }
     withTransition(render);
   }));
   renderCityChips();
@@ -3247,6 +3296,8 @@ const ACTIONS = {
   toggleSearch: () => toggleSearch(),
   useMyLocation: () => useMyLocation(),
   widenRadius: () => widenRadius(),
+  showAllFilms: () => showAllFilms(),
+  goToNextOwnDay: () => goToNextOwnDay(),
 };
 
 function onActionClick(e) {

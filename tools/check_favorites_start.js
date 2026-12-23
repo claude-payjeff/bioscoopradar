@@ -75,6 +75,37 @@ const { chromium } = require('playwright');
       await page.waitForTimeout(300);
       check((await look()).card, 'no stars left: the start card');
     }),
+    // A starred cinema with nothing on that day: the page says why the list is empty and how to go on.
+    visit('own-chip', { width: 1000 }, async (s, { page, look, check }) => {
+      const chip = page.locator('#activeFilterText [data-id="own"]');
+      check(/Alleen Kriterion/.test(await chip.innerText()), 'a chip says it is only the starred cinema');
+      check(!(await page.locator('#activeFilterNotice [data-action="resetAllFilters"]').isVisible()), 'no "clear filters" beside it');
+      const [empty, next] = await page.evaluate(fav => {   // the first day without, and a later one with
+        const i = scheduleDays.indexOf(state.date), own = Object.keys(cinemaDays).find(r => cinemaIdFor(r) === fav);
+        cinemaDays[own] = [i + 2];
+        for (const m of movies) m.showtimes = m.showtimes.filter(x => x.cinemaId !== fav || x.day !== state.date);
+        render();
+        return [document.getElementById('emptyState').innerText, DATE_OPTIONS.find(o => o.iso === scheduleDays[i + 2])];
+      }, FAV).catch(e => [String(e), {}]);
+      check(/Geen voorstellingen bij Kriterion/.test(empty) && /nog geen plaats gekozen/.test(empty), 'the empty list explains itself', empty);
+      check(next.fullLabel && empty.includes(`Naar ${next.fullLabel}`), 'and names the next day', empty);
+      if (shots) await page.screenshot({ path: `${shots}/start-own-empty.png` });
+      await page.locator('#nextOwnDayBtn').click();
+      check(await page.evaluate(() => state.date) === next.iso, 'the button goes there');
+      await chip.click();
+      await page.waitForTimeout(400);
+      check((await look()).results.some(r => !/Kriterion/.test(r)) && !(await chip.count()), 'the cross brings all films');
+    }),
+    visit('by-time-asks', { favs: [], width: 1000 }, async (s, { page, look, check }) => {
+      check(s.card && !(await page.locator('#byTimeNeedsPlace').isVisible()), 'nothing asked yet');
+      await page.locator('.view-btn[data-view="now"]').click();
+      check(await page.locator('#byTimeNeedsPlace').isVisible(), '"Op tijd" asks for a place');
+      check(await page.evaluate(() => document.activeElement.id) === 'locationInput', 'and is ready to type one');
+      if (shots) await page.screenshot({ path: `${shots}/start-asks.png` });
+      await page.locator('.city-btn[data-city="Utrecht"]').click();
+      await page.waitForTimeout(400);
+      check(await page.evaluate(() => effectiveView()) === 'now' && (await look()).results.length > 0, 'then shows the list by time');
+    }),
     visit('no-place-wide', { width: 1280 }, async (s, { check }) => {
       check(!s.card && s.results.length > 0 && s.results.every(r => /Kriterion/.test(r)), 'own cinemas on a computer');
     }),
