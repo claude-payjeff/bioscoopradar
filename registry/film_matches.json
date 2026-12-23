@@ -1,0 +1,114 @@
+{
+ "_about": "Written every night by scraper/duplicates.py: a small Claude model's answers on films whose titles look alike. To overrule one, add it to registry/film_aliases.json (merge or different), which always wins.",
+ "pairs": {
+  "a-connecticut-yankee-in-king-arthur-s-court|king": {
+   "verdict": "different",
+   "titles": [
+    "A Connecticut Yankee in King Arthur's Court",
+    "King"
+   ],
+   "reason": "The 1949 Connecticut Yankee film and the 2026 action film King are different works with unrelated descriptions.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "bose-spiele-rimini-sparta|rimini": {
+   "verdict": "different",
+   "titles": [
+    "Böse Spiele Rimini Sparta",
+    "Rimini"
+   ],
+   "reason": "Böse Spiele Rimini Sparta is a 205-minute film about the brothers, while Rimini is a separate 2022 film about a pop star.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "bose-spiele-rimini-sparta|sparta": {
+   "verdict": "different",
+   "titles": [
+    "Böse Spiele Rimini Sparta",
+    "Sparta"
+   ],
+   "reason": "Böse Spiele Rimini Sparta is a separate work from Sparta, a different 2022 Seidl film with a different running time.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "dag-van-de-korte-film-2026|dag-van-de-korte-film-2026-europees-kinderprogramma": {
+   "verdict": "different",
+   "titles": [
+    "Dag van de korte film 2026",
+    "Dag van de korte film 2026 - Europees kinderprogramma"
+   ],
+   "reason": "The full short-film day programme and its European children's programme are a compilation and a sub-program, so they keep separate pages.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "dag-van-de-korte-film-2026|dag-van-de-korte-film-2026-nederlands-kinderprogramma": {
+   "verdict": "different",
+   "titles": [
+    "Dag van de korte film 2026",
+    "Dag van de korte film 2026 - Nederlands kinderprogramma"
+   ],
+   "reason": "The full short-film day programme and its Dutch children's programme are a compilation and a sub-program, so they keep separate pages.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "de-notenkraker|royal-ballet-opera-de-notenkraker": {
+   "verdict": "different",
+   "titles": [
+    "De Notenkraker",
+    "Royal Ballet & Opera: De Notenkraker"
+   ],
+   "reason": "A Royal Ballet filmed production of The Nutcracker is another production of the ballet, which the rules treat as a different entry.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "king|the-lord-of-the-rings-the-return-of-the-king-extended-edition": {
+   "verdict": "different",
+   "titles": [
+    "King",
+    "The Lord of the Rings: The Return of the King - Extended Edition"
+   ],
+   "reason": "King is a 2026 film, while The Return of the King Extended Edition is a different work and an extended cut.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "king|the-man-who-would-be-king": {
+   "verdict": "different",
+   "titles": [
+    "King",
+    "The Man Who Would Be King"
+   ],
+   "reason": "King (2026) and The Man Who Would Be King (1975) are different films whose titles only share a word.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "laatbloeier|prikkelarm-laatbloeier": {
+   "verdict": "different",
+   "titles": [
+    "Laatbloeier",
+    "Prikkelarm: Laatbloeier"
+   ],
+   "reason": "Prikkelarm: Laatbloeier is a low-stimulus screening of Laatbloeier, which keeps its own page.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  },
+  "monster|monster-mia": {
+   "verdict": "different",
+   "titles": [
+    "Monster",
+    "Monster Mia"
+   ],
+   "reason": "Monster is a 2023 drama by Kore-eda, while Monster Mia is an animated family film with a different title and work.",
+   "judged": "2026-12-23",
+   "seen": "2026-12-23"
+  }
+ },
+ "usage": [
+  {
+   "date": "2026-12-23",
+   "pairs": 10,
+   "in": 3122,
+   "out": 955,
+   "usd": 0.00079
+  }
+ ]
+}
