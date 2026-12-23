@@ -20,7 +20,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="../../assets/text-size.js?v=81f15f31ea"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=e788ac8a59" />
+  <link rel="stylesheet" href="../../assets/site.css?v=a8567a44d5" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bioscopen in Den Burg","url":"https://bioscoopradar.nl/bioscoop/den-burg/","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MovieTheater","name":"Cinema Texel","geo":{"@type":"GeoCoordinates","latitude":53.054676,"longitude":4.795433},"address":{"@type":"PostalAddress","addressLocality":"Den Burg","addressCountry":"NL","streetAddress":"Gravenstraat 33","postalCode":"1791CJ"},"url":"https://www.cinematexel.nl/"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -60,11 +60,15 @@
             type="text"
             placeholder="Zoek een film of bioscoop"
             data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions"
             class="w-full pl-10 pr-8 py-2 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
           />
           <button id="clearSearchBtn" data-action="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1" aria-label="Zoekopdracht wissen" data-i18n-aria="clearSearch">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
+          <!-- Films and cinemas while typing (renderSearchSuggestions) -->
+          <ul id="searchSuggestions" role="listbox" class="hidden" aria-label="Films en bioscopen" data-i18n-aria="suggestions"></ul>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Phones: the search field folds away behind this button once a place is chosen -->
@@ -593,6 +597,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "slug": "den-burg", "place": {"label": "Den Burg", "lat": 53.05468, "lon": 4.79543}, "intro": {"nl": {"title": "Bioscoop Den Burg: films en filmtijden", "text": "Alle films en voorstellingen in en rond Den Burg, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "Cinemas in Den Burg: films and showtimes", "text": "Every film and screening in and around Den Burg, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../app.js?v=73b9f9c6fe"></script>
+  <script src="../../app.js?v=1dcfb8887c"></script>
 </body>
 </html>

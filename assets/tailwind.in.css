@@ -76,6 +76,20 @@ html.large-text { font-size: 125%; }
   .menu-label:not(:first-child) { margin-top: .75rem; }
   .menu-foot { display: flex; gap: .625rem; margin-top: .75rem; padding-top: 1rem; border-top: 1px solid #27272a; }
 }
+/* Films and cinemas under the search field. */
+#searchSuggestions:not(.hidden) {
+  position: absolute; left: 0; right: 0; top: calc(100% + .375rem); z-index: 40;
+  max-height: min(26rem, 60vh); overflow-y: auto; overscroll-behavior: contain;
+  background: #18181b; border: 1px solid #3f3f46; border-radius: .75rem; box-shadow: 0 20px 50px rgba(0, 0, 0, .7);
+}
+.sugg { display: flex; align-items: center; gap: .75rem; padding: .4375rem .75rem; }
+.sugg-image {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 2rem; height: 3rem; border-radius: .25rem; object-fit: cover; background: #22222b; color: #a1a1aa;
+}
+#searchSuggestions li + li { border-top: 1px solid #27272a; }
+#searchSuggestions li:is(:hover, [aria-selected="true"]) { background: #32323e; }
+
 /* Genre chips: more than one can be on, so a chosen one gets a tick, in room it always has: the
    chips stay where they are. The group takes no part in how wide the menu gets. */
 #genreChips { display: flex; flex-wrap: wrap; gap: .375rem; }

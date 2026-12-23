@@ -20,7 +20,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="../../../assets/text-size.js?v=81f15f31ea"></script>
-  <link rel="stylesheet" href="../../../assets/site.css?v=e788ac8a59" />
+  <link rel="stylesheet" href="../../../assets/site.css?v=a8567a44d5" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/#bioscoop","@type":"MovieTheater","name":"De Lawei","url":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/","geo":{"@type":"GeoCoordinates","latitude":53.102932,"longitude":6.097887},"address":{"@type":"PostalAddress","addressLocality":"Drachten","addressCountry":"NL","streetAddress":"Laweiplein 1","postalCode":"9203KL"},"sameAs":"https://www.lawei.nl/"},{"@type":"ScreeningEvent","name":"Fjord in De Lawei","startDate":"2026-12-23T19:30:00+01:00","workPresented":{"@type":"Movie","name":"Fjord","url":"https://bioscoopradar.nl/film/fjord/","duration":"PT146M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/#bioscoop","name":"De Lawei","address":{"@type":"PostalAddress","addressLocality":"Drachten","addressCountry":"NL","streetAddress":"Laweiplein 1","postalCode":"9203KL"}},"offers":{"@type":"Offer","url":"https://www.lawei.nl/agenda/fjord-hhr7"}},{"@type":"ScreeningEvent","name":"Fjord in De Lawei","startDate":"2026-12-24T10:30:00+01:00","workPresented":{"@type":"Movie","name":"Fjord","url":"https://bioscoopradar.nl/film/fjord/","duration":"PT146M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/#bioscoop","name":"De Lawei","address":{"@type":"PostalAddress","addressLocality":"Drachten","addressCountry":"NL","streetAddress":"Laweiplein 1","postalCode":"9203KL"}},"offers":{"@type":"Offer","url":"https://www.lawei.nl/agenda/fjord-hhr7"}},{"@type":"ScreeningEvent","name":"Amélie in De Lawei","startDate":"2026-12-26T15:00:00+01:00","workPresented":{"@type":"Movie","name":"Amélie","url":"https://bioscoopradar.nl/film/amelie/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/#bioscoop","name":"De Lawei","address":{"@type":"PostalAddress","addressLocality":"Drachten","addressCountry":"NL","streetAddress":"Laweiplein 1","postalCode":"9203KL"}},"offers":{"@type":"Offer","url":"https://www.lawei.nl/agenda/amelie-25th-anniversary-ffv6"}},{"@type":"ScreeningEvent","name":"Wild Horse Nine in De Lawei","startDate":"2026-12-27T14:00:00+01:00","workPresented":{"@type":"Movie","name":"Wild Horse Nine","url":"https://bioscoopradar.nl/film/wild-horse-nine/","duration":"PT116M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/#bioscoop","name":"De Lawei","address":{"@type":"PostalAddress","addressLocality":"Drachten","addressCountry":"NL","streetAddress":"Laweiplein 1","postalCode":"9203KL"}},"offers":{"@type":"Offer","url":"https://www.lawei.nl/agenda/wild-horse-nine-nnk2"}},{"@type":"ScreeningEvent","name":"Wild Horse Nine in De Lawei","startDate":"2026-12-28T19:30:00+01:00","workPresented":{"@type":"Movie","name":"Wild Horse Nine","url":"https://bioscoopradar.nl/film/wild-horse-nine/","duration":"PT116M"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/drachten/de-lawei-drachten/#bioscoop","name":"De Lawei","address":{"@type":"PostalAddress","addressLocality":"Drachten","addressCountry":"NL","streetAddress":"Laweiplein 1","postalCode":"9203KL"}},"offers":{"@type":"Offer","url":"https://www.lawei.nl/agenda/wild-horse-nine-nnk2"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -60,11 +60,15 @@
             type="text"
             placeholder="Zoek een film of bioscoop"
             data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions"
             class="w-full pl-10 pr-8 py-2 rounded-xl bg-cinema-900 border border-cinema-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
           />
           <button id="clearSearchBtn" data-action="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1" aria-label="Zoekopdracht wissen" data-i18n-aria="clearSearch">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
+          <!-- Films and cinemas while typing (renderSearchSuggestions) -->
+          <ul id="searchSuggestions" role="listbox" class="hidden" aria-label="Films en bioscopen" data-i18n-aria="suggestions"></ul>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Phones: the search field folds away behind this button once a place is chosen -->
@@ -521,6 +525,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../../", "cinema": "de-lawei-drachten", "intro": {"nl": {"title": "De Lawei: filmagenda", "text": "Het programma van De Lawei in Drachten, vandaag en de komende dagen. Tik op een voorstelling voor kaartjes."}, "en": {"title": "De Lawei: what's on", "text": "The programme of De Lawei in Drachten, today and the coming days. Tap a screening for tickets."}}}</script>
-  <script src="../../../app.js?v=73b9f9c6fe"></script>
+  <script src="../../../app.js?v=1dcfb8887c"></script>
 </body>
 </html>

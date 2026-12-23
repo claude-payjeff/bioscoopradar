@@ -150,6 +150,10 @@ TicketUnie's event pages (City of Wesopa, Calypso, De Fransche School) open only
 - The chosen place and radius are remembered in `localStorage` and kept in the URL (`?plaats=Weesp&km=25`), so a link can be shared.
 - The location is only asked for when someone taps "Gebruik mijn locatie". The city buttons on the start card use fixed centre points, so they need no lookup.
 
+## How searching works
+
+Typing filters the list, by title, genre, description, cinema and town. Capitals, accents and punctuation don't matter; when nothing fits, titles that differ by a letter or two do (`typoFilms`). Meanwhile a list under the field suggests films, each with its next showing near the visitor, and cinemas. A choice opens that film's or cinema's page, and choosing is never needed. When the chosen day has nothing, the page shows the next days and cinemas that do (`nextShowingsHtml`), as on a film page.
+
 ## Town, cinema and film pages
 
 `python tools/build_pages.py` writes three kinds of page. Each is the full app opened on that town, cinema or film, plus plain HTML that search engines read without running scripts (a Dutch title and description, a canonical link, structured data, and the facts with links between the pages). The times themselves come from the app, live, so a page is never out of date.

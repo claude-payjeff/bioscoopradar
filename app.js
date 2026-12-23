@@ -213,7 +213,7 @@ const STRINGS = {
     moreCinemas: v => `${v.n} more cinemas`,
     nShowtimes: v => `${v.n} showtime${v.n === 1 ? '' : 's'}`,
     tomorrowFrom: 'Tomorrow',
-    nothingLeftToday: "That's it for today nearby. Here's tomorrow.",
+    nothingLeftToday: "That's it for today nearby. Here's tomorrow.", noMatchToday: "Nothing found for the rest of today. Here's tomorrow.",
     townsTitle: 'Cinemas by town',
     townsText: 'Every cinema and showtime in a town, on one page.',
     show: 'Show',
@@ -274,6 +274,11 @@ const STRINGS = {
     cinemasHidden: v => `${v.n} cinema${v.n === 1 ? '' : 's'} hidden`,
     noneThisDay: 'No showtimes on this day', noneThisDayText: 'Pick another day.', noneThisDayWider: 'Pick another day, or search wider.',
     filmOver: 'No more showtimes known', filmOverText: 'No cinema has this film in its programme for the coming days.',
+    nextToday: 'Nothing more today, but on these days:', nextFarSearch: v => `Not within ${v.km} km of ${v.place} in the coming days. Further away:`,
+    allShowings: v => `All days and cinemas for ${v.title}`, checkingDays: 'Looking at the other days…',
+    nothingFound: v => `Nothing found for “${v.q}”`, nothingFoundText: 'Check the spelling, or search for part of the title. We only list films showing in the coming week.',
+    suggestions: 'Films and cinemas', cinemaLabel: 'Cinema', suggOver: 'No more showings this week', suggCinemas: v => v.n === 1 ? 'In 1 cinema' : `In ${v.n} cinemas`,
+    suggFar: v => `Not within ${v.km} km, but in ${v.city} (${v.dist})`,
     nextNear: v => `Not on ${v.day}. Next showings:`,
     nextFar: v => `Not within ${v.km} km of ${v.place} in the coming days. It is on here:`,
     noMatch: 'No showtimes match your filters',
@@ -392,7 +397,7 @@ const STRINGS = {
     moreCinemas: v => `Nog ${v.n} bioscopen`,
     nShowtimes: v => `${v.n} ${v.n === 1 ? 'voorstelling' : 'voorstellingen'}`,
     tomorrowFrom: 'Morgen',
-    nothingLeftToday: 'Vandaag draait er in de buurt niets meer. Dit is morgen.',
+    nothingLeftToday: 'Vandaag draait er in de buurt niets meer. Dit is morgen.', noMatchToday: 'Voor vandaag niets meer gevonden. Dit is morgen.',
     townsTitle: 'Bioscopen per plaats',
     townsText: 'Alle bioscopen en filmtijden in een plaats, op één pagina.',
     show: 'Toon',
@@ -453,6 +458,11 @@ const STRINGS = {
     cinemasHidden: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'} verborgen`,
     noneThisDay: 'Geen voorstellingen op deze dag', noneThisDayText: 'Kies een andere dag.', noneThisDayWider: 'Kies een andere dag, of zoek verder weg.',
     filmOver: 'Geen voorstellingen meer bekend', filmOverText: 'Geen bioscoop heeft deze film de komende dagen op het programma.',
+    nextToday: 'Vandaag niets meer, wel op deze dagen:', nextFarSearch: v => `De komende dagen niet binnen ${v.km} km van ${v.place}. Verder weg wel:`,
+    allShowings: v => `Alle dagen en bioscopen voor ${v.title}`, checkingDays: 'Andere dagen bekijken…',
+    nothingFound: v => `Niets gevonden voor “${v.q}”`, nothingFoundText: 'Controleer de spelling, of zoek op een deel van de titel. Hier staan alleen films die de komende week draaien.',
+    suggestions: 'Films en bioscopen', cinemaLabel: 'Bioscoop', suggOver: 'Geen voorstellingen meer deze week', suggCinemas: v => v.n === 1 ? 'In 1 bioscoop' : `In ${v.n} bioscopen`,
+    suggFar: v => `Niet binnen ${v.km} km, wel in ${v.city} (${v.dist})`,
     nextNear: v => `Niet op ${v.day}. Eerstvolgende voorstellingen:`,
     nextFar: v => `De komende dagen niet binnen ${v.km} km van ${v.place}. Hier draait de film wel:`,
     noMatch: 'Geen voorstellingen met deze filters',
@@ -956,6 +966,12 @@ function focusDays() {
 
 function dayLoaded(day) { return dayStatus.get(day) === 'loaded' || (scheduleDays.length > 0 && !scheduleDays.includes(day)); }
 
+function allDaysLoaded() { return DATE_OPTIONS.every(o => dayLoaded(o.iso) || dayStatus.get(o.iso) === 'failed'); }
+function loadAllDays() {
+  if (!scheduleDays.length) return Promise.resolve();   // the list of films isn't here yet
+  return Promise.all(DATE_OPTIONS.filter(o => dayStatus.get(o.iso) !== 'failed').map(o => loadDay(o.iso)));
+}
+
 // After the first screen: the other days, tomorrow first, when the browser has a moment.
 function loadOtherDays() {
   const rest = DATE_OPTIONS.map(o => o.iso).filter(d => !dayLoads.has(d) && dayStatus.get(d) !== 'failed');
@@ -1414,6 +1430,12 @@ function filmPageHref(movie) {
   return /^[a-z0-9][a-z0-9-]*$/.test(movie.id) ? `${BASE}film/${movie.id}/` : '';
 }
 
+// And for a cinema (bioscoop/<town>/<id>/), built for every cinema whose programme we have. The town
+// pages use the everyday name of 's-Hertogenbosch.
+function cinemaPageHref(cinema) {
+  return `${BASE}bioscoop/${townSlug(cinema.city || '').replace(/^s-hertogenbosch$/, 'den-bosch')}/${cinema.id}/`;
+}
+
 function cinemaLink(cinema) {
   return safeUrl(cinema.website || `https://www.openstreetmap.org/?mlat=${cinema.lat}&mlon=${cinema.lon}#map=17/${cinema.lat}/${cinema.lon}`);
 }
@@ -1498,9 +1520,173 @@ function suitsAge(movie, age) {
   return rated >= 0 && rated <= AGES.indexOf(age || '9');
 }
 function kidsAgeRange(age) { const hit = KID_AGES.find(([k]) => k === age); return hit ? hit[1] : ''; }
+// =========================================================================
+// SEARCHING: what a typed text finds
+// =========================================================================
+// Without capitals, accents and punctuation: "amelie" finds "Amélie", "spider man" finds "Spider-Man".
+const foldedTexts = new Map();
+function foldText(text) {
+  let folded = foldedTexts.get(text);
+  if (folded === undefined) {
+    folded = String(text || '').normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    foldedTexts.set(text, folded);
+  }
+  return folded;
+}
+function filmTitles(fid) {
+  const f = filmMeta[fid] || {};
+  return [f.title || fid, f.originalTitle].filter(Boolean).map(foldText);
+}
+function titleMatches(fid, q) { return filmTitles(fid).some(x => x.includes(q) || x.replaceAll(' ', '').includes(q.replaceAll(' ', ''))); }
+function filmMatches(fid, q) {
+  const f = filmMeta[fid] || {};
+  return titleMatches(fid, q) || (f.genres || []).some(g => foldText(g).includes(q) || foldText(genreLabel(g)).includes(q)) || foldText(f.synopsis || '').includes(q);
+}
+function cinemaMatches(cinema, q) { return foldText(cinema.name).includes(q) || foldText(cinema.city || '').includes(q); }
+
+// How many letters to change, add, leave out or swap to get from one word to the other.
+function typoDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+// A typed word and a word of a title, the typed one perhaps not finished yet.
+function nearlySame(typed, word) {
+  if (word.startsWith(typed)) return true;
+  if (typed.length < 4) return false;
+  const allowed = typed.length >= 8 ? 2 : 1;
+  return [word, word.slice(0, typed.length), word.slice(0, typed.length + 1)].some(w => Math.abs(w.length - typed.length) <= allowed && typoDistance(typed, w) <= allowed);
+}
+// Only for a text that finds nothing as it is typed: the films whose title it nearly is. Otherwise null.
+let typoCache = { q: '', films: null };
+function typoFilms(q) {
+  if (q.length < 4) return null;
+  if (typoCache.q === q) return typoCache.films;
+  const ids = Object.keys(filmMeta);
+  let films = null;
+  if (!ids.some(id => filmMatches(id, q)) && !cinemas.some(c => cinemaMatches(c, q))) {
+    const words = q.split(' ');
+    films = new Set(ids.filter(id => filmTitles(id).some(x => { const own = x.split(' '); return words.every(w => own.some(o => nearlySame(w, o))); })));
+  }
+  if (ids.length) typoCache = { q, films };
+  return films;
+}
+function findsNothing(q) {
+  const typos = typoFilms(q);
+  return typos ? !typos.size : !Object.keys(filmMeta).some(id => filmMatches(id, q)) && !cinemas.some(c => cinemaMatches(c, q));
+}
+
+// The list under the search field: films by title, then cinemas. A choice opens that film's or
+// cinema's page; typing on filters the list on the page as before, so choosing is never needed.
+const MAX_SUGGESTIONS = 6;
+let activeSearchSuggestion = -1;
+function nearVisitor(cid) { return isInRange(cid) || (HOME && favoriteTheaterIds.has(cid)); }
+function filmSuggestions(q) {
+  const typos = typoFilms(q);
+  const rank = fid => {
+    const titles = filmTitles(fid);
+    return titles.some(x => x.startsWith(q)) ? 0 : titles.some(x => x.includes(' ' + q)) ? 1 : 2;
+  };
+  return Object.keys(filmMeta).filter(fid => typos ? typos.has(fid) : titleMatches(fid, q) && (q.length > 2 || rank(fid) < 2))
+    .map(fid => ({ fid, title: filmMeta[fid].title || fid, rank: rank(fid), next: nextShowing(fid) }))
+    .sort((a, b) => a.rank - b.rank || (b.next.near ? 1 : 0) - (a.next.near ? 1 : 0) || (b.next.cinemas - a.next.cinemas) || a.title.localeCompare(b.title));
+}
+function cinemaSuggestions(q) {
+  const byName = c => (' ' + foldText(c.name)).includes(' ' + q);
+  return cinemas.filter(c => cinemasWithData.has(c.id) && c.city && (byName(c) || foldText(c.city).startsWith(q)))
+    .sort(compareCinemas);
+}
+// The film's first showing still to come near the visitor, else in the nearest cinema that has it.
+function nextShowing(fid) {
+  const movie = movieById.get(fid);
+  const from = Date.now() - STARTED_GRACE_MS;
+  const coming = (movie ? movie.showtimes : []).filter(s => startMs(s.day, s.time) >= from && DATE_OPTIONS.some(o => o.iso === s.day));
+  const near = coming.filter(s => nearVisitor(s.cinemaId));
+  const first = list => list.reduce((a, b) => !a || startMs(b.day, b.time) < startMs(a.day, a.time) ? b : a, null);
+  const far = !near.length && coming.length ? coming.reduce((a, b) => (distanceTo(b.cinemaId) ?? Infinity) < (distanceTo(a.cinemaId) ?? Infinity) ? b : a) : null;
+  return { near: first(near), far, cinemas: new Set((near.length ? near : coming).map(s => s.cinemaId)).size };
+}
+function nextShowingText({ near, far, cinemas: n }) {
+  const day = iso => (DATE_OPTIONS.find(o => o.iso === iso) || { label: iso }).label;
+  if (near && !state.location) return `${day(near.day)} · ${t('suggCinemas', { n })}`;
+  if (near) return `${day(near.day)} ${near.time} · ${getCinema(near.cinemaId).name}`;
+  if (far) return t('suggFar', { km: state.radiusKm, city: getCinema(far.cinemaId).city || getCinema(far.cinemaId).name, dist: formatKm(distanceTo(far.cinemaId)) });
+  return allDaysLoaded() ? t('suggOver') : '';   // empty: the other days are still on their way
+}
+
+function renderSearchSuggestions() {
+  const input = document.getElementById('searchInput');
+  const list = document.getElementById('searchSuggestions');
+  const q = foldText(input.value);
+  if (q.length < 2 || document.activeElement !== input) { hideSearchSuggestions(); return; }
+  const inCinemas = cinemaSuggestions(q);
+  const films = filmSuggestions(q).slice(0, MAX_SUGGESTIONS - Math.min(2, inCinemas.length));
+  const items = [
+    ...films.map(f => ({ href: `${BASE}film/${f.fid}/`, title: f.title, text: nextShowingText(f.next), quiet: !f.next.near,
+      image: posterFile({ id: f.fid }) })),
+    ...inCinemas.slice(0, MAX_SUGGESTIONS - films.length).map(c => ({ href: cinemaPageHref(c), title: c.name, cinema: true, quiet: true,
+      text: [t('cinemaLabel'), c.name.includes(c.city) ? '' : c.city, distanceTo(c.id) != null ? formatKm(distanceTo(c.id)) : ''].filter(Boolean).join(' · ') })),
+  ];
+  if (!items.length) { hideSearchSuggestions(); return; }
+  const icon = `<span class="sugg-image" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V5a1 1 0 011-1h14a1 1 0 011 1v15M3 20h18M8 8h2m4 0h2M8 12h2m4 0h2M10 20v-4h4v4"/></svg></span>`;
+  list.innerHTML = items.map((s, i) => `
+    <li role="option" id="search-sugg-${i}" aria-selected="false"><a href="${esc(s.href)}" tabindex="-1" class="sugg">
+      ${s.image ? `<img src="${esc(s.image)}" alt="" width="360" height="540" class="sugg-image">` : s.cinema ? icon : '<span class="sugg-image" aria-hidden="true">🎬</span>'}
+      <span class="min-w-0"><span class="block text-sm font-semibold text-white truncate">${esc(s.title)}</span><span class="block text-xs truncate ${s.quiet ? 'text-zinc-400' : 'text-amber-300 font-medium'}">${esc(s.text) || '&nbsp;'}</span></span></a></li>`).join('');
+  list.classList.remove('hidden');
+  input.setAttribute('aria-expanded', 'true');
+  setActiveSearchSuggestion(-1);
+}
+function setActiveSearchSuggestion(i) {
+  activeSearchSuggestion = i;
+  document.querySelectorAll('#searchSuggestions li').forEach((li, n) => {
+    li.setAttribute('aria-selected', String(n === i));
+    if (n === i) li.scrollIntoView({ block: 'nearest' });
+  });
+  const input = document.getElementById('searchInput');
+  if (i >= 0) input.setAttribute('aria-activedescendant', `search-sugg-${i}`); else input.removeAttribute('aria-activedescendant');
+}
+function hideSearchSuggestions() {
+  document.getElementById('searchSuggestions').classList.add('hidden');
+  document.getElementById('searchInput').setAttribute('aria-expanded', 'false');
+  setActiveSearchSuggestion(-1);
+}
+function searchSuggestionsOpen() { return !document.getElementById('searchSuggestions').classList.contains('hidden'); }
+
+function initSearch() {
+  const input = document.getElementById('searchInput');
+  const list = document.getElementById('searchSuggestions');
+  input.addEventListener('input', () => {
+    // A film's own page keeps showing that film: there the field only leads to other pages.
+    if (!FOCUS_FILM) { state.search = input.value; render(); }
+    renderSearchSuggestions();
+  });
+  // Where and when a film is on takes the whole week, which is otherwise loaded a little later.
+  input.addEventListener('focus', () => { loadAllDays().then(() => { if (searchSuggestionsOpen()) renderSearchSuggestions(); }); renderSearchSuggestions(); });
+  input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input) hideSearchSuggestions(); }, 150));
+  list.addEventListener('mousedown', e => e.preventDefault());   // keeps the list open until the click arrives
+  input.addEventListener('keydown', e => {
+    const links = list.querySelectorAll('a');
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && searchSuggestionsOpen()) {
+      e.preventDefault();
+      setActiveSearchSuggestion(Math.max(-1, Math.min(links.length - 1, activeSearchSuggestion + (e.key === 'ArrowDown' ? 1 : -1))));
+    } else if (e.key === 'Enter') {
+      const pick = searchSuggestionsOpen() ? links[FOCUS_FILM ? Math.max(0, activeSearchSuggestion) : activeSearchSuggestion] : null;
+      if (pick) { e.preventDefault(); pick.click(); } else { hideSearchSuggestions(); if (isPhone()) input.blur(); }   // the results are under the keyboard
+    } else if (e.key === 'Escape' && searchSuggestionsOpen()) { e.stopPropagation(); hideSearchSuggestions(); }
+  });
+}
+
 // anywhere: also cinemas outside the chosen distance (a film page's next showings).
 function getFilteredMovies(date = state.date, anywhere = false) {
-  const q = state.search.trim().toLowerCase();
+  const q = foldText(state.search);
+  const typos = typoFilms(q);
 
   return movies.map(movie => {
     if (FOCUS_FILM && movie.id !== FOCUS_FILM) return null;
@@ -1509,10 +1695,7 @@ function getFilteredMovies(date = state.date, anywhere = false) {
     const isKidsGenre = movie.genres.some(g => ['family', 'kids', 'animation'].includes(g.toLowerCase()));
     if (state.kidsOnly && !((movie.isKids || (isKidsRating && isKidsGenre)) && suitsAge(movie, state.age))) return null;
 
-    const movieMatch = !q ||
-      movie.title.toLowerCase().includes(q) ||
-      movie.genres.some(g => g.toLowerCase().includes(q) || genreLabel(g).toLowerCase().includes(q)) ||
-      movie.synopsis.toLowerCase().includes(q);
+    const movieMatch = !q || (typos ? typos.has(movie.id) : filmMatches(movie.id, q));
 
     const byCinema = new Map();
     for (const s of movie.showtimes) {
@@ -1526,8 +1709,7 @@ function getFilteredMovies(date = state.date, anywhere = false) {
       // A cinema page is about that cinema, whatever pass the visitor has.
       if (state.pass && !FOCUS_CINEMA && !PASSES[state.pass].test(cinema)) continue;
       if (!movieMatch) {
-        const cinemaMatch = cinema.name.toLowerCase().includes(q) || (cinema.city || '').toLowerCase().includes(q);
-        if (!cinemaMatch) continue;
+        if (typos || !cinemaMatches(cinema, q)) continue;
       }
       if (!byCinema.has(cinema.id)) byCinema.set(cinema.id, new Map());
       const slots = byCinema.get(cinema.id);
@@ -1891,6 +2073,9 @@ function renderEmptyState() {
       ? t('noDataNear', { place: placeName(state.location) })
       : t('noCinemasWithin', { km: state.radiusKm });
     text.textContent = inRange.length ? t('stillAdding', { n: inRange.length, km: state.radiusKm }) : t('tryWider');
+  } else if (foldText(state.search) && findsNothing(foldText(state.search))) {
+    title.textContent = t('nothingFound', { q: state.search.trim() });
+    text.textContent = t('nothingFoundText');
   } else if (filtersOn()) {
     title.textContent = t('noMatch');
     text.textContent = t('noMatchText');
@@ -1906,7 +2091,7 @@ function renderEmptyState() {
   }
   // Only offer what can help: a wider search doesn't change a cinema's own page or a film that
   // is on nowhere, and there is nothing to clear without filters.
-  widen.classList.toggle('hidden', !canWiden || !!FOCUS_CINEMA || !!FOCUS_FILM);
+  widen.classList.toggle('hidden', !canWiden || (!!foldText(state.search) && findsNothing(foldText(state.search))) || !!FOCUS_CINEMA || !!FOCUS_FILM);
   document.getElementById('resetFiltersBtn').classList.toggle('hidden', !filtersOn());
   document.getElementById('ownEmptyBtns').classList.toggle('hidden', !own);
   const nextBtn = document.getElementById('nextOwnDayBtn');
@@ -1925,7 +2110,7 @@ function filtersOn() {
   return kidsFilterSet() || languageFilterSet() || state.favsOnly || (!!state.pass && !FOCUS_CINEMA) || state.genres.length > 0 || !!state.format || !!state.daypart || !!state.search.trim();
 }
 
-// A film page with nothing on the chosen day near the visitor: where and when the film is on next.
+// A film page, or a search, with nothing on the chosen day near the visitor: where and when it is on next.
 // Other days within the chosen distance come first; else the nearest cinemas beyond it. Each cinema
 // shows its first day with screenings still to come. '' when there are none (with these filters).
 const NEXT_CINEMAS = 8;
@@ -1935,16 +2120,19 @@ function nextShowingsHtml() {
   const near = rows.filter(r => isInRange(r.cinema.id));
   const byCinema = new Map();
   for (const r of near.length ? near : rows) {
-    const next = byCinema.get(r.cinema.id);
-    if (!next) byCinema.set(r.cinema.id, { ...r, slots: [r.slot] });
+    const key = `${r.movie.id}|${r.cinema.id}`;   // a search can find several films
+    const next = byCinema.get(key);
+    if (!next) byCinema.set(key, { ...r, slots: [r.slot] });
     else if (next.day === r.day) next.slots.push(r.slot);
   }
   if (!byCinema.size) return '';
   const items = [...byCinema.values()]
     .sort((a, b) => (near.length ? a.day.localeCompare(b.day) : 0) || compareCinemas(a.cinema, b.cinema))
     .slice(0, NEXT_CINEMAS);
-  const title = near.length ? t('nextNear', { day: dayLong(state.date) })
-    : t('nextFar', { km: state.radiusKm, place: placeName(state.location) });
+  const films = [...new Map([...byCinema.values()].map(r => [r.movie.id, r.movie])).values()];
+  const page = !FOCUS_FILM && films.length === 1 ? filmPageHref(films[0]) : '';
+  const title = near.length ? (isToday(state.date) ? t('nextToday') : t('nextNear', { day: dayLong(state.date) }))
+    : t(FOCUS_FILM ? 'nextFar' : 'nextFarSearch', { km: state.radiusKm, place: placeName(state.location) });
   return `
     <section id="nextShowings" class="bg-cinema-900 border border-cinema-800 rounded-2xl p-4 sm:p-6">
       <h2 class="text-base sm:text-lg font-bold text-white mb-2">${esc(title)}</h2>
@@ -1952,6 +2140,7 @@ function nextShowingsHtml() {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 border-t border-cinema-800/80">
         <div class="min-w-0">
           <p class="text-sm font-bold text-amber-300">${esc(dayLong(day).replace(/^./, c => c.toUpperCase()))}</p>
+          ${FOCUS_FILM ? '' : `<p class="mt-0.5"><a href="${esc(filmPageHref(movie))}" class="tap-text text-sm font-bold text-white hover:text-amber-400 transition">${esc(movie.title)}</a></p>`}
           <p class="flex flex-wrap items-baseline gap-x-1.5 mt-0.5">
             <a href="${cinemaLink(cinema)}" target="_blank" rel="noopener"${goAttr(false, cinema)} class="tap-text text-sm font-semibold text-white hover:text-amber-400 transition">${esc(cinema.name)}</a>
             <span class="text-xs text-zinc-400">${esc(cinema.city || '')}</span>
@@ -1960,6 +2149,7 @@ function nextShowingsHtml() {
         </div>
         <div class="flex flex-wrap items-center gap-2">${timePills(cinema, slots, movie.language === 'MIX', movie, day)}</div>
       </div>`).join('')}
+      ${page ? `<p class="pt-3 border-t border-cinema-800/80"><a href="${esc(page)}" class="tap-text text-sm font-semibold text-amber-400 hover:text-amber-300 transition">${esc(t('allShowings', { title: films[0].title }))} ›</a></p>` : ''}
     </section>`;
 }
 
@@ -2099,7 +2289,7 @@ function renderTimeline({ today, rows, tomorrow }) {
     add(rows, today);
   }
   if (tomorrow.length && shown < timelineLimit) {
-    parts.push(`<div class="pt-6 pb-1 border-t border-cinema-800 mt-4"><h3 class="text-base font-extrabold text-white">${esc(t('tomorrowFrom'))}</h3>${rows.length ? '' : `<p class="text-sm text-zinc-400 mt-0.5">${esc(t('nothingLeftToday'))}</p>`}</div>`);
+    parts.push(`<div class="pt-6 pb-1 border-t border-cinema-800 mt-4"><h3 class="text-base font-extrabold text-white">${esc(t('tomorrowFrom'))}</h3>${rows.length ? '' : `<p class="text-sm text-zinc-400 mt-0.5">${esc(t(filtersOn() ? 'noMatchToday' : 'nothingLeftToday'))}</p>`}</div>`);
     lastHour = null;
     add(tomorrow, false);
   }
@@ -2222,7 +2412,16 @@ function renderResults(keepTimelineLimit) {
   hiddenNote.classList.toggle('hidden', !nHidden);
 
   const showEmpty = () => {
-    const next = FOCUS_FILM ? nextShowingsHtml() : '';
+    const searching = !FOCUS_FILM && !!foldText(state.search);
+    if (searching && !allDaysLoaded()) {   // say nothing is on only when that is known
+      const asked = state.search;
+      loadAllDays().then(() => { if (state.search === asked) render(true); });
+      container.innerHTML = `<p class="py-16 text-center text-sm text-zinc-400">${esc(t('checkingDays'))}</p>`;
+      emptyState.classList.add('hidden');
+      summary.textContent = '';
+      return;
+    }
+    const next = FOCUS_FILM || searching ? nextShowingsHtml() : '';
     if (next) {
       container.innerHTML = next;
       emptyState.classList.add('hidden');
@@ -2408,6 +2607,7 @@ function toggleFavorite(cinemaId) {
 function clearSearch() {
   state.search = '';
   document.getElementById('searchInput').value = '';
+  hideSearchSuggestions();
   render();
 }
 
@@ -2744,7 +2944,7 @@ function renderSavedFilms() {
   if (!wanted) { box.open = false; return; }
   followRedirects();
   // Only when every day is in can the page say where a film plays; until then just how many there are.
-  const ready = DATE_OPTIONS.every(o => dayLoaded(o.iso) || dayStatus.get(o.iso) === 'failed');
+  const ready = allDaysLoaded();
   const items = savedFilms.map(f => ({ film: f, ...(ready ? savedOutlook(f.id) : { rank: 0 }) }))
     .sort((a, b) => a.rank - b.rank || (a.next && b.next ? a.next.at - b.next.at : 0));
   const nNear = ready && state.location ? items.filter(i => i.rank === 0).length : 0;
@@ -3244,7 +3444,7 @@ async function init() {
   document.querySelectorAll('.ui-lang-btn').forEach(btn => btn.addEventListener('click', () => setUiLang(btn.dataset.uiLang)));
   initLocationInput();
 
-  document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
+  initSearch();
   document.getElementById('theaterSearchInput').addEventListener('input', renderTheaterModalList);
   document.getElementById('modalInRangeOnly').addEventListener('change', renderTheaterModalList);
   document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => { state.language = btn.dataset.lang; render(); }));
