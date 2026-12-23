@@ -11,6 +11,12 @@ on:
         description: "Sources to leave out this run, comma-separated (e.g. pathe). Their cinemas keep the previous times."
         required: false
         default: ""
+      again:
+        description: "Read only this source again, if the home board was offline during today's scan (at most twice a day)."
+        required: false
+        type: choice
+        options: ["", pathe]
+        default: ""
       repair:
         description: "Run the automatic repair on one cinema id (e.g. amphion-doetinchem), broken or not."
         required: false
@@ -29,7 +35,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # When the backup timer fires after today's data is already in, there is nothing to do.
+  # When the backup timer fires after today's data is already in, there is nothing to do, unless the
+  # home board was offline during that scan: then only Pathé is read again, once the board is back.
+  # The timer on the owner's hosting asks for that too, every hour (input again).
   # Runs of this workflow wait for each other, so this looks after an earlier one has finished.
   wanted:
     runs-on: ubuntu-latest
@@ -37,27 +45,45 @@ jobs:
       contents: read
     outputs:
       go: ${{ steps.age.outputs.go }}
+      again: ${{ steps.age.outputs.again }}
     steps:
       - id: age
         env:
           GH_TOKEN: ${{ github.token }}
           ACTOR: ${{ github.actor }}
           TZ: Europe/Amsterdam
+          ASKED: ${{ inputs.again }}
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_CLIENT_KEY: ${{ secrets.RELAY_CLIENT_KEY }}
         run: |
-          go=yes
-          if [ "$ACTOR" = "github-actions[bot]" ]; then
-            updated=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/status.json" -H "Accept: application/vnd.github.raw" | jq -r .updatedAt) || updated=
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          go=yes again=
+          if [ "$ACTOR" = "github-actions[bot]" ] || [ -n "$ASKED" ]; then
+            status=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/status.json" -H "Accept: application/vnd.github.raw") || status='{}'
+            updated=$(jq -r '.updatedAt // ""' <<< "$status")
             if [ -n "$updated" ] && [ "$(date -d "$updated" +%F)" = "$(date +%F)" ]; then
-              go=no; echo "Already updated today ($updated)." | tee -a "$GITHUB_STEP_SUMMARY"
+              go=no; say "Already updated today ($updated)."
+              if jq -e '.sources.pathe | .boardOffline == true and (.retries // 0) < 2' <<< "$status" > /dev/null; then
+                say "The home board was offline then, so Pathé was missed."
+                # The board asks its mailbox for work about once a minute.
+                seen=$(curl -sS --retry 3 --max-time 60 -H "X-Relay-Key: $RELAY_CLIENT_KEY" "$RELAY_URL?action=status&batch=status-check" \
+                  | jq -r 'if .device_seen then .now - .device_seen else 999999 end') || seen=999999
+                if [ "${seen:-999999}" -lt 300 ]; then go=yes again=pathe; say "It is back: reading Pathé again."
+                else say "It is still offline."; fi
+              fi
+            elif [ -n "$ASKED" ]; then
+              go=no; say "There is no scan of today to add to."
             fi
           fi
-          echo "go=$go" >> "$GITHUB_OUTPUT"
+          { echo "go=$go"; echo "again=$again"; } >> "$GITHUB_OUTPUT"
 
   scrape:
     needs: wanted
     if: needs.wanted.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    env:
+      AGAIN: ${{ needs.wanted.outputs.again }}   # "pathe": only Pathé is read, the rest stays as it was
     outputs:
       repair: ${{ steps.issues.outputs.repair }}
     steps:
@@ -91,10 +117,12 @@ jobs:
         # A failing source must not stop the publish: run.py keeps the previous
         # data for blocked sources and records the errors in data/status.json.
         run: |
-          if ! python -m scraper.run --skip "$SKIP"; then echo "failed=1" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$AGAIN" ]; then set -- --again "$AGAIN"; else set -- --skip "$SKIP"; fi
+          if ! python -m scraper.run "$@"; then echo "failed=1" >> "$GITHUB_OUTPUT"; fi
 
       # Per-site history of the small-venue parsers; flags the ones that broke.
       - name: Health
+        if: env.AGAIN == ''
         run: python -m scraper.health
 
       # Small copies of the films' posters on our own site (only new ones are downloaded).
@@ -129,6 +157,7 @@ jobs:
       # Opens each cinema's next ticket link, as a visitor would, and notes the ones that end on an
       # error page (scraper/linkcheck.py). Never stops the publish.
       - name: Check ticket links
+        if: env.AGAIN == ''
         run: python -m scraper.linkcheck || echo "::warning::Ticket links could not be checked"
 
       # The site's CSS is built here (no Tailwind CDN), so new classes in pages never go unstyled.
@@ -188,7 +217,7 @@ jobs:
       # hands parsers that need fixing to the repair job below.
       - name: Issues
         id: issues
-        if: always()
+        if: ${{ always() && env.AGAIN == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE: ${{ inputs.repair || inputs.repair_test }}
@@ -201,9 +230,10 @@ jobs:
       - name: Fail if a source broke
         run: |
           python - <<'PY'
-          import json, sys
+          import json, os, sys
+          again = os.environ["AGAIN"]
           s = json.load(open("data/status.json"))["sources"]
-          broken = [n for n, v in s.items() if not v.get("skipped") and not v["cinemas"]]
+          broken = [n for n, v in s.items() if not v.get("skipped") and not v["cinemas"] and again in ("", n)]
           for n in broken:
               print(f"::error::{n} produced no screenings this run (previous times carried over: {s[n]['carriedOver']}). "
                     f"First error: {(s[n]['errors'] or ['none'])[0]}")

@@ -54,6 +54,10 @@ DIRECT = {"vue", "pathe", "cineville", "kinepolis", "rsb", "luxor", "ccinema", "
 # Sources left out of every run (unless named with --only), with the reason.
 PAUSED = {"kinepolis": "Kinepolis' firewall refuses plain requests to its API and its web pages, from home "
                        "connections too (Dec 2026); waiting for permission from Kinepolis"}
+# What the home relay's errors say when the board (or its mailbox) couldn't be reached, as opposed to the
+# cinema's site refusing: only the first is worth trying again the same day
+# (--again, at most twice: update-showtimes.yml and timer/start-scan.php look at boardOffline and retries).
+BOARD_OFFLINE = ("relay device offline", "mailbox ")
 TOWN_ALIASES = {"den-bosch": "s-hertogenbosch", "nijmegen-lent": "nijmegen"}
 FILM_FIELDS = ("spoken", "title", "originalTitle", "kijkwijzer", "runtime", "genres", "synopsis", "poster", "still", "isKids", "ratings", "url", "year",
                "trailer")  # trailer: a YouTube video id from the cinema's own listing
@@ -191,7 +195,8 @@ def possible_duplicates(films: dict, rules: dict | None = None, threshold: float
 
 
 def build(results: dict, registry: Registry, previous: dict | None = None, rules: dict | None = None,
-          imdb_ids: dict | None = None):
+          imdb_ids: dict | None = None, again: str = ""):
+    """again: only this source was read this time; the others keep all they had, past times included."""
     rules = rules or {"merge": {}, "separate": set()}
     imdb_ids = imdb_ids or {}
     films: dict[str, dict] = {}
@@ -272,7 +277,7 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
                 cinema_source[cid] = name
 
         carried = 0
-        if name in DIRECT and previous and (not cinemas_used or res.failed):
+        if name in DIRECT and previous and (not cinemas_used or res.failed or again == name):
             # Source failed, or some of its cinemas did: keep yesterday's still-future screenings for them.
             prev_sources = previous.get("cinemaSources") or {}
             prev_films = previous.get("films") or {}
@@ -281,12 +286,16 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             carried_ids = {}
             for row in previous.get("screenings") or []:
                 fid, cid, start = row[0], row[1], row[2]
-                if cid in keep and start >= now_local and start[:10] in days:
+                # A source read again later in the day no longer lists what has already begun.
+                begun_today = again == name and prev_sources.get(cid) == name and start < now_local
+                if (begun_today or cid in keep and (start >= now_local or again)) and start[:10] in days:
                     if fid not in carried_ids:
                         # Recognised by title like any other film, so a later source's copy of the
                         # same film merges into it instead of becoming a second entry ('home-alone-2').
                         meta = {k: v for k, v in (prev_films.get(fid) or {"title": fid}).items() if k != "aliases"}
                         carried_ids[fid] = film_for(meta, fid)
+                        if again:
+                            aliases[carried_ids[fid]].update((prev_films.get(fid) or {}).get("aliases") or [])
                     row = [carried_ids[fid], *row[1:6]]
                     rows.add(tuple(row) + ("",) * (6 - len(row)))
                     carried += 1
@@ -306,6 +315,8 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             "errors": res.errors[:15],
             "errorCount": len(res.errors),
         }
+        if res.via == "relay" and any(why in e for e in res.errors for why in BOARD_OFFLINE):
+            status[name]["boardOffline"] = True
         if res.sites:
             status[name]["sites"] = res.sites
 
@@ -325,6 +336,8 @@ def main(argv=None):
     ap.add_argument("--only", choices=list(SOURCES), action="append")
     ap.add_argument("--skip", default="", help="comma-separated sources to leave out this run; "
                     "their cinemas keep the previous run's still-future screenings")
+    ap.add_argument("--again", choices=list(SOURCES), help="read only this source, after a scan that missed it; "
+                    "everything else stays as that scan left it")
     ap.add_argument("--previous", default=str(OUT), help="previous schedule.json (path or URL) for carry-over; 'none' to skip")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--status", default=str(STATUS))
@@ -333,6 +346,8 @@ def main(argv=None):
     skip = {x.strip() for x in args.skip.split(",") if x.strip()}
     if skip - set(SOURCES):
         ap.error(f"--skip: unknown source(s) {', '.join(sorted(skip - set(SOURCES)))}")
+    if args.again:
+        skip = set(SOURCES) - {args.again}
     skip |= {name for name in PAUSED if not (args.only and name in args.only)}
     registry = Registry(json.loads(CINEMAS.read_text(encoding="utf-8"))["cinemas"])
     results, timings = {}, {}
@@ -340,7 +355,8 @@ def main(argv=None):
         if args.only and name not in args.only:
             continue
         if name in skip:
-            print(f"[{name}] skipped this run" + (f": {PAUSED[name]}" if name in PAUSED else ""), flush=True)
+            if not args.again:
+                print(f"[{name}] skipped this run" + (f": {PAUSED[name]}" if name in PAUSED else ""), flush=True)
             if name in DIRECT:  # an empty result makes build() carry the previous screenings over
                 results[name] = SourceResult(name, errors=[PAUSED.get(name, "skipped this run")])
             continue
@@ -356,13 +372,19 @@ def main(argv=None):
 
     previous = load_previous(args.previous)
     rules = load_film_rules()
-    films, screenings, cinema_source, status = build(results, registry, previous, rules, load_imdb_ids())
+    films, screenings, cinema_source, status = build(results, registry, previous, rules, load_imdb_ids(), args.again or "")
     for name, t in timings.items():
         status[name]["seconds"] = t
     for name in skip & set(status):
         status[name]["skipped"] = True
 
     updated = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    if args.again:
+        # The other sources' report, and the time of the data, stay those of the scan before this one.
+        before = json.loads(Path(args.status).read_text(encoding="utf-8"))
+        status[args.again]["retries"] = before["sources"].get(args.again, {}).get("retries", 0) + 1
+        status = {**before["sources"], args.again: status[args.again]}
+        updated = before["updatedAt"]
     out = {
         "schemaVersion": 2,
         "updatedAt": updated,

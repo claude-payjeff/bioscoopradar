@@ -34,8 +34,11 @@ pip install -r requirements.txt
 python -m scraper.run                 # all sources
 python -m scraper.run --only vue      # one source
 python -m scraper.run --skip pathe    # all but Pathé (its cinemas keep the previous times)
+python -m scraper.run --again pathe   # only Pathé, after a scan that missed it; the rest stays as it was
 python -m pytest -q                   # parser tests (offline, uses tests/fixtures)
 ```
+
+**When the home board is offline** (unplugged, no internet) the scan waits 15 minutes for it, keeps Pathé's earlier times, which reach a week ahead, and goes red so that GitHub emails the owner. As soon as the board is back, the same day, Pathé alone is read again: the hosting's timer asks every hour, GitHub's late backup timer once (see [`timer/`](timer/README.md)).
 
 | Source | How | Cinemas |
 |---|---|---|

@@ -2,7 +2,9 @@
 
 GitHub's own timer started the nightly scan more than seven hours late on 22 December 2026, and not at all by noon the next day. So a cron job on the owner's hosting starts it: `start-scan.php`, every hour. The script looks at the clock itself (Dutch time, between 5:00 and 9:59), so the hosting's time zone doesn't matter, and starts the scan only if none was started since 3:00. If GitHub can't be reached, it tries again an hour later. A scan that failed is not repeated.
 
-`.github/workflows/nightly.yml` stays as the backup. If it fires after today's data is in, the scan stops at once (job `wanted` in `update-showtimes.yml`).
+With one exception: if the home board was offline during the scan, so that Pathé was missed (`boardOffline` in `data/status.json`), the script asks every hour until 21:59 to read Pathé alone again (input `again`). GitHub first asks the mailbox whether the board is back and stops at once if it isn't. Two real retries a day at most, and none when Pathé itself refused.
+
+`.github/workflows/nightly.yml` stays as the backup. If it fires after today's data is in, the scan stops at once (job `wanted` in `update-showtimes.yml`), or reads Pathé again in the case above.
 
 ## Setup
 

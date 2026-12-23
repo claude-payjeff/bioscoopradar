@@ -204,3 +204,50 @@ def test_merged_film_keeps_its_own_id_and_title_whichever_source_is_first():
         assert list(films) == ["le-fabuleux-destin-d-amelie-poulain"], (a, b)
         f = films["le-fabuleux-destin-d-amelie-poulain"]
         assert f["title"] == long and f["aliases"] == ["amelie", "amelie-25th-anniversary"], (a, b)
+
+
+def _again(tmp_path, monkeypatch, fetched):
+    """--again pathe on a small previous scan; returns (schedule, status)."""
+    import json
+    day = window()[0]
+    previous = {"cinemaSources": {"vue-alkmaar": "vue", "pathe-tuschinski-amsterdam": "pathe"},
+                "films": {"rose": {"title": "Rose", "year": 2026, "aliases": ["rose-4k"]}, "carol": {"title": "Carol"}},
+                "screenings": [["rose", "vue-alkmaar", day + "T00:01", "", "", ""], ["carol", "pathe-tuschinski-amsterdam", window()[1] + "T20:00", "", "", ""],
+                               ["carol", "pathe-tuschinski-amsterdam", day + "T00:00", "", "", ""]]}
+    status = {"updatedAt": "2026-12-23T05:10:00Z", "sources": {
+        "vue": {"cinemas": 20, "screenings": 1}, "pathe": {"cinemas": 0, "boardOffline": True}}}
+    (tmp_path / "s.json").write_text(json.dumps(previous))
+    (tmp_path / "status.json").write_text(json.dumps(status))
+    monkeypatch.setitem(run.SOURCES, "pathe", lambda: fetched)
+    monkeypatch.setitem(run.SOURCES, "vue", lambda: 1 / 0)   # must not be asked
+    run.main(["--again", "pathe", "--previous", str(tmp_path / "s.json"), "--out", str(tmp_path / "s.json"),
+              "--status", str(tmp_path / "status.json")])
+    return json.loads((tmp_path / "s.json").read_text()), json.loads((tmp_path / "status.json").read_text())
+
+
+def test_again_reads_one_source_and_leaves_the_rest_alone(tmp_path, monkeypatch):
+    got = SourceResult("pathe", via="relay", cinemas={"pathe-tuschinski-amsterdam": {"registryId": "pathe-tuschinski-amsterdam", "name": "x"}},
+                       films={"king": {"title": "King"}},
+                       screenings=[Screening("king", "pathe-tuschinski-amsterdam", window()[1] + "T21:00", "", "", ())])
+    schedule, status = _again(tmp_path, monkeypatch, got)
+    # Vue's film, its past time today and its old address stay; Pathé's programme is the new one, plus
+    # what had already begun today
+    assert sorted((r[0], r[1], r[2][11:]) for r in schedule["screenings"]) == [
+        ("carol", "pathe-tuschinski-amsterdam", "00:00"), ("king", "pathe-tuschinski-amsterdam", "21:00"), ("rose", "vue-alkmaar", "00:01")]
+    assert schedule["films"]["rose"]["aliases"] == ["rose-4k"]
+    assert status["updatedAt"] == schedule["updatedAt"] == "2026-12-23T05:10:00Z"
+    assert status["sources"]["vue"] == {"cinemas": 20, "screenings": 1}
+    assert status["sources"]["pathe"]["cinemas"] == 1 and status["sources"]["pathe"]["retries"] == 1
+    assert "boardOffline" not in status["sources"]["pathe"]
+
+
+def test_again_with_the_board_still_offline_keeps_the_old_times(tmp_path, monkeypatch):
+    got = SourceResult("pathe", via="relay", errors=["RuntimeError: relay device offline (last seen 40 min ago)"])
+    schedule, status = _again(tmp_path, monkeypatch, got)
+    assert {r[0] for r in schedule["screenings"]} == {"rose", "carol"}
+    assert status["sources"]["pathe"]["boardOffline"] is True and status["sources"]["pathe"]["retries"] == 1
+
+
+def test_a_refusal_is_not_an_offline_board(tmp_path, monkeypatch):
+    got = SourceResult("pathe", via="relay", errors=["RuntimeError: HTTP 403: Forbidden"])
+    assert "boardOffline" not in _again(tmp_path, monkeypatch, got)[1]["sources"]["pathe"]

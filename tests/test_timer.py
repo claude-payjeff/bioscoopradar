@@ -16,7 +16,7 @@ NIGHT = "2026-12-23T04:07:00Z"   # 05:07 Dutch winter time
 
 @pytest.fixture
 def timer(tmp_path):
-    seen, state = [], {"runs": [], "start": 204, "list": 200}
+    seen, state = [], {"runs": [], "start": 204, "list": 200, "status": {}}
 
     class GitHub(BaseHTTPRequestHandler):
         def answer(self, code, body=None):
@@ -26,12 +26,17 @@ def timer(tmp_path):
                 self.wfile.write(json.dumps(body).encode())
 
         def do_GET(self):
+            if self.path == "/status.json":
+                assert not self.headers["Authorization"]   # the token goes to GitHub's API only
+                seen.append(("STATUS",))
+                return self.answer(200, state["status"])
             seen.append(("GET", parse_qs(urlparse(self.path).query)["created"][0], self.headers["Authorization"]))
             self.answer(state["list"], {"workflow_runs": state["runs"]})
 
         def do_POST(self):
-            ref = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["ref"]
-            seen.append(("POST", ref, self.headers["Authorization"]))
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            ref = body["ref"]
+            seen.append(("POST", ref, self.headers["Authorization"], *([body["inputs"]] if "inputs" in body else [])))
             self.answer(422 if state["start"] == 204 and ref != "main" else state["start"])
 
         def log_message(self, *a):
@@ -58,15 +63,30 @@ def timer(tmp_path):
 
 def test_starts_once_a_night(timer):
     assert timer() == (0, "", [("GET", ">=2026-12-23T02:00:00Z", "Bearer test-token"), ("POST", "main", "Bearer test-token")])
-    for run in ({"conclusion": None}, {"conclusion": "success"}, {"conclusion": "failure"}):   # running, done, failed
-        assert [s[0] for s in timer(runs=[run])[2]] == ["GET"]
+    assert [s[0] for s in timer(runs=[{"conclusion": None}])[2]] == ["GET"]   # running
+    for run in ({"conclusion": "success"}, {"conclusion": "failure"}):   # done, failed: only looks whether the board was offline
+        assert [s[0] for s in timer(runs=[run])[2]] == ["GET", "STATUS"]
     assert len(timer(runs=[{"conclusion": "cancelled"}])[2]) == 2
 
 
 def test_dutch_hours_in_winter_and_summer(timer):
     for now, starts in (("2026-12-23T03:59:00Z", False), ("2026-12-23T08:07:00Z", True), ("2026-12-23T09:07:00Z", False),
                         ("2027-07-01T03:07:00Z", True), ("2027-07-01T02:07:00Z", False)):
-        assert bool(timer(now)[2]) == starts, now
+        assert any(s[0] == "POST" for s in timer(now)[2]) == starts, now
+
+
+def test_reads_pathe_again_when_the_home_board_was_offline(timer):
+    def status(updated="2026-12-23T05:10:00Z", **pathe):
+        return {"updatedAt": updated, "sources": {"pathe": pathe}}
+    noon, done = "2026-12-23T11:07:00Z", [{"conclusion": "failure"}]
+    code, out, seen = timer(noon, runs=done, status=status(boardOffline=True))
+    assert (code, out) == (0, "") and seen[-1] == ("POST", "main", "Bearer test-token", {"again": "pathe"})
+    for quiet in (status(boardOffline=True, retries=2), status(), status("2026-12-22T05:10:00Z", boardOffline=True), {}):
+        code, out, seen = timer(noon, status=quiet)
+        assert (code, out, seen[-1]) == (0, "", ("STATUS",)), quiet
+    # not at night, and not while something runs
+    assert not timer("2026-12-23T21:07:00Z", status=status(boardOffline=True))[2]
+    assert [s[0] for s in timer(noon, runs=[{"conclusion": None}, *done])[2]] == ["GET"]
 
 
 def test_check_starts_nothing(timer):
