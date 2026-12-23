@@ -5,6 +5,7 @@ __pycache__/
 # Local secrets of the home relay
 relay/device/config.py
 relay/mailbox/config.php
+bioscoopradar-github-token.txt
 *.sqlite
 .venv/
 .repair/

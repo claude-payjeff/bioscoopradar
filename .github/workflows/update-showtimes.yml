@@ -1,6 +1,7 @@
 name: Update showtimes
 
-# Started every night by .github/workflows/nightly.yml, a small file created in GitHub's web
+# Started every night by a cron job on the owner's hosting (timer/). The backup is GitHub's own timer,
+# which can be many hours late: .github/workflows/nightly.yml, a small file created in GitHub's web
 # editor by the repository owner and never changed by automated pushes: GitHub never fired the
 # schedule that used to be here, which was always last changed by the Claude app's pushes.
 on:
@@ -28,7 +29,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # When the backup timer fires after today's data is already in, there is nothing to do.
+  # Runs of this workflow wait for each other, so this looks after an earlier one has finished.
+  wanted:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      go: ${{ steps.age.outputs.go }}
+    steps:
+      - id: age
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          TZ: Europe/Amsterdam
+        run: |
+          go=yes
+          if [ "$ACTOR" = "github-actions[bot]" ]; then
+            updated=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/status.json" -H "Accept: application/vnd.github.raw" | jq -r .updatedAt) || updated=
+            if [ -n "$updated" ] && [ "$(date -d "$updated" +%F)" = "$(date +%F)" ]; then
+              go=no; echo "Already updated today ($updated)." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
   scrape:
+    needs: wanted
+    if: needs.wanted.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     outputs:
