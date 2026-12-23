@@ -50,6 +50,11 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   padding-right: 2.125rem !important;
 }
 
+/* A+ in the header: everything a quarter larger (assets/text-size.js, setLargeText in app.js). */
+html.large-text { font-size: 125%; }
+@media (max-width: 639.98px) { html.large-text { font-size: 118.75%; } }
+#textSizeBtn { min-width: 2.5rem; height: 2.375rem; }
+
 /* Filters. Wide screens: buttons in the filter bar; .menu-pop drops down from its button.
    Phones: hidden until the Filters button opens them as a sheet from the bottom of the screen,
    where the parts of the menus are simply lines of the sheet. */
@@ -67,7 +72,7 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   .place-pop { left: 0; right: auto; gap: .75rem; }
   .place-pop .place-fields > :first-child { width: auto; }
   .place-pop .place-fields { flex-direction: column; align-items: stretch; }
-  .menu-label { display: block; font-size: .75rem; font-weight: 700; color: #d4d4d8; }
+  .menu-label { display: block; font-size: .8125rem; font-weight: 700; color: #d4d4d8; }
   .menu-label:not(:first-child) { margin-top: .75rem; }
   .menu-foot { display: flex; gap: .625rem; margin-top: .75rem; padding-top: 1rem; border-top: 1px solid #27272a; }
 }
@@ -76,7 +81,7 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
 #genreChips { display: flex; flex-wrap: wrap; gap: .375rem; }
 .genre-chip {
   position: relative; padding: .4375rem 1.125rem; border: 1px solid #3f3f46; border-radius: .625rem;
-  background: #09090b; color: #d4d4d8; font-size: .75rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  background: #09090b; color: #d4d4d8; font-size: .8125rem; font-weight: 600; white-space: nowrap; cursor: pointer;
 }
 .genre-chip:hover { border-color: #71717a; color: #fff; }
 .genre-chip[aria-pressed="true"] { background: #f59e0b; border-color: #f59e0b; color: #09090b; }
@@ -103,22 +108,22 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   .filter-panel.is-open .sheet-only { display: flex; align-items: center; }
   .filter-panel.is-open .sheet-head { justify-content: space-between; }
   .filter-panel.is-open :is(.menu-pop, #sortNarrow) > button,
-  .filter-panel.is-open :is(.menu-pop, #sortNarrow) > select { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
+  .filter-panel.is-open :is(.menu-pop, #sortNarrow) > select { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .9375rem; }
   .filter-panel.is-open .seg { display: flex; }
   #genreToggle {
     display: flex; align-items: center; gap: .75rem; width: 100%; padding: .75rem;
     background: #09090b; border: 1px solid #3f3f46; border-radius: .75rem;
-    color: #d4d4d8; font-size: .875rem; font-weight: 600; cursor: pointer;
+    color: #d4d4d8; font-size: .9375rem; font-weight: 600; cursor: pointer;
   }
-  #genreSummary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: .75rem; color: #a1a1aa; }
+  #genreSummary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: .8125rem; color: #a1a1aa; }
   .genre-group.is-open #genreToggle svg { transform: rotate(180deg); }
   .genre-group.is-set #genreToggle { background: rgba(245, 158, 11, .2); border-color: #fbbf24; color: #fcd34d; }
   .genre-group.is-set #genreSummary { color: #fde68a; }
   .genre-group:not(.is-open) #genreChips { display: none; }
   .genre-group.is-open #genreChips { padding: .5rem .125rem .125rem; }
-  .genre-chip { min-height: 2.5rem; font-size: .8125rem; flex: 1 0 auto; }
+  .genre-chip { min-height: 2.5rem; font-size: .875rem; flex: 1 0 auto; }
   .filter-panel.is-open > .kids-group { display: flex; flex-direction: column; align-items: stretch; }
-  .filter-panel.is-open > .kids-group > button { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .875rem; }
+  .filter-panel.is-open > .kids-group > button { width: 100%; padding-top: .75rem; padding-bottom: .75rem; font-size: .9375rem; }
   .filter-panel.is-open .kids-ages.flex { padding: .125rem .25rem .25rem; }
   .filter-panel.is-open .kids-ages .age-chip { flex: 1 1 0; padding-top: .5rem; padding-bottom: .5rem; }
   .filter-panel.is-open .seg > button { flex: 1 1 0; padding-top: .625rem; padding-bottom: .625rem; }
@@ -138,7 +143,7 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   .ui-lang-btn.ui-lang-btn { min-height: 2.125rem; min-width: 2.5rem; }
   .date-btn.date-btn, .view-btn.view-btn { min-height: 2.375rem; }
   #dateSelector, :has(> .view-btn) { padding: .125rem; }
-  .time-pill.time-pill { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.5rem; font-size: .875rem; }
+  .time-pill.time-pill { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.5rem; font-size: .9375rem; }
   .icon-btn.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; }
   .save-btn.save-btn, .filter-chip.filter-chip { min-height: 2.5rem; }
   .filter-panel.is-open .kids-ages .age-chip, .page-ages .age-chip { min-height: 2.5rem; }
@@ -160,4 +165,29 @@ details[open] > summary .saved-arrow { transform: rotate(180deg); }
   @view-transition { navigation: auto; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: 180ms; }
+}
+
+/* Phones: the header has room for one language button, the one to change to. */
+@media (max-width: 639.98px) {
+  #textSizeBtn { height: 2.5rem; }
+  .ui-lang-btn[aria-pressed="true"] { display: none; }
+  header [role="group"]:has(> .ui-lang-btn) { padding: 0; }
+  .ui-lang-btn.ui-lang-btn { min-height: 2.375rem; }
+  /* Larger text: lines wrap where they would be cut off, all days stay in sight (on two lines), and
+     the listing by time gives the room of its thumbnails to the words. */
+  .large-text .logo-mark { display: none; }
+  .large-text #dateSelector { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .large-text .timeline-row .truncate { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+  .large-text .timeline-row > :is(img, [class*="aspect-"]) { display: none; }
+  .large-text #contentContainer .whitespace-nowrap:not(.time-pill) { white-space: normal; }
+  .large-text .theater-head { flex-direction: column; gap: .5rem; }
+}
+/* The narrowest phones. */
+@media (max-width: 379.98px) {
+  html:not(.large-text) .date-btn.date-btn { font-size: .75rem; }
+  .timeline-row .whitespace-nowrap { white-space: normal; }
+}
+@media (max-width: 339.98px) {
+  .logo-mark { display: none; }
+  html:not(.large-text) .date-btn.date-btn { font-size: .6875rem; }
 }

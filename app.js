@@ -206,7 +206,8 @@ const STRINGS = {
     nearPlace: v => `within ${v.km} km of ${v.place}`,
     startsNow: 'starting now',
     inMinutes: v => v.n < 60 ? `in ${v.n} min` : `in ${Math.floor(v.n / 60)} h${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
-    tickets: 'Tickets',
+    tickets: 'Tickets', timeForTickets: 'Choose a time to get tickets',
+    textLarger: 'Larger text', textNormal: 'Normal text',
     website: 'Website',
     showMore: v => `Show ${v.n} more`,
     moreCinemas: v => `${v.n} more cinemas`,
@@ -384,7 +385,8 @@ const STRINGS = {
     nearPlace: v => `binnen ${v.km} km van ${v.place}`,
     startsNow: 'begint nu',
     inMinutes: v => v.n < 60 ? `over ${v.n} min` : `over ${Math.floor(v.n / 60)} u${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
-    tickets: 'Kaartjes',
+    tickets: 'Kaartjes', timeForTickets: 'Kies een tijd voor kaartjes',
+    textLarger: 'Grotere tekst', textNormal: 'Normale tekst',
     website: 'Website',
     showMore: v => `Nog ${v.n} tonen`,
     moreCinemas: v => `Nog ${v.n} bioscopen`,
@@ -564,11 +566,28 @@ function applyStaticText() {
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  renderTextSize();
   document.querySelectorAll('.ui-lang-btn').forEach(btn => {
     const active = btn.dataset.uiLang === uiLang;
     btn.setAttribute('aria-pressed', String(active));
     btn.className = `ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition ${active ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400 hover:text-white'}`;
   });
+}
+
+// Larger text: one button that says what it does next, A+ or back with A−. Remembered on this device.
+const STORAGE_KEY_TEXT = 'bioscoopradar_text_v1';   // read by assets/text-size.js, before the page is drawn
+function largeText() { return document.documentElement.classList.contains('large-text'); }
+function toggleTextSize() {
+  const large = document.documentElement.classList.toggle('large-text');
+  if (large) safeStorage.setItem(STORAGE_KEY_TEXT, 'large');
+  else safeStorage.removeItem(STORAGE_KEY_TEXT);
+  renderTextSize();
+}
+function renderTextSize() {
+  const btn = document.getElementById('textSizeBtn');
+  btn.textContent = largeText() ? 'A−' : 'A+';
+  btn.title = t(largeText() ? 'textNormal' : 'textLarger');
+  btn.setAttribute('aria-label', btn.title);
 }
 
 function setUiLang(lang) {
@@ -1156,7 +1175,7 @@ function renderSuggestions() {
     <li role="option" id="sugg-${i}" aria-selected="${i === activeSuggestion}" data-index="${i}"
         class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-3 ${i === activeSuggestion ? 'bg-amber-500 text-zinc-950' : 'text-zinc-200 hover:bg-cinema-800'}">
       <span class="truncate">${esc(s.weergavenaam)}</span>
-      <span class="text-[11px] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-400'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
+      <span class="text-[.75rem] uppercase tracking-wide font-bold ${i === activeSuggestion ? 'text-zinc-900' : 'text-zinc-400'}">${t(s.type === 'woonplaats' ? 'place' : s.type === 'gemeente' ? 'municipality' : 'postcode')}</span>
     </li>`).join('');
   list.classList.remove('hidden');
   document.getElementById('locationInput').setAttribute('aria-expanded', 'true');
@@ -1336,7 +1355,7 @@ function scoreBadgesHtml(r, compact = false) {
       : `<span class="inline-flex items-center gap-2" title="${metascoreTip(r.metacritic)}"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-base font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}">${r.metacritic}</span><span class="text-xs font-semibold leading-tight text-zinc-400">Meta-<br>score${r.metacritic >= ACCLAIM ? `<br><span class="text-amber-300">${esc(t('acclaim'))}</span>` : ''}</span></span>`);
   }
   if (typeof r.imdb === 'number' && !(compact && out.length)) {
-    out.push(`<span class="inline-flex items-center gap-1.5 ${compact ? 'h-6' : 'h-9'} px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-1 rounded-[3px] bg-[#f5c518] text-zinc-950 text-[11px] font-black leading-4">IMDb</span><span class="${compact ? 'text-xs' : 'text-sm'} font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
+    out.push(`<span class="inline-flex items-center gap-1.5 ${compact ? 'h-6' : 'h-9'} px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-1 rounded-[3px] bg-[#f5c518] text-zinc-950 text-[.75rem] font-black leading-4">IMDb</span><span class="${compact ? 'text-xs' : 'text-sm'} font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
   }
   if (!compact && typeof r.rt === 'number') {
     out.push(`<span class="inline-flex items-center gap-1.5 h-9 px-2 rounded-lg bg-cinema-850/80 border border-cinema-700/80 text-sm font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
@@ -1352,7 +1371,7 @@ function scoreChipsHtml(r) {
     out.push(`<span class="inline-flex items-center justify-center min-w-[1.375rem] h-5 px-1 rounded text-xs font-extrabold tabular-nums ${metascoreClasses(r.metacritic)}" title="${metascoreTip(r.metacritic)}">${r.metacritic}</span>`);
   }
   if (typeof r.imdb === 'number') {
-    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-0.5 rounded-[2px] bg-[#f5c518] text-zinc-950 text-[10px] font-black leading-[0.875rem]">IMDb</span><span class="text-xs font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
+    out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80" title="${esc(t('imdbTitle', { n: r.imdb.toFixed(1) }))}"><span class="px-0.5 rounded-[2px] bg-[#f5c518] text-zinc-950 text-[.6875rem] font-black leading-[0.875rem]">IMDb</span><span class="text-xs font-bold text-white tabular-nums">${r.imdb.toFixed(1)}</span></span>`);
   }
   if (typeof r.rt === 'number') {
     out.push(`<span class="inline-flex items-center gap-1 h-5 px-1.5 rounded bg-cinema-850/80 border border-cinema-700/80 text-xs font-bold text-white tabular-nums" title="${esc(t('rtTitle', { n: r.rt }))}"><span aria-hidden="true">${r.rt >= 60 ? '🍅' : '🤢'}</span>${r.rt}%</span>`);
@@ -1415,7 +1434,7 @@ function hasEnglishSubs(s) { return (s.flags || []).includes(ENGLISH_SUBS); }
 // Not when only those showings are listed: then every one would carry it.
 function englishSubsBadge(s) {
   return hasEnglishSubs(s) && state.language !== 'EN'
-    ? `<span class="inline-flex items-center px-1.5 rounded bg-sky-500/15 border border-sky-400/40 text-[11px] font-bold text-sky-300 leading-4 whitespace-nowrap" title="${esc(t('enSubsTitle'))}">${esc(t('enSubs'))}</span>` : '';
+    ? `<span class="inline-flex items-center px-1.5 rounded bg-sky-500/15 border border-sky-400/40 text-[.75rem] font-bold text-sky-300 leading-4 whitespace-nowrap" title="${esc(t('enSubsTitle'))}">${esc(t('enSubs'))}</span>` : '';
 }
 function specialsOf(s) { return (s.flags || []).filter(f => SPECIALS.includes(f)); }
 function formatName(f) { return f === '*' ? t('specialAll') : SPECIALS.includes(f) ? t('special_' + f) : f; }
@@ -1424,7 +1443,7 @@ function matchesFormat(s) {
   return state.format === '*' ? specialsOf(s).length > 0 : (s.flags || []).includes(state.format);
 }
 function specialBadges(s, short = false) {
-  return specialsOf(s).map(f => `<span class="inline-flex items-center px-1.5 rounded bg-amber-500/15 border border-amber-400/40 text-[11px] font-bold text-amber-300 leading-4" title="${esc(t('special_' + f))}">${esc(t((short ? 'specialShort_' : 'special_') + f))}</span>`).join(' ');
+  return specialsOf(s).map(f => `<span class="inline-flex items-center px-1.5 rounded bg-amber-500/15 border border-amber-400/40 text-[.75rem] font-bold text-amber-300 leading-4" title="${esc(t('special_' + f))}">${esc(t((short ? 'specialShort_' : 'special_') + f))}</span>`).join(' ');
 }
 
 // slots: [{ time, version, url, flags }]. byVersion: the film shows in more than one version, so
@@ -1439,15 +1458,23 @@ function timePills(cinema, slots, byVersion = false, movie = null, day = state.d
       ${list.map(s => timePill(cinema, s, movie)).join('')}
     </div>`).join('')}</div>${share}`;
 }
+// Above the times on a card: what they are for. A cinema without ticket links has nothing to announce.
+function pickTimeHtml(slots) {
+  return slots.some(hasTicketLink)
+    ? `<p class="pick-time flex items-center gap-1.5 pt-3 pb-1 text-xs font-semibold text-zinc-300"><svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 000-4V7a2 2 0 012-2z"/></svg>${esc(t('timeForTickets'))}</p>` : '';
+}
+function hasTicketLink(s) { return !!s.url && safeUrl(s.url) !== '#'; }
 function timePill(cinema, s, movie) {
   const formats = formatsOf(s);
-  const markHtml = (formats.length ? ` <span class="text-[11px] font-bold opacity-70">${esc(formats.join(' · '))}</span>` : '')
+  const markHtml = (formats.length ? ` <span class="text-[.75rem] font-bold opacity-70">${esc(formats.join(' · '))}</span>` : '')
     + (specialsOf(s).length ? ` ${specialBadges(s, true)}` : '')
     + (englishSubsBadge(s) ? ` ${englishSubsBadge(s)}` : '');
   const title = esc(t(s.url ? 'bookScreening' : 'cinemaWebsite'));
-  const ticket = !!s.url && safeUrl(s.url) !== '#';
+  const ticket = hasTicketLink(s);
   const href = ticket ? safeUrl(s.url) : cinemaLink(cinema);
-  return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="time-pill px-3 py-1.5 rounded-lg bg-cinema-950 hover:bg-amber-500 hover:text-zinc-950 border border-cinema-700 hover:border-amber-400 text-xs font-semibold text-amber-300 transition tabular-nums whitespace-nowrap">${esc(s.time)}${markHtml}</a>`;
+  return `<a href="${href}" target="_blank" rel="noopener"${goAttr(ticket, cinema, movie)} title="${title}" class="time-pill px-3 sm:px-2.5 py-1.5 rounded-lg border text-xs transition tabular-nums whitespace-nowrap ${ticket
+    ? 'bg-amber-500/15 border-amber-400/60 text-amber-200 font-bold hover:bg-amber-500 hover:text-zinc-950 hover:border-amber-400'
+    : 'bg-cinema-950 border-cinema-700 text-zinc-200 font-semibold hover:border-zinc-400 hover:text-white'}">${esc(s.time)}${markHtml}</a>`;
 }
 
 // Someone who picks a language wants to be sure of it, so an unknown version matches neither.
@@ -1736,7 +1763,8 @@ function renderMovieCard(movie) {
   const sideHtml = `${saveButton(movie, true)}
             ${movie.isKids ? `<span class="whitespace-nowrap px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">🧸 ${esc(t('kids'))}</span>` : ''}
             ${movie.nearestKm != null ? `<span class="whitespace-nowrap text-xs text-zinc-400">${esc(t('nearest'))} <span class="text-amber-300 font-semibold">${formatKm(movie.nearestKm)}</span></span>` : ''}`;
-  if (CONFIG.showImages) return renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows });
+  const pick = pickTimeHtml(all.flatMap(r => r.times));
+  if (CONFIG.showImages) return renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, rows: pick + rows });
 
   return `
     <article data-film-card="${esc(movie.id)}" class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
@@ -1751,7 +1779,7 @@ function renderMovieCard(movie) {
           </div>
         </div>
         ${movie.synopsis ? `<p class="text-sm text-zinc-400 leading-relaxed max-w-3xl">${esc(movie.synopsis)}</p>` : ''}
-        <div class="mt-2 bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+        <div class="mt-2 bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${pick}${rows}</div>
       </div>
     </article>`;
 }
@@ -1831,7 +1859,7 @@ function renderTheaterCard({ cinema, items }) {
   const host = (() => { try { return new URL(cinema.website).hostname.replace(/^www\./, ''); } catch (e) { return t('map'); } })();
   return `
     <article class="bg-cinema-900 border border-cinema-800 hover:border-cinema-700 rounded-2xl p-5 sm:p-6 transition shadow-lg">
-      <div class="flex items-start justify-between gap-3 mb-4">
+      <div class="theater-head flex items-start justify-between gap-3 mb-4">
         <div class="flex items-center gap-3">
           ${favButton(cinema, true)}
           <div>
@@ -1844,7 +1872,7 @@ function renderTheaterCard({ cinema, items }) {
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
       </div>
-      <div class="bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${rows}</div>
+      <div class="bg-cinema-950/50 border border-cinema-800/80 rounded-xl px-4 py-1">${pickTimeHtml(items.flatMap(i => i.times))}${rows}</div>
     </article>`;
 }
 
@@ -1996,10 +2024,11 @@ function shareButton(movie, cinema, day, time, extraClass = '') {
 // The whole row opens tickets (the title link stretches over it); the share button sits on top at the end.
 function timelineRow(r, live) {
   const s = r.slot;
-  const hasTicket = !!s.url && safeUrl(s.url) !== '#';
+  const hasTicket = hasTicketLink(s);
+  const ticketBtn = hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200';
   const href = hasTicket ? safeUrl(s.url) : cinemaLink(r.cinema);
   const city = r.cinema.city && !r.cinema.name.includes(r.cinema.city) ? r.cinema.city : '';
-  const flags = (formatsOf(s).length ? `<span class="text-[11px] font-bold text-zinc-400">${esc(formatsOf(s).join(' · '))}</span>` : '')
+  const flags = (formatsOf(s).length ? `<span class="text-[.75rem] font-bold text-zinc-400">${esc(formatsOf(s).join(' · '))}</span>` : '')
     + specialBadges(s) + (englishSubsBadge(s) ? ` ${englishSubsBadge(s)}` : '');
   const scores = scoreChipsHtml(r.movie.ratings);
   const age = r.movie.kijkwijzer ? `<span class="text-xs font-bold text-zinc-400" title="${esc(ageTitle(r.movie.kijkwijzer))}">${esc(ageLabel(r.movie.kijkwijzer))}</span>` : '';
@@ -2010,6 +2039,7 @@ function timelineRow(r, live) {
       <div class="w-16 sm:w-[4.5rem] shrink-0">
         <div class="text-lg font-extrabold text-amber-300 tabular-nums leading-tight">${esc(s.time)}</div>
         <div class="rel text-xs text-zinc-400 font-medium leading-tight">${live ? esc(relativeLabel(r.at)) : ''}</div>
+        <span class="sm:hidden inline-block mt-1.5 px-1.5 py-0.5 rounded-md text-xs font-bold ${ticketBtn}" aria-hidden="true">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
       </div>
       ${posterHtml(r.movie, 'row')}
       <div class="min-w-0 flex-1">
@@ -2026,7 +2056,7 @@ function timelineRow(r, live) {
           ${flags}
         </div>
       </div>
-      <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${hasTicket ? 'bg-amber-500 text-zinc-950 group-hover:bg-amber-400' : 'bg-cinema-800 text-zinc-200'}" aria-hidden="true">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
+      <span class="shrink-0 hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-bold transition ${ticketBtn}" aria-hidden="true">${esc(t(hasTicket ? 'tickets' : 'website'))}</span>
       <div class="shrink-0 flex flex-col sm:flex-row items-center max-sm:-mr-1">
         ${saveButton(r.movie, false, 'relative z-10')}
         ${shareButton(r.movie, r.cinema, toLocalIsoDate(new Date(r.at)), s.time, 'relative z-10')}
@@ -2525,7 +2555,7 @@ function renderTheaterModalList() {
         <div class="min-w-0">
           <div class="text-sm font-bold leading-snug truncate">${esc(c.name)}</div>
           <div class="text-xs ${isFav ? 'text-amber-300/80' : 'text-zinc-400'}">${esc(c.city || '')}${km != null ? ' · ' + formatKm(km) : ''}</div>
-          <div class="text-[11px] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-400'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
+          <div class="text-[.75rem] mt-1 font-semibold ${hasData ? 'text-emerald-400' : 'text-zinc-400'}">${esc(t(hasData ? 'hasShowtimes' : 'notCoveredYet'))}</div>
         </div>
         <span class="shrink-0 ${isFav ? 'text-amber-400' : 'text-zinc-500'}">
           <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${STAR_PATH}"/></svg>
@@ -3330,6 +3360,7 @@ const ACTIONS = {
   toggleKidsFilter: () => toggleKidsFilter(),
   toggleGenre: el => toggleGenre(el.dataset.genre),
   toggleGenres: () => toggleGenres(),
+  toggleTextSize: () => toggleTextSize(),
   toggleSaved: el => toggleSaved(el),
   toggleLocationPanel: () => toggleLocationPanel(),
   toggleSearch: () => toggleSearch(),

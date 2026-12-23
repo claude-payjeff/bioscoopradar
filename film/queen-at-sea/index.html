@@ -20,7 +20,8 @@
   <meta name="apple-mobile-web-app-title" content="Bioscoopradar" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pdok.nl https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="stylesheet" href="../../assets/site.css?v=576ef954f1" />
+  <script src="../../assets/text-size.js?v=81f15f31ea"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=e788ac8a59" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","name":"Queen at Sea","url":"https://bioscoopradar.nl/film/queen-at-sea/","description":"De vergevorderde dementie van Amanda’s moeder Leslie plaatst Amanda en haar stiefvader Martin voor een moreel dilemma.","duration":"PT121M","genre":["Drama"],"dateCreated":"2026","image":"https://bioscoopradar.nl/posters/9ec722cb99fccf8d.jpg"}</script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -38,7 +39,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
         <a href="../../" class="flex items-center gap-2.5 sm:gap-3" aria-label="Bioscoopradar">
-          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
+          <div class="logo-mark w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
             <svg class="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
             </svg>
@@ -71,8 +72,9 @@
           <button id="searchToggle" data-action="toggleSearch" class="hidden p-2 rounded-xl bg-cinema-900 border border-cinema-700 text-zinc-300 hover:text-white" aria-controls="searchBox" aria-expanded="false" aria-label="Zoeken" data-i18n-aria="searchToggle">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
           </button>
+          <button id="textSizeBtn" data-action="toggleTextSize" class="inline-flex items-center justify-center rounded-xl bg-cinema-900 border border-cinema-700 text-sm font-bold text-zinc-300 hover:text-white hover:border-zinc-500 transition" title="Grotere tekst" aria-label="Grotere tekst">A+</button>
           <div class="inline-flex items-center bg-cinema-900 border border-cinema-700 rounded-xl p-1" role="group" aria-label="Taal / Language">
-            <button data-ui-lang="nl" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="nl" title="Nederlands">NL</button>
+            <button data-ui-lang="nl" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="nl" title="Nederlands" aria-pressed="true">NL</button>
             <button data-ui-lang="en" class="ui-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition" lang="en" title="English">EN</button>
           </div>
         </div>
@@ -163,20 +165,20 @@
        sorting into the sheet). -->
   <section id="filterBar" class="relative z-20 bg-cinema-900/70 border-b border-cinema-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 xl:gap-3">
 
-        <div class="max-sm:order-last flex items-center gap-3 min-w-0">
+        <div class="max-sm:order-last flex items-center gap-2 xl:gap-3 min-w-0">
           <div class="inline-flex items-center bg-cinema-950 border border-cinema-700 rounded-xl p-1">
             <button data-view="now" class="view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-              <svg class="max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <svg class="max-xl:hidden max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
               <span data-i18n="byTime">Op tijd</span>
             </button>
             <button data-view="movie" class="view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-              <svg class="max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
+              <svg class="max-xl:hidden max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
               <span data-i18n="byFilm">Per film</span>
             </button>
             <button data-view="theater" class="view-btn px-2 max-[379px]:px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-              <svg class="max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <svg class="max-xl:hidden max-xl:hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
               <span data-i18n="byCinema">Per bioscoop</span>
             </button>
           </div>
@@ -518,6 +520,6 @@
                  "eagerness": "moderate"}]}
   </script>
   <script type="application/json" id="br-page">{"base": "../../", "film": "queen-at-sea", "intro": {"nl": {"title": "Queen at Sea in de bioscoop", "text": "Alle voorstellingen van Queen at Sea, de dichtstbijzijnde bioscoop eerst. Kies je plaats voor de bioscopen bij jou in de buurt."}, "en": {"title": "Queen at Sea in cinemas", "text": "Every screening of Queen at Sea, nearest cinema first. Choose your town to see the cinemas near you."}}}</script>
-  <script src="../../app.js?v=09d9661d0a"></script>
+  <script src="../../app.js?v=73b9f9c6fe"></script>
 </body>
 </html>

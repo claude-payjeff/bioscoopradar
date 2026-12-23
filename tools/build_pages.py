@@ -387,6 +387,8 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     preset_json = json.dumps({"base": base, **preset, "intro": intro}, ensure_ascii=False).replace("</", "<\\/")
     page = replace_once(page, '<script src="app.js"></script>',
                         f'<script type="application/json" id="br-page">{preset_json}</script>\n  <script src="{base}app.js"></script>')
+    page = replace_once(page, '<script src="assets/text-size.js"></script>',
+                        f'<script src="{base}assets/text-size.js"></script>')
     page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
                         f'<link rel="stylesheet" href="{base}assets/site.css" />')
     page = replace_once(page, '<a href="privacy/"', f'<a href="{base}privacy/"')
@@ -896,14 +898,15 @@ def test_page():
 """
 
 
-_ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css))(?:\?v=[0-9a-f]+)?"')
+_ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css|assets/text-size\.js))(?:\?v=[0-9a-f]+)?"')
 
 
 def asset_versions(root):
     """A short hash of app.js and assets/site.css, so a changed file gets a new URL and browsers
     fetch it at once instead of using the copy they keep (GitHub Pages lets them keep it 10 minutes)."""
     # app.js passes its own version on to the scripts it loads later, so those count too.
-    parts = {"app.js": ["app.js", "assets/transfer.js", "assets/vendor/qrcode.js"], "assets/site.css": ["assets/site.css"]}
+    parts = {"app.js": ["app.js", "assets/transfer.js", "assets/vendor/qrcode.js"], "assets/site.css": ["assets/site.css"],
+             "assets/text-size.js": ["assets/text-size.js"]}
     return {name: hashlib.sha1(b"".join((Path(root) / f).read_bytes() for f in files if (Path(root) / f).exists())).hexdigest()[:10]
             for name, files in parts.items() if (Path(root) / name).exists()}
 

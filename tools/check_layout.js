@@ -107,7 +107,32 @@ const { chromium } = require('playwright');
     check(await seen(page, '#locationInput'), 'phones: the place controls open below the button');
   };
 
-  await Promise.all([wide(), phone()]);
+  // A+ makes everything larger, also on the next page, and nothing falls off the screen. And every view says that a time leads to tickets.
+  const large = async (width, height) => {
+    const page = await open(width, height);
+    const size = () => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('main .text-xs, #contentContainer .text-xs')).fontSize));
+    const before = await size();
+    check(before >= 13, `small text is at least 13 px (${before})`);
+    await page.click('#textSizeBtn');
+    check(await size() > before * 1.15 && await page.locator('#textSizeBtn').innerText() === 'A−', `A+ makes the text larger at ${width}px and turns into A−`);
+    await page.reload({ waitUntil: 'networkidle' });
+    check(await size() > before * 1.15, 'the choice is remembered');
+    await page.locator('.date-btn').nth(1).click();
+    for (const view of ['now', 'movie', 'theater']) {
+      await page.click(`.view-btn[data-view="${view}"]`);
+      // The views change with a transition: wait for the new one.
+      const told = await page.waitForFunction(v => (v === 'now' ? document.querySelector('.timeline-row') : document.querySelector(v === 'movie' ? '[data-film-card] .pick-time' : '.theater-head + div .pick-time'))
+        && document.getElementById('contentContainer').innerText.includes(v === 'now' ? 'Kaartjes' : 'Kies een tijd voor kaartjes'), view, { timeout: 5000 }).catch(() => null);
+      check(told, `view "${view}" at ${width}px says where a time leads`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      check(over <= 0, `large text at ${width}px, view "${view}": ${over}px too wide`);
+    }
+    check(await page.evaluate(() => { const box = document.getElementById('dateSelector').getBoundingClientRect(); return [...document.querySelectorAll('.date-btn')].every(b => b.getBoundingClientRect().right <= box.right); }), `all days are in sight at ${width}px`);
+    await page.click('#textSizeBtn');
+    check(await size() === before && await page.evaluate(() => localStorage.getItem('bioscoopradar_text_v1')) === null, 'A− goes back, and nothing stays behind');
+  };
+
+  await Promise.all([wide(), phone(), large(360, 740), large(390, 844), large(1024, 768)]);
   await browser.close();
   if (failures.length) { console.error(failures.map(f => `- ${f}`).join('\n')); process.exit(1); }
   console.log('layout ok');
