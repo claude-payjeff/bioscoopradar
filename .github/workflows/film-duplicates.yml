@@ -1,0 +1,84 @@
+name: Film duplicates
+
+# After the scan (called by update-showtimes.yml): a small Claude model judges film titles that look
+# alike, see scraper/duplicates.py. By hand it can also test the model on pairs with a known answer.
+# Signs in to the Claude API like the repair job does: GitHub's OIDC token for this repository's main
+# branch is exchanged for a short-lived one (the ids below are not secrets). No key is stored.
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "check: test the model on known pairs, changes nothing. judge: judge the latest scan's new pairs."
+        type: choice
+        options: [check, judge]
+        default: check
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Only a run started by hand from this workflow has the input.
+      WHAT: ${{ inputs.what || 'judge' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}   # the branch as it is now, with tonight's data
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt "anthropic>=2.25,<3"
+
+      # The SDK exchanges the token itself. It is only in this step's environment.
+      - name: Ask
+        env:
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID || 'fdrl_01RNNWY3ioFnxcyQyTVbe7Eb' }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID || '8d1a28ab-e212-8094-8000-044c9c127480' }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID || 'svac_01KToYhrJC27ZM83BHfNBoAb' }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || 'wrkspc_011ssFkny633978HwAki2QG1' }}
+        run: |
+          set -o pipefail
+          ANTHROPIC_IDENTITY_TOKEN=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -er .value)
+          echo "::add-mask::$ANTHROPIC_IDENTITY_TOKEN"
+          export ANTHROPIC_IDENTITY_TOKEN
+          { echo "### Film duplicates"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python -m scraper.duplicates "$WHAT" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      # Also after an error: the answers that did come in are kept.
+      - name: Save the answers
+        if: ${{ !cancelled() && env.WHAT == 'judge' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f registry/film_matches.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/film_matches.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -q -m "Film duplicates judged $(date -u +%Y-%m-%d)"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep 10
+          done
+          echo "::error::Could not push the answers"; exit 1
+
+      - name: Issue
+        if: ${{ !cancelled() && env.WHAT == 'judge' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scraper.duplicates issue

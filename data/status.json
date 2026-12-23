@@ -2,7 +2,7 @@
  "updatedAt": "2026-12-23T12:24:29Z",
  "cinemasWithShowtimes": 207,
  "cinemasInRegistry": 250,
- "films": 340,
+ "films": 338,
  "screenings": 28882,
  "sources": {
   "vue": {
@@ -584,10 +584,64 @@
  },
  "possibleDuplicateFilms": [
   [
-   "the-godfather-part-ii",
-   "The Godfather: Part II",
-   "the-godfather-part-iii",
-   "The Godfather: Part III"
+   "a-connecticut-yankee-in-king-arthur-s-court",
+   "A Connecticut Yankee in King Arthur's Court",
+   "king",
+   "King"
+  ],
+  [
+   "bose-spiele-rimini-sparta",
+   "Böse Spiele Rimini Sparta",
+   "rimini",
+   "Rimini"
+  ],
+  [
+   "bose-spiele-rimini-sparta",
+   "Böse Spiele Rimini Sparta",
+   "sparta",
+   "Sparta"
+  ],
+  [
+   "dag-van-de-korte-film-2026",
+   "Dag van de korte film 2026",
+   "dag-van-de-korte-film-2026-europees-kinderprogramma",
+   "Dag van de korte film 2026 - Europees kinderprogramma"
+  ],
+  [
+   "dag-van-de-korte-film-2026",
+   "Dag van de korte film 2026",
+   "dag-van-de-korte-film-2026-nederlands-kinderprogramma",
+   "Dag van de korte film 2026 - Nederlands kinderprogramma"
+  ],
+  [
+   "de-notenkraker",
+   "De Notenkraker",
+   "royal-ballet-opera-de-notenkraker",
+   "Royal Ballet & Opera: De Notenkraker"
+  ],
+  [
+   "king",
+   "King",
+   "the-lord-of-the-rings-the-return-of-the-king-extended-edition",
+   "The Lord of the Rings: The Return of the King - Extended Edition"
+  ],
+  [
+   "king",
+   "King",
+   "the-man-who-would-be-king",
+   "The Man Who Would Be King"
+  ],
+  [
+   "laatbloeier",
+   "Laatbloeier",
+   "prikkelarm-laatbloeier",
+   "Prikkelarm: Laatbloeier"
+  ],
+  [
+   "monster",
+   "Monster",
+   "monster-mia",
+   "Monster Mia"
   ]
  ]
 }

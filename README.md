@@ -87,9 +87,18 @@ Cinemas name the same film differently: "Fanny & Alexander", "Fanny and Alexande
   wrongly join (`separate`), and silences look-alikes that are different films (`different`).
 - **Old addresses keep working:** a merged film's other ids (`aliases`) get a page that redirects to it,
   listed in `data/film_redirects.json`, for as long as the film plays.
-- **Nightly check:** look-alike titles that still didn't merge are listed in `data/status.json`
-  (`possibleDuplicateFilms`), and `scraper.health` keeps one GitHub issue, "Possible duplicate films",
-  with the list. It closes itself when the list is empty.
+- **Nightly check:** pairs that still look alike, or where one title is part of the other ("Amélie" and
+  "Le fabuleux destin d'Amélie Poulain"), are listed in `data/status.json` (`possibleDuplicateFilms`). After
+  the scan `scraper/duplicates.py` (workflow `film-duplicates.yml`) asks a small Claude model about the ones
+  it hasn't judged before: same film, different films, or unsure. The answers are kept in
+  `registry/film_matches.json`. *Same* merges them from the next scan on, unless the years, running times or
+  IMDb numbers contradict it; *different* is never listed again; *unsure* goes in one GitHub issue, "Possible
+  duplicate films", for a person, which closes itself when nothing is left. `film_aliases.json` always wins. An
+  answer is forgotten a month after its films stop playing. Only titles and film facts are sent, and it signs in
+  like the repair job (below), without a stored key.
+- **Cost and quality of that check:** every request's tokens and dollars are in the same file;
+  `python -m scraper.duplicates cost` adds them up per week, month and year. Run the workflow by hand with
+  **check** to test the model on pairs with a known answer (`tests/fixtures/film_pairs.json`).
 
 ### Special screenings
 

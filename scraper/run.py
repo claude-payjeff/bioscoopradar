@@ -31,14 +31,15 @@ from pathlib import Path
 
 import requests
 
+from . import duplicates
 from .adapters import ccinema, cinemagouda, cineville, indie, jsonld, kinepolis, luxor, pathe, pauly, rsb, tricket, vista, vue
+from .duplicates import load_imdb_ids
 from .common import (TZ, SourceResult, clean_title, haversine_km, slugify, special_label, english_subs_label, ENGLISH_SUBS, strip_edition, strip_series,
                      title_keys, window)
 
 ROOT = Path(__file__).resolve().parent.parent
 CINEMAS = ROOT / "data" / "cinemas.json"
 FILM_ALIASES = ROOT / "registry" / "film_aliases.json"
-RATINGS = ROOT / "data" / "ratings.json"
 OUT = ROOT / "data" / "schedule.json"
 STATUS = ROOT / "data" / "status.json"
 
@@ -129,23 +130,27 @@ def load_previous(source: str | None):
     return None
 
 
-def load_film_rules(path=FILM_ALIASES):
+def load_film_rules(path=FILM_ALIASES, matches=duplicates.MATCHES):
     """{"merge": {"title-slug": "same film's title-slug"}, "separate": ["title-slug", ...]}"""
     try:
         rules = json.loads(Path(path).read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         rules = {}
-    return {"merge": rules.get("merge") or {}, "separate": set(rules.get("separate") or []),
-            "different": rules.get("different") or []}
-
-
-def load_imdb_ids(path=RATINGS) -> dict:
-    """Film id -> IMDb number, from last night's ratings."""
-    try:
-        films = json.loads(Path(path).read_text(encoding="utf-8")).get("films") or {}
-    except (FileNotFoundError, ValueError):
-        return {}
-    return {fid: r["imdbId"] for fid, r in films.items() if isinstance(r, dict) and r.get("imdbId")}
+    by_hand = rules.get("merge") or {}
+    different = list(rules.get("different") or [])
+    apart = {frozenset(p) for p in different}
+    # The nightly answers of scraper/duplicates.py; what a person wrote in film_aliases.json wins.
+    judged, judged_different = duplicates.rules(duplicates.load(matches))
+    merge = {**{a: b for a, b in judged.items() if frozenset((a, b)) not in apart}, **by_hand}
+    joined = {frozenset(p) for p in by_hand.items()}
+    different += [p for p in judged_different if frozenset(p) not in apart | joined]
+    for slug in merge:   # a -> b and b -> c: a -> c
+        seen = {slug}
+        while merge[slug] in merge and merge[slug] not in seen:
+            seen.add(merge[slug])
+            merge[slug] = merge[merge[slug]]
+    return {"merge": {a: b for a, b in merge.items() if a != b}, "separate": set(rules.get("separate") or []),
+            "different": different}
 
 
 def film_keys(meta: dict, rules: dict, imdb_ids: dict) -> list[str]:
@@ -163,10 +168,12 @@ def _compare_form(title: str) -> str:
     return " ".join(w for w in words if w not in {"the", "de", "het", "a", "and", "en", "disney", "s"})
 
 
-def possible_duplicates(films: dict, rules: dict | None = None, threshold: float = 0.86) -> list[list[str]]:
-    """Pairs of films whose titles look alike but didn't merge: [[id, title, id, title], ...].
-    Titles with different numbers (sequels, years, parts) are left out, and so are pairs listed
-    as different in registry/film_aliases.json."""
+def possible_duplicates(films: dict, rules: dict | None = None, threshold: float = 0.86,
+                        imdb_ids: dict | None = None) -> list[list[str]]:
+    """Pairs of films whose titles look alike, or where one title is part of the other, but which
+    didn't merge: [[id, title, id, title], ...]. Left out: titles with different numbers (sequels,
+    years, parts), two films with different IMDb numbers, and pairs known to be different."""
+    imdb_ids = imdb_ids or {}
     different = {frozenset(p) for p in ((rules or {}).get("different") or [])}
     items = []
     for fid, f in films.items():
@@ -175,9 +182,10 @@ def possible_duplicates(films: dict, rules: dict | None = None, threshold: float
     pairs = []
     for i, (a, ta, fa, na) in enumerate(items):
         for b, tb, fb, nb in items[i + 1:]:
-            if na != nb or frozenset((a, b)) in different:
+            if na != nb or frozenset((a, b)) in different or (imdb_ids.get(a) and imdb_ids.get(b)):
                 continue
-            if max(difflib.SequenceMatcher(None, x, y).ratio() for x in fa for y in fb) >= threshold:
+            if any(f" {x} " in f" {y} " or f" {y} " in f" {x} " for x in fa for y in fb) or \
+                    max((difflib.SequenceMatcher(None, x, y).ratio() for x in fa for y in fb), default=0) >= threshold:
                 pairs.append([a, ta, b, tb])
     return pairs
 
@@ -189,6 +197,7 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
     films: dict[str, dict] = {}
     key_index: dict[str, str] = {}
     aliases: dict[str, set] = {}
+    named_by_other: set[str] = set()   # films whose title so far is one that merges into them
 
     def film_for(meta: dict, fallback: str) -> str:
         # The id this title had before edition labels were ignored ('la-la-land-10th-anniversary'):
@@ -203,13 +212,19 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             meta = {**meta, "title": strip_edition(special_label(meta.get("title") or "")[0])}
             keys = film_keys(meta, rules, imdb_ids)
             own = (title_keys(meta["title"], meta.get("originalTitle", "")) or [fallback])[0]
+        listed_as, own = own, rules["merge"].get(own, own)
         fid = next((key_index[k] for k in keys if k in key_index), None)
         if fid is None:
             fid = own
             while fid in films:
                 fid += "-2"
             films[fid] = {}
-        aliases.setdefault(fid, set()).update(a for a in (own, before) if a != fid and not a.startswith("~"))
+        aliases.setdefault(fid, set()).update(a for a in (listed_as, own, before) if a != fid and not a.startswith("~"))
+        if listed_as == fid and fid in named_by_other and meta.get("title"):
+            films[fid]["title"] = meta["title"]
+            named_by_other.discard(fid)
+        elif listed_as != own and not films[fid]:
+            named_by_other.add(fid)
         merge_film(films[fid], meta)
         if meta.get("title") and strip_series(films[fid].get("title", "")) != films[fid].get("title") \
                 and strip_series(meta["title"]) == meta["title"]:
@@ -365,8 +380,8 @@ def main(argv=None):
         "films": len(films),
         "screenings": len(screenings),
         "sources": status,
-        # Checked by scraper.health, which keeps one GitHub issue listing them.
-        "possibleDuplicateFilms": possible_duplicates(films, rules),
+        # Judged by scraper.duplicates after the scan; what stays unsure goes in one GitHub issue.
+        "possibleDuplicateFilms": possible_duplicates(films, rules, imdb_ids=load_imdb_ids()),
     }
     Path(args.status).write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {len(screenings)} screenings of {len(films)} films at {len(cinema_source)} cinemas -> {args.out}")

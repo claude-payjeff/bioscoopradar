@@ -194,3 +194,13 @@ def test_amelie_is_one_film_under_either_title():
     rules = run.load_film_rules()
     long, short = {"title": "Le fabuleux destin d'Amélie Poulain", "year": 2001}, {"title": "Amélie (25th Anniversary)"}
     assert set(run.film_keys(long, rules, {})) & set(run.film_keys(short, rules, {}))
+
+
+def test_merged_film_keeps_its_own_id_and_title_whichever_source_is_first():
+    rules = {"merge": {"amelie": "le-fabuleux-destin-d-amelie-poulain"}, "separate": set(), "different": []}
+    long, short = "Le fabuleux destin d'Amélie Poulain", "Amélie (25th Anniversary)"
+    for a, b in ((long, short), (short, long)):
+        films = _two_sources(a, b, rules=rules)
+        assert list(films) == ["le-fabuleux-destin-d-amelie-poulain"], (a, b)
+        f = films["le-fabuleux-destin-d-amelie-poulain"]
+        assert f["title"] == long and f["aliases"] == ["amelie", "amelie-25th-anniversary"], (a, b)

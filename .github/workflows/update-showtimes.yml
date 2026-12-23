@@ -210,6 +210,16 @@ jobs:
           sys.exit(1 if broken else 0)
           PY
 
+  # Films that may be listed twice: judged after tonight's data is in (scraper/duplicates.py).
+  duplicates:
+    needs: scrape
+    if: ${{ !cancelled() && (needs.scrape.result == 'success' || needs.scrape.result == 'failure') }}
+    permissions:
+      contents: write
+      issues: write
+      id-token: write
+    uses: ./.github/workflows/film-duplicates.yml
+
   # Automatic parser repair: a cheap model first, stronger ones only if its fix fails.
   # The model works offline on tonight's saved pages; scraper/repair.py decides
   # whether a fix may be pushed (allowed files, allowed code, tests, a live check).
