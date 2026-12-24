@@ -38,12 +38,6 @@
    "imdbId": "tt14129116",
    "rt": 78
   },
-  "about-time": {
-   "imdbId": "tt2194499",
-   "imdb": 7.8,
-   "metacritic": 55,
-   "rt": 71
-  },
   "aftersun": {
    "imdbId": "tt19770238",
    "imdb": 7.6,
@@ -67,12 +61,6 @@
    "imdb": 6.3,
    "metacritic": 69,
    "rt": 76
-  },
-  "amour": {
-   "imdbId": "tt1602620",
-   "imdb": 7.9,
-   "metacritic": 95,
-   "rt": 93
   },
   "apollo-13": {
    "imdbId": "tt0112384",
@@ -113,24 +101,6 @@
   "billy-preston-that-s-the-way-god-planned-it": {
    "imdbId": "tt15845614",
    "rt": 90
-  },
-  "bridget-jones-mad-about-the-boy": {
-   "imdbId": "tt32063050",
-   "imdb": 6.5,
-   "metacritic": 72,
-   "rt": 88
-  },
-  "bridget-jones-s-baby": {
-   "imdbId": "tt1473832",
-   "imdb": 6.4,
-   "metacritic": 59,
-   "rt": 78
-  },
-  "bridget-jones-the-edge-of-reason": {
-   "imdbId": "tt0317198",
-   "imdb": 6.0,
-   "metacritic": 44,
-   "rt": 27
   },
   "broken-english": {
    "imdbId": "tt37660889",
@@ -175,12 +145,6 @@
    "imdb": 8.1,
    "metacritic": 84,
    "rt": 98
-  },
-  "coffee-and-cigarettes": {
-   "imdbId": "tt0379217",
-   "imdb": 7.0,
-   "metacritic": 65,
-   "rt": 62
   },
   "conte-d-hiver": {
    "imdbId": "tt0104008",
@@ -349,10 +313,6 @@
    "imdb": 7.5,
    "metacritic": 68,
    "rt": 83
-  },
-  "godzilla-minus-zero": {
-   "imdbId": "tt34384661",
-   "rt": 91
   },
   "gremlins": {
    "imdbId": "tt0087363",
@@ -619,11 +579,6 @@
    "metacritic": 59,
    "rt": 61
   },
-  "my-brother-s-wedding": {
-   "imdbId": "tt0087763",
-   "imdb": 7.1,
-   "rt": 91
-  },
   "my-generation": {
    "imdbId": "tt6264954",
    "imdb": 7.1,
@@ -771,12 +726,6 @@
    "metacritic": 70,
    "rt": 98
   },
-  "rimini": {
-   "imdbId": "tt8956284",
-   "imdb": 6.9,
-   "metacritic": 81,
-   "rt": 100
-  },
   "rocky": {
    "imdbId": "tt0075148",
    "imdb": 8.1,
@@ -792,12 +741,6 @@
   "scenes-from-a-marriage": {
    "imdbId": "tt6725014",
    "imdb": 8.3
-  },
-  "secrets-lies": {
-   "imdbId": "tt0117589",
-   "imdb": 8.0,
-   "metacritic": 92,
-   "rt": 95
   },
   "sense-and-sensibility": {
    "imdbId": "tt13609648",
@@ -856,6 +799,12 @@
   "supermarket-woman": {
    "imdbId": "tt0127310",
    "imdb": 7.3
+  },
+  "synecdoche-new-york": {
+   "imdbId": "tt0383028",
+   "imdb": 7.5,
+   "metacritic": 67,
+   "rt": 69
   },
   "tales-from-the-hood": {
    "imdbId": "tt0114609",
@@ -943,12 +892,6 @@
    "imdb": 7.0,
    "metacritic": 71
   },
-  "the-green-knight": {
-   "imdbId": "tt9243804",
-   "imdb": 6.5,
-   "metacritic": 85,
-   "rt": 88
-  },
   "the-holdovers": {
    "imdbId": "tt14849194",
    "imdb": 7.9,
@@ -1011,18 +954,6 @@
    "imdbId": "tt1050160",
    "imdb": 5.9,
    "rt": 67
-  },
-  "the-man-who-would-be-king": {
-   "imdbId": "tt0073341",
-   "imdb": 7.7,
-   "metacritic": 91,
-   "rt": 97
-  },
-  "the-masque-of-the-red-death": {
-   "imdbId": "tt0058333",
-   "imdb": 6.9,
-   "metacritic": 77,
-   "rt": 71
   },
   "the-muppet-christmas-carol": {
    "imdbId": "tt0104940",
@@ -1087,12 +1018,6 @@
    "imdb": 7.0,
    "metacritic": 84,
    "rt": 91
-  },
-  "the-wizard-of-oz": {
-   "imdbId": "tt0032138",
-   "imdb": 8.1,
-   "metacritic": 92,
-   "rt": 98
   },
   "the-year-of-the-ghost": {
    "imdbId": "tt51734028",
@@ -1159,10 +1084,6 @@
    "imdbId": "tt10312938",
    "imdb": 6.8
   },
-  "verity": {
-   "imdbId": "tt32261958",
-   "rt": 31
-  },
   "victorian-psycho": {
    "imdbId": "tt34374553",
    "imdb": 6.1,
@@ -1227,11 +1148,6 @@
    "imdb": 6.9,
    "metacritic": 66,
    "rt": 82
-  },
-  "wr-mysteries-of-the-organism": {
-   "imdbId": "tt0067958",
-   "imdb": 6.7,
-   "rt": 93
   },
   "yi-yi": {
    "imdbId": "tt0244316",
@@ -1308,15 +1224,6 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "abouttime|2013": {
-   "match": {
-    "imdbId": "tt2194499",
-    "imdb": 7.8,
-    "metacritic": 55,
-    "rt": 71
-   },
-   "checked": "2026-12-20"
-  },
   "aftersun|2022": {
    "match": {
     "imdbId": "tt19770238",
@@ -1370,15 +1277,6 @@
    "search": 3,
    "via": "tmdb"
   },
-  "amour|2012": {
-   "match": {
-    "imdbId": "tt1602620",
-    "imdb": 7.9,
-    "metacritic": 95,
-    "rt": 93
-   },
-   "checked": "2026-12-20"
-  },
   "amsterdamwildlifebynight|2026": {
    "match": null,
    "checked": "2026-12-20",
@@ -1425,11 +1323,6 @@
    "checked": "2026-12-20",
    "search": 3,
    "via": "tmdb"
-  },
-  "atelierpoppenfilms|2026": {
-   "match": null,
-   "checked": "2026-12-20",
-   "search": 3
   },
   "athimanoharam|2026": {
    "match": {
@@ -1550,33 +1443,6 @@
    "checked": "2026-12-20",
    "search": 3
   },
-  "bridgetjonesmadabouttheboy|2025": {
-   "match": {
-    "imdbId": "tt32063050",
-    "imdb": 6.5,
-    "metacritic": 72,
-    "rt": 88
-   },
-   "checked": "2026-12-20"
-  },
-  "bridgetjonessbaby|2016": {
-   "match": {
-    "imdbId": "tt1473832",
-    "imdb": 6.4,
-    "metacritic": 59,
-    "rt": 78
-   },
-   "checked": "2026-12-20"
-  },
-  "bridgetjonestheedgeofreason|2004": {
-   "match": {
-    "imdbId": "tt0317198",
-    "imdb": 6.0,
-    "metacritic": 44,
-    "rt": 27
-   },
-   "checked": "2026-12-20"
-  },
   "brokenenglish|2025": {
    "match": {
     "imdbId": "tt37660889",
@@ -1696,15 +1562,6 @@
     "imdb": 8.1,
     "metacritic": 84,
     "rt": 98
-   },
-   "checked": "2026-12-20"
-  },
-  "coffeeandcigarettes|2003": {
-   "match": {
-    "imdbId": "tt0379217",
-    "imdb": 7.0,
-    "metacritic": 65,
-    "rt": 62
    },
    "checked": "2026-12-20"
   },
@@ -2138,14 +1995,6 @@
    "checked": "2026-12-22",
    "search": 3
   },
-  "godzillaminuszero|2026": {
-   "match": {
-    "imdbId": "tt34384661",
-    "rt": 91
-   },
-   "checked": "2026-12-23",
-   "search": 3
-  },
   "goodthebadandtheugly|1966": {
    "match": {
     "imdbId": "tt0060196",
@@ -2169,15 +2018,6 @@
     "imdbId": "tt14124080",
     "imdb": 7.0,
     "metacritic": 71
-   },
-   "checked": "2026-12-20"
-  },
-  "greenknight|2020": {
-   "match": {
-    "imdbId": "tt9243804",
-    "imdb": 6.5,
-    "metacritic": 85,
-    "rt": 88
    },
    "checked": "2026-12-20"
   },
@@ -2430,11 +2270,6 @@
     "rt": 94
    },
    "checked": "2026-12-20"
-  },
-  "iwantherdead|2025": {
-   "match": null,
-   "checked": "2026-12-20",
-   "search": 3
   },
   "joyeuxnoel|2005": {
    "match": {
@@ -2699,30 +2534,12 @@
    "search": 3,
    "via": "tmdb"
   },
-  "manwhowouldbeking|1975": {
-   "match": {
-    "imdbId": "tt0073341",
-    "imdb": 7.7,
-    "metacritic": 91,
-    "rt": 97
-   },
-   "checked": "2026-12-20"
-  },
   "marieantoinette|2006": {
    "match": {
     "imdbId": "tt0422720",
     "imdb": 6.5,
     "metacritic": 64,
     "rt": 58
-   },
-   "checked": "2026-12-20"
-  },
-  "masqueofthereddeath|1964": {
-   "match": {
-    "imdbId": "tt0058333",
-    "imdb": 6.9,
-    "metacritic": 77,
-    "rt": 71
    },
    "checked": "2026-12-20"
   },
@@ -2829,14 +2646,6 @@
     "imdb": 7.2,
     "metacritic": 59,
     "rt": 61
-   },
-   "checked": "2026-12-20"
-  },
-  "mybrotherswedding|1983": {
-   "match": {
-    "imdbId": "tt0087763",
-    "imdb": 7.1,
-    "rt": 91
    },
    "checked": "2026-12-20"
   },
@@ -3162,15 +2971,6 @@
    "search": 3,
    "via": "tmdb"
   },
-  "rimini|2022": {
-   "match": {
-    "imdbId": "tt8956284",
-    "imdb": 6.9,
-    "metacritic": 81,
-    "rt": 100
-   },
-   "checked": "2026-12-20"
-  },
   "rocky|1976": {
    "match": {
     "imdbId": "tt0075148",
@@ -3205,15 +3005,6 @@
    "match": {
     "imdbId": "tt6725014",
     "imdb": 8.3
-   },
-   "checked": "2026-12-20"
-  },
-  "secretsandlies|1996": {
-   "match": {
-    "imdbId": "tt0117589",
-    "imdb": 8.0,
-    "metacritic": 92,
-    "rt": 95
    },
    "checked": "2026-12-20"
   },
@@ -3327,13 +3118,6 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "standup|2026": {
-   "match": {
-    "imdbId": "tt14690630"
-   },
-   "checked": "2026-12-20",
-   "search": 2
-  },
   "stillalice|2014": {
    "match": {
     "imdbId": "tt3316960",
@@ -3367,6 +3151,16 @@
     "imdb": 7.3
    },
    "checked": "2026-12-20"
+  },
+  "synecdochenewyork|2008": {
+   "match": {
+    "imdbId": "tt0383028",
+    "imdb": 7.5,
+    "metacritic": 67,
+    "rt": 69
+   },
+   "checked": "2026-12-24",
+   "search": 3
   },
   "talentformurder|2026": {
    "match": {
@@ -3511,12 +3305,6 @@
    "search": 3,
    "via": "tmdb"
   },
-  "twomountainsweighingdownmychest|2026": {
-   "match": {
-    "imdbId": "tt39215184"
-   },
-   "checked": "2026-12-20"
-  },
   "unsetlesautres|1981": {
    "match": {
     "imdbId": "tt0083260",
@@ -3534,14 +3322,6 @@
    "checked": "2026-12-22",
    "search": 3,
    "via": "tmdb"
-  },
-  "verity|2026": {
-   "match": {
-    "imdbId": "tt32261958",
-    "rt": 31
-   },
-   "checked": "2026-12-22",
-   "search": 3
   },
   "verloederingvandeswieps|1967": {
    "match": {
@@ -3594,6 +3374,13 @@
   "wereldineindhoven|2026": {
    "match": null,
    "checked": "2026-12-20",
+   "search": 3
+  },
+  "werwulf|2027": {
+   "match": {
+    "imdbId": "tt35514120"
+   },
+   "checked": "2026-12-24",
    "search": 3
   },
   "whenharrymetsally|1989": {
@@ -3682,15 +3469,6 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "wizardofoz|1939": {
-   "match": {
-    "imdbId": "tt0032138",
-    "imdb": 8.1,
-    "metacritic": 92,
-    "rt": 98
-   },
-   "checked": "2026-12-20"
-  },
   "wonka|2023": {
    "match": {
     "imdbId": "tt6166392",
@@ -3700,14 +3478,6 @@
    },
    "checked": "2026-12-21",
    "search": 3
-  },
-  "wrmysteriesoftheorganism|1971": {
-   "match": {
-    "imdbId": "tt0067958",
-    "imdb": 6.7,
-    "rt": 93
-   },
-   "checked": "2026-12-20"
   },
   "yearoftheghost|2026": {
    "match": {

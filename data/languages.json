@@ -10,12 +10,10 @@
   "a-hard-day-s-night": "en",
   "a-little-gray-wolf-will-come": "hr",
   "a-talent-for-murder": "en",
-  "about-time": "en",
   "aftersun": "en",
   "all-of-a-sudden": "ja",
   "all-that-jazz": "en",
   "amarga-navidad": "es",
-  "amour": "fr",
   "amsterdam-wildlife-by-night": "en",
   "andre-rieu-s-2026-christmas-concert-let-it-snow": "en",
   "angry-birds-3": "en",
@@ -33,9 +31,6 @@
   "billy-preston-that-s-the-way-god-planned-it": "en",
   "bose-spiele-rimini-sparta": "de",
   "breve-storia-d-amore": "it",
-  "bridget-jones-mad-about-the-boy": "en",
-  "bridget-jones-s-baby": "en",
-  "bridget-jones-the-edge-of-reason": "en",
   "broken-english": "en",
   "bts-world-tour-arirang-in-jakarta-live-viewing": "ko",
   "buddha-s-lost-children": "en",
@@ -48,7 +43,6 @@
   "clayface": "en",
   "cleopatra": "en",
   "club-kid": "en",
-  "coffee-and-cigarettes": "en",
   "conte-d-hiver": "fr",
   "control": "en",
   "coward": "fr",
@@ -89,7 +83,6 @@
   "george-michael-the-faith-tour": "en",
   "get-carter": "en",
   "ghost-dog-the-way-of-the-samurai": "en",
-  "godzilla-minus-zero": "ja",
   "gremlins": "en",
   "hadoota": "ar",
   "heart-of-the-beast": "en",
@@ -144,7 +137,6 @@
   "moonrise-kingdom": "en",
   "mouse": "en",
   "murder-by-death": "en",
-  "my-brother-s-wedding": "en",
   "my-generation": "en",
   "mysterious-skin": "en",
   "nagi-notes": "ja",
@@ -173,11 +165,9 @@
   "racing-johnny": "nl",
   "rafadan-tayfa-gordion": "tr",
   "reis-naar-het-noorden": "fr",
-  "rimini": "de",
   "rocky": "en",
   "rose": "de",
   "scenes-from-a-marriage": "sv",
-  "secrets-lies": "en",
   "sense-and-sensibility": "en",
   "shaun-het-schaap-het-beest-van-de-boerderij": "en",
   "sherman-s-march": "en",
@@ -187,11 +177,11 @@
   "sparta": "de",
   "spinoza": "nl",
   "spring-in-a-small-town": "zh",
-  "stand-up": "nl",
   "still-alice": "en",
   "strange-days": "en",
   "summer-with-monika": "sv",
   "supermarket-woman": "ja",
+  "synecdoche-new-york": "en",
   "tales-from-the-hood": "en",
   "taxi-driver": "en",
   "the-beloved": "es",
@@ -209,7 +199,6 @@
   "the-good-the-bad-and-the-ugly": "it",
   "the-grand-budapest-hotel": "en",
   "the-great-escaper": "en",
-  "the-green-knight": "en",
   "the-holdovers": "en",
   "the-holiday": "en",
   "the-hunger-games-sunrise-on-the-reaping": "en",
@@ -221,8 +210,6 @@
   "the-long-kiss-goodnight": "en",
   "the-lord-of-the-rings-the-fellowship-of-the-ring": "en",
   "the-machine-girl": "ja",
-  "the-man-who-would-be-king": "en",
-  "the-masque-of-the-red-death": "en",
   "the-muppet-christmas-carol": "en",
   "the-name-of-the-rose": "en",
   "the-nightmare-before-christmas": "en",
@@ -234,7 +221,6 @@
   "the-seventh-seal": "sv",
   "the-tree-of-life": "en",
   "the-witch": "en",
-  "the-wizard-of-oz": "en",
   "the-year-of-the-ghost": "zh",
   "through-a-glass-darkly": "sv",
   "time-and-water": "en",
@@ -247,13 +233,12 @@
   "tristan-forever": "fr",
   "turist": "sv",
   "twelve-monkeys": "en",
-  "two-mountains-weighing-down-my-chest": "zh",
   "verhalen-uit-de-magische-tuin": "cs",
-  "verity": "en",
   "victorian-psycho": "en",
   "violent-night-2": "en",
   "violette": "fr",
   "wen-er-maar-aan": "nl",
+  "werwulf": "en",
   "when-harry-met-sally": "en",
   "whisper-of-the-heart": "ja",
   "whispers-in-may": "cn",
@@ -264,1236 +249,3311 @@
   "wildwood": "en",
   "winter-light": "sv",
   "wonka": "en",
-  "wr-mysteries-of-the-organism": "sh",
   "yi-yi": "zh",
   "you-can-see-everything": "en",
   "youri": "nl",
   "youth": "it"
  },
+ "genres": {
+  "101-dalmatiers": [
+   "Adventure",
+   "Animation",
+   "Comedy",
+   "Family"
+  ],
+  "12-angry-men": [
+   "Drama"
+  ],
+  "13-going-on-30": [
+   "Comedy",
+   "Fantasy",
+   "Romance"
+  ],
+  "2-aile-arasinda": [
+   "Comedy"
+  ],
+  "500-miles": [
+   "Drama",
+   "Comedy"
+  ],
+  "a-connecticut-yankee-in-king-arthur-s-court": [
+   "Comedy",
+   "Fantasy",
+   "Music",
+   "Romance"
+  ],
+  "a-hard-day-s-night": [
+   "Comedy",
+   "Music"
+  ],
+  "a-little-gray-wolf-will-come": [
+   "Documentary"
+  ],
+  "a-talent-for-murder": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "aftersun": [
+   "Drama"
+  ],
+  "all-of-a-sudden": [
+   "Drama"
+  ],
+  "all-that-jazz": [
+   "Drama"
+  ],
+  "amarga-navidad": [
+   "Drama",
+   "Comedy"
+  ],
+  "angry-birds-3": [
+   "Adventure",
+   "Animation",
+   "Comedy",
+   "Family",
+   "Science Fiction"
+  ],
+  "apollo-13": [
+   "Drama",
+   "History"
+  ],
+  "as-it-is-in-heaven": [
+   "Romance",
+   "Drama",
+   "Comedy",
+   "Music"
+  ],
+  "asterix-het-koninkrijk-van-nubie": [
+   "Animation",
+   "Adventure",
+   "Comedy",
+   "Family",
+   "Fantasy"
+  ],
+  "athimanoharam": [
+   "Crime",
+   "Drama",
+   "Thriller",
+   "Action"
+  ],
+  "avengers-doomsday": [
+   "Science Fiction",
+   "Action",
+   "Adventure"
+  ],
+  "backbeat": [
+   "Drama",
+   "Music"
+  ],
+  "becoming": [
+   "Action",
+   "Drama",
+   "Comedy"
+  ],
+  "behemoth": [
+   "Horror"
+  ],
+  "bergman-a-year-in-a-life": [
+   "Documentary",
+   "History"
+  ],
+  "big-fish": [
+   "Adventure",
+   "Fantasy",
+   "Drama"
+  ],
+  "billie-eilish-hit-me-hard-and-soft-the-tour": [
+   "Fantasy"
+  ],
+  "billy-preston-that-s-the-way-god-planned-it": [
+   "Documentary",
+   "Music"
+  ],
+  "bose-spiele-rimini-sparta": [
+   "Drama"
+  ],
+  "breve-storia-d-amore": [
+   "Comedy",
+   "Romance",
+   "Thriller"
+  ],
+  "broken-english": [
+   "Documentary",
+   "Music"
+  ],
+  "bts-world-tour-arirang-in-jakarta-live-viewing": [
+   "Music"
+  ],
+  "buddha-s-lost-children": [
+   "Documentary"
+  ],
+  "buddy": [
+   "Horror",
+   "Comedy",
+   "Fantasy"
+  ],
+  "camembert-family-quiz": [
+   "Comedy"
+  ],
+  "carnaval": [
+   "Comedy",
+   "Action"
+  ],
+  "carol": [
+   "Romance",
+   "Drama"
+  ],
+  "chateau-moordland": [
+   "Comedy",
+   "Mystery"
+  ],
+  "city-of-god": [
+   "Drama",
+   "Crime"
+  ],
+  "clayface": [
+   "Horror",
+   "Thriller",
+   "Science Fiction"
+  ],
+  "cleopatra": [
+   "Drama",
+   "History",
+   "Romance"
+  ],
+  "club-kid": [
+   "Drama",
+   "Comedy"
+  ],
+  "conte-d-hiver": [
+   "Drama",
+   "Romance"
+  ],
+  "control": [
+   "Drama",
+   "Music"
+  ],
+  "coward": [
+   "Drama",
+   "Romance",
+   "War"
+  ],
+  "coyote-vs-acme": [
+   "Comedy",
+   "Adventure",
+   "Family",
+   "Animation"
+  ],
+  "dada": [
+   "Science Fiction"
+  ],
+  "daughters-of-the-dust": [
+   "Drama",
+   "Romance"
+  ],
+  "de-eerste-zone": [
+   "Drama"
+  ],
+  "de-gaulle-liberte": [
+   "History",
+   "Drama",
+   "War"
+  ],
+  "de-gaulle-resistance": [
+   "History",
+   "Drama",
+   "War"
+  ],
+  "de-kerst-van-ernest-celestine": [
+   "Animation"
+  ],
+  "de-manager": [
+   "Documentary"
+  ],
+  "de-tatta-s-daan": [
+   "Comedy"
+  ],
+  "de-verloedering-van-de-swieps": [
+   "Comedy"
+  ],
+  "delicatessen": [
+   "Comedy",
+   "Science Fiction",
+   "Fantasy"
+  ],
+  "die-hard": [
+   "Action",
+   "Thriller"
+  ],
+  "dieren-vieren-kerst": [
+   "Animation",
+   "Family",
+   "Fantasy"
+  ],
+  "digger": [
+   "Comedy",
+   "Drama",
+   "Science Fiction"
+  ],
+  "dikkie-dik-3-dikkie-dik-krijgt-bezoek": [
+   "Animation",
+   "Family",
+   "Adventure"
+  ],
+  "disney-s-hexed": [
+   "Animation",
+   "Adventure",
+   "Fantasy",
+   "Family",
+   "Comedy"
+  ],
+  "do-you-love-me": [
+   "Documentary"
+  ],
+  "donnie-darko": [
+   "Fantasy",
+   "Drama",
+   "Mystery"
+  ],
+  "dune-part-three": [
+   "Science Fiction",
+   "Drama",
+   "Action"
+  ],
+  "ebenezer": [
+   "Fantasy",
+   "Comedy"
+  ],
+  "edward-scissorhands": [
+   "Fantasy",
+   "Drama",
+   "Romance"
+  ],
+  "elizabeth": [
+   "Drama",
+   "History"
+  ],
+  "everybody-digs-bill-evans": [
+   "Drama",
+   "Music"
+  ],
+  "everybody-to-kenmure-street": [
+   "Documentary"
+  ],
+  "excalibur": [
+   "Adventure",
+   "Fantasy"
+  ],
+  "eyes-wide-shut": [
+   "Drama",
+   "Thriller",
+   "Mystery"
+  ],
+  "fanny-and-alexander": [
+   "Fantasy",
+   "Drama",
+   "Mystery"
+  ],
+  "fantastic-mr-fox": [
+   "Adventure",
+   "Animation",
+   "Comedy",
+   "Family"
+  ],
+  "fargo": [
+   "Crime",
+   "Drama",
+   "Thriller"
+  ],
+  "fatherland": [
+   "Drama",
+   "History"
+  ],
+  "feestelijk-plezier-met-peppa-de-bioscoopbelevenis": [
+   "Animation",
+   "Family"
+  ],
+  "festen": [
+   "Drama"
+  ],
+  "fjord": [
+   "Drama"
+  ],
+  "foret-ivre": [
+   "Drama"
+  ],
+  "george-michael-the-faith-tour": [
+   "Music",
+   "Documentary"
+  ],
+  "get-carter": [
+   "Crime",
+   "Thriller"
+  ],
+  "ghost-dog-the-way-of-the-samurai": [
+   "Crime",
+   "Drama"
+  ],
+  "gremlins": [
+   "Fantasy",
+   "Horror",
+   "Comedy"
+  ],
+  "hadoota": [
+   "Crime",
+   "Comedy",
+   "Drama"
+  ],
+  "heart-of-the-beast": [
+   "Adventure",
+   "Thriller"
+  ],
+  "het-geheim-van-hotel-new-york": [
+   "Documentary"
+  ],
+  "het-lied-van-de-zee": [
+   "Family",
+   "Animation",
+   "Fantasy"
+  ],
+  "home-alone": [
+   "Comedy",
+   "Family"
+  ],
+  "home-alone-2-lost-in-new-york": [
+   "Comedy",
+   "Family",
+   "Adventure"
+  ],
+  "hoop-in-de-hoep": [
+   "Documentary"
+  ],
+  "how-the-grinch-stole-christmas": [
+   "Family",
+   "Comedy",
+   "Fantasy"
+  ],
+  "how-to-rob-a-bank": [
+   "Action",
+   "Crime",
+   "Thriller"
+  ],
+  "human-nature": [
+   "Drama",
+   "Documentary"
+  ],
+  "i-play-rocky": [
+   "Drama",
+   "History"
+  ],
+  "i-swear": [
+   "Drama",
+   "History"
+  ],
+  "im-keller": [
+   "Documentary"
+  ],
+  "import-export": [
+   "Drama"
+  ],
+  "in-the-mood-for-love": [
+   "Drama",
+   "Romance"
+  ],
+  "incendies": [
+   "Drama",
+   "War",
+   "Mystery"
+  ],
+  "ink": [
+   "History",
+   "Drama"
+  ],
+  "it-s-a-wonderful-life": [
+   "Drama",
+   "Family",
+   "Fantasy"
+  ],
+  "joyeux-noel": [
+   "Drama",
+   "War",
+   "Romance",
+   "History"
+  ],
+  "juf-braaksel-en-het-meesterbrein": [
+   "Family"
+  ],
+  "jumanji-open-world": [
+   "Adventure",
+   "Comedy",
+   "Fantasy",
+   "Action"
+  ],
+  "kiki-s-delivery-service": [
+   "Animation",
+   "Family",
+   "Fantasy"
+  ],
+  "killer-of-sheep": [
+   "Drama"
+  ],
+  "la-bola-negra": [
+   "Drama",
+   "War"
+  ],
+  "la-haine": [
+   "Drama"
+  ],
+  "la-la-land": [
+   "Comedy",
+   "Drama",
+   "Romance"
+  ],
+  "la-vie-d-une-femme": [
+   "Drama",
+   "Comedy"
+  ],
+  "laatbloeier": [
+   "Drama",
+   "Comedy"
+  ],
+  "lang-leve-de-koningin": [
+   "Adventure",
+   "Drama",
+   "Family",
+   "Fantasy"
+  ],
+  "le-fabuleux-destin-d-amelie-poulain": [
+   "Comedy",
+   "Romance"
+  ],
+  "les-amants-du-pont-neuf": [
+   "Drama",
+   "Romance"
+  ],
+  "les-uns-et-les-autres": [
+   "Drama",
+   "Music"
+  ],
+  "leviathan": [
+   "Drama",
+   "Crime"
+  ],
+  "little-women": [
+   "Drama",
+   "Romance"
+  ],
+  "lola-rennt": [
+   "Action",
+   "Drama",
+   "Thriller"
+  ],
+  "love-actually": [
+   "Comedy",
+   "Romance",
+   "Drama"
+  ],
+  "ma-nuit-chez-maud": [
+   "Romance",
+   "Comedy",
+   "Drama"
+  ],
+  "magische-jungle": [
+   "Animation",
+   "Family",
+   "Adventure"
+  ],
+  "mamma-mia": [
+   "Comedy",
+   "Romance"
+  ],
+  "manchester-by-the-sea": [
+   "Drama"
+  ],
+  "marie-antoinette": [
+   "Drama",
+   "History"
+  ],
+  "matilda": [
+   "Comedy",
+   "Family",
+   "Fantasy"
+  ],
+  "mean-girls": [
+   "Drama",
+   "Comedy"
+  ],
+  "meet-the-parents-focker-in-law": [
+   "Comedy",
+   "Romance"
+  ],
+  "merlusse": [
+   "Drama",
+   "Comedy"
+  ],
+  "minotaur": [
+   "Drama",
+   "Crime",
+   "Thriller"
+  ],
+  "mishima-a-life-in-four-chapters": [
+   "Drama"
+  ],
+  "missie-muizenjacht": [
+   "Family",
+   "Animation",
+   "Comedy"
+  ],
+  "models": [
+   "Documentary",
+   "Drama"
+  ],
+  "monster": [
+   "Mystery",
+   "Thriller",
+   "Drama"
+  ],
+  "moonrise-kingdom": [
+   "Comedy",
+   "Drama",
+   "Romance"
+  ],
+  "mouse": [
+   "Drama",
+   "Comedy"
+  ],
+  "murder-by-death": [
+   "Comedy",
+   "Crime",
+   "Mystery"
+  ],
+  "my-generation": [
+   "Documentary",
+   "Music",
+   "History"
+  ],
+  "mysterious-skin": [
+   "Drama"
+  ],
+  "nagi-notes": [
+   "Drama"
+  ],
+  "national-theatre-live-fleabag": [
+   "Comedy",
+   "Drama"
+  ],
+  "naza": [
+   "Documentary"
+  ],
+  "network": [
+   "Drama"
+  ],
+  "nosferatu": [
+   "Horror",
+   "Fantasy"
+  ],
+  "obsession": [
+   "Horror",
+   "Thriller"
+  ],
+  "oliver": [
+   "Drama",
+   "Family"
+  ],
+  "orlando": [
+   "Drama",
+   "Fantasy"
+  ],
+  "other-mommy": [
+   "Horror"
+  ],
+  "paddington-2": [
+   "Adventure",
+   "Comedy",
+   "Family"
+  ],
+  "paper-tiger": [
+   "Crime",
+   "Drama",
+   "Thriller"
+  ],
+  "paradies-glaube": [
+   "Drama"
+  ],
+  "paradies-hoffnung": [
+   "Drama"
+  ],
+  "paradies-liebe": [
+   "Drama"
+  ],
+  "paris-texas": [
+   "Drama"
+  ],
+  "pearls-of-the-deep": [
+   "Comedy"
+  ],
+  "perfect-days": [
+   "Drama"
+  ],
+  "persona": [
+   "Drama"
+  ],
+  "point-break": [
+   "Action",
+   "Thriller",
+   "Crime"
+  ],
+  "ponyo": [
+   "Animation",
+   "Fantasy",
+   "Family"
+  ],
+  "primavera": [
+   "History",
+   "Drama",
+   "Music"
+  ],
+  "primetime": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "queen-at-sea": [
+   "Drama"
+  ],
+  "racing-johnny": [
+   "Family",
+   "Adventure"
+  ],
+  "rafadan-tayfa-gordion": [
+   "Animation",
+   "Family"
+  ],
+  "reis-naar-het-noorden": [
+   "Adventure",
+   "Animation",
+   "Drama",
+   "Family"
+  ],
+  "rocky": [
+   "Drama"
+  ],
+  "rose": [
+   "Drama"
+  ],
+  "scenes-from-a-marriage": [
+   "Drama",
+   "Romance"
+  ],
+  "sense-and-sensibility": [
+   "Drama",
+   "Romance"
+  ],
+  "shaun-het-schaap-het-beest-van-de-boerderij": [
+   "Animation",
+   "Science Fiction",
+   "Comedy",
+   "Family"
+  ],
+  "sherman-s-march": [
+   "Documentary"
+  ],
+  "singin-in-the-rain": [
+   "Comedy",
+   "Romance"
+  ],
+  "sjakie-en-de-chocoladefabriek": [
+   "Adventure",
+   "Comedy",
+   "Family",
+   "Fantasy"
+  ],
+  "skeer": [
+   "Comedy"
+  ],
+  "sparta": [
+   "Drama"
+  ],
+  "spinoza": [
+   "Drama"
+  ],
+  "spring-in-a-small-town": [
+   "Drama",
+   "Romance"
+  ],
+  "still-alice": [
+   "Drama"
+  ],
+  "strange-days": [
+   "Science Fiction",
+   "Thriller"
+  ],
+  "summer-with-monika": [
+   "Drama",
+   "Romance"
+  ],
+  "supermarket-woman": [
+   "Comedy",
+   "Drama"
+  ],
+  "synecdoche-new-york": [
+   "Drama"
+  ],
+  "tales-from-the-hood": [
+   "Horror",
+   "Crime",
+   "Thriller",
+   "Drama",
+   "Fantasy"
+  ],
+  "taxi-driver": [
+   "Crime",
+   "Drama"
+  ],
+  "the-beloved": [
+   "Drama"
+  ],
+  "the-blues-brothers": [
+   "Music",
+   "Comedy",
+   "Crime"
+  ],
+  "the-bridges-of-madison-county": [
+   "Drama",
+   "Romance"
+  ],
+  "the-cat-in-the-hat": [
+   "Animation",
+   "Fantasy",
+   "Adventure",
+   "Family",
+   "Comedy"
+  ],
+  "the-cycle-of-love": [
+   "Documentary",
+   "Romance"
+  ],
+  "the-dark-knight": [
+   "Action",
+   "Thriller",
+   "Crime"
+  ],
+  "the-debut": [
+   "Comedy"
+  ],
+  "the-devils": [
+   "Drama",
+   "History",
+   "Horror"
+  ],
+  "the-favourite": [
+   "History",
+   "Comedy",
+   "Drama"
+  ],
+  "the-godfather": [
+   "Drama",
+   "Crime"
+  ],
+  "the-godfather-part-ii": [
+   "Drama",
+   "Crime"
+  ],
+  "the-godfather-part-iii": [
+   "Crime",
+   "Drama",
+   "Thriller"
+  ],
+  "the-good-the-bad-and-the-ugly": [
+   "Western"
+  ],
+  "the-grand-budapest-hotel": [
+   "Comedy",
+   "Drama"
+  ],
+  "the-great-escaper": [
+   "History",
+   "Drama",
+   "War"
+  ],
+  "the-holdovers": [
+   "Drama",
+   "Comedy"
+  ],
+  "the-holiday": [
+   "Comedy",
+   "Romance"
+  ],
+  "the-hunger-games-sunrise-on-the-reaping": [
+   "Science Fiction",
+   "Action",
+   "Adventure"
+  ],
+  "the-ice-storm": [
+   "Drama"
+  ],
+  "the-incomer": [
+   "Comedy",
+   "Drama"
+  ],
+  "the-italian-job": [
+   "Crime",
+   "Comedy",
+   "Thriller"
+  ],
+  "the-last-emperor": [
+   "Drama",
+   "History"
+  ],
+  "the-lighthouse": [
+   "Drama",
+   "Fantasy",
+   "Thriller"
+  ],
+  "the-long-kiss-goodnight": [
+   "Crime",
+   "Action",
+   "Mystery",
+   "Thriller"
+  ],
+  "the-lord-of-the-rings-the-fellowship-of-the-ring": [
+   "Adventure",
+   "Fantasy",
+   "Action"
+  ],
+  "the-machine-girl": [
+   "Action",
+   "Adventure",
+   "Comedy",
+   "Crime",
+   "Horror",
+   "Thriller"
+  ],
+  "the-muppet-christmas-carol": [
+   "Music",
+   "Comedy",
+   "Family",
+   "Fantasy",
+   "Drama"
+  ],
+  "the-name-of-the-rose": [
+   "Drama",
+   "Thriller",
+   "Mystery"
+  ],
+  "the-nightmare-before-christmas": [
+   "Fantasy",
+   "Animation",
+   "Family"
+  ],
+  "the-northman": [
+   "Action",
+   "Adventure",
+   "Fantasy"
+  ],
+  "the-odyssey": [
+   "Adventure",
+   "Action",
+   "Fantasy"
+  ],
+  "the-only-living-pickpocket-in-new-york": [
+   "Drama",
+   "Thriller",
+   "Crime"
+  ],
+  "the-portrait-of-a-lady": [
+   "Drama",
+   "Romance"
+  ],
+  "the-princess-diaries": [
+   "Comedy",
+   "Family",
+   "Romance"
+  ],
+  "the-seventh-seal": [
+   "Fantasy",
+   "Drama"
+  ],
+  "the-tree-of-life": [
+   "Drama",
+   "Fantasy"
+  ],
+  "the-witch": [
+   "Horror",
+   "Fantasy",
+   "Mystery"
+  ],
+  "the-year-of-the-ghost": [
+   "Documentary"
+  ],
+  "through-a-glass-darkly": [
+   "Drama"
+  ],
+  "time-and-water": [
+   "Documentary"
+  ],
+  "tin-castle": [
+   "Documentary"
+  ],
+  "to-sleep-with-anger": [
+   "Drama"
+  ],
+  "todo-sobre-mi-madre": [
+   "Comedy",
+   "Drama"
+  ],
+  "tokyo-godfathers": [
+   "Animation",
+   "Drama",
+   "Comedy"
+  ],
+  "tommy": [
+   "Drama",
+   "Music"
+  ],
+  "trainspotting": [
+   "Drama",
+   "Crime"
+  ],
+  "tristan-forever": [
+   "Documentary"
+  ],
+  "turist": [
+   "Drama"
+  ],
+  "twelve-monkeys": [
+   "Science Fiction",
+   "Thriller",
+   "Mystery"
+  ],
+  "verhalen-uit-de-magische-tuin": [
+   "Animation",
+   "Family",
+   "Fantasy",
+   "Comedy"
+  ],
+  "victorian-psycho": [
+   "Horror",
+   "Thriller"
+  ],
+  "violent-night-2": [
+   "Action",
+   "Comedy"
+  ],
+  "violette": [
+   "Drama"
+  ],
+  "wen-er-maar-aan": [
+   "Comedy"
+  ],
+  "werwulf": [
+   "Horror"
+  ],
+  "when-harry-met-sally": [
+   "Comedy",
+   "Romance",
+   "Drama"
+  ],
+  "whisper-of-the-heart": [
+   "Animation",
+   "Drama",
+   "Family"
+  ],
+  "whispers-in-may": [
+   "Documentary",
+   "Drama"
+  ],
+  "whispers-in-the-woods": [
+   "Documentary"
+  ],
+  "white-christmas": [
+   "Comedy",
+   "Music",
+   "Romance"
+  ],
+  "wicker": [
+   "Romance",
+   "Fantasy",
+   "Comedy"
+  ],
+  "wild-horse-nine": [
+   "Comedy",
+   "Crime",
+   "Thriller"
+  ],
+  "wildwood": [
+   "Animation",
+   "Fantasy",
+   "Adventure"
+  ],
+  "winter-light": [
+   "Drama"
+  ],
+  "wonka": [
+   "Comedy",
+   "Family",
+   "Fantasy"
+  ],
+  "yi-yi": [
+   "Drama"
+  ],
+  "you-can-see-everything": [
+   "Documentary"
+  ],
+  "youri": [
+   "Drama"
+  ],
+  "youth": [
+   "Comedy",
+   "Drama",
+   "Romance"
+  ]
+ },
  "lookups": {
   "101dalmatiers|1961": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "12angrymen|1957": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "13goingon30|2004": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "2ailearasnda|2026": {
    "language": "tr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "3x3eyes|1991": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "500miles|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "981225otokotachinowakare|2005": {
    "language": null,
-   "checked": "2026-12-22"
-  },
-  "abouttime|2013": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "aftersun|2022": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "alkmaaropfilm|2025": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "allofasudden|2026": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "allthatjazz|1979": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "amantsdupontneuf|1991": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "amarganavidad|2026": {
    "language": "es",
-   "checked": "2026-12-22"
-  },
-  "amour|2012": {
-   "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "amsterdamwildlifebynight|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "andrerieus2026christmasconcertletitsnow|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "angrybirdsmovie3|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family",
+    "Science Fiction"
+   ],
+   "checked": "2026-12-24"
   },
   "apollo13|1995": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "arrietty|2010": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "asitisinheaven|2004": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Romance",
+    "Drama",
+    "Comedy",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "asterixleroyaumedenubie|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
-  },
-  "atelierpoppenfilms|2026": {
-   "language": null,
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "athimanoharam|2026": {
    "language": "ml",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller",
+    "Action"
+   ],
+   "checked": "2026-12-24"
   },
   "audiotourtuschinski|2024": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "avengersdoomsday|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "backbeat|1994": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "becoming|2025": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "behemoth|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror"
+   ],
+   "checked": "2026-12-24"
   },
   "bergmanayearinalife|2018": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "bigfish|2003": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "billieeilishhitmehardandsoftthetour|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "billyprestonthatsthewaygodplannedit|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "bluesbrothers|1980": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Music",
+    "Comedy",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "bolanegra|2026": {
    "language": "es",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "War"
+   ],
+   "checked": "2026-12-24"
   },
   "bosespieleriminisparta|2023": {
    "language": "de",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "brevestoriadamore|2025": {
    "language": "it",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "bridgesofmadisoncounty|1995": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "bridgetjonesdiary|2001": {
    "language": null,
-   "checked": "2026-12-22"
-  },
-  "bridgetjonesmadabouttheboy|2025": {
-   "language": "en",
-   "checked": "2026-12-22"
-  },
-  "bridgetjonessbaby|2016": {
-   "language": "en",
-   "checked": "2026-12-22"
-  },
-  "bridgetjonestheedgeofreason|2004": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "brokenenglish|2025": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "btsworldtourariranginjakartaliveviewing|2026": {
    "language": "ko",
-   "checked": "2026-12-22"
+   "genres": [
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "buddhaslostchildren|2006": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "buddy|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Comedy",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "camembert|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "carnaval|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Action"
+   ],
+   "checked": "2026-12-24"
   },
   "carol|2015": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Romance",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "catinthehat|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Fantasy",
+    "Adventure",
+    "Family",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "chateaumoordland|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "cineminikareltjekat|2023": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "cineminimannetjetak|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "cineminispelenmeteten|2025": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "cityofgod|2002": {
    "language": "pt",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "clayface|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Thriller",
+    "Science Fiction"
+   ],
+   "checked": "2026-12-24"
   },
   "cleopatra|1963": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "clubkid|2026": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "coffeeandcigarettes|2003": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "connecticutyankeeinkingarthurscourt|1949": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Music",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "contedhiver|1992": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "control|2007": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "coward|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance",
+    "War"
+   ],
+   "checked": "2026-12-24"
   },
   "coyotevsacme|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Adventure",
+    "Family",
+    "Animation"
+   ],
+   "checked": "2026-12-24"
   },
   "cycleoflove|2025": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "dada|2026": {
    "language": "pt",
-   "checked": "2026-12-22"
+   "genres": [
+    "Science Fiction"
+   ],
+   "checked": "2026-12-24"
   },
   "dagvandekortefilm2026europeeskinderprogramma|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "dagvandekortefilm2026nederlandskinderprogramma|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "dagvandekortefilm2026|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "darkknight|2008": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Thriller",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "daughtersofthedust|1991": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "debut|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "delicatessen|1991": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Science Fiction",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "devils|1971": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History",
+    "Horror"
+   ],
+   "checked": "2026-12-24"
   },
   "diaryofachambermaid|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "dierenvierenkerst|2025": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "digger|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Science Fiction"
+   ],
+   "checked": "2026-12-24"
   },
   "dikkiedik3dikkiedikkrijgtbezoek|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "disintegrationloops|2001": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "displacementfilmfund|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "donniedarko|2001": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Drama",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "doyouloveme|2025": {
    "language": "fr",
-   "checked": "2026-12-23"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "dunepartthree|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Science Fiction",
+    "Drama",
+    "Action"
+   ],
+   "checked": "2026-12-24"
   },
   "ebenezerachristmascarol|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "edwardscissorhands|1990": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "eerstezone|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "elizabeth|1998": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "everybodydigsbillevans|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "everybodytokenmurestreet|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "excalibur|1981": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "eyeswideshut|1999": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "fabuleuxdestindameliepoulain|2001": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "fannyochalexander|1982": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Drama",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "fantasia2000|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "fantasticmrfox|2009": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "fargo|1996": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "fatherland|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "favourite|2018": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "History",
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "festen|1998": {
    "language": "da",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "festivefunwithpeppacinemaexperience|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "fivevenoms|1978": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "fjord|2026": {
    "language": "ro",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "fockerinlaw|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "foretivre|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "gaulleliberte|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "History",
+    "Drama",
+    "War"
+   ],
+   "checked": "2026-12-24"
   },
   "gaulleresistance|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "History",
+    "Drama",
+    "War"
+   ],
+   "checked": "2026-12-24"
   },
   "geheimvanhotelnewyork|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "georgemichaelthefaithtour|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Music",
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "getcarter|1971": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "ghostdogthewayofthesamurai|1999": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "godfatherpartiii|1990": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "godfatherpartii|1974": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "godfather|1972": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "godzillaminuszero|2026": {
-   "language": "ja",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "goodthebadandtheugly|1966": {
    "language": "it",
-   "checked": "2026-12-22"
+   "genres": [
+    "Western"
+   ],
+   "checked": "2026-12-24"
   },
   "grandbudapesthotel|2014": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "greatescaper|2024": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "greenknight|2020": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "History",
+    "Drama",
+    "War"
+   ],
+   "checked": "2026-12-24"
   },
   "gremlins|1984": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Horror",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "hadoota|2026": {
    "language": "ar",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "haine|1995": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "harddaysnight|1964": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "hard|1988": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "heartofthebeast|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "hexed|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Fantasy",
+    "Family",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "holdovers|2023": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "holiday|2006": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "homealone2lostinnewyork|1992": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Family",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "homealone|1990": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "hoopindehoep|2025": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "howthegrinchstolechristmas|2000": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Family",
+    "Comedy",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "howtorobabank|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Crime",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "humannature|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "hungergamessotr|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "hungergamessunriseonthereaping|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "hvisingengarifella|2025": {
    "language": "no",
-   "checked": "2026-12-22"
+   "genres": [
+    "Family",
+    "Animation",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "icestorm|1997": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "imkeller|2014": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "importexport|2007": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "incendies|2010": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "War",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "incomer|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "ink|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "History",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "inthemoodforlove|2000": {
    "language": "cn",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "iplayrocky|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "iswear|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "italianjob|1969": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Comedy",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "itsawonderfullife|1946": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "iwantherdead|2025": {
-   "language": null,
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "joyeuxnoel|2005": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "War",
+    "Romance",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "jufbraakselenhetmeesterbrein|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "julyrhapsody|2022": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "jumanjiopenworld|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Action"
+   ],
+   "checked": "2026-12-24"
   },
   "kerstvanernestandcelestine|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation"
+   ],
+   "checked": "2026-12-24"
   },
   "kikisdeliveryservice|1989": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "killerofsheep|1978": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "king|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "klimaatgeneraalendejongeren|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "laatbloeier|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "laland|2016": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "langlevedekoningin|1995": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "lastemperor|1987": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "leviathan|2014": {
    "language": "ru",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "liedvandezee|2014": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Family",
+    "Animation",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "lighthouse|2019": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "littlegraywolfwillcome|2026": {
    "language": "hr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "littlewomen|2019": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "lolarennt|1998": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Drama",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "longkissgoodnight|1996": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Action",
+    "Mystery",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "lordoftheringsmarathon|2001": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "lordoftheringsthefellowshipofthering|2001": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ],
+   "checked": "2026-12-24"
   },
   "lordoftheringsthereturnofthekingextendededition|2003": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "lordoftheringsthetwotowersextendededition|2002": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "louishothothottwofamilyportraits|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "loveactually|2003": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "luxminixgoshort|2023": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "maatrubhumimaywarrestinpeace|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "machinegirl|2008": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Crime",
+    "Horror",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "magischejungle|2026": {
    "language": "lv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "mammamia|2008": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "manager|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "manchesterbythesea|2016": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "manuitchezmaud|1969": {
    "language": "fr",
-   "checked": "2026-12-22"
-  },
-  "manwhowouldbeking|1975": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Romance",
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "marieantoinette|2006": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "masqueofthereddeath|1964": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "matilda|1996": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "meangirls|2004": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "merlusse|1935": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "minotaur|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Crime",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "mishimaalifeinfourchapters|1985": {
    "language": "ja",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "models|1999": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "monster|2023": {
    "language": "ja",
-   "checked": "2026-12-23"
+   "genres": [
+    "Mystery",
+    "Thriller",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "moonrisekingdom|2012": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "mouse|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "movieskerstquiz|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "muppetchristmascarol|1992": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Music",
+    "Comedy",
+    "Family",
+    "Fantasy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "murderbydeath|1976": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "mybrotherswedding|1983": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Crime",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "mygeneration|2018": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "Music",
+    "History"
+   ],
+   "checked": "2026-12-24"
   },
   "mysteriousskin|2004": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "naginotes|2026": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "nameoftherose|1986": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "nationaltheatrelivefleabag|2019": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "naza|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "network|1976": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "nightmarebeforechristmas|1993": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Animation",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "northman|2022": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "nosferatu|2024": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "obsession|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "odyssey|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Action",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "oliver|1968": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "onlylivingpickpocketinnewyork|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "orlando|1992": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "othermommy|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror"
+   ],
+   "checked": "2026-12-24"
   },
   "paddington2|2017": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "papertiger|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "paradiesglaube|2012": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "paradieshoffnung|2013": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "paradiesliebe|2012": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "paristexas|1984": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "pearlsofthedeep|1965": {
    "language": "cs",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "perfectdays|2023": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "persona|1966": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "peuterfilmpretindekerstvakantie|2026": {
    "language": null,
-   "checked": "2026-12-23"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "pointbreak|1991": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Thriller",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "ponyo|2009": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Fantasy",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "portraitofalady|1996": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "primavera|2026": {
    "language": "it",
-   "checked": "2026-12-22"
+   "genres": [
+    "History",
+    "Drama",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "primetime|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Thriller",
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "princessdiaries|2001": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Comedy",
+    "Family",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "queenatsea|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "racingjohnny|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Family",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "rafadantayfagordion|2026": {
    "language": "tr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "reisnaarhetnoorden|2015": {
    "language": "fr",
-   "checked": "2026-12-22"
-  },
-  "rimini|2022": {
-   "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Drama",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "rocky|1976": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "rose|2026": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "royalballetandoperadenotenkraker|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "saintnicholasandthelostletter|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "scenesfromamarriage|1974": {
    "language": "sv",
-   "checked": "2026-12-22"
-  },
-  "secretsandlies|1996": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "senseandsensibility|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "serquerido|2026": {
    "language": "es",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "seventhseal|1957": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Fantasy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "shaunhetschaaphetbeestvandeboerderij|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Science Fiction",
+    "Comedy",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "shermansmarch|1985": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "silencetystnaden|1963": {
    "language": null,
-   "checked": "2026-12-23"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "singinintherain|1952": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "sjakieendechocoladefabriek|2005": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "skeer|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "smultronstalletwildstrawberries|1957": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "sneakpreview|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "sparta|2022": {
    "language": "de",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "spinoza|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "springinasmalltown|1948": {
    "language": "zh",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "spruitcinema|2025": {
    "language": null,
-   "checked": "2026-12-22"
-  },
-  "standup|2026": {
-   "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
   },
   "stillalice|2014": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "strangedays|1995": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Science Fiction",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "summerwithmonika|1953": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "supermarketwoman|1996": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
+  },
+  "synecdochenewyork|2008": {
+   "language": "en",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "talentformurder|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Thriller",
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "talesfromthehood|1995": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Crime",
+    "Thriller",
+    "Drama",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "tattasdaan|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "taxidriver|1976": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Crime",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "throughaglassdarkly|1961": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "timeandwater|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "tincastle|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "todosobremimadre|1999": {
    "language": "es",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "tokyogodfathers|2003": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "tommy|1975": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "tosleepwithanger|1990": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "trainspotting|1996": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Crime"
+   ],
+   "checked": "2026-12-24"
   },
   "treeoflife|2011": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "tristanforever|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "turist|2014": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "twelvemonkeys|1995": {
    "language": "en",
-   "checked": "2026-12-23"
-  },
-  "twomountainsweighingdownmychest|2026": {
-   "language": "zh",
-   "checked": "2026-12-22"
+   "genres": [
+    "Science Fiction",
+    "Thriller",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "unsetlesautres|1981": {
    "language": "fr",
-   "checked": "2026-12-23"
+   "genres": [
+    "Drama",
+    "Music"
+   ],
+   "checked": "2026-12-24"
   },
   "verhalenuitdemagischetuin|2025": {
    "language": "cs",
-   "checked": "2026-12-22"
-  },
-  "verity|2026": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Family",
+    "Fantasy",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "verloederingvandeswieps|1967": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "victorianpsycho|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "viedunefemme|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "violentnight2|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Action",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "violette|2026": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "wenermaaraan|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "wereldineindhoven|2026": {
    "language": null,
-   "checked": "2026-12-22"
+   "genres": [],
+   "checked": "2026-12-24"
+  },
+  "werwulf|2027": {
+   "language": "en",
+   "genres": [
+    "Horror"
+   ],
+   "checked": "2026-12-24"
   },
   "whenharrymetsally|1989": {
    "language": "en",
-   "checked": "2026-12-23"
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "whisperoftheheart|1995": {
    "language": "ja",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Drama",
+    "Family"
+   ],
+   "checked": "2026-12-24"
   },
   "whispersinmay|2026": {
    "language": "cn",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary",
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "whispersinthewoods|2025": {
    "language": "fr",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "whitechristmas|1954": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Music",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   },
   "wicker|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Romance",
+    "Fantasy",
+    "Comedy"
+   ],
+   "checked": "2026-12-24"
   },
   "wildhorsenine|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Crime",
+    "Thriller"
+   ],
+   "checked": "2026-12-24"
   },
   "wildwood|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Animation",
+    "Fantasy",
+    "Adventure"
+   ],
+   "checked": "2026-12-24"
   },
   "winterlight|1963": {
    "language": "sv",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "witch|2015": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "wizardofoz|1939": {
-   "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Horror",
+    "Fantasy",
+    "Mystery"
+   ],
+   "checked": "2026-12-24"
   },
   "wonka|2023": {
    "language": "en",
-   "checked": "2026-12-22"
-  },
-  "wrmysteriesoftheorganism|1971": {
-   "language": "sh",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ],
+   "checked": "2026-12-24"
   },
   "yearoftheghost|2026": {
    "language": "zh",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "yiyi|2000": {
    "language": "zh",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "youcanseeeverything|2026": {
    "language": "en",
-   "checked": "2026-12-22"
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-24"
   },
   "youri|2026": {
    "language": "nl",
-   "checked": "2026-12-22"
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-24"
   },
   "youth|2015": {
    "language": "it",
-   "checked": "2026-12-22"
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-24"
   }
  }
 }
