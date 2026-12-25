@@ -100,6 +100,16 @@
    "reason": "Monster is a 2023 drama by Kore-eda, while Monster Mia is an animated family film with a different title and work.",
    "judged": "2026-12-23",
    "seen": "2026-12-23"
+  },
+  "the-lord-of-the-rings-the-return-of-the-king-extended-edition|the-return": {
+   "verdict": "different",
+   "titles": [
+    "The Lord of the Rings: The Return of the King - Extended Edition",
+    "The Return"
+   ],
+   "reason": "The Extended Edition is a longer cut that keeps its own page, and 'The Return' is a different film with a different runtime and description.",
+   "judged": "2026-12-25",
+   "seen": "2026-12-25"
   }
  },
  "usage": [
@@ -109,6 +119,13 @@
    "in": 3122,
    "out": 955,
    "usd": 0.00079
+  },
+  {
+   "date": "2026-12-25",
+   "pairs": 1,
+   "in": 961,
+   "out": 72,
+   "usd": 0.000132
   }
  ]
 }
