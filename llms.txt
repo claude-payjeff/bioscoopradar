@@ -2,7 +2,7 @@
 
 > Dutch cinema listings: which films play near you, in the 142 towns in the Netherlands that have a cinema, with showtimes and direct ticket links. Free, no ads, no cookies, no account. In Dutch, with an English switch.
 
-Bioscoopradar (Dutch for "cinema radar") covers 205 cinemas, from Pathé and Vue to independent film houses, and 316 films this week. Showtimes come from the cinemas' own programmes and are normally collected once a day. Last collected: 2026-12-25 06:06 (Dutch time). Each page says when its times were collected. Programmes can change: the cinema's own site decides.
+Bioscoopradar (Dutch for "cinema radar") covers 205 cinemas, from Pathé and Vue to independent film houses, and 312 films this week. Showtimes come from the cinemas' own programmes and are normally collected once a day. Last collected: 2026-12-25 06:06 (Dutch time). Each page says when its times were collected. Programmes can change: the cinema's own site decides.
 
 ## Where to find what
 
@@ -11,6 +11,7 @@ Bioscoopradar (Dutch for "cinema radar") covers 205 cinemas, from Pathé and Vue
 - Where a film plays: https://bioscoopradar.nl/film/<film>/
 - Children's films this week, by age and by town: https://bioscoopradar.nl/kinderfilms/
 - Showings with English subtitles this week (in English): https://bioscoopradar.nl/english-subtitles/
+- The coming seven days in numbers, and the films only one cinema shows: https://bioscoopradar.nl/filmweek/
 - Every page: https://bioscoopradar.nl/sitemap.xml
 
 "NL" or "Nederlands gesproken" means spoken in Dutch; "OV" or "ondertiteld" means the original language, usually with Dutch subtitles.

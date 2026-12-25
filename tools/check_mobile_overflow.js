@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright');
 
 const DEVICES = ['iPhone SE', 'iPhone 13', 'iPhone 14 Pro Max', 'iPhone 13 landscape', 'iPad Mini'];
 // Film and cinema pages change with the programme: the test passes one of each after the URL.
-const PAGES = ['/', '/bioscoop/heerlen/', '/privacy/', '/over/', ...process.argv.slice(3)];
+const PAGES = ['/', '/bioscoop/heerlen/', '/privacy/', '/over/', '/filmweek/', ...process.argv.slice(3)];
 
 (async () => {
   const base = process.argv[2] || 'http://localhost:8000';

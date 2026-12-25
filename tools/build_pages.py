@@ -5,6 +5,7 @@
   film/<film>/index.html               one per film playing this week
   kinderfilms/index.html               this week's children's films, by age and by town
   english-subtitles/index.html         this week's showings with English subtitles, in English
+  filmweek/index.html                  the coming seven days in numbers, without the app
 
 Each page is the full app (index.html + app.js) opened on that town, film or cinema, plus
 plain HTML that search engines read without running scripts: a Dutch title and description,
@@ -37,6 +38,7 @@ PAGES_DIR = "bioscoop"
 FILM_DIR = "film"
 KIDS_DIR = "kinderfilms"
 SUBS_DIR = "english-subtitles"
+WEEK_DIR = "filmweek"
 ENGLISH_SUBS = "ensub"   # the flag scraper/common.py gives a showing
 SAFE_ID = re.compile(r"[a-z0-9][a-z0-9-]*")   # film and cinema ids become folder names
 TEST_DIR = "proef"         # the former test version: now forwards to the home page
@@ -392,7 +394,7 @@ def app_page(template, *, base, url, title, description, intro, section, preset,
     page = replace_once(page, '<link rel="stylesheet" href="assets/site.css" />',
                         f'<link rel="stylesheet" href="{base}assets/site.css" />')
     page = replace_once(page, '<a href="privacy/"', f'<a href="{base}privacy/"')
-    for folder in (KIDS_DIR, SUBS_DIR, "over"):
+    for folder in (KIDS_DIR, SUBS_DIR, WEEK_DIR, "over"):
         page = replace_once(page, f'<a href="{folder}/"', f'<a href="{base}{folder}/"')
     return page
 
@@ -879,6 +881,213 @@ def subs_page(template, films, towns, times, poster_of):
                     intro=intro, section=section, preset={"subs": True, "lang": "en"}, ld=ld, lang="en")
 
 
+# ---------------------------------------------------------------- The film week in numbers
+
+NOT_FILMS = re.compile(r"\b(audiotour|maak je eigen)\b", re.I)   # in a cinema's programme, but no film: a tour, a workshop
+
+
+def num_nl(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def count_nl(n, one, more):
+    return f"{num_nl(n)} {one if n == 1 else more}"
+
+
+def length_nl(minutes):
+    h, m = divmod(minutes, 60)
+    return " en ".join(x for x in (f"{h} uur" if h else "", count_nl(m, "minuut", "minuten") if m else "") if x)
+
+
+def period_nl(first, last):
+    """'25 t/m 31 december 2026', '28 december 2026 t/m 3 januari 2027'."""
+    a, b = date.fromisoformat(first), date.fromisoformat(last)
+    if a == b:
+        return f"{a.day} {MONTHS[a.month - 1]} {a.year}"
+    start = str(a.day) + (f" {MONTHS[a.month - 1]}" if a.month != b.month else "") + (f" {a.year}" if a.year != b.year else "")
+    return f"{start} t/m {b.day} {MONTHS[b.month - 1]} {b.year}"
+
+
+def week_figures(films, towns, times):
+    """What the cinemas we have times for show in seven days, from the day the times were collected."""
+    first = times.updated.date() if times.updated else min((date.fromisoformat(s["day"]) for x in times.by_film.values() for s in x), default=None)
+    until = (first + timedelta(days=7)).isoformat() if first else ""
+    town_of = {c["id"]: t for t in towns for c in t["cinemas"]}
+    by_film = {}
+    for fid, shows in times.by_film.items():
+        shows = [s for s in shows if first.isoformat() <= s["day"] < until and s["cinema"] in town_of]
+        if shows and not NOT_FILMS.search(times.titles[fid]):
+            by_film[fid] = shows
+    all_shows = [s for shows in by_film.values() for s in shows]
+    cinemas, per_town, per_day = defaultdict(set), defaultdict(set), defaultdict(int)
+    for s in all_shows:
+        cinemas[s["cinema"]].add(s["film"])
+        per_town[town_of[s["cinema"]]["slug"]].add(s["film"])
+        per_day[s["day"]] += 1
+    most = lambda sizes, name: sorted(sizes, key=lambda k: (-sizes[k], name(k).lower()))
+    n_shows = {f: len(x) for f, x in by_film.items()}
+    n_town = {k: len(v) for k, v in per_town.items()}
+    n_cinema = {k: len(v) for k, v in cinemas.items()}
+    names = {c["id"]: c["name"] for t in towns for c in t["cinemas"]}
+    known = [s for s in all_shows if s["version"] in ("NL", "OV")]
+    return {
+        "days": sorted(per_day), "shows": len(all_shows), "by_film": by_film, "town_of": town_of, "names": names,
+        "cinemas": n_cinema, "towns": n_town, "per_day": per_day,
+        "top_films": most(n_shows, times.titles.get), "n_shows": n_shows,
+        "top_towns": most(n_town, {t["slug"]: t["name"] for t in towns}.get),
+        "top_cinemas": most(n_cinema, names.get),
+        "only": {f for f, x in by_film.items() if len({s["cinema"] for s in x}) == 1},
+        "dutch": sum(s["version"] == "NL" for s in known) / len(known) if known else None,
+        "years": {f: int(films[f]["year"]) for f in by_film if str(films[f].get("year") or "").isdigit()},
+        "lengths": {f: films[f]["runtime"] for f in by_film if isinstance(films[f].get("runtime"), int)},
+    }
+
+
+def bar_row(label, value, share, note=""):
+    """A name with its number, and a bar under it. An SVG: the site's CSP allows no style attributes."""
+    note = f' <span class="text-zinc-400">{note}</span>' if note else ""
+    return (f'          <li class="py-2"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0">{label}{note}</span><span class="tabular-nums font-semibold text-white shrink-0">{value}</span></div>'
+            f'<svg class="mt-1.5 w-full h-1.5 rounded-r text-amber-500" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">'
+            f'<rect width="{max(share * 100, 1):.1f}" height="1" fill="currentColor"/></svg></li>\n')
+
+
+def week_page(films, towns, n_all, no_chain, times, poster_of):
+    """filmweek/: figures and lists to read, share or quote. A page of its own without the app, like over/."""
+    w = week_figures(films, towns, times)
+    url = f"{SITE_URL}{WEEK_DIR}/"
+    town_name = {t["slug"]: t["name"] for t in towns}
+    film = lambda f, cls="text-zinc-200 hover:text-amber-400": f'<a href="../{FILM_DIR}/{esc(f)}/" class="tap {cls}">{esc(times.titles[f])}</a>'
+    h2 = lambda text, extra="": f'      <h2 class="text-lg font-bold text-white mt-10 mb-1"{extra}>{text}</h2>\n'
+    lead = lambda text: f'      <p class="text-zinc-400 mb-3">{text}</p>\n'
+    n_films, only = len(w["by_film"]), w["only"]
+    if not n_films:
+        title, description = "De filmweek in cijfers | Bioscoopradar", "Wat er deze week in de Nederlandse bioscopen draait, in cijfers."
+        period, body, preview = "", '      <p class="text-zinc-400 mt-4">Er staan nu geen voorstellingen op het programma.</p>\n', None
+    else:
+        period = period_nl(w["days"][0], w["days"][-1])
+        top = w["top_films"][:10]
+        top_share = round(100 * sum(w["n_shows"][f] for f in top) / w["shows"])
+        tiles = "".join(
+            f'        <div class="flex flex-col-reverse justify-end p-3.5 rounded-xl bg-cinema-900 border border-cinema-800"><dt class="text-xs text-zinc-400">{name}</dt>'
+            f'<dd class="text-2xl font-extrabold text-white">{num_nl(n)}</dd></div>\n'
+            for name, n in (("verschillende films", n_films), ("voorstellingen", w["shows"]), ("bioscopen", len(w["cinemas"])), ("plaatsen", len(w["towns"]))))
+        body = f'      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">\n{tiles}      </dl>\n'
+
+        body += h2("Meest vertoond")
+        body += lead(f"De tien films met de meeste voorstellingen zijn samen goed voor {top_share}% van alle voorstellingen.") if n_films > 10 else ""
+        body += '      <ol class="grid sm:grid-cols-2 gap-x-8">\n' + "".join(
+            bar_row(film(f), num_nl(w["n_shows"][f]), w["n_shows"][f] / w["n_shows"][top[0]],
+                    f'in {count_nl(len({s["cinema"] for s in w["by_film"][f]}), "bioscoop", "bioscopen")}') for f in top) + "      </ol>\n"
+
+        if only:
+            by_town = defaultdict(list)
+            for f in only:
+                by_town[w["town_of"][w["by_film"][f][0]["cinema"]]["slug"]].append(f)
+            body += h2("Maar in één bioscoop te zien", ' id="nergens-anders"')
+            body += lead(f"{count_nl(len(only), 'film draait', 'films draaien')} deze week in maar één van de bioscopen waarvan we de tijden hebben. Klassiekers, documentaires, "
+                         "bijzondere vertoningen: hier vind je ze per plaats.")
+            groups = sorted(([town_name[k], fs] for k, fs in by_town.items() if len(fs) >= 3), key=lambda g: (-len(g[1]), g[0].lower()))
+            small = [f for fs in by_town.values() if len(fs) < 3 for f in fs]   # one line to open, not thirty
+            for name, members in groups + ([["Andere plaatsen" if groups else "Alle plaatsen", small]] if small else []):
+                lines = ""
+                for f in sorted(members, key=lambda f: times.titles[f].lower()):
+                    shows = sorted(w["by_film"][f], key=lambda s: (s["day"], s["time"]))
+                    c = shows[0]["cinema"]
+                    town = w["town_of"][c]
+                    where = "" if name == town["name"] or town["name"] in w["names"][c] else f' in {esc(town["name"])}'
+                    moments = sorted({(s["day"], s["time"]) for s in shows})
+                    when = f'{day_nl(moments[0][0], short=True)} {moments[0][1]}' if len(moments) == 1 else f'{len(moments)} keer, vanaf {day_nl(moments[0][0], short=True)}'
+                    year = f' ({w["years"][f]})' if f in w["years"] else ""
+                    lines += (f'            <li class="py-1.5">{film(f, "font-semibold text-zinc-200 hover:text-amber-400")}<span class="text-zinc-400">{year}</span>'
+                              f'<span class="block text-zinc-400"><a href="../{PAGES_DIR}/{town["slug"]}/{esc(c)}/" class="hover:text-amber-400">{esc(w["names"][c])}</a>{where} · {when}</span></li>\n')
+                body += fold(f'{esc(name)} <span class="font-normal text-zinc-400">· {count_nl(len(members), "film", "films")}</span>',
+                             f'          <ul class="pb-3 sm:columns-2 gap-8">\n{lines}          </ul>\n')
+
+        top_t = w["top_towns"][:10]
+        body += h2("Waar kun je het meest kiezen?") + lead("De plaatsen met de meeste verschillende films.")
+        body += '      <ol class="grid sm:grid-cols-2 gap-x-8">\n' + "".join(
+            bar_row(f'<a href="../{PAGES_DIR}/{k}/" class="tap text-zinc-200 hover:text-amber-400">{esc(town_name[k])}</a>', num_nl(w["towns"][k]),
+                    w["towns"][k] / w["towns"][top_t[0]]) for k in top_t) + "      </ol>\n"
+
+        facts = []
+        best = w["top_cinemas"][0]
+        facts.append(f'<strong class="text-white">Meeste films onder één dak:</strong> <a href="../{PAGES_DIR}/{w["town_of"][best]["slug"]}/{esc(best)}/" class="tap text-amber-400 hover:underline">{esc(w["names"][best])}</a> '
+                     f'laat er {num_nl(w["cinemas"][best])} zien.')
+        if w["years"]:
+            old = min(w["years"], key=lambda f: (w["years"][f], times.titles[f]))
+            before = sum(y < 2000 for y in w["years"].values())
+            facts.append(f'<strong class="text-white">Oudste film:</strong> {film(old, "text-amber-400 hover:underline")} uit {w["years"][old]}.'
+                         + (f' In totaal {count_nl(before, "film", "films")} van vóór 2000.' if before > 1 else ""))
+        if w["lengths"]:
+            long = max(w["lengths"], key=lambda f: (w["lengths"][f], times.titles[f]))
+            facts.append(f'<strong class="text-white">Langste zit:</strong> {film(long, "text-amber-400 hover:underline")}, {length_nl(w["lengths"][long])}.')
+        if w["dutch"] is not None:
+            facts.append(f'<strong class="text-white">Nederlands gesproken:</strong> ongeveer {round(100 * w["dutch"])}% van de voorstellingen, veel daarvan kinderfilms. De rest draait in de originele taal, meestal met ondertiteling.')
+        if len(w["days"]) > 1:
+            busy = max(w["per_day"], key=lambda d: (w["per_day"][d], d))
+            facts.append(f'<strong class="text-white">Drukste dag:</strong> {day_nl(busy)}, met {num_nl(w["per_day"][busy])} voorstellingen.')
+        body += h2("Opvallend") + '      <ul class="list-disc pl-5 space-y-1.5 text-zinc-300 leading-relaxed">\n' + "".join(f"        <li>{x}</li>\n" for x in facts) + "      </ul>\n"
+
+        missing = f" Zo ontbreekt {no_chain}." if no_chain else ""
+        know = [f"We tellen de {num_nl(len(w['cinemas']))} bioscopen en filmhuizen waarvan we voor deze dagen filmtijden hebben. In ons overzicht staan er {num_nl(n_all)}.{missing}",
+                "Het gaat om geplande voorstellingen, niet om bezoekers of verkochte kaartjes.",
+                "Bioscopen maken hun programma per week bekend. Voor de laatste dagen komen er vaak nog voorstellingen bij.",
+                "De cijfers worden elke nacht opnieuw berekend, voor vandaag en de zes dagen erna."]
+        body += (h2("Goed om te weten") + '      <ul class="list-disc pl-5 space-y-1.5 text-zinc-300 leading-relaxed">\n' + "".join(f"        <li>{esc(k)}</li>\n" for k in know) + "      </ul>\n"
+                 + '      <p class="mt-4 text-zinc-300 leading-relaxed">Wil je deze cijfers gebruiken in een artikel of bericht? Dat mag, graag met een link naar bioscoopradar.nl/filmweek. '
+                   'Heb je een vraag, mail dan naar <a href="mailto:info@bioscoopradar.nl" class="tap text-amber-400 hover:underline">info@bioscoopradar.nl</a>.</p>\n')
+        body += times.updated_html().replace("        <p", "      <p", 1)
+        body += (f'      <section id="english" lang="en" class="mt-10 pt-6 border-t border-cinema-800">\n        <h2 class="text-lg font-bold text-white mb-1">In English</h2>\n'
+                 f'        <p class="text-zinc-300 leading-relaxed">From {day_en(w["days"][0])} to {day_en(w["days"][-1])}, the {count_en(len(w["cinemas"]), "cinema")} we have showtimes for show {count_en(n_films, "different film")} '
+                 f'in {w["shows"]:,} showings. {count_en(len(only), "film")} can be seen at only one of them. These are scheduled showings, not visitor numbers. '
+                 f'Looking for something to watch? See <a href="../{SUBS_DIR}/" class="tap text-amber-400 hover:underline">films with English subtitles</a> or <a href="../?lang=en" class="tap text-amber-400 hover:underline">all films</a>.</p>\n      </section>\n')
+        title = "De filmweek in cijfers: wat draait er in de bioscoop? | Bioscoopradar"
+        description = (f"{num_nl(n_films)} films en {num_nl(w['shows'])} voorstellingen, {period}. De meest vertoonde films, de plaatsen met de meeste keuze "
+                       f"en {count_nl(len(only), 'film die', 'films die')} maar in één bioscoop {'draait' if len(only) == 1 else 'draaien'}.")
+        preview = next((poster_of(f)[1] for f in w["top_films"] if poster_of(f)[1]), None)
+    image = f'\n  <meta property="og:image" content="{SITE_URL}{esc(preview)}" />' if preview else ""
+    return f"""<!DOCTYPE html>
+<html lang="nl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://bioscoopradar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}" />
+  <link rel="canonical" href="{url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="De filmweek in cijfers" />
+  <meta property="og:description" content="{esc(description)}" />
+  <meta property="og:url" content="{url}" />{image}
+  <link rel="icon" href="../assets/icons/icon-192.png" />
+  <script src="../assets/text-size.js"></script>
+  <script src="../assets/count.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body class="font-sans min-h-screen">
+  <header class="border-b border-cinema-800/80 bg-cinema-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="../" class="text-xl font-extrabold tracking-tight text-white">Bioscoop<span class="text-amber-400">radar</span></a>
+      <a href="../" class="tap text-sm text-amber-400 hover:underline font-semibold">Films bij jou in de buurt</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 text-sm">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">De filmweek in cijfers</h1>
+      <p class="mt-1 text-zinc-400">Wat er in de Nederlandse bioscopen en filmhuizen draait{f", {period}" if period else ""}</p>
+{body}  </main>
+
+  <footer class="border-t border-cinema-800/80 py-6 text-xs text-zinc-400">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <a href="../" class="tap text-amber-400 hover:underline">Naar Bioscoopradar</a> · <a href="../over/" class="tap text-amber-400 hover:underline">Over deze site</a> · <a href="../privacy/" class="tap text-amber-400 hover:underline">Privacy en cookies</a>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+
+
 def test_page():
     """proef/ was the test version with posters; posters are now on every page, so it sends
     visitors who still have the link to the home page."""
@@ -898,7 +1107,7 @@ def test_page():
 """
 
 
-_ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css|assets/text-size\.js))(?:\?v=[0-9a-f]+)?"')
+_ASSET = re.compile(r'((?:\.\./)*(app\.js|assets/site\.css|assets/text-size\.js|assets/count\.js))(?:\?v=[0-9a-f]+)?"')
 
 
 def asset_versions(root):
@@ -906,7 +1115,7 @@ def asset_versions(root):
     fetch it at once instead of using the copy they keep (GitHub Pages lets them keep it 10 minutes)."""
     # app.js passes its own version on to the scripts it loads later, so those count too.
     parts = {"app.js": ["app.js", "assets/transfer.js", "assets/vendor/qrcode.js"], "assets/site.css": ["assets/site.css"],
-             "assets/text-size.js": ["assets/text-size.js"]}
+             "assets/text-size.js": ["assets/text-size.js"], "assets/count.js": ["assets/count.js"]}
     return {name: hashlib.sha1(b"".join((Path(root) / f).read_bytes() for f in files if (Path(root) / f).exists())).hexdigest()[:10]
             for name, files in parts.items() if (Path(root) / name).exists()}
 
@@ -968,6 +1177,7 @@ Bioscoopradar (Dutch for "cinema radar") covers {n_cinemas} cinemas, from Pathé
 - Where a film plays: {SITE_URL}{FILM_DIR}/<film>/
 - Children's films this week, by age and by town: {SITE_URL}{KIDS_DIR}/
 - Showings with English subtitles this week (in English): {SITE_URL}{SUBS_DIR}/
+- The coming seven days in numbers, and the films only one cinema shows: {SITE_URL}{WEEK_DIR}/
 - Every page: {SITE_URL}sitemap.xml
 
 "NL" or "Nederlands gesproken" means spoken in Dutch; "OV" or "ondertiteld" means the original language, usually with Dutch subtitles.
@@ -1011,9 +1221,11 @@ def build(root=ROOT):
     template = replace_marked(unversioned(index_path.read_text()), "TOWNS", home_section(towns))
     index_path.write_text(versioned(template, versions))
 
-    urls = [SITE_URL, f"{SITE_URL}{KIDS_DIR}/", f"{SITE_URL}{SUBS_DIR}/"]
+    urls = [SITE_URL, f"{SITE_URL}{KIDS_DIR}/", f"{SITE_URL}{SUBS_DIR}/", f"{SITE_URL}{WEEK_DIR}/"]
     write_if_changed(root / KIDS_DIR / "index.html", versioned(kids_page(template, films, kids, towns, times, poster_of), versions))
     write_if_changed(root / SUBS_DIR / "index.html", versioned(subs_page(template, films, towns, times, poster_of), versions))
+    chains = {c.get("chain") for c in cinemas if c.get("chain")} - {c.get("chain") for c in cinemas if c["id"] in covered}
+    write_if_changed(root / WEEK_DIR / "index.html", versioned(week_page(films, towns, len(cinemas), " en ".join(sorted(chains)), times, poster_of), versions))
     out = root / PAGES_DIR
     remove_dirs_except(out, {t["slug"] for t in towns})
     for town in towns:

@@ -31,6 +31,8 @@ def parse(page: str) -> list[Show]:
             continue
         path, day, month, year, hour, minute, title = found.groups()
         name, version, flags = tidy_title(title)
+        if re.search(r"\bthuis via picl\b", name, re.I):   # an advertisement for watching at home, listed as a film
+            continue
         film_url = SITE + htmllib.unescape(path)
         image, order = _IMAGE.search(section), _ORDER.search(section)
         shows.append(Show(name, f"{year}-{month}-{day}T{hour}:{minute}",

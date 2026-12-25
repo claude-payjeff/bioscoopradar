@@ -386,6 +386,11 @@ def test_amphion_day_page():
     assert shows[1].poster.startswith("https://www.amphion.nl/site/assets/files/")
 
 
+def test_amphion_advertisement_for_home_viewing_is_no_film():
+    show = ('<section class="show"><a href="/film/x/31-12-2026-00-00/" class="title">{}</a></section>').format
+    assert [s.title for s in amphion.parse(show("Bekijk onze films thuis via Picl") + show("Rose"))] == ["Rose"]
+
+
 def test_oldenzaal_listing_without_year():
     shows = oldenzaal.parse(page("oldenzaal.html"), TODAY)
     assert summary(shows) == [("2026-12-22T20:00", "Youri", ""), ("2026-12-29T20:00", "500 Miles", ""),
