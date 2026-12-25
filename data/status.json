@@ -1,42 +1,42 @@
 {
- "updatedAt": "2026-12-24T05:06:54Z",
+ "updatedAt": "2026-12-25T05:06:50Z",
  "cinemasWithShowtimes": 205,
  "cinemasInRegistry": 250,
- "films": 319,
- "screenings": 27638,
+ "films": 316,
+ "screenings": 26392,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 5752,
+   "screenings": 5748,
    "carriedOver": 0,
-   "films": 61,
+   "films": 62,
    "requests": 22,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 77.3
+   "seconds": 76.5
   },
   "pathe": {
    "ok": true,
    "cinemas": 31,
-   "screenings": 9915,
+   "screenings": 9687,
    "carriedOver": 0,
-   "films": 56,
-   "requests": 4046,
+   "films": 58,
+   "requests": 4032,
    "via": "relay",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2621.0
+   "seconds": 2636.1
   },
   "cineville": {
    "ok": true,
    "cinemas": 75,
-   "screenings": 7424,
+   "screenings": 6877,
    "carriedOver": 0,
-   "films": 275,
+   "films": 272,
    "requests": 14,
    "via": "direct",
    "unmappedCinemas": [
@@ -44,7 +44,7 @@
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 9.4
+   "seconds": 8.4
   },
   "kinepolis": {
    "ok": false,
@@ -64,7 +64,7 @@
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 1023,
+   "screenings": 888,
    "carriedOver": 0,
    "films": 65,
    "requests": 5,
@@ -72,12 +72,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.3
+   "seconds": 6.3
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 419,
+   "screenings": 359,
    "carriedOver": 0,
    "films": 18,
    "requests": 1,
@@ -85,12 +85,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.9
+   "seconds": 2.0
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 499,
+   "screenings": 422,
    "carriedOver": 0,
    "films": 15,
    "requests": 2,
@@ -98,12 +98,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 304.1
+   "seconds": 184.2
   },
   "jsonld": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 481,
+   "screenings": 443,
    "carriedOver": 0,
    "films": 34,
    "requests": 3,
@@ -111,12 +111,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.2
+   "seconds": 3.0
   },
   "tricket": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 235,
+   "screenings": 199,
    "carriedOver": 0,
    "films": 28,
    "requests": 2,
@@ -124,12 +124,12 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.8
+   "seconds": 1.4
   },
   "pauly": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 321,
+   "screenings": 304,
    "carriedOver": 0,
    "films": 44,
    "requests": 3,
@@ -137,25 +137,25 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.4
+   "seconds": 2.3
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 400,
+   "screenings": 383,
    "carriedOver": 0,
-   "films": 20,
+   "films": 22,
    "requests": 2,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.9
+   "seconds": 4.0
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 221,
+   "screenings": 217,
    "carriedOver": 0,
    "films": 29,
    "requests": 1,
@@ -163,46 +163,47 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.8
+   "seconds": 1.1
   },
   "indie": {
    "ok": true,
    "cinemas": 35,
-   "screenings": 948,
+   "screenings": 865,
    "carriedOver": 0,
-   "films": 237,
+   "films": 234,
    "requests": 150,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [
+    "filmhuis-nienoord-leek: ConnectionError: HTTPSConnectionPool(host='filmhuisnienoord.nl', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=9%2C55%2C11&per_page=20&_fields=link%2Ctitle%2Ccontent%2Ccategories (Caused by NewConnectionError(\"HTTPSConnection(host='filmhuisnienoord.nl', port=443): Failed ",
     "melkweg-cinema-amsterdam: bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
    ],
-   "errorCount": 1,
+   "errorCount": 2,
    "sites": {
     "quatro-cinema-heerlen": {
      "module": "scraper/adapters/indie/quatro.py",
-     "parsed": 159,
-     "inWindow": 96,
+     "parsed": 151,
+     "inWindow": 100,
      "error": "",
      "requests": 1
     },
     "forum-sittard": {
      "module": "scraper/adapters/indie/forumsittard.py",
-     "parsed": 55,
-     "inWindow": 15,
+     "parsed": 54,
+     "inWindow": 14,
      "error": "",
      "requests": 1
     },
     "filmhuis-gouda": {
      "module": "scraper/adapters/indie/filmhuisgouda.py",
-     "parsed": 94,
+     "parsed": 92,
      "inWindow": 21,
      "error": "",
      "requests": 1
     },
     "lingefilm-geldermalsen": {
      "module": "scraper/adapters/indie/lingefilm.py",
-     "parsed": 24,
+     "parsed": 23,
      "inWindow": 3,
      "error": "",
      "requests": 1
@@ -210,21 +211,21 @@
     "cinema-zevenskoop-den-helder": {
      "module": "scraper/adapters/indie/zevenskoop.py",
      "parsed": 7,
-     "inWindow": 7,
+     "inWindow": 5,
      "error": "",
      "requests": 1
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 80,
-     "inWindow": 80,
+     "parsed": 73,
+     "inWindow": 73,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 271,
-     "inWindow": 165,
+     "parsed": 243,
+     "inWindow": 142,
      "error": "",
      "requests": 1
     },
@@ -244,21 +245,21 @@
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 60,
-     "inWindow": 60,
+     "parsed": 50,
+     "inWindow": 50,
      "error": "",
      "requests": 1
     },
     "theater-de-muze-noordwijk": {
      "module": "scraper/adapters/indie/demuze.py",
-     "parsed": 32,
-     "inWindow": 18,
+     "parsed": 28,
+     "inWindow": 16,
      "error": "",
      "requests": 1
     },
     "rkz-bios-groningen": {
      "module": "scraper/adapters/indie/rkzbios.py",
-     "parsed": 3,
+     "parsed": 5,
      "inWindow": 1,
      "error": "",
      "requests": 1
@@ -266,14 +267,14 @@
     "de-meerpaal-dronten": {
      "module": "scraper/adapters/indie/meerpaal.py",
      "parsed": 24,
-     "inWindow": 20,
+     "inWindow": 18,
      "error": "",
      "requests": 3
     },
     "museon-omniversum-den-haag": {
      "module": "scraper/adapters/indie/omniversum.py",
-     "parsed": 65,
-     "inWindow": 65,
+     "parsed": 66,
+     "inWindow": 66,
      "error": "",
      "requests": 8
     },
@@ -293,10 +294,10 @@
     },
     "filmhuis-nienoord-leek": {
      "module": "scraper/adapters/indie/nienoord.py",
-     "parsed": 28,
+     "parsed": 0,
      "inWindow": 0,
-     "error": "",
-     "requests": 1
+     "error": "ConnectionError: HTTPSConnectionPool(host='filmhuisnienoord.nl', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=9%2C55%2C11&per_page=20&_fields=link%2Ctitle%2Ccontent%2Ccategories (Caused by NewConnectionError(\"HTTPSConnection(host='filmhuisnienoord.nl', port=443): Failed ",
+     "requests": 3
     },
     "melkweg-cinema-amsterdam": {
      "module": "scraper/adapters/indie/melkweg.py",
@@ -384,17 +385,17 @@
     },
     "filmhuis-oldenzaal": {
      "module": "scraper/adapters/indie/oldenzaal.py",
-     "parsed": 11,
+     "parsed": 12,
      "inWindow": 1,
      "error": "",
      "requests": 1
     },
     "cinecitta-tilburg": {
      "module": "scraper/adapters/indie/cinecitta.py",
-     "parsed": 197,
-     "inWindow": 197,
+     "parsed": 167,
+     "inWindow": 167,
      "error": "",
-     "requests": 38
+     "requests": 37
     },
     "de-weijer-boxmeer": {
      "module": "scraper/adapters/indie/deweijer.py",
@@ -405,8 +406,8 @@
     },
     "fulcotheater-ijsselstein": {
      "module": "scraper/adapters/indie/fulco.py",
-     "parsed": 53,
-     "inWindow": 21,
+     "parsed": 50,
+     "inWindow": 18,
      "error": "",
      "requests": 2
     },
@@ -489,10 +490,10 @@
     },
     "theater-de-fransche-school-culemborg": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 9,
-     "inWindow": 9,
+     "parsed": 8,
+     "inWindow": 8,
      "error": "",
-     "requests": 10
+     "requests": 9
     },
     "theater-de-leest-waalwijk": {
      "module": "scraper/adapters/indie/peppered.py",
@@ -503,15 +504,15 @@
     },
     "westland-theater-de-naald-naaldwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 48,
-     "inWindow": 48,
+     "parsed": 42,
+     "inWindow": 42,
      "error": "",
      "requests": 3
     },
     "de-lawei-drachten": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 4,
-     "inWindow": 4,
+     "parsed": 3,
+     "inWindow": 3,
      "error": "",
      "requests": 1
     },
@@ -579,8 +580,15 @@
      "requests": 1
     }
    },
-   "seconds": 171.8
+   "seconds": 266.4
   }
  },
- "possibleDuplicateFilms": []
+ "possibleDuplicateFilms": [
+  [
+   "the-lord-of-the-rings-the-return-of-the-king-extended-edition",
+   "The Lord of the Rings: The Return of the King - Extended Edition",
+   "the-return",
+   "The Return"
+  ]
+ ]
 }

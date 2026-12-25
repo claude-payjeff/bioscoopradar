@@ -18,9 +18,9 @@
   "asterix-het-koninkrijk-van-nubie": "M3fO1eHhAg4",
   "avengers-doomsday": "hvCqxb2fMLs",
   "backbeat": "5hbfyo8alXg",
-  "bergman-a-year-in-a-life": "tM-eDzMSJHk",
   "big-fish": "T6M-jwyz28U",
   "billy-preston-that-s-the-way-god-planned-it": "iFWU_475o0c",
+  "bottle-rocket": "JJPQ-NnjZR0",
   "broken-english": "k7h6QkAfhjU",
   "bts-world-tour-arirang-in-jakarta-live-viewing": "xzTFYPnoum8",
   "buddha-s-lost-children": "DzEaBvoj7bs",
@@ -41,7 +41,6 @@
   "de-gaulle-resistance": "dKUArYoZ_0U",
   "de-manager": "Cl8SQz2-DIo",
   "de-tatta-s-daan": "adNHFZt361E",
-  "delicatessen": "GVL5_I4CvTc",
   "die-hard": "4Wi28Vsi_ZU",
   "digger": "job8V254NAE",
   "dikkie-dik-3-dikkie-dik-krijgt-bezoek": "iyUFM9SO3Z4",
@@ -72,9 +71,7 @@
   "home-alone": "dzdpqRGA1qc",
   "home-alone-2-lost-in-new-york": "k0kJieJ1k6k",
   "hoop-in-de-hoep": "GUBCl8WWf3M",
-  "how-the-grinch-stole-christmas": "UnyPPS1Z-Vs",
   "how-to-rob-a-bank": "MVvWKh336m4",
-  "human-nature": "KuR0sHuhK_o",
   "i-play-rocky": "jq5oCjhQtIc",
   "i-swear": "10ynpduiRpM",
   "im-keller": "Xv413MSYX8g",
@@ -157,9 +154,10 @@
   "synecdoche-new-york": "i2q8F0yRmrs",
   "tales-from-the-hood": "dOO-A59c4C0",
   "taxi-driver": "zdqCqDSTVNI",
+  "the-36th-chamber-of-shaolin": "dx43uPkFwTY",
+  "the-apartment": "ekDkUUPSWuY",
   "the-beloved": "2I5LLG2XBco",
   "the-blues-brothers": "zaCGMiFRJEA",
-  "the-bridges-of-madison-county": "ZoJJkAQV0Bg",
   "the-cat-in-the-hat": "99piZ6cifaA",
   "the-cycle-of-love": "biXpA5aJPug",
   "the-dark-knight": "_PZpmTj1Q8Q",
@@ -190,6 +188,7 @@
   "the-only-living-pickpocket-in-new-york": "Q2Yl1GxxjgE",
   "the-portrait-of-a-lady": "kAkTcfZus8s",
   "the-princess-diaries": "2CkcwPi20ms",
+  "the-return": "mEKp-Ort7hU",
   "the-seventh-seal": "vZucwtdSvJ8",
   "the-tree-of-life": "RrAz1YLh8nY",
   "the-witch": "97OQ7MQC5Ck",
@@ -240,6 +239,10 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
+  "36thchamberofshaolin|1978": {
+   "youtube": "dx43uPkFwTY",
+   "checked": "2026-12-25"
+  },
   "3x3eyes|1991": {
    "youtube": null,
    "checked": "2026-12-21"
@@ -284,6 +287,10 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
+  "apartment|1960": {
+   "youtube": "ekDkUUPSWuY",
+   "checked": "2026-12-25"
+  },
   "apollo13|1995": {
    "youtube": "B1KJ9XeZuxA",
    "checked": "2026-12-21"
@@ -308,16 +315,16 @@
    "youtube": "5hbfyo8alXg",
    "checked": "2026-12-23"
   },
+  "batailledegaullelagedefer|2026": {
+   "youtube": "dKUArYoZ_0U",
+   "checked": "2026-12-25"
+  },
   "becoming|2025": {
    "youtube": null,
    "checked": "2026-12-21"
   },
   "behemoth|2026": {
    "youtube": null,
-   "checked": "2026-12-21"
-  },
-  "bergmanayearinalife|2018": {
-   "youtube": "tM-eDzMSJHk",
    "checked": "2026-12-21"
   },
   "bigfish|2003": {
@@ -344,12 +351,12 @@
    "youtube": null,
    "checked": "2026-12-23"
   },
+  "bottlerocket|1996": {
+   "youtube": "JJPQ-NnjZR0",
+   "checked": "2026-12-25"
+  },
   "brevestoriadamore|2025": {
    "youtube": null,
-   "checked": "2026-12-21"
-  },
-  "bridgesofmadisoncounty|1995": {
-   "youtube": "ZoJJkAQV0Bg",
    "checked": "2026-12-21"
   },
   "bridgetjonesdiary|2001": {
@@ -460,10 +467,6 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
-  "delicatessen|1991": {
-   "youtube": "GVL5_I4CvTc",
-   "checked": "2026-12-21"
-  },
   "devils|1971": {
    "youtube": "z_LVe_dUWKg",
    "checked": "2026-12-21"
@@ -498,10 +501,6 @@
   },
   "edwardscissorhands|1990": {
    "youtube": "S8bBjpUBbro",
-   "checked": "2026-12-21"
-  },
-  "eerstezone|2026": {
-   "youtube": null,
    "checked": "2026-12-21"
   },
   "elizabeth|1998": {
@@ -571,10 +570,6 @@
   "gaulleliberte|2026": {
    "youtube": "J6MRNchmZkY",
    "checked": "2026-12-21"
-  },
-  "gaulleresistance|2026": {
-   "youtube": "dKUArYoZ_0U",
-   "checked": "2026-12-22"
   },
   "geheimvanhotelnewyork|2026": {
    "youtube": null,
@@ -660,17 +655,9 @@
    "youtube": "GUBCl8WWf3M",
    "checked": "2026-12-21"
   },
-  "howthegrinchstolechristmas|2000": {
-   "youtube": "UnyPPS1Z-Vs",
-   "checked": "2026-12-21"
-  },
   "howtorobabank|2026": {
    "youtube": "MVvWKh336m4",
    "checked": "2026-12-22"
-  },
-  "humannature|2026": {
-   "youtube": "KuR0sHuhK_o",
-   "checked": "2026-12-21"
   },
   "hungergamessotr|2026": {
    "youtube": null,
@@ -880,10 +867,6 @@
    "youtube": "pk6UusrLwaM",
    "checked": "2026-12-21"
   },
-  "movieskerstquiz|2026": {
-   "youtube": null,
-   "checked": "2026-12-21"
-  },
   "muppetchristmascarol|1992": {
    "youtube": "JXaVI60BFJM",
    "checked": "2026-12-21"
@@ -1031,6 +1014,10 @@
   "reisnaarhetnoorden|2015": {
    "youtube": "-BKfd_ly5SA",
    "checked": "2026-12-21"
+  },
+  "return|2003": {
+   "youtube": "mEKp-Ort7hU",
+   "checked": "2026-12-25"
   },
   "rocky|1976": {
    "youtube": "dmd9tEt9F30",
@@ -1212,6 +1199,10 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
+  "violettavillas|2027": {
+   "youtube": null,
+   "checked": "2026-12-25"
+  },
   "violette|2026": {
    "youtube": "ibCmP-OqBdQ",
    "checked": "2026-12-21"
@@ -1224,9 +1215,9 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
-  "werwulf|2027": {
+  "werwulf|2026": {
    "youtube": "CL1EFACsWag",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "whenharrymetsally|1989": {
    "youtube": "Lv8W7PPpkdo",

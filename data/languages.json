@@ -25,11 +25,11 @@
   "backbeat": "en",
   "becoming": "ja",
   "behemoth": "en",
-  "bergman-a-year-in-a-life": "sv",
   "big-fish": "en",
   "billie-eilish-hit-me-hard-and-soft-the-tour": "en",
   "billy-preston-that-s-the-way-god-planned-it": "en",
   "bose-spiele-rimini-sparta": "de",
+  "bottle-rocket": "en",
   "breve-storia-d-amore": "it",
   "broken-english": "en",
   "bts-world-tour-arirang-in-jakarta-live-viewing": "ko",
@@ -49,14 +49,12 @@
   "coyote-vs-acme": "en",
   "dada": "pt",
   "daughters-of-the-dust": "en",
-  "de-eerste-zone": "nl",
   "de-gaulle-liberte": "fr",
   "de-gaulle-resistance": "fr",
   "de-kerst-van-ernest-celestine": "fr",
   "de-manager": "nl",
   "de-tatta-s-daan": "nl",
   "de-verloedering-van-de-swieps": "nl",
-  "delicatessen": "fr",
   "die-hard": "en",
   "dieren-vieren-kerst": "fr",
   "digger": "en",
@@ -91,9 +89,7 @@
   "home-alone": "en",
   "home-alone-2-lost-in-new-york": "en",
   "hoop-in-de-hoep": "nl",
-  "how-the-grinch-stole-christmas": "en",
   "how-to-rob-a-bank": "en",
-  "human-nature": "en",
   "i-play-rocky": "en",
   "i-swear": "en",
   "im-keller": "de",
@@ -184,9 +180,10 @@
   "synecdoche-new-york": "en",
   "tales-from-the-hood": "en",
   "taxi-driver": "en",
+  "the-36th-chamber-of-shaolin": "zh",
+  "the-apartment": "en",
   "the-beloved": "es",
   "the-blues-brothers": "en",
-  "the-bridges-of-madison-county": "en",
   "the-cat-in-the-hat": "en",
   "the-cycle-of-love": "en",
   "the-dark-knight": "en",
@@ -218,6 +215,7 @@
   "the-only-living-pickpocket-in-new-york": "en",
   "the-portrait-of-a-lady": "en",
   "the-princess-diaries": "en",
+  "the-return": "ru",
   "the-seventh-seal": "sv",
   "the-tree-of-life": "en",
   "the-witch": "en",
@@ -236,6 +234,7 @@
   "verhalen-uit-de-magische-tuin": "cs",
   "victorian-psycho": "en",
   "violent-night-2": "en",
+  "violetta-villas": "pl",
   "violette": "fr",
   "wen-er-maar-aan": "nl",
   "werwulf": "en",
@@ -354,10 +353,6 @@
   "behemoth": [
    "Horror"
   ],
-  "bergman-a-year-in-a-life": [
-   "Documentary",
-   "History"
-  ],
   "big-fish": [
    "Adventure",
    "Fantasy",
@@ -371,6 +366,11 @@
    "Music"
   ],
   "bose-spiele-rimini-sparta": [
+   "Drama"
+  ],
+  "bottle-rocket": [
+   "Comedy",
+   "Crime",
    "Drama"
   ],
   "breve-storia-d-amore": [
@@ -452,9 +452,6 @@
    "Drama",
    "Romance"
   ],
-  "de-eerste-zone": [
-   "Drama"
-  ],
   "de-gaulle-liberte": [
    "History",
    "Drama",
@@ -476,11 +473,6 @@
   ],
   "de-verloedering-van-de-swieps": [
    "Comedy"
-  ],
-  "delicatessen": [
-   "Comedy",
-   "Science Fiction",
-   "Fantasy"
   ],
   "die-hard": [
    "Action",
@@ -629,19 +621,10 @@
   "hoop-in-de-hoep": [
    "Documentary"
   ],
-  "how-the-grinch-stole-christmas": [
-   "Family",
-   "Comedy",
-   "Fantasy"
-  ],
   "how-to-rob-a-bank": [
    "Action",
    "Crime",
    "Thriller"
-  ],
-  "human-nature": [
-   "Drama",
-   "Documentary"
   ],
   "i-play-rocky": [
    "Drama",
@@ -1011,6 +994,15 @@
    "Crime",
    "Drama"
   ],
+  "the-36th-chamber-of-shaolin": [
+   "Action",
+   "Adventure"
+  ],
+  "the-apartment": [
+   "Comedy",
+   "Drama",
+   "Romance"
+  ],
   "the-beloved": [
    "Drama"
   ],
@@ -1018,10 +1010,6 @@
    "Music",
    "Comedy",
    "Crime"
-  ],
-  "the-bridges-of-madison-county": [
-   "Drama",
-   "Romance"
   ],
   "the-cat-in-the-hat": [
    "Animation",
@@ -1171,6 +1159,10 @@
    "Family",
    "Romance"
   ],
+  "the-return": [
+   "Drama",
+   "Mystery"
+  ],
   "the-seventh-seal": [
    "Fantasy",
    "Drama"
@@ -1240,6 +1232,10 @@
   "violent-night-2": [
    "Action",
    "Comedy"
+  ],
+  "violetta-villas": [
+   "Drama",
+   "History"
   ],
   "violette": [
    "Drama"
@@ -1344,6 +1340,14 @@
    ],
    "checked": "2026-12-24"
   },
+  "36thchamberofshaolin|1978": {
+   "language": "zh",
+   "genres": [
+    "Action",
+    "Adventure"
+   ],
+   "checked": "2026-12-25"
+  },
   "3x3eyes|1991": {
    "language": null,
    "genres": [],
@@ -1425,6 +1429,15 @@
    ],
    "checked": "2026-12-24"
   },
+  "apartment|1960": {
+   "language": "en",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-25"
+  },
   "apollo13|1995": {
    "language": "en",
    "genres": [
@@ -1491,6 +1504,15 @@
    ],
    "checked": "2026-12-24"
   },
+  "batailledegaullelagedefer|2026": {
+   "language": "fr",
+   "genres": [
+    "History",
+    "Drama",
+    "War"
+   ],
+   "checked": "2026-12-25"
+  },
   "becoming|2025": {
    "language": "ja",
    "genres": [
@@ -1504,14 +1526,6 @@
    "language": "en",
    "genres": [
     "Horror"
-   ],
-   "checked": "2026-12-24"
-  },
-  "bergmanayearinalife|2018": {
-   "language": "sv",
-   "genres": [
-    "Documentary",
-    "History"
    ],
    "checked": "2026-12-24"
   },
@@ -1563,20 +1577,21 @@
    ],
    "checked": "2026-12-24"
   },
+  "bottlerocket|1996": {
+   "language": "en",
+   "genres": [
+    "Comedy",
+    "Crime",
+    "Drama"
+   ],
+   "checked": "2026-12-25"
+  },
   "brevestoriadamore|2025": {
    "language": "it",
    "genres": [
     "Comedy",
     "Romance",
     "Thriller"
-   ],
-   "checked": "2026-12-24"
-  },
-  "bridgesofmadisoncounty|1995": {
-   "language": "en",
-   "genres": [
-    "Drama",
-    "Romance"
    ],
    "checked": "2026-12-24"
   },
@@ -1806,15 +1821,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "delicatessen|1991": {
-   "language": "fr",
-   "genres": [
-    "Comedy",
-    "Science Fiction",
-    "Fantasy"
-   ],
-   "checked": "2026-12-24"
-  },
   "devils|1971": {
    "language": "en",
    "genres": [
@@ -1905,13 +1911,6 @@
     "Fantasy",
     "Drama",
     "Romance"
-   ],
-   "checked": "2026-12-24"
-  },
-  "eerstezone|2026": {
-   "language": "nl",
-   "genres": [
-    "Drama"
    ],
    "checked": "2026-12-24"
   },
@@ -2056,15 +2055,6 @@
    "checked": "2026-12-24"
   },
   "gaulleliberte|2026": {
-   "language": "fr",
-   "genres": [
-    "History",
-    "Drama",
-    "War"
-   ],
-   "checked": "2026-12-24"
-  },
-  "gaulleresistance|2026": {
    "language": "fr",
    "genres": [
     "History",
@@ -2253,29 +2243,12 @@
    ],
    "checked": "2026-12-24"
   },
-  "howthegrinchstolechristmas|2000": {
-   "language": "en",
-   "genres": [
-    "Family",
-    "Comedy",
-    "Fantasy"
-   ],
-   "checked": "2026-12-24"
-  },
   "howtorobabank|2026": {
    "language": "en",
    "genres": [
     "Action",
     "Crime",
     "Thriller"
-   ],
-   "checked": "2026-12-24"
-  },
-  "humannature|2026": {
-   "language": "en",
-   "genres": [
-    "Drama",
-    "Documentary"
    ],
    "checked": "2026-12-24"
   },
@@ -2733,11 +2706,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "movieskerstquiz|2026": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-24"
-  },
   "muppetchristmascarol|1992": {
    "language": "en",
    "genres": [
@@ -3044,6 +3012,14 @@
     "Family"
    ],
    "checked": "2026-12-24"
+  },
+  "return|2003": {
+   "language": "ru",
+   "genres": [
+    "Drama",
+    "Mystery"
+   ],
+   "checked": "2026-12-25"
   },
   "rocky|1976": {
    "language": "en",
@@ -3398,6 +3374,14 @@
    ],
    "checked": "2026-12-24"
   },
+  "violettavillas|2027": {
+   "language": "pl",
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2026-12-25"
+  },
   "violette|2026": {
    "language": "fr",
    "genres": [
@@ -3417,12 +3401,12 @@
    "genres": [],
    "checked": "2026-12-24"
   },
-  "werwulf|2027": {
+  "werwulf|2026": {
    "language": "en",
    "genres": [
     "Horror"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "whenharrymetsally|1989": {
    "language": "en",

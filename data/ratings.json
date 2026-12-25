@@ -87,11 +87,6 @@
    "imdbId": "tt30177506",
    "imdb": 3.4
   },
-  "bergman-a-year-in-a-life": {
-   "imdbId": "tt6109168",
-   "imdb": 7.4,
-   "rt": 100
-  },
   "big-fish": {
    "imdbId": "tt0319061",
    "imdb": 7.9,
@@ -101,6 +96,12 @@
   "billy-preston-that-s-the-way-god-planned-it": {
    "imdbId": "tt15845614",
    "rt": 90
+  },
+  "bottle-rocket": {
+   "imdbId": "tt0115734",
+   "imdb": 6.9,
+   "metacritic": 67,
+   "rt": 86
   },
   "broken-english": {
    "imdbId": "tt37660889",
@@ -195,12 +196,6 @@
   "de-verloedering-van-de-swieps": {
    "imdbId": "tt0062436",
    "imdb": 7.0
-  },
-  "delicatessen": {
-   "imdbId": "tt0101700",
-   "imdb": 7.5,
-   "metacritic": 66,
-   "rt": 89
   },
   "die-hard": {
    "imdbId": "tt0095016",
@@ -351,12 +346,6 @@
   "hoop-in-de-hoep": {
    "imdbId": "tt38552321",
    "imdb": 7.3
-  },
-  "how-the-grinch-stole-christmas": {
-   "imdbId": "tt0170016",
-   "imdb": 6.4,
-   "metacritic": 46,
-   "rt": 50
   },
   "how-to-rob-a-bank": {
    "imdbId": "tt35866986",
@@ -817,17 +806,22 @@
    "metacritic": 94,
    "rt": 89
   },
+  "the-36th-chamber-of-shaolin": {
+   "imdbId": "tt0078243",
+   "imdb": 7.6,
+   "rt": 83
+  },
+  "the-apartment": {
+   "imdbId": "tt0053604",
+   "imdb": 8.3,
+   "metacritic": 94,
+   "rt": 94
+  },
   "the-blues-brothers": {
    "imdbId": "tt0080455",
    "imdb": 7.9,
    "metacritic": 60,
    "rt": 72
-  },
-  "the-bridges-of-madison-county": {
-   "imdbId": "tt0112579",
-   "imdb": 7.6,
-   "metacritic": 69,
-   "rt": 90
   },
   "the-cat-in-the-hat": {
    "imdbId": "tt2321555",
@@ -1000,6 +994,11 @@
    "imdb": 6.4,
    "metacritic": 52,
    "rt": 50
+  },
+  "the-return": {
+   "imdbId": "tt0376968",
+   "imdb": 7.9,
+   "metacritic": 82
   },
   "the-seventh-seal": {
    "imdbId": "tt0050976",
@@ -1206,6 +1205,15 @@
    "search": 3,
    "via": "tmdb"
   },
+  "36thchamberofshaolin|1978": {
+   "match": {
+    "imdbId": "tt0078243",
+    "imdb": 7.6,
+    "rt": 83
+   },
+   "checked": "2026-12-25",
+   "search": 3
+  },
   "3x3eyes|1991": {
    "match": null,
    "checked": "2026-12-21",
@@ -1294,6 +1302,16 @@
    },
    "checked": "2026-12-20"
   },
+  "apartment|1960": {
+   "match": {
+    "imdbId": "tt0053604",
+    "imdb": 8.3,
+    "metacritic": 94,
+    "rt": 94
+   },
+   "checked": "2026-12-25",
+   "search": 3
+  },
   "apollo13|1995": {
    "match": {
     "imdbId": "tt0112384",
@@ -1352,6 +1370,15 @@
    "checked": "2026-12-23",
    "search": 3
   },
+  "batailledegaullelagedefer|2026": {
+   "match": {
+    "imdbId": "tt28553375",
+    "imdb": 7.5,
+    "metacritic": 73
+   },
+   "checked": "2026-12-25",
+   "search": 3
+  },
   "becoming|2025": {
    "match": null,
    "checked": "2026-12-20",
@@ -1361,14 +1388,6 @@
    "match": {
     "imdbId": "tt30177506",
     "imdb": 3.4
-   },
-   "checked": "2026-12-20"
-  },
-  "bergmanayearinalife|2018": {
-   "match": {
-    "imdbId": "tt6109168",
-    "imdb": 7.4,
-    "rt": 100
    },
    "checked": "2026-12-20"
   },
@@ -1422,21 +1441,22 @@
    "checked": "2026-12-23",
    "search": 3
   },
+  "bottlerocket|1996": {
+   "match": {
+    "imdbId": "tt0115734",
+    "imdb": 6.9,
+    "metacritic": 67,
+    "rt": 86
+   },
+   "checked": "2026-12-25",
+   "search": 3
+  },
   "brevestoriadamore|2025": {
    "match": {
     "imdbId": "tt32528560"
    },
    "checked": "2026-12-21",
    "search": 3
-  },
-  "bridgesofmadisoncounty|1995": {
-   "match": {
-    "imdbId": "tt0112579",
-    "imdb": 7.6,
-    "metacritic": 69,
-    "rt": 90
-   },
-   "checked": "2026-12-20"
   },
   "bridgetjonesdiary|2001": {
    "match": null,
@@ -1666,15 +1686,6 @@
    "checked": "2026-12-20",
    "search": 2
   },
-  "delicatessen|1991": {
-   "match": {
-    "imdbId": "tt0101700",
-    "imdb": 7.5,
-    "metacritic": 66,
-    "rt": 89
-   },
-   "checked": "2026-12-20"
-  },
   "devils|1971": {
    "match": {
     "imdbId": "tt0066993",
@@ -1761,14 +1772,6 @@
     "rt": 93
    },
    "checked": "2026-12-20"
-  },
-  "eerstezone|2026": {
-   "match": {
-    "imdbId": "tt39902040"
-   },
-   "checked": "2026-12-20",
-   "search": 3,
-   "via": "tmdb"
   },
   "elizabeth|1998": {
    "match": {
@@ -1926,15 +1929,6 @@
     "imdb": 8.0
    },
    "checked": "2026-12-20"
-  },
-  "gaulleresistance|2026": {
-   "match": {
-    "imdbId": "tt28553375",
-    "imdb": 7.5,
-    "metacritic": 73
-   },
-   "checked": "2026-12-22",
-   "search": 3
   },
   "geheimvanhotelnewyork|2026": {
    "match": null,
@@ -2125,15 +2119,6 @@
    },
    "checked": "2026-12-20"
   },
-  "howthegrinchstolechristmas|2000": {
-   "match": {
-    "imdbId": "tt0170016",
-    "imdb": 6.4,
-    "metacritic": 46,
-    "rt": 50
-   },
-   "checked": "2026-12-20"
-  },
   "howtorobabank|2026": {
    "match": {
     "imdbId": "tt35866986",
@@ -2141,13 +2126,6 @@
    },
    "checked": "2026-12-22",
    "search": 3
-  },
-  "humannature|2026": {
-   "match": {
-    "imdbId": "tt19782178"
-   },
-   "checked": "2026-12-20",
-   "search": 2
   },
   "hungergamessotr|2026": {
    "match": null,
@@ -2626,11 +2604,6 @@
    "checked": "2026-12-20",
    "search": 2
   },
-  "movieskerstquiz|2026": {
-   "match": null,
-   "checked": "2026-12-21",
-   "search": 3
-  },
   "muppetchristmascarol|1992": {
    "match": {
     "imdbId": "tt0104940",
@@ -2970,6 +2943,15 @@
    "checked": "2026-12-21",
    "search": 3,
    "via": "tmdb"
+  },
+  "return|2003": {
+   "match": {
+    "imdbId": "tt0376968",
+    "imdb": 7.9,
+    "metacritic": 82
+   },
+   "checked": "2026-12-25",
+   "search": 3
   },
   "rocky|1976": {
    "match": {
@@ -3358,6 +3340,14 @@
    },
    "checked": "2026-12-20"
   },
+  "violettavillas|2027": {
+   "match": {
+    "imdbId": "tt21151342"
+   },
+   "checked": "2026-12-25",
+   "search": 3,
+   "via": "tmdb"
+  },
   "violette|2026": {
    "match": {
     "imdbId": "tt29122074"
@@ -3376,11 +3366,11 @@
    "checked": "2026-12-20",
    "search": 3
   },
-  "werwulf|2027": {
+  "werwulf|2026": {
    "match": {
     "imdbId": "tt35514120"
    },
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "search": 3
   },
   "whenharrymetsally|1989": {
