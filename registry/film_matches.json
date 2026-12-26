@@ -110,6 +110,20 @@
    "reason": "The Extended Edition is a longer cut that keeps its own page, and 'The Return' is a different film with a different runtime and description.",
    "judged": "2026-12-25",
    "seen": "2026-12-25"
+  },
+  "the-seventh-seal|the-seventh-seal-digitale-restauratie": {
+   "verdict": "same",
+   "titles": [
+    "The Seventh Seal",
+    "The Seventh Seal (digitale restauratie)"
+   ],
+   "reason": "Both titles refer to Bergman's 1957 film The Seventh Seal, with one listing being a digital restoration of the same work.",
+   "judged": "2026-12-26",
+   "seen": "2026-12-26",
+   "merge": [
+    "the-seventh-seal-digitale-restauratie",
+    "the-seventh-seal"
+   ]
   }
  },
  "usage": [
@@ -126,6 +140,13 @@
    "in": 961,
    "out": 72,
    "usd": 0.000132
+  },
+  {
+   "date": "2026-12-26",
+   "pairs": 1,
+   "in": 968,
+   "out": 73,
+   "usd": 0.000133
   }
  ]
 }
