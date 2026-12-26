@@ -6,9 +6,12 @@
   "13-going-on-30": "_pmFp2W65Fs",
   "500-miles": "M0pP7xKvFJ0",
   "a-hard-day-s-night": "TWbiVqlSMgc",
+  "a-knight-s-tale": "PVKVgkm-nkA",
   "a-little-gray-wolf-will-come": "WCM0-cPtoGE",
   "a-talent-for-murder": "2AMYg6UmmjM",
+  "about-time": "482IMELoiBM",
   "aftersun": "4A34B1DIGl8",
+  "ali-angst-essen-seele-auf": "KG12cB5xGCo",
   "all-of-a-sudden": "SN3-gTiAFS4",
   "all-that-jazz": "8_aIhkKlrwk",
   "amarga-navidad": "R-9dlnkY448",
@@ -51,6 +54,7 @@
   "ebenezer": "B5kc_obsqVo",
   "edward-scissorhands": "S8bBjpUBbro",
   "elizabeth": "DyGBwrtIamw",
+  "eternal-sunshine-of-the-spotless-mind": "c2e-bj6qy8Y",
   "everybody-digs-bill-evans": "ieufCVBEWQI",
   "everybody-to-kenmure-street": "zKFSAA_oLbk",
   "excalibur": "vw8oPabVbeY",
@@ -116,6 +120,7 @@
   "national-theatre-live-fleabag": "mxWiX0-uefs",
   "naza": "40KW6knYMo4",
   "network": "T-PyQ1gMT6o",
+  "nomad": "iyv2brVNB3I",
   "nosferatu": "nulvWqYUM8k",
   "obsession": "gMC8kkwbIQQ",
   "oliver": "PKKLLm715iw",
@@ -125,7 +130,6 @@
   "paper-tiger": "dUxQ3ltEEwU",
   "paradies-glaube": "ZLkavqzwZF8",
   "paradies-hoffnung": "iulUavn68eg",
-  "paradies-liebe": "jQ9wQjSttK0",
   "paris-texas": "Nmvte2r7Z8c",
   "perfect-days": "Iv8YO5BXCAQ",
   "persona": "IO9cvoPcMBs",
@@ -138,8 +142,8 @@
   "reis-naar-het-noorden": "-BKfd_ly5SA",
   "rocky": "dmd9tEt9F30",
   "rose": "KrmkNoxS6t4",
+  "satantango": "UuyznqAILAM",
   "sense-and-sensibility": "OFLyW0lxFU0",
-  "shaun-het-schaap-het-beest-van-de-boerderij": "daZMq0AyOMc",
   "sherman-s-march": "Oy6e2X7a0PU",
   "singin-in-the-rain": "lSE8sl2-PZg",
   "sjakie-en-de-chocoladefabriek": "p6JAQ2aoXm0",
@@ -206,7 +210,7 @@
   "verhalen-uit-de-magische-tuin": "v1XKnHM9JZw",
   "victorian-psycho": "sDiFol_2j2I",
   "violent-night-2": "FTi5ztUTYWM",
-  "violette": "ibCmP-OqBdQ",
+  "violette": "XfoPRmNuPvc",
   "wen-er-maar-aan": "zgPdcrFdoLw",
   "werwulf": "CL1EFACsWag",
   "when-harry-met-sally": "Lv8W7PPpkdo",
@@ -255,9 +259,17 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
+  "abouttime|2013": {
+   "youtube": "482IMELoiBM",
+   "checked": "2026-12-26"
+  },
   "aftersun|2022": {
    "youtube": "4A34B1DIGl8",
    "checked": "2026-12-21"
+  },
+  "aliangstessenseeleauf|1974": {
+   "youtube": "KG12cB5xGCo",
+   "checked": "2026-12-26"
   },
   "alkmaaropfilm|2025": {
    "youtube": null,
@@ -294,6 +306,10 @@
   "apollo13|1995": {
    "youtube": "B1KJ9XeZuxA",
    "checked": "2026-12-21"
+  },
+  "arewealone|2026": {
+   "youtube": null,
+   "checked": "2026-12-26"
   },
   "arrietty|2010": {
    "youtube": null,
@@ -439,10 +455,6 @@
    "youtube": "biXpA5aJPug",
    "checked": "2026-12-21"
   },
-  "dada|2026": {
-   "youtube": null,
-   "checked": "2026-12-22"
-  },
   "dagvandekortefilm2026europeeskinderprogramma|2026": {
    "youtube": null,
    "checked": "2026-12-21"
@@ -506,6 +518,10 @@
   "elizabeth|1998": {
    "youtube": "DyGBwrtIamw",
    "checked": "2026-12-21"
+  },
+  "eternalsunshineofthespotlessmind|2004": {
+   "youtube": "c2e-bj6qy8Y",
+   "checked": "2026-12-26"
   },
   "everybodydigsbillevans|2026": {
    "youtube": "ieufCVBEWQI",
@@ -659,10 +675,6 @@
    "youtube": "MVvWKh336m4",
    "checked": "2026-12-22"
   },
-  "hungergamessotr|2026": {
-   "youtube": null,
-   "checked": "2026-12-21"
-  },
   "icestorm|1997": {
    "youtube": "GALtpiBSG3I",
    "checked": "2026-12-21"
@@ -703,6 +715,10 @@
    "youtube": "iLR3gZrU2Xo",
    "checked": "2026-12-21"
   },
+  "iwantherdead|2025": {
+   "youtube": null,
+   "checked": "2026-12-26"
+  },
   "joyeuxnoel|2005": {
    "youtube": "KRrr-CDXijs",
    "checked": "2026-12-21"
@@ -730,6 +746,18 @@
   "klimaatgeneraalendejongeren|2026": {
    "youtube": null,
    "checked": "2026-12-21"
+  },
+  "knightstale|2001": {
+   "youtube": "PVKVgkm-nkA",
+   "checked": "2026-12-26"
+  },
+  "kusamainholland|2026": {
+   "youtube": null,
+   "checked": "2026-12-26"
+  },
+  "lahavshanibeinthemoment|2026": {
+   "youtube": null,
+   "checked": "2026-12-26"
   },
   "laland|2016": {
    "youtube": "2P_gtx2DIRI",
@@ -798,10 +826,6 @@
   "luxminixgoshort|2023": {
    "youtube": null,
    "checked": "2026-12-21"
-  },
-  "maatrubhumimaywarrestinpeace|2026": {
-   "youtube": null,
-   "checked": "2026-12-22"
   },
   "machinegirl|2008": {
    "youtube": "x-4JfYQpRmU",
@@ -907,6 +931,10 @@
    "youtube": "IoYahD_xNR0",
    "checked": "2026-12-21"
   },
+  "nomad|1982": {
+   "youtube": "iyv2brVNB3I",
+   "checked": "2026-12-26"
+  },
   "northman|2022": {
    "youtube": "-8v8kb8TsqM",
    "checked": "2026-12-21"
@@ -953,10 +981,6 @@
   },
   "paradieshoffnung|2013": {
    "youtube": "iulUavn68eg",
-   "checked": "2026-12-21"
-  },
-  "paradiesliebe|2012": {
-   "youtube": "jQ9wQjSttK0",
    "checked": "2026-12-21"
   },
   "paristexas|1984": {
@@ -1031,9 +1055,9 @@
    "youtube": null,
    "checked": "2026-12-21"
   },
-  "saintnicholasandthelostletter|2026": {
-   "youtube": null,
-   "checked": "2026-12-21"
+  "satantango|1994": {
+   "youtube": "UuyznqAILAM",
+   "checked": "2026-12-26"
   },
   "scenesfromamarriage|1974": {
    "youtube": null,
@@ -1049,10 +1073,6 @@
   },
   "seventhseal|1957": {
    "youtube": "vZucwtdSvJ8",
-   "checked": "2026-12-21"
-  },
-  "shaunhetschaaphetbeestvandeboerderij|2026": {
-   "youtube": "daZMq0AyOMc",
    "checked": "2026-12-21"
   },
   "shermansmarch|1985": {
@@ -1202,10 +1222,6 @@
   "violettavillas|2027": {
    "youtube": null,
    "checked": "2026-12-25"
-  },
-  "violette|2026": {
-   "youtube": "ibCmP-OqBdQ",
-   "checked": "2026-12-21"
   },
   "wenermaaraan|2026": {
    "youtube": "zgPdcrFdoLw",

@@ -8,9 +8,12 @@
   "500-miles": "en",
   "a-connecticut-yankee-in-king-arthur-s-court": "en",
   "a-hard-day-s-night": "en",
+  "a-knight-s-tale": "en",
   "a-little-gray-wolf-will-come": "hr",
   "a-talent-for-murder": "en",
+  "about-time": "en",
   "aftersun": "en",
+  "ali-angst-essen-seele-auf": "de",
   "all-of-a-sudden": "ja",
   "all-that-jazz": "en",
   "amarga-navidad": "es",
@@ -18,6 +21,7 @@
   "andre-rieu-s-2026-christmas-concert-let-it-snow": "en",
   "angry-birds-3": "en",
   "apollo-13": "en",
+  "are-we-alone": "nl",
   "as-it-is-in-heaven": "sv",
   "asterix-het-koninkrijk-van-nubie": "fr",
   "athimanoharam": "ml",
@@ -47,7 +51,6 @@
   "control": "en",
   "coward": "fr",
   "coyote-vs-acme": "en",
-  "dada": "pt",
   "daughters-of-the-dust": "en",
   "de-gaulle-liberte": "fr",
   "de-gaulle-resistance": "fr",
@@ -66,6 +69,7 @@
   "ebenezer": "en",
   "edward-scissorhands": "en",
   "elizabeth": "en",
+  "eternal-sunshine-of-the-spotless-mind": "en",
   "everybody-digs-bill-evans": "en",
   "everybody-to-kenmure-street": "en",
   "excalibur": "en",
@@ -139,6 +143,7 @@
   "national-theatre-live-fleabag": "en",
   "naza": "en",
   "network": "en",
+  "nomad": "cn",
   "nosferatu": "en",
   "obsession": "en",
   "oliver": "en",
@@ -148,7 +153,6 @@
   "paper-tiger": "en",
   "paradies-glaube": "de",
   "paradies-hoffnung": "de",
-  "paradies-liebe": "de",
   "paris-texas": "en",
   "pearls-of-the-deep": "cs",
   "perfect-days": "ja",
@@ -163,9 +167,9 @@
   "reis-naar-het-noorden": "fr",
   "rocky": "en",
   "rose": "de",
+  "satantango": "hu",
   "scenes-from-a-marriage": "sv",
   "sense-and-sensibility": "en",
-  "shaun-het-schaap-het-beest-van-de-boerderij": "en",
   "sherman-s-march": "en",
   "singin-in-the-rain": "en",
   "sjakie-en-de-chocoladefabriek": "en",
@@ -285,6 +289,12 @@
    "Comedy",
    "Music"
   ],
+  "a-knight-s-tale": [
+   "Adventure",
+   "Drama",
+   "Romance",
+   "Action"
+  ],
   "a-little-gray-wolf-will-come": [
    "Documentary"
   ],
@@ -293,7 +303,16 @@
    "Drama",
    "Crime"
   ],
+  "about-time": [
+   "Drama",
+   "Romance",
+   "Fantasy"
+  ],
   "aftersun": [
+   "Drama"
+  ],
+  "ali-angst-essen-seele-auf": [
+   "Romance",
    "Drama"
   ],
   "all-of-a-sudden": [
@@ -445,9 +464,6 @@
    "Family",
    "Animation"
   ],
-  "dada": [
-   "Science Fiction"
-  ],
   "daughters-of-the-dust": [
    "Drama",
    "Romance"
@@ -525,6 +541,11 @@
   "elizabeth": [
    "Drama",
    "History"
+  ],
+  "eternal-sunshine-of-the-spotless-mind": [
+   "Science Fiction",
+   "Drama",
+   "Romance"
   ],
   "everybody-digs-bill-evans": [
    "Drama",
@@ -832,6 +853,11 @@
   "network": [
    "Drama"
   ],
+  "nomad": [
+   "Drama",
+   "Romance",
+   "Thriller"
+  ],
   "nosferatu": [
    "Horror",
    "Fantasy"
@@ -865,9 +891,6 @@
    "Drama"
   ],
   "paradies-hoffnung": [
-   "Drama"
-  ],
-  "paradies-liebe": [
    "Drama"
   ],
   "paris-texas": [
@@ -925,6 +948,9 @@
   "rose": [
    "Drama"
   ],
+  "satantango": [
+   "Drama"
+  ],
   "scenes-from-a-marriage": [
    "Drama",
    "Romance"
@@ -932,12 +958,6 @@
   "sense-and-sensibility": [
    "Drama",
    "Romance"
-  ],
-  "shaun-het-schaap-het-beest-van-de-boerderij": [
-   "Animation",
-   "Science Fiction",
-   "Comedy",
-   "Family"
   ],
   "sherman-s-march": [
    "Documentary"
@@ -1366,12 +1386,29 @@
    "genres": [],
    "checked": "2026-12-24"
   },
+  "abouttime|2013": {
+   "language": "en",
+   "genres": [
+    "Drama",
+    "Romance",
+    "Fantasy"
+   ],
+   "checked": "2026-12-26"
+  },
   "aftersun|2022": {
    "language": "en",
    "genres": [
     "Drama"
    ],
    "checked": "2026-12-24"
+  },
+  "aliangstessenseeleauf|1974": {
+   "language": "de",
+   "genres": [
+    "Romance",
+    "Drama"
+   ],
+   "checked": "2026-12-26"
   },
   "alkmaaropfilm|2025": {
    "language": null,
@@ -1445,6 +1482,11 @@
     "History"
    ],
    "checked": "2026-12-24"
+  },
+  "arewealone|2026": {
+   "language": "nl",
+   "genres": [],
+   "checked": "2026-12-26"
   },
   "arrietty|2010": {
    "language": null,
@@ -1775,13 +1817,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "dada|2026": {
-   "language": "pt",
-   "genres": [
-    "Science Fiction"
-   ],
-   "checked": "2026-12-24"
-  },
   "dagvandekortefilm2026europeeskinderprogramma|2026": {
    "language": null,
    "genres": [],
@@ -1921,6 +1956,15 @@
     "History"
    ],
    "checked": "2026-12-24"
+  },
+  "eternalsunshineofthespotlessmind|2004": {
+   "language": "en",
+   "genres": [
+    "Science Fiction",
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2026-12-26"
   },
   "everybodydigsbillevans|2026": {
    "language": "en",
@@ -2252,11 +2296,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "hungergamessotr|2026": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-24"
-  },
   "hungergamessunriseonthereaping|2026": {
    "language": "en",
    "genres": [
@@ -2363,6 +2402,11 @@
    ],
    "checked": "2026-12-24"
   },
+  "iwantherdead|2025": {
+   "language": null,
+   "genres": [],
+   "checked": "2026-12-26"
+  },
   "joyeuxnoel|2005": {
    "language": "fr",
    "genres": [
@@ -2428,6 +2472,21 @@
    "genres": [],
    "checked": "2026-12-24"
   },
+  "knightstale|2001": {
+   "language": "en",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Romance",
+    "Action"
+   ],
+   "checked": "2026-12-26"
+  },
+  "kusamainholland|2026": {
+   "language": null,
+   "genres": [],
+   "checked": "2026-12-26"
+  },
   "laatbloeier|2026": {
    "language": "nl",
    "genres": [
@@ -2435,6 +2494,11 @@
     "Comedy"
    ],
    "checked": "2026-12-24"
+  },
+  "lahavshanibeinthemoment|2026": {
+   "language": null,
+   "genres": [],
+   "checked": "2026-12-26"
   },
   "laland|2016": {
    "language": "en",
@@ -2562,11 +2626,6 @@
    "checked": "2026-12-24"
   },
   "luxminixgoshort|2023": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-24"
-  },
-  "maatrubhumimaywarrestinpeace|2026": {
    "language": null,
    "genres": [],
    "checked": "2026-12-24"
@@ -2789,6 +2848,15 @@
    ],
    "checked": "2026-12-24"
   },
+  "nomad|1982": {
+   "language": "cn",
+   "genres": [
+    "Drama",
+    "Romance",
+    "Thriller"
+   ],
+   "checked": "2026-12-26"
+  },
   "northman|2022": {
    "language": "en",
    "genres": [
@@ -2881,13 +2949,6 @@
    "checked": "2026-12-24"
   },
   "paradieshoffnung|2013": {
-   "language": "de",
-   "genres": [
-    "Drama"
-   ],
-   "checked": "2026-12-24"
-  },
-  "paradiesliebe|2012": {
    "language": "de",
    "genres": [
     "Drama"
@@ -3040,10 +3101,12 @@
    "genres": [],
    "checked": "2026-12-24"
   },
-  "saintnicholasandthelostletter|2026": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-24"
+  "satantango|1994": {
+   "language": "hu",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-26"
   },
   "scenesfromamarriage|1974": {
    "language": "sv",
@@ -3073,16 +3136,6 @@
    "genres": [
     "Fantasy",
     "Drama"
-   ],
-   "checked": "2026-12-24"
-  },
-  "shaunhetschaaphetbeestvandeboerderij|2026": {
-   "language": "en",
-   "genres": [
-    "Animation",
-    "Science Fiction",
-    "Comedy",
-    "Family"
    ],
    "checked": "2026-12-24"
   },

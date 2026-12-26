@@ -34,15 +34,32 @@
    "metacritic": 96,
    "rt": 98
   },
+  "a-knight-s-tale": {
+   "imdbId": "tt0183790",
+   "imdb": 7.0,
+   "metacritic": 56,
+   "rt": 59
+  },
   "a-talent-for-murder": {
    "imdbId": "tt14129116",
    "rt": 78
+  },
+  "about-time": {
+   "imdbId": "tt2194499",
+   "imdb": 7.8,
+   "metacritic": 55,
+   "rt": 71
   },
   "aftersun": {
    "imdbId": "tt19770238",
    "imdb": 7.6,
    "metacritic": 95,
    "rt": 96
+  },
+  "ali-angst-essen-seele-auf": {
+   "imdbId": "tt0071141",
+   "imdb": 8.0,
+   "rt": 100
   },
   "all-of-a-sudden": {
    "imdbId": "tt36834996",
@@ -239,6 +256,12 @@
    "imdb": 7.4,
    "metacritic": 75,
    "rt": 85
+  },
+  "eternal-sunshine-of-the-spotless-mind": {
+   "imdbId": "tt0338013",
+   "imdb": 8.3,
+   "metacritic": 89,
+   "rt": 93
   },
   "everybody-digs-bill-evans": {
    "imdbId": "tt34347792",
@@ -602,6 +625,10 @@
    "metacritic": 83,
    "rt": 90
   },
+  "nomad": {
+   "imdbId": "tt0084248",
+   "imdb": 6.8
+  },
   "nosferatu": {
    "imdbId": "tt5040012",
    "imdb": 7.1,
@@ -653,12 +680,6 @@
    "imdb": 6.7,
    "metacritic": 78,
    "rt": 88
-  },
-  "paradies-liebe": {
-   "imdbId": "tt1403214",
-   "imdb": 7.0,
-   "metacritic": 65,
-   "rt": 76
   },
   "paris-texas": {
    "imdbId": "tt0087884",
@@ -727,6 +748,12 @@
    "metacritic": 88,
    "rt": 95
   },
+  "satantango": {
+   "imdbId": "tt0111341",
+   "imdb": 8.2,
+   "metacritic": 90,
+   "rt": 100
+  },
   "scenes-from-a-marriage": {
    "imdbId": "tt6725014",
    "imdb": 8.3
@@ -736,10 +763,6 @@
    "imdb": 7.2,
    "metacritic": 72,
    "rt": 78
-  },
-  "shaun-het-schaap-het-beest-van-de-boerderij": {
-   "imdbId": "tt36841161",
-   "rt": 99
   },
   "sherman-s-march": {
    "imdbId": "tt0091943",
@@ -1232,6 +1255,16 @@
    "checked": "2026-12-21",
    "search": 3
   },
+  "abouttime|2013": {
+   "match": {
+    "imdbId": "tt2194499",
+    "imdb": 7.8,
+    "metacritic": 55,
+    "rt": 71
+   },
+   "checked": "2026-12-26",
+   "search": 3
+  },
   "aftersun|2022": {
    "match": {
     "imdbId": "tt19770238",
@@ -1240,6 +1273,16 @@
     "rt": 96
    },
    "checked": "2026-12-20"
+  },
+  "aliangstessenseeleauf|1974": {
+   "match": {
+    "imdbId": "tt0071141",
+    "imdb": 8.0,
+    "rt": 100
+   },
+   "checked": "2026-12-26",
+   "search": 3,
+   "via": "tmdb"
   },
   "alkmaaropfilm|2025": {
    "match": null,
@@ -1320,6 +1363,11 @@
     "rt": 92
    },
    "checked": "2026-12-20"
+  },
+  "arewealone|2026": {
+   "match": null,
+   "checked": "2026-12-26",
+   "search": 3
   },
   "arrietty|2010": {
    "match": null,
@@ -1640,11 +1688,6 @@
    },
    "checked": "2026-12-20"
   },
-  "dada|2026": {
-   "match": null,
-   "checked": "2026-12-22",
-   "search": 3
-  },
   "dagvandekortefilm2026europeeskinderprogramma|2026": {
    "match": null,
    "checked": "2026-12-20",
@@ -1781,6 +1824,16 @@
     "rt": 85
    },
    "checked": "2026-12-21",
+   "search": 3
+  },
+  "eternalsunshineofthespotlessmind|2004": {
+   "match": {
+    "imdbId": "tt0338013",
+    "imdb": 8.3,
+    "metacritic": 89,
+    "rt": 93
+   },
+   "checked": "2026-12-26",
    "search": 3
   },
   "everybodydigsbillevans|2026": {
@@ -2127,11 +2180,6 @@
    "checked": "2026-12-22",
    "search": 3
   },
-  "hungergamessotr|2026": {
-   "match": null,
-   "checked": "2026-12-20",
-   "search": 3
-  },
   "hungergamessunriseonthereaping|2026": {
    "match": {
     "imdbId": "tt32558705",
@@ -2249,6 +2297,11 @@
    },
    "checked": "2026-12-20"
   },
+  "iwantherdead|2025": {
+   "match": null,
+   "checked": "2026-12-26",
+   "search": 3
+  },
   "joyeuxnoel|2005": {
    "match": {
     "imdbId": "tt0424205",
@@ -2310,11 +2363,31 @@
    "checked": "2026-12-20",
    "search": 3
   },
+  "knightstale|2001": {
+   "match": {
+    "imdbId": "tt0183790",
+    "imdb": 7.0,
+    "metacritic": 56,
+    "rt": 59
+   },
+   "checked": "2026-12-26",
+   "search": 3
+  },
+  "kusamainholland|2026": {
+   "match": null,
+   "checked": "2026-12-26",
+   "search": 3
+  },
   "laatbloeier|2026": {
    "match": {
     "imdbId": "tt40847807"
    },
    "checked": "2026-12-20"
+  },
+  "lahavshanibeinthemoment|2026": {
+   "match": null,
+   "checked": "2026-12-26",
+   "search": 3
   },
   "laland|2016": {
    "match": {
@@ -2451,11 +2524,6 @@
   "luxminixgoshort|2023": {
    "match": null,
    "checked": "2026-12-21",
-   "search": 3
-  },
-  "maatrubhumimaywarrestinpeace|2026": {
-   "match": null,
-   "checked": "2026-12-22",
    "search": 3
   },
   "machinegirl|2008": {
@@ -2694,6 +2762,14 @@
    },
    "checked": "2026-12-20"
   },
+  "nomad|1982": {
+   "match": {
+    "imdbId": "tt0084248",
+    "imdb": 6.8
+   },
+   "checked": "2026-12-26",
+   "search": 3
+  },
   "northman|2022": {
    "match": {
     "imdbId": "tt11138512",
@@ -2801,17 +2877,6 @@
     "imdb": 6.7,
     "metacritic": 78,
     "rt": 88
-   },
-   "checked": "2026-12-21",
-   "search": 3,
-   "via": "tmdb"
-  },
-  "paradiesliebe|2012": {
-   "match": {
-    "imdbId": "tt1403214",
-    "imdb": 7.0,
-    "metacritic": 65,
-    "rt": 76
    },
    "checked": "2026-12-21",
    "search": 3,
@@ -2978,9 +3043,14 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "saintnicholasandthelostletter|2026": {
-   "match": null,
-   "checked": "2026-12-21",
+  "satantango|1994": {
+   "match": {
+    "imdbId": "tt0111341",
+    "imdb": 8.2,
+    "metacritic": 90,
+    "rt": 100
+   },
+   "checked": "2026-12-26",
    "search": 3
   },
   "scenesfromamarriage|1974": {
@@ -3013,15 +3083,6 @@
     "rt": 93
    },
    "checked": "2026-12-20"
-  },
-  "shaunhetschaaphetbeestvandeboerderij|2026": {
-   "match": {
-    "imdbId": "tt36841161",
-    "rt": 99
-   },
-   "checked": "2026-12-21",
-   "search": 3,
-   "via": "tmdb"
   },
   "shermansmarch|1985": {
    "match": {

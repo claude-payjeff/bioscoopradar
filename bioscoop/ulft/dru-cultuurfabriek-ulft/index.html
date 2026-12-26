@@ -21,7 +21,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="../../../assets/text-size.js?v=81f15f31ea"></script>
   <link rel="stylesheet" href="../../../assets/site.css?v=67a7572d3f" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovieTheater","name":"DRU Cultuurfabriek","url":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/","geo":{"@type":"GeoCoordinates","latitude":51.895183,"longitude":6.383739},"address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"},"sameAs":"https://www.dru-industriepark.nl/agenda"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/#bioscoop","@type":"MovieTheater","name":"DRU Cultuurfabriek","url":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/","geo":{"@type":"GeoCoordinates","latitude":51.895183,"longitude":6.383739},"address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"},"sameAs":"https://www.dru-industriepark.nl/agenda"},{"@type":"ScreeningEvent","name":"Woezel en Pip in DRU Cultuurfabriek","startDate":"2027-01-02T10:30:00+01:00","workPresented":{"@type":"Movie","name":"Woezel en Pip","url":"https://bioscoopradar.nl/film/woezel-en-pip/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/#bioscoop","name":"DRU Cultuurfabriek","address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"}},"offers":{"@type":"Offer","url":"https://www.dru-industriepark.nl/agenda/film-kids/2027/01/pannenkoeken-pyjama-party-woezel-en-pip?order=1"}},{"@type":"ScreeningEvent","name":"Zootropolis 2 in DRU Cultuurfabriek","startDate":"2027-01-02T14:00:00+01:00","workPresented":{"@type":"Movie","name":"Zootropolis 2","url":"https://bioscoopradar.nl/film/zootropolis-2/"},"location":{"@type":"MovieTheater","@id":"https://bioscoopradar.nl/bioscoop/ulft/dru-cultuurfabriek-ulft/#bioscoop","name":"DRU Cultuurfabriek","address":{"@type":"PostalAddress","addressLocality":"Ulft","addressCountry":"NL","streetAddress":"Hutteweg 24","postalCode":"7071BV"}},"offers":{"@type":"Offer","url":"https://www.dru-industriepark.nl/agenda/eten-drinken-film-kids/2027/01/pannenkoeken-pyjama-party-zootropolis-2?order=1"}}]}</script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -400,7 +400,15 @@
         <h2 class="text-lg font-bold text-white mb-2">DRU Cultuurfabriek</h2>
         <p class="text-zinc-400">Hutteweg 24, 7071BV Ulft</p>
         <p class="mt-1"><a href="https://www.dru-industriepark.nl/agenda" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Website van DRU Cultuurfabriek</a></p>
-        <p class="text-zinc-400 mt-6">Deze week staan er geen voorstellingen op het programma.</p>
+        <h2 class="text-lg font-bold text-white mt-8 mb-1">Programma deze week</h2>
+        <details data-programme-day="2027-01-02" class="border-b border-cinema-800">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-semibold text-zinc-200 hover:text-white"><span>Zaterdag 2 januari <span class="font-normal text-zinc-400">· 2 films</span></span><svg class="saved-arrow w-4 h-4 shrink-0 text-zinc-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+          <ul class="pb-3 text-zinc-400 leading-relaxed max-sm:leading-9">
+            <li><a href="../../../film/woezel-en-pip/" class="text-zinc-200 hover:text-amber-400">Woezel en Pip</a>: <span class="tabular-nums">10:30</span></li>
+            <li><a href="../../../film/zootropolis-2/" class="text-zinc-200 hover:text-amber-400">Zootropolis 2</a>: <span class="tabular-nums">14:00</span></li>
+          </ul>
+        </details>
+        <p class="mt-2 text-zinc-400 text-xs">Filmtijden bijgewerkt op <time datetime="2026-12-26T06:13+01:00">zaterdag 26 december 2026 om 06:13</time>. Kijk voor kaartjes en wijzigingen bij de bioscoop.</p>
       </div>
       <div>
         <h2 class="text-lg font-bold text-white mb-3">Bioscopen in de buurt</h2>

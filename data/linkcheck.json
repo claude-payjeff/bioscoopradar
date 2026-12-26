@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "links": 142,
- "ok": 125,
+ "ok": 122,
  "unchecked": [
   "cinema-gouda",
   "cineworld-beverwijk",
@@ -11,14 +11,17 @@
   "de-lieve-vrouw-amersfoort",
   "de-nieuwe-kolk-assen",
   "filmhuis-botanique-breda",
+  "filmhuis-de-spiegel-royal-heerlen",
   "filmhuis-en-poppodium-gigant-apeldoorn",
   "forum-groningen",
   "forum-sittard",
   "heerenstraat-theater-wageningen",
   "lumiere-maastricht",
   "mimik-deventer",
+  "quatro-cinema-heerlen",
   "schuur-haarlem",
   "theater-de-muze-noordwijk",
+  "theater-en-filmhuis-de-cirkel-heemskerk",
   "visum-mundi-wageningen"
  ],
  "failing": {},
