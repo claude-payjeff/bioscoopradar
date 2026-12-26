@@ -158,7 +158,7 @@ TicketUnie's event pages (City of Wesopa, Calypso, De Fransche School) open only
 
 - **Postcode or town:** the Dutch government's free [PDOK Locatieserver](https://api.pdok.nl/bzk/locatieserver/search/v3_1/) turns what you type into coordinates. No API key is needed, and it's called straight from the browser.
 - **My location:** the browser's own geolocation. Only the town name is looked up (PDOK reverse geocoding). Coordinates are never put in the URL.
-- **Distance:** straight-line distance (haversine), calculated in the browser. The radius can be 1, 3, 5, 10, 15, 25, 50 or 100 km, or all of NL (1 and 3 km are for people in a city).
+- **Distance:** straight-line distance (haversine), calculated in the browser. The radius can be 1, 3, 5, 10, 15, 25, 50 or 100 km, or all of NL (1 and 3 km are for people in a city). For a town that has a cinema, the first choice is that town alone ("Alleen Utrecht", `TOWN_ONLY` in `app.js`): it goes by the town in the cinema's address, not by distance, and is `km=alleen` in the URL.
 - The chosen place and radius are remembered in `localStorage` and kept in the URL (`?plaats=Weesp&km=25`), so a link can be shared.
 - The location is only asked for when someone taps "Gebruik mijn locatie". The city buttons on the start card use fixed centre points, so they need no lookup.
 

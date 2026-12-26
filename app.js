@@ -167,7 +167,7 @@ const STRINGS = {
     myLocation: 'My location',
     myLocationSuffix: 'my location',
     locating: 'Locating…',
-    within: 'Within',
+    within: 'Distance', onlyTown: v => `Only ${v.place}`,
     allOfNL: 'All of NL',
     kidsOnly: 'Kids Films Only', kidsShort: 'Kids films',
     langAll: 'All',
@@ -203,7 +203,7 @@ const STRINGS = {
     upNextText: v => `Every screening ${v.where}, from now on. Tap one for tickets.`,
     dayByTime: v => `${v.day}, by start time`,
     dayByTimeText: v => `Every screening ${v.where}. Tap one for tickets.`,
-    nearPlace: v => `within ${v.km} km of ${v.place}`,
+    nearPlace: v => v.town ? `in ${v.town}` : `within ${v.km} km of ${v.place}`, inRange: v => v.town ? `in ${v.town}` : `within ${v.km} km`,
     startsNow: 'starting now',
     inMinutes: v => v.n < 60 ? `in ${v.n} min` : `in ${Math.floor(v.n / 60)} h${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
     tickets: 'Tickets', timeForTickets: 'Choose a time to get tickets',
@@ -257,7 +257,6 @@ const STRINGS = {
     bookScreening: 'Book this screening', cinemaWebsite: 'Cinema website',
     cinemasNationwide: v => `${v.n} cinemas across the Netherlands`,
     nCinemas: v => `${v.n} cinema${v.n === 1 ? '' : 's'}`,
-    withinOf: v => `within ${v.km} km of ${v.place}`,
     inNL: 'in the Netherlands',
     withShowtimes: v => `${v.n} with programme`,
     notCovered: v => `${v.n} cinema${v.n === 1 ? '' : 's'} in this area ${v.n === 1 ? "isn't" : "aren't"} covered yet — check their own websites for now.`,
@@ -265,8 +264,8 @@ const STRINGS = {
     nearest: 'nearest',
     minutes: v => `${v.n} min`,
     noDataNear: v => `We don't have showtimes for cinemas near ${v.place} yet`,
-    noCinemasWithin: v => `No cinemas within ${v.km} km`,
-    stillAdding: v => `There ${v.n === 1 ? 'is 1 cinema' : `are ${v.n} cinemas`} within ${v.km} km, but we're still adding their programmes. Try a wider radius in the meantime.`,
+    noCinemasWithin: v => `No cinemas ${v.range}`,
+    stillAdding: v => `There ${v.n === 1 ? 'is 1 cinema' : `are ${v.n} cinemas`} ${v.range}, but we're still adding their programmes. Try a wider radius in the meantime.`,
     tryWider: 'Try a wider radius.',
     dayparts: 'Time of day', part_: 'All day', part_morning: 'Morning', part_afternoon: 'Afternoon', part_evening: 'Evening', part_late: 'Late',
     partTitle_: 'At any time', partTitle_morning: 'Before 12:00', partTitle_afternoon: '12:00 to 17:00', partTitle_evening: 'From 17:00', partTitle_late: 'From 21:00',
@@ -274,13 +273,13 @@ const STRINGS = {
     cinemasHidden: v => `${v.n} cinema${v.n === 1 ? '' : 's'} hidden`,
     noneThisDay: 'No showtimes on this day', noneThisDayText: 'Pick another day.', noneThisDayWider: 'Pick another day, or search wider.',
     filmOver: 'No more showtimes known', filmOverText: 'No cinema has this film in its programme for the coming days.',
-    nextToday: 'Nothing more today, but on these days:', nextFarSearch: v => `Not within ${v.km} km of ${v.place} in the coming days. Further away:`,
+    nextToday: 'Nothing more today, but on these days:', nextFarSearch: v => `Not ${v.near} in the coming days. Further away:`,
     allShowings: v => `All days and cinemas for ${v.title}`, checkingDays: 'Looking at the other days…',
     nothingFound: v => `Nothing found for “${v.q}”`, nothingFoundText: 'Check the spelling, or search for part of the title. We only list films showing in the coming week.',
     suggestions: 'Films and cinemas', cinemaLabel: 'Cinema', suggOver: 'No more showings this week', suggCinemas: v => v.n === 1 ? 'In 1 cinema' : `In ${v.n} cinemas`,
-    suggFar: v => `Not within ${v.km} km, but in ${v.city} (${v.dist})`,
+    suggFar: v => `Not ${v.range}, but in ${v.city} (${v.dist})`,
     nextNear: v => `Not on ${v.day}. Next showings:`,
-    nextFar: v => `Not within ${v.km} km of ${v.place} in the coming days. It is on here:`,
+    nextFar: v => `Not ${v.near} in the coming days. It is on here:`,
     noMatch: 'No showtimes match your filters',
     noMatchText: 'Try turning off the Kids, Language or Favourites filter, searching wider, or picking another day.',
     hintKids: 'Kids films only', hintNL: 'Dutch spoken', hintOV: 'Original language (OV)',
@@ -327,7 +326,7 @@ const STRINGS = {
     savedToast: v => `${v.title} saved. Your saved films are above the list.`, unsavedToast: v => `${v.title} removed from your saved films`,
     savedFilms: v => `Saved films (${v.n})`, savedNear: v => `${v.n} near you`,
     savedNone: 'Not showing anywhere this week. It stays here in case it comes back.',
-    savedFar: v => `Not within ${v.km} km. Nearest: ${v.cinema} (${v.where}), ${v.when}`,
+    savedFar: v => `Not ${v.range}. Nearest: ${v.cinema} (${v.where}), ${v.when}`,
     savedMore: v => v.n === 1 ? '1 more showing this week' : `${v.n} more showings this week`,
     savedPlaces: v => `This week in ${v.n === 1 ? '1 cinema' : `${v.n} cinemas`}. Choose a place to see what is near you.`,
     hasShowtimes: '● Programme available', notCoveredYet: '○ Not covered yet',
@@ -351,7 +350,7 @@ const STRINGS = {
     myLocation: 'Mijn locatie',
     myLocationSuffix: 'mijn locatie',
     locating: 'Locatie zoeken…',
-    within: 'Binnen',
+    within: 'Afstand', onlyTown: v => `Alleen ${v.place}`,
     allOfNL: 'Heel Nederland',
     kidsOnly: 'Alleen kinderfilms', kidsShort: 'Kinderfilms',
     langAll: 'Alle',
@@ -387,7 +386,7 @@ const STRINGS = {
     upNextText: v => `Alle voorstellingen ${v.where}, vanaf nu. Tik erop voor kaartjes.`,
     dayByTime: v => `${v.day}, op begintijd`,
     dayByTimeText: v => `Alle voorstellingen ${v.where}. Tik erop voor kaartjes.`,
-    nearPlace: v => `binnen ${v.km} km van ${v.place}`,
+    nearPlace: v => v.town ? `in ${v.town}` : `binnen ${v.km} km van ${v.place}`, inRange: v => v.town ? `in ${v.town}` : `binnen ${v.km} km`,
     startsNow: 'begint nu',
     inMinutes: v => v.n < 60 ? `over ${v.n} min` : `over ${Math.floor(v.n / 60)} u${v.n % 60 ? ' ' + (v.n % 60) : ''}`,
     tickets: 'Kaartjes', timeForTickets: 'Kies een tijd voor kaartjes',
@@ -441,7 +440,6 @@ const STRINGS = {
     bookScreening: 'Reserveer deze voorstelling', cinemaWebsite: 'Website van de bioscoop',
     cinemasNationwide: v => `${v.n} bioscopen in heel Nederland`,
     nCinemas: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'}`,
-    withinOf: v => `binnen ${v.km} km van ${v.place}`,
     inNL: 'in Nederland',
     withShowtimes: v => `${v.n} met programma`,
     notCovered: v => `Van ${v.n === 1 ? '1 bioscoop' : `${v.n} bioscopen`} in deze buurt ${v.n === 1 ? 'hebben we het programma' : 'hebben we de programma’s'} nog niet. Kijk voorlopig op hun eigen website.`,
@@ -449,8 +447,8 @@ const STRINGS = {
     nearest: 'dichtstbij',
     minutes: v => `${v.n} min`,
     noDataNear: v => `We hebben nog geen voorstellingen van bioscopen bij ${v.place}`,
-    noCinemasWithin: v => `Geen bioscopen binnen ${v.km} km`,
-    stillAdding: v => `Er ${v.n === 1 ? 'is 1 bioscoop' : `zijn ${v.n} bioscopen`} binnen ${v.km} km, maar hun programma’s voegen we nog toe. Probeer intussen een grotere straal.`,
+    noCinemasWithin: v => `Geen bioscopen ${v.range}`,
+    stillAdding: v => `Er ${v.n === 1 ? 'is 1 bioscoop' : `zijn ${v.n} bioscopen`} ${v.range}, maar hun programma’s voegen we nog toe. Probeer intussen een grotere straal.`,
     tryWider: 'Probeer een grotere straal.',
     dayparts: 'Tijd van de dag', part_: 'Hele dag', part_morning: 'Ochtend', part_afternoon: 'Middag', part_evening: 'Avond', part_late: 'Laat',
     partTitle_: 'Op elk tijdstip', partTitle_morning: 'Voor 12:00', partTitle_afternoon: '12:00 tot 17:00', partTitle_evening: 'Vanaf 17:00', partTitle_late: 'Vanaf 21:00',
@@ -458,13 +456,13 @@ const STRINGS = {
     cinemasHidden: v => `${v.n} ${v.n === 1 ? 'bioscoop' : 'bioscopen'} verborgen`,
     noneThisDay: 'Geen voorstellingen op deze dag', noneThisDayText: 'Kies een andere dag.', noneThisDayWider: 'Kies een andere dag, of zoek verder weg.',
     filmOver: 'Geen voorstellingen meer bekend', filmOverText: 'Geen bioscoop heeft deze film de komende dagen op het programma.',
-    nextToday: 'Vandaag niets meer, wel op deze dagen:', nextFarSearch: v => `De komende dagen niet binnen ${v.km} km van ${v.place}. Verder weg wel:`,
+    nextToday: 'Vandaag niets meer, wel op deze dagen:', nextFarSearch: v => `De komende dagen niet ${v.near}. Verder weg wel:`,
     allShowings: v => `Alle dagen en bioscopen voor ${v.title}`, checkingDays: 'Andere dagen bekijken…',
     nothingFound: v => `Niets gevonden voor “${v.q}”`, nothingFoundText: 'Controleer de spelling, of zoek op een deel van de titel. Hier staan alleen films die de komende week draaien.',
     suggestions: 'Films en bioscopen', cinemaLabel: 'Bioscoop', suggOver: 'Geen voorstellingen meer deze week', suggCinemas: v => v.n === 1 ? 'In 1 bioscoop' : `In ${v.n} bioscopen`,
-    suggFar: v => `Niet binnen ${v.km} km, wel in ${v.city} (${v.dist})`,
+    suggFar: v => `Niet ${v.range}, wel in ${v.city} (${v.dist})`,
     nextNear: v => `Niet op ${v.day}. Eerstvolgende voorstellingen:`,
-    nextFar: v => `De komende dagen niet binnen ${v.km} km van ${v.place}. Hier draait de film wel:`,
+    nextFar: v => `De komende dagen niet ${v.near}. Hier draait de film wel:`,
     noMatch: 'Geen voorstellingen met deze filters',
     noMatchText: 'Zet het kinder-, taal- of favorietenfilter uit, zoek verder weg, of kies een andere dag.',
     hintKids: 'Alleen kinderfilms', hintNL: 'Nederlands gesproken', hintOV: 'Ondertiteld (OV)',
@@ -511,7 +509,7 @@ const STRINGS = {
     savedToast: v => `${v.title} bewaard. Je bewaarde films staan boven de lijst.`, unsavedToast: v => `${v.title} uit je bewaarde films gehaald`,
     savedFilms: v => `Bewaarde films (${v.n})`, savedNear: v => `${v.n} bij jou in de buurt`,
     savedNone: 'Draait deze week nergens. Hij blijft hier staan, voor als hij terugkomt.',
-    savedFar: v => `Niet binnen ${v.km} km. Dichtstbij: ${v.cinema} (${v.where}), ${v.when}`,
+    savedFar: v => `Niet ${v.range}. Dichtstbij: ${v.cinema} (${v.where}), ${v.when}`,
     savedMore: v => v.n === 1 ? 'nog 1 voorstelling deze week' : `nog ${v.n} voorstellingen deze week`,
     savedPlaces: v => `Deze week in ${v.n === 1 ? '1 bioscoop' : `${v.n} bioscopen`}. Kies een plaats om te zien wat er bij jou in de buurt draait.`,
     hasShowtimes: '● Programma beschikbaar', notCoveredYet: '○ Nog niet beschikbaar',
@@ -691,7 +689,7 @@ const state = {
   sortBy: 'distance',
   view: 'now',                    // 'now' (by start time), 'movie' or 'theater'; remembered once chosen
   location: null,                 // { label, lat, lon, source: 'search' | 'gps' }
-  radiusKm: CONFIG.defaultRadiusKm,
+  radiusKm: CONFIG.defaultRadiusKm,   // 0 = all of NL, TOWN_ONLY = the cinemas in the chosen town itself
 };
 
 // Times of day, from the first start time up to (not including) the second. "Late" is the end of
@@ -714,8 +712,37 @@ function distanceTo(cinemaId) {
   return km;
 }
 
+// "Only Utrecht": the cinemas whose address is in the chosen town, however large it is, and none of the
+// towns around it. Offered only for a town that has a cinema. Two places can share a name (Hengelo),
+// so a cinema must also be near.
+const TOWN_ONLY = 'town';
+const TOWN_MAX_KM = 25;
+const TOWN_ALIASES = { 's-gravenhage': 'den-haag', 's-hertogenbosch': 'den-bosch' };   // as townSlug() writes them
+const townKeys = new Map();   // asked for every showing
+function townKey(name) {
+  if (!townKeys.has(name)) { const slug = townSlug(name || ''); townKeys.set(name, TOWN_ALIASES[slug] || slug); }
+  return townKeys.get(name);
+}
+function townName(loc) { return ((loc && loc.label) || '').replace(/^\d{4}(\s?[A-Z]{2})?\s+/, ''); }   // "3511 AB Utrecht"
+function inOwnTown(cinemaId) {
+  const km = distanceTo(cinemaId);
+  return km != null && km <= TOWN_MAX_KM && townKey(getCinema(cinemaId).city) === townKey(townName(state.location));
+}
+function ownTown() { return state.location && cinemas.some(c => inOwnTown(c.id)) ? townName(state.location) : ''; }
+// Another place, without a cinema of its own: back to a distance.
+function settleRadius() {
+  if (state.radiusKm === TOWN_ONLY && state.location && cinemas.length && !ownTown()) state.radiusKm = CONFIG.defaultRadiusKm;
+}
+function validRadius(value) { return value === TOWN_ONLY ? value : CONFIG.radiusSteps.includes(Number(value)) ? Number(value) : null; }
+// For the texts: near = "within 15 km of Utrecht", range = "within 15 km"; or both "in Utrecht".
+function rangeText() {
+  const v = { km: state.radiusKm, place: placeName(state.location), town: state.radiusKm === TOWN_ONLY ? townName(state.location) : '' };
+  return { near: t('nearPlace', v), range: t('inRange', v) };
+}
+
 function isInRange(cinemaId) {
   if (!state.location || !state.radiusKm) return true;
+  if (state.radiusKm === TOWN_ONLY) return inOwnTown(cinemaId);
   const km = distanceTo(cinemaId);
   return km != null && km <= state.radiusKm;
 }
@@ -992,7 +1019,7 @@ function loadPersistedState() {
     const savedLoc = safeStorage.getItem(STORAGE_KEY_LOC);
     if (savedLoc) {
       const loc = JSON.parse(savedLoc);
-      if (CONFIG.radiusSteps.includes(Number(loc.radiusKm))) state.radiusKm = Number(loc.radiusKm);
+      state.radiusKm = validRadius(loc.radiusKm) ?? state.radiusKm;
       if (loc.location && typeof loc.location.lat === 'number') {
         state.location = loc.location;
         if (state.location.source === 'gps') state.location.label = String(state.location.label || '').replace(/^My location$/, '').replace(/ \(my location\)$/, '');
@@ -1024,7 +1051,7 @@ function saveLocation() {
   const params = new URLSearchParams(location.search);
   const isPagePlace = PAGE && PAGE.place && state.location && state.location.label === PAGE.place.label;
   if (state.location && state.location.label && !isPagePlace) params.set('plaats', state.location.label); else params.delete('plaats');
-  if (state.radiusKm !== CONFIG.defaultRadiusKm) params.set('km', String(state.radiusKm)); else params.delete('km');
+  if (state.radiusKm !== CONFIG.defaultRadiusKm) params.set('km', state.radiusKm === TOWN_ONLY ? 'alleen' : String(state.radiusKm)); else params.delete('km');
   const qs = params.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
 }
@@ -1078,6 +1105,7 @@ function setLocation(loc) {
   nextLocationRequest();
   state.location = loc;
   distanceCache = new Map();
+  settleRadius();
   decideOwnStart();
   locationOpen = false;
   document.getElementById('locationInput').value = displayLabel(loc);
@@ -1108,7 +1136,8 @@ function foldPlace() {
   if (folded) {
     document.getElementById('locationChipChange').classList.toggle('hidden', !state.location);
     document.getElementById('locationChipText').textContent = !state.location ? t('choosePlace') :
-      `${placeName(state.location)} · ${state.radiusKm ? `${state.radiusKm} km` : t('allOfNL')}`;
+      state.radiusKm === TOWN_ONLY ? t('onlyTown', { place: townName(state.location) })
+      : `${placeName(state.location)} · ${state.radiusKm ? `${state.radiusKm} km` : t('allOfNL')}`;
   }
 }
 
@@ -1256,7 +1285,7 @@ function initLocationInput() {
   });
   input.addEventListener('blur', () => setTimeout(hideSuggestions, 150));
   document.getElementById('radiusSelect').addEventListener('change', e => {
-    state.radiusKm = Number(e.target.value);
+    state.radiusKm = validRadius(e.target.value);
     saveLocation();
     render();
   });
@@ -1265,8 +1294,8 @@ function initLocationInput() {
 function widenRadius() {
   const steps = CONFIG.radiusSteps;
   const idx = steps.indexOf(state.radiusKm);
-  if (idx >= 0 && idx < steps.length - 1) {
-    state.radiusKm = steps[idx + 1];
+  if (state.radiusKm === TOWN_ONLY || (idx >= 0 && idx < steps.length - 1)) {
+    state.radiusKm = state.radiusKm === TOWN_ONLY ? CONFIG.defaultRadiusKm : steps[idx + 1];
     saveLocation();
     render();
   }
@@ -1616,7 +1645,7 @@ function nextShowingText({ near, far, cinemas: n }) {
   const day = iso => (DATE_OPTIONS.find(o => o.iso === iso) || { label: iso }).label;
   if (near && !state.location) return `${day(near.day)} · ${t('suggCinemas', { n })}`;
   if (near) return `${day(near.day)} ${near.time} · ${getCinema(near.cinemaId).name}`;
-  if (far) return t('suggFar', { km: state.radiusKm, city: getCinema(far.cinemaId).city || getCinema(far.cinemaId).name, dist: formatKm(distanceTo(far.cinemaId)) });
+  if (far) return t('suggFar', { ...rangeText(), city: getCinema(far.cinemaId).city || getCinema(far.cinemaId).name, dist: formatKm(distanceTo(far.cinemaId)) });
   return allDaysLoaded() ? t('suggOver') : '';   // empty: the other days are still on their way
 }
 
@@ -1753,7 +1782,15 @@ function getFilteredMovies(date = state.date, anywhere = false) {
 function updateControlStyles() {
   document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
   document.getElementById('clearLocationBtn').classList.toggle('hidden', !document.getElementById('locationInput').value);
-  document.getElementById('radiusSelect').value = String(state.radiusKm);
+  const radius = document.getElementById('radiusSelect');
+  const town = ownTown();
+  let only = radius.querySelector(`[value="${TOWN_ONLY}"]`);   // taken out, not hidden: an iPhone shows hidden options
+  if (!town && only) only.remove();
+  if (town) {
+    if (!only) { only = new Option('', TOWN_ONLY); radius.prepend(only); }
+    only.textContent = t('onlyTown', { place: town });
+  }
+  radius.value = String(state.radiusKm);
 
   document.querySelectorAll('.date-btn').forEach(btn => {
     const active = btn.dataset.date === state.date;
@@ -1854,7 +1891,7 @@ function renderLocationSummary() {
   if (!state.location) {
     summary.textContent = t('cinemasNationwide', { n: cinemas.length });
   } else {
-    const where = state.radiusKm ? t('withinOf', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+    const where = state.radiusKm ? rangeText().near : t('inNL');
     summary.innerHTML = `<span class="text-zinc-200 font-semibold">${esc(t('nCinemas', { n: inRange.length }))}</span> ${esc(where)} · ${esc(t('withShowtimes', { n: withData.length }))}`;
   }
 
@@ -2071,8 +2108,8 @@ function renderEmptyState() {
   if (state.location && state.radiusKm && coveredInRange.length === 0) {
     title.textContent = inRange.length
       ? t('noDataNear', { place: placeName(state.location) })
-      : t('noCinemasWithin', { km: state.radiusKm });
-    text.textContent = inRange.length ? t('stillAdding', { n: inRange.length, km: state.radiusKm }) : t('tryWider');
+      : t('noCinemasWithin', rangeText());
+    text.textContent = inRange.length ? t('stillAdding', { n: inRange.length, ...rangeText() }) : t('tryWider');
   } else if (foldText(state.search) && findsNothing(foldText(state.search))) {
     title.textContent = t('nothingFound', { q: state.search.trim() });
     text.textContent = t('nothingFoundText');
@@ -2132,7 +2169,7 @@ function nextShowingsHtml() {
   const films = [...new Map([...byCinema.values()].map(r => [r.movie.id, r.movie])).values()];
   const page = !FOCUS_FILM && films.length === 1 ? filmPageHref(films[0]) : '';
   const title = near.length ? (isToday(state.date) ? t('nextToday') : t('nextNear', { day: dayLong(state.date) }))
-    : t(FOCUS_FILM ? 'nextFar' : 'nextFarSearch', { km: state.radiusKm, place: placeName(state.location) });
+    : t(FOCUS_FILM ? 'nextFar' : 'nextFarSearch', rangeText());
   return `
     <section id="nextShowings" class="bg-cinema-900 border border-cinema-800 rounded-2xl p-4 sm:p-6">
       <h2 class="text-base sm:text-lg font-bold text-white mb-2">${esc(title)}</h2>
@@ -2255,7 +2292,7 @@ function timelineRow(r, live) {
 }
 
 function renderTimeline({ today, rows, tomorrow }) {
-  const where = !state.location ? t(state.search.trim() ? 'inNL' : 'atYours') : state.radiusKm ? t('nearPlace', { km: state.radiusKm, place: placeName(state.location) }) : t('inNL');
+  const where = !state.location ? t(state.search.trim() ? 'inNL' : 'atYours') : state.radiusKm ? rangeText().near : t('inNL');
   const dayLabel = (DATE_OPTIONS.find(o => o.iso === state.date) || {}).fullLabel || state.date;
   const head = today
     ? `<h2 class="text-xl font-extrabold text-white tracking-tight">${esc(t('upNext'))}</h2><p class="hidden sm:block text-sm text-zinc-400 mt-0.5">${esc(t('upNextText', { where }))}</p>`
@@ -2727,7 +2764,9 @@ function openTheaterModal() {
   setMenu('');
   document.getElementById('theaterModal').classList.remove('hidden');
   document.getElementById('theaterSearchInput').value = '';
-  document.getElementById('modalInRangeOnly').parentElement.classList.toggle('hidden', !(state.location && state.radiusKm));
+  const inRangeOnly = document.getElementById('modalInRangeOnly').parentElement;
+  inRangeOnly.classList.toggle('hidden', !(state.location && state.radiusKm));
+  inRangeOnly.querySelector('span').textContent = state.radiusKm === TOWN_ONLY ? t('onlyTown', { place: townName(state.location) }) : t('onlyInRadius');
   renderTheaterModalList();
   document.getElementById('theaterSearchInput').focus();
 }
@@ -2957,7 +2996,7 @@ function renderSavedFilms() {
     const page = meta ? filmPageHref(film) : '';
     const text = !ready ? ''
       : rank === 0 ? `<span class="font-bold text-amber-300 tabular-nums">${esc(when(next))}</span> · <span class="text-zinc-200">${esc(next.cinema.name)}</span> · ${formatKm(distanceTo(next.cinema.id))}${more ? ` · ${esc(t('savedMore', { n: more }))}` : ''}`
-      : rank === 1 ? esc(t('savedFar', { km: state.radiusKm, cinema: next.cinema.name, where: [next.cinema.city, formatKm(distanceTo(next.cinema.id))].filter(Boolean).join(', '), when: when(next) }))
+      : rank === 1 ? esc(t('savedFar', { ...rangeText(), cinema: next.cinema.name, where: [next.cinema.city, formatKm(distanceTo(next.cinema.id))].filter(Boolean).join(', '), when: when(next) }))
       : esc(rank === 2 ? t('savedPlaces', { n: places }) : t('savedNone'));
     return `
       <div data-saved="${esc(film.id)}" class="flex items-center gap-3 py-2.5 border-t border-cinema-800">
@@ -3231,8 +3270,8 @@ function renderSharedShowing() {
 // =========================================================================
 async function applyUrlParams() {
   const params = new URLSearchParams(location.search);
-  const km = Number(params.get('km'));
-  if (params.has('km') && CONFIG.radiusSteps.includes(km)) state.radiusKm = km;
+  const km = params.get('km');
+  if (km) state.radiusKm = (km === 'alleen' ? TOWN_ONLY : validRadius(km)) ?? state.radiusKm;
   const place = params.get('plaats');
   const city = place && CITIES.find(c => c[0].toLowerCase() === place.toLowerCase());
   if (city && (!state.location || state.location.label !== city[0])) {
@@ -3490,6 +3529,7 @@ async function init() {
     const films = loadFilms();
     askDayEarly(state.date);
     await Promise.all([cinemasLoaded, films, applyUrlParams()]);
+    settleRadius();
     decideOwnStart();   // the address may name a place
     readSharedParams();
     // Few showings have English subtitles: near the visitor, today may well have none.
