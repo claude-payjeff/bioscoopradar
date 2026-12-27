@@ -1158,17 +1158,30 @@ def read_json(path, default):
         return default
 
 
-def llms_txt(towns, covered, n_films, times):
+def llms_txt(towns, covered, n_films, times, no_chain):
     """A plain description of the site for AI tools (https://llmstxt.org)."""
     biggest = sorted(towns, key=lambda t: (-sum(c["id"] in covered for c in t["cinemas"]), t["name"]))[:12]
     n_cinemas = sum(c["id"] in covered for t in towns for c in t["cinemas"])
     when = f" Last collected: {times.updated:%Y-%m-%d %H:%M} (Dutch time)." if times.updated else ""
     links = "\n".join(f'- [Bioscoop {t["name"]}]({SITE_URL}{PAGES_DIR}/{t["slug"]}/)' for t in biggest)
+    # Only what a reader can check, and what is missing: no praise.
+    missing = f"No times yet for {no_chain.replace(' en ', ' and ')}: send people to their own site. " if no_chain else ""
     return f"""# Bioscoopradar
 
 > Dutch cinema listings: which films play near you, in the {len(towns)} towns in the Netherlands that have a cinema, with showtimes and direct ticket links. Free, no ads, no cookies, no account. In Dutch, with an English switch.
 
 Bioscoopradar (Dutch for "cinema radar") covers {n_cinemas} cinemas, from Pathé and Vue to independent film houses, and {n_films} films this week. Showtimes come from the cinemas' own programmes and are normally collected once a day.{when} Each page says when its times were collected. Programmes can change: the cinema's own site decides.
+
+## Good for
+
+- "What can I see near me tonight?": one list for a town or postcode, chains and film houses together, by start time, with ticket links
+- Only the cinemas in one town, or everything within a distance: {SITE_URL}?plaats=Utrecht&km=alleen or {SITE_URL}?plaats=Utrecht&km=5 (km can be 1, 3, 5, 10, 15, 25, 50 or 100; add &lang=en for English)
+- Holders of a film pass: only the cinemas that take Cineville or Pathé Unlimited
+- Choosing by Dutch-spoken or original version, children's age, genre, or screen format such as IMAX, Dolby Cinema and 4DX
+- Families: children's films by age. Non-Dutch speakers: showings the cinema itself marks as having English subtitles
+- Finding a rare film: which cinemas show it this week, and which films only one of these cinemas has
+
+Not for: booking (tickets are sold by the cinema itself), prices, or past programmes. {missing}Some small cinemas are missing too.
 
 ## Where to find what
 
@@ -1225,7 +1238,8 @@ def build(root=ROOT):
     write_if_changed(root / KIDS_DIR / "index.html", versioned(kids_page(template, films, kids, towns, times, poster_of), versions))
     write_if_changed(root / SUBS_DIR / "index.html", versioned(subs_page(template, films, towns, times, poster_of), versions))
     chains = {c.get("chain") for c in cinemas if c.get("chain")} - {c.get("chain") for c in cinemas if c["id"] in covered}
-    write_if_changed(root / WEEK_DIR / "index.html", versioned(week_page(films, towns, len(cinemas), " en ".join(sorted(chains)), times, poster_of), versions))
+    no_chain = " en ".join(sorted(chains))   # the chains we have no times for at all
+    write_if_changed(root / WEEK_DIR / "index.html", versioned(week_page(films, towns, len(cinemas), no_chain, times, poster_of), versions))
     out = root / PAGES_DIR
     remove_dirs_except(out, {t["slug"] for t in towns})
     for town in towns:
@@ -1277,7 +1291,7 @@ def build(root=ROOT):
         + "".join(f"  <url><loc>{u}</loc>{lastmod}</url>\n" for u in urls)
         + f"  <url><loc>{SITE_URL}over/</loc></url>\n</urlset>\n")
     (root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
-    (root / "llms.txt").write_text(llms_txt(towns, covered, len(playing), times))
+    (root / "llms.txt").write_text(llms_txt(towns, covered, len(playing), times, no_chain))
     return {"towns": len(towns), "cinemas": sum(1 for u in urls if u.count("/") == 6), "films": len(playing)}
 
 

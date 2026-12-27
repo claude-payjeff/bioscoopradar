@@ -58,8 +58,15 @@ def test_sitemap_llms_and_home(tmp_path):
     assert "<lastmod>2026-12-19T16:36:07+01:00</lastmod>" in (site / "sitemap.xml").read_text()
     llms = (site / "llms.txt").read_text()
     assert llms.startswith("# Bioscoopradar") and "bioscoop/den-bosch/" in llms
+    assert "## Good for" in llms and "?plaats=Utrecht&km=alleen" in llms and "Not for: booking" in llms
     assert "ld-site" in (site / "index.html").read_text()
     assert "ld-site" not in (site / "bioscoop/oss/index.html").read_text()
+
+
+def test_llms_names_a_missing_chain_only_while_it_is_missing(tmp_path):
+    times = build_pages.Times(make_site(tmp_path), {})
+    assert "No times yet for Kinepolis: send" in build_pages.llms_txt([], set(), 0, times, "Kinepolis")
+    assert "No times yet" not in build_pages.llms_txt([], set(), 0, times, "")
 
 
 def test_the_description_counts_the_other_towns():

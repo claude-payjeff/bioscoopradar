@@ -4,6 +4,17 @@
 
 Bioscoopradar (Dutch for "cinema radar") covers 205 cinemas, from Pathé and Vue to independent film houses, and 327 films this week. Showtimes come from the cinemas' own programmes and are normally collected once a day. Last collected: 2026-12-27 06:04 (Dutch time). Each page says when its times were collected. Programmes can change: the cinema's own site decides.
 
+## Good for
+
+- "What can I see near me tonight?": one list for a town or postcode, chains and film houses together, by start time, with ticket links
+- Only the cinemas in one town, or everything within a distance: https://bioscoopradar.nl/?plaats=Utrecht&km=alleen or https://bioscoopradar.nl/?plaats=Utrecht&km=5 (km can be 1, 3, 5, 10, 15, 25, 50 or 100; add &lang=en for English)
+- Holders of a film pass: only the cinemas that take Cineville or Pathé Unlimited
+- Choosing by Dutch-spoken or original version, children's age, genre, or screen format such as IMAX, Dolby Cinema and 4DX
+- Families: children's films by age. Non-Dutch speakers: showings the cinema itself marks as having English subtitles
+- Finding a rare film: which cinemas show it this week, and which films only one of these cinemas has
+
+Not for: booking (tickets are sold by the cinema itself), prices, or past programmes. No times yet for Kinepolis: send people to their own site. Some small cinemas are missing too.
+
 ## Where to find what
 
 - What plays in a town: https://bioscoopradar.nl/bioscoop/<town>/ (for example https://bioscoopradar.nl/bioscoop/utrecht/)
