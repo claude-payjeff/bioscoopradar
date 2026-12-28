@@ -11,6 +11,16 @@
    "judged": "2026-12-23",
    "seen": "2026-12-23"
   },
+  "arthouse-avond-keuzefilm-the-cycle-of-love|the-cycle-of-love": {
+   "verdict": "unsure",
+   "titles": [
+    "The Cycle of Love",
+    "Arthouse Avond Keuzefilm: The Cycle of Love"
+   ],
+   "reason": "The second listing adds an 'Arthouse Avond Keuzefilm' event label, which may be a special screening format, and the description is unusable, so a person should check.",
+   "judged": "2026-12-28",
+   "seen": "2026-12-28"
+  },
   "bose-spiele-rimini-sparta|rimini": {
    "verdict": "different",
    "titles": [
@@ -61,6 +71,16 @@
    "judged": "2026-12-23",
    "seen": "2026-12-23"
   },
+  "king|king-boxer": {
+   "verdict": "different",
+   "titles": [
+    "King",
+    "King Boxer"
+   ],
+   "reason": "King (2026, 180 min, action thriller) and King Boxer (1972, 97 min, martial-arts film) are clearly different works.",
+   "judged": "2026-12-28",
+   "seen": "2026-12-28"
+  },
   "king|the-lord-of-the-rings-the-return-of-the-king-extended-edition": {
    "verdict": "different",
    "titles": [
@@ -100,6 +120,20 @@
    "reason": "Monster is a 2023 drama by Kore-eda, while Monster Mia is an animated family film with a different title and work.",
    "judged": "2026-12-23",
    "seen": "2026-12-23"
+  },
+  "spinoza|spinoza-laatst-vertoning": {
+   "verdict": "same",
+   "titles": [
+    "Spinoza",
+    "Spinoza - laatst vertoning"
+   ],
+   "reason": "The second title only adds the label 'laatst vertoning' (last showing) to the same title Spinoza.",
+   "judged": "2026-12-28",
+   "seen": "2026-12-28",
+   "merge": [
+    "spinoza-laatst-vertoning",
+    "spinoza"
+   ]
   },
   "the-lord-of-the-rings-the-return-of-the-king-extended-edition|the-return": {
    "verdict": "different",
@@ -147,6 +181,13 @@
    "in": 968,
    "out": 73,
    "usd": 0.000133
+  },
+  {
+   "date": "2026-12-28",
+   "pairs": 3,
+   "in": 1409,
+   "out": 604,
+   "usd": 0.000443
   }
  ]
 }
