@@ -11,6 +11,16 @@
    "judged": "2026-12-23",
    "seen": "2026-12-23"
   },
+  "a-little-gray-wolf-will-come|wolf": {
+   "verdict": "different",
+   "titles": [
+    "A Little Gray Wolf Will Come",
+    "Wolf"
+   ],
+   "reason": "Different works: a 2026 Russia documentary versus the 2013 Jim Taihuttu film Wolf, which only share a word.",
+   "judged": "2026-12-29",
+   "seen": "2026-12-29"
+  },
   "arthouse-avond-keuzefilm-the-cycle-of-love|the-cycle-of-love": {
    "verdict": "unsure",
    "titles": [
@@ -71,6 +81,20 @@
    "judged": "2026-12-23",
    "seen": "2026-12-23"
   },
+  "i-play-rocky|i-play-rocky-laatste-vertoning": {
+   "verdict": "same",
+   "titles": [
+    "I Play Rocky",
+    "I Play Rocky - laatste vertoning"
+   ],
+   "reason": "Same film; the second listing only adds the label 'laatste vertoning' to the same title.",
+   "judged": "2026-12-29",
+   "seen": "2026-12-29",
+   "merge": [
+    "i-play-rocky-laatste-vertoning",
+    "i-play-rocky"
+   ]
+  },
   "king|king-boxer": {
    "verdict": "different",
    "titles": [
@@ -121,6 +145,16 @@
    "judged": "2026-12-23",
    "seen": "2026-12-23"
   },
+  "my-heart-is-that-eternal-rose|rose": {
+   "verdict": "different",
+   "titles": [
+    "Rose",
+    "My Heart Is That Eternal Rose"
+   ],
+   "reason": "Different works: the 2026 film Rose with Sandra Hüller and the 1989 film My Heart Is That Eternal Rose have different plots and share only a word.",
+   "judged": "2026-12-29",
+   "seen": "2026-12-29"
+  },
   "spinoza|spinoza-laatst-vertoning": {
    "verdict": "same",
    "titles": [
@@ -133,6 +167,34 @@
    "merge": [
     "spinoza-laatst-vertoning",
     "spinoza"
+   ]
+  },
+  "spinoza|spinoza-laatste-vertoning": {
+   "verdict": "same",
+   "titles": [
+    "Spinoza",
+    "Spinoza - laatste vertoning"
+   ],
+   "reason": "Same film; the second listing only adds the label 'laatste vertoning' to the same title.",
+   "judged": "2026-12-29",
+   "seen": "2026-12-29",
+   "merge": [
+    "spinoza-laatste-vertoning",
+    "spinoza"
+   ]
+  },
+  "the-cycle-of-love|the-cycle-of-love-laatste-vertoning": {
+   "verdict": "same",
+   "titles": [
+    "The Cycle of Love",
+    "The Cycle of Love - laatste vertoning"
+   ],
+   "reason": "Same film; the second listing only adds the label 'laatste vertoning' to the same title.",
+   "judged": "2026-12-29",
+   "seen": "2026-12-29",
+   "merge": [
+    "the-cycle-of-love-laatste-vertoning",
+    "the-cycle-of-love"
    ]
   },
   "the-lord-of-the-rings-the-return-of-the-king-extended-edition|the-return": {
@@ -158,6 +220,16 @@
     "the-seventh-seal-digitale-restauratie",
     "the-seventh-seal"
    ]
+  },
+  "wolf|wolf-s-hole": {
+   "verdict": "different",
+   "titles": [
+    "Wolf's Hole",
+    "Wolf"
+   ],
+   "reason": "Different works: Wolf's Hole (1987, ski camp story) and Wolf (2013, Jim Taihuttu) share only a word.",
+   "judged": "2026-12-29",
+   "seen": "2026-12-29"
   }
  },
  "usage": [
@@ -188,6 +260,13 @@
    "in": 1409,
    "out": 604,
    "usd": 0.000443
+  },
+  {
+   "date": "2026-12-29",
+   "pairs": 6,
+   "in": 2005,
+   "out": 632,
+   "usd": 0.000517
   }
  ]
 }
