@@ -46,9 +46,14 @@
      "date": "2026-12-28",
      "parsed": 50,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 51,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/amphion.py"
   },
@@ -98,9 +103,14 @@
      "date": "2026-12-28",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/ticketunie.py"
   },
@@ -150,9 +160,14 @@
      "date": "2026-12-28",
      "parsed": 6,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 6,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/roden.py"
   },
@@ -202,9 +217,14 @@
      "date": "2026-12-28",
      "parsed": 30,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 44,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/texel.py"
   },
@@ -254,9 +274,14 @@
      "date": "2026-12-28",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/zevenskoop.py"
   },
@@ -306,9 +331,14 @@
      "date": "2026-12-28",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/ticketunie.py"
   },
@@ -358,9 +388,14 @@
      "date": "2026-12-28",
      "parsed": 2,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -410,9 +445,14 @@
      "date": "2026-12-28",
      "parsed": 21,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 16,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/meerpaal.py"
   },
@@ -462,9 +502,14 @@
      "date": "2026-12-28",
      "parsed": 153,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 268,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/nieuwekolk.py"
   },
@@ -514,9 +559,14 @@
      "date": "2026-12-28",
      "parsed": 13,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 13,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/itix.py"
   },
@@ -566,9 +616,14 @@
      "date": "2026-12-28",
      "parsed": 19,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 19,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/eci.py"
   },
@@ -618,9 +673,14 @@
      "date": "2026-12-28",
      "parsed": 39,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 39,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/cameo.py"
   },
@@ -670,10 +730,15 @@
      "date": "2026-12-28",
      "parsed": 27,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 0,
+     "error": "bot check: the site answered with a challenge page; HTTPError: 403 Client Error: Forbidden for url: https://www.plt.nl/filmhuisdespiegel"
     }
    ],
    "lastOk": "2026-12-28",
-   "problemSince": null,
+   "problemSince": "2026-12-29",
    "module": "scraper/adapters/indie/despiegel.py"
   },
   "filmhuis-de-zwarte-doos-eindhoven": {
@@ -722,9 +787,14 @@
      "date": "2026-12-28",
      "parsed": 24,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 24,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/zwartedoos.py"
   },
@@ -774,9 +844,14 @@
      "date": "2026-12-28",
      "parsed": 16,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 16,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/dieren.py"
   },
@@ -826,9 +901,14 @@
      "date": "2026-12-28",
      "parsed": 86,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 94,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/filmhuisgouda.py"
   },
@@ -878,9 +958,14 @@
      "date": "2026-12-28",
      "parsed": 25,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 24,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/hetdoek.py"
   },
@@ -930,9 +1015,14 @@
      "date": "2026-12-28",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/cpunt.py"
   },
@@ -982,9 +1072,14 @@
      "date": "2026-12-28",
      "parsed": 28,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 28,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/nienoord.py"
   },
@@ -1034,9 +1129,14 @@
      "date": "2026-12-28",
      "parsed": 12,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 12,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/oldenzaal.py"
   },
@@ -1086,9 +1186,14 @@
      "date": "2026-12-28",
      "parsed": 10,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 10,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/oosterbeek.py"
   },
@@ -1138,9 +1243,14 @@
      "date": "2026-12-28",
      "parsed": 49,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 47,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/forumsittard.py"
   },
@@ -1190,9 +1300,14 @@
      "date": "2026-12-28",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/veur.py"
   },
@@ -1242,9 +1357,14 @@
      "date": "2026-12-28",
      "parsed": 22,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 22,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/lingefilm.py"
   },
@@ -1292,6 +1412,11 @@
     },
     {
      "date": "2026-12-28",
+     "parsed": 0,
+     "error": "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
+    },
+    {
+     "date": "2026-12-29",
      "parsed": 0,
      "error": "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
     }
@@ -1346,9 +1471,14 @@
      "date": "2026-12-28",
      "parsed": 72,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 68,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/omniversum.py"
   },
@@ -1398,9 +1528,14 @@
      "date": "2026-12-28",
      "parsed": 119,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 103,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/quatro.py"
   },
@@ -1450,9 +1585,14 @@
      "date": "2026-12-28",
      "parsed": 12,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 11,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/rkzbios.py"
   },
@@ -1502,9 +1642,14 @@
      "date": "2026-12-28",
      "parsed": 10,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 10,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/scagon.py"
   },
@@ -1554,9 +1699,14 @@
      "date": "2026-12-28",
      "parsed": 63,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 60,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/castellum.py"
   },
@@ -1606,9 +1756,14 @@
      "date": "2026-12-28",
      "parsed": 9,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/ticketunie.py"
   },
@@ -1658,9 +1813,14 @@
      "date": "2026-12-28",
      "parsed": 15,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 14,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/hofnar.py"
   },
@@ -1710,9 +1870,14 @@
      "date": "2026-12-28",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -1762,9 +1927,14 @@
      "date": "2026-12-28",
      "parsed": 22,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 21,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/demuze.py"
   },
@@ -1814,9 +1984,14 @@
      "date": "2026-12-28",
      "parsed": 2,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/decirkel.py"
   },
@@ -1866,9 +2041,14 @@
      "date": "2026-12-28",
      "parsed": 0,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 2,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -1918,9 +2098,14 @@
      "date": "2026-12-28",
      "parsed": 30,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 30,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/itix.py"
   },
@@ -1970,9 +2155,14 @@
      "date": "2026-12-28",
      "parsed": 0,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -2022,9 +2212,14 @@
      "date": "2026-12-28",
      "parsed": 0,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 0,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/ventilator.py"
   },
@@ -2074,9 +2269,14 @@
      "date": "2026-12-28",
      "parsed": 44,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 40,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -2126,9 +2326,14 @@
      "date": "2026-12-28",
      "parsed": 87,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 211,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/cinecitta.py"
   },
@@ -2173,9 +2378,14 @@
      "date": "2026-12-28",
      "parsed": 8,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 8,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/activetickets.py"
   },
@@ -2220,9 +2430,14 @@
      "date": "2026-12-28",
      "parsed": 19,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 16,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/koornbeurs.py"
   },
@@ -2267,9 +2482,14 @@
      "date": "2026-12-28",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/molenberg.py"
   },
@@ -2314,9 +2534,14 @@
      "date": "2026-12-28",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/ruchte.py"
   },
@@ -2361,9 +2586,14 @@
      "date": "2026-12-28",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/deweijer.py"
   },
@@ -2408,9 +2638,14 @@
      "date": "2026-12-28",
      "parsed": 2,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 2,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/dru.py"
   },
@@ -2455,9 +2690,14 @@
      "date": "2026-12-28",
      "parsed": 3,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/depul.py"
   },
@@ -2502,9 +2742,14 @@
      "date": "2026-12-28",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/denekamp.py"
   },
@@ -2549,9 +2794,14 @@
      "date": "2026-12-28",
      "parsed": 36,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 36,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/stager.py"
   },
@@ -2596,9 +2846,14 @@
      "date": "2026-12-28",
      "parsed": 45,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 60,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/fulco.py"
   },
@@ -2643,9 +2898,14 @@
      "date": "2026-12-28",
      "parsed": 6,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 6,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/postkantoor.py"
   },
@@ -2690,9 +2950,14 @@
      "date": "2026-12-28",
      "parsed": 9,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 9,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/stager.py"
   },
@@ -2737,9 +3002,14 @@
      "date": "2026-12-28",
      "parsed": 6,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 6,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/kappen.py"
   },
@@ -2784,9 +3054,14 @@
      "date": "2026-12-28",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/kattendans.py"
   },
@@ -2831,9 +3106,14 @@
      "date": "2026-12-28",
      "parsed": 4,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 4,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/activetickets.py"
   },
@@ -2878,9 +3158,14 @@
      "date": "2026-12-28",
      "parsed": 4,
      "error": ""
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 4,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-28",
+   "lastOk": "2026-12-29",
    "problemSince": null,
    "module": "scraper/adapters/indie/stager.py"
   }
@@ -2896,5 +3181,5 @@
    "usual": 0
   }
  ],
- "updatedAt": "2026-12-28T05:05:47+00:00"
+ "updatedAt": "2026-12-29T05:41:07+00:00"
 }
