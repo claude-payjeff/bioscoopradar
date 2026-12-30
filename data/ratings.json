@@ -13,12 +13,6 @@
    "metacritic": 97,
    "rt": 100
   },
-  "13-going-on-30": {
-   "imdbId": "tt0337563",
-   "imdb": 6.4,
-   "metacritic": 57,
-   "rt": 65
-  },
   "3-women": {
    "imdbId": "tt0075612",
    "imdb": 7.7,
@@ -49,12 +43,6 @@
    "imdb": 7.8,
    "metacritic": 55,
    "rt": 71
-  },
-  "aftersun": {
-   "imdbId": "tt19770238",
-   "imdb": 7.6,
-   "metacritic": 95,
-   "rt": 96
   },
   "ali-angst-essen-seele-auf": {
    "imdbId": "tt0071141",
@@ -148,23 +136,11 @@
    "metacritic": 75,
    "rt": 96
   },
-  "city-of-god": {
-   "imdbId": "tt0317248",
-   "imdb": 8.6,
-   "metacritic": 79,
-   "rt": 91
-  },
   "club-kid": {
    "imdbId": "tt38058097",
    "imdb": 8.1,
    "metacritic": 84,
    "rt": 98
-  },
-  "control": {
-   "imdbId": "tt0421082",
-   "imdb": 7.6,
-   "metacritic": 78,
-   "rt": 88
   },
   "corpo-celeste": {
    "imdbId": "tt1886502",
@@ -177,6 +153,11 @@
    "imdb": 7.3,
    "metacritic": 77,
    "rt": 96
+  },
+  "daisies": {
+   "imdbId": "tt0060959",
+   "imdb": 7.3,
+   "rt": 89
   },
   "damnation": {
    "imdbId": "tt3345206",
@@ -298,12 +279,6 @@
    "metacritic": 90,
    "rt": 93
   },
-  "festen": {
-   "imdbId": "tt0154420",
-   "imdb": 8.0,
-   "metacritic": 82,
-   "rt": 91
-  },
   "fjord": {
    "imdbId": "tt35410859",
    "imdb": 7.4,
@@ -313,6 +288,10 @@
   "flesh-and-fuel": {
    "imdbId": "tt35495082",
    "imdb": 5.2
+  },
+  "four-journeys": {
+   "imdbId": "tt13155788",
+   "imdb": 7.3
   },
   "get-carter": {
    "imdbId": "tt0067128",
@@ -346,6 +325,10 @@
    "metacritic": 66,
    "rt": 84
   },
+  "hen": {
+   "imdbId": "tt29283995",
+   "rt": 100
+  },
   "het-lied-van-de-zee": {
    "imdbId": "tt1865505",
    "imdb": 8.0,
@@ -371,6 +354,11 @@
    "imdb": 8.3,
    "metacritic": 70,
    "rt": 96
+  },
+  "il-decameron": {
+   "imdbId": "tt0065622",
+   "imdb": 7.0,
+   "rt": 83
   },
   "im-keller": {
    "imdbId": "tt3962828",
@@ -485,6 +473,12 @@
    "metacritic": 79,
    "rt": 93
   },
+  "lords-of-dogtown": {
+   "imdbId": "tt0355702",
+   "imdb": 7.1,
+   "metacritic": 56,
+   "rt": 55
+  },
   "love-actually": {
    "imdbId": "tt0314331",
    "imdb": 7.5,
@@ -494,12 +488,6 @@
   "magische-jungle": {
    "imdbId": "tt29344898",
    "imdb": 7.1
-  },
-  "manchester-by-the-sea": {
-   "imdbId": "tt4034228",
-   "imdb": 7.8,
-   "metacritic": 96,
-   "rt": 96
   },
   "marie-antoinette": {
    "imdbId": "tt0422720",
@@ -574,6 +562,12 @@
    "metacritic": 87,
    "rt": 100
   },
+  "murder-by-death": {
+   "imdbId": "tt0074937",
+   "imdb": 7.2,
+   "metacritic": 59,
+   "rt": 61
+  },
   "my-generation": {
    "imdbId": "tt6264954",
    "imdb": 7.1,
@@ -622,6 +616,10 @@
    "metacritic": 77,
    "rt": 93
   },
+  "opname": {
+   "imdbId": "tt0079674",
+   "imdb": 8.1
+  },
   "orlando": {
    "imdbId": "tt0107756",
    "imdb": 7.1,
@@ -643,12 +641,6 @@
    "imdb": 7.0,
    "metacritic": 79,
    "rt": 87
-  },
-  "paradies-hoffnung": {
-   "imdbId": "tt2371834",
-   "imdb": 6.7,
-   "metacritic": 78,
-   "rt": 88
   },
   "parasite": {
    "imdbId": "tt6751668",
@@ -680,12 +672,6 @@
    "metacritic": 86,
    "rt": 91
   },
-  "point-break": {
-   "imdbId": "tt0102685",
-   "imdb": 7.3,
-   "metacritic": 60,
-   "rt": 69
-  },
   "primetime": {
    "imdbId": "tt34206385",
    "imdb": 7.0,
@@ -707,6 +693,12 @@
    "imdb": 7.5,
    "metacritic": 88,
    "rt": 95
+  },
+  "roter-himmel": {
+   "imdbId": "tt26440619",
+   "imdb": 7.0,
+   "metacritic": 82,
+   "rt": 91
   },
   "satantango": {
    "imdbId": "tt0111341",
@@ -762,12 +754,6 @@
    "imdb": 7.3,
    "rt": 100
   },
-  "still-alice": {
-   "imdbId": "tt3316960",
-   "imdb": 7.5,
-   "metacritic": 72,
-   "rt": 85
-  },
   "strange-days": {
    "imdbId": "tt0114558",
    "imdb": 7.2,
@@ -816,6 +802,12 @@
    "metacritic": 60,
    "rt": 72
   },
+  "the-cabin-in-the-woods": {
+   "imdbId": "tt1259521",
+   "imdb": 7.0,
+   "metacritic": 72,
+   "rt": 92
+  },
   "the-cat-in-the-hat": {
    "imdbId": "tt2321555",
    "imdb": 6.5,
@@ -843,34 +835,11 @@
    "metacritic": 68,
    "rt": 55
   },
-  "the-godfather": {
-   "imdbId": "tt0068646",
-   "imdb": 9.2,
-   "metacritic": 100,
-   "rt": 97
-  },
-  "the-godfather-part-ii": {
-   "imdbId": "tt0071562",
-   "imdb": 9.0,
-   "metacritic": 90,
-   "rt": 96
-  },
-  "the-godfather-part-iii": {
-   "imdbId": "tt0099674",
-   "imdb": 7.5,
-   "metacritic": 60,
-   "rt": 68
-  },
   "the-good-the-bad-and-the-ugly": {
    "imdbId": "tt0060196",
    "imdb": 8.8,
    "metacritic": 90,
    "rt": 99
-  },
-  "the-great-escaper": {
-   "imdbId": "tt14124080",
-   "imdb": 7.0,
-   "metacritic": 71
   },
   "the-holdovers": {
    "imdbId": "tt14849194",
@@ -878,32 +847,22 @@
    "metacritic": 82,
    "rt": 97
   },
+  "the-howling": {
+   "imdbId": "tt0082533",
+   "imdb": 6.5,
+   "metacritic": 68,
+   "rt": 77
+  },
   "the-hunger-games-sunrise-on-the-reaping": {
    "imdbId": "tt32558705",
    "imdb": 7.6,
    "metacritic": 56,
    "rt": 67
   },
-  "the-ice-storm": {
-   "imdbId": "tt0119349",
-   "imdb": 7.3,
-   "metacritic": 72,
-   "rt": 86
-  },
-  "the-incomer": {
-   "imdbId": "tt36980182",
-   "rt": 95
-  },
   "the-italian-job": {
    "imdbId": "tt0064505",
    "imdb": 7.2,
    "metacritic": 70,
-   "rt": 86
-  },
-  "the-last-emperor": {
-   "imdbId": "tt0093389",
-   "imdb": 7.7,
-   "metacritic": 76,
    "rt": 86
   },
   "the-lighthouse": {
@@ -998,12 +957,6 @@
    "metacritic": 85,
    "rt": 86
   },
-  "the-witch": {
-   "imdbId": "tt4263482",
-   "imdb": 7.0,
-   "metacritic": 84,
-   "rt": 91
-  },
   "the-year-of-the-ghost": {
    "imdbId": "tt51734028",
    "imdb": 8.3
@@ -1017,17 +970,16 @@
    "imdbId": "tt42053546",
    "imdb": 8.1
   },
+  "to-hold-a-mountain": {
+   "imdbId": "tt39150043",
+   "imdb": 7.7,
+   "rt": 95
+  },
   "to-wong-foo-thanks-for-everything-julie-newmar": {
    "imdbId": "tt0114682",
    "imdb": 6.9,
    "metacritic": 60,
    "rt": 49
-  },
-  "tommy": {
-   "imdbId": "tt0073812",
-   "imdb": 6.6,
-   "metacritic": 66,
-   "rt": 71
   },
   "trainspotting": {
    "imdbId": "tt0117951",
@@ -1107,11 +1059,6 @@
    "metacritic": 88,
    "rt": 97
   },
-  "winter-light": {
-   "imdbId": "tt0057358",
-   "imdb": 8.0,
-   "rt": 80
-  },
   "wolf": {
    "imdbId": "tt2504404",
    "imdb": 7.3,
@@ -1172,16 +1119,6 @@
    },
    "checked": "2026-12-20"
   },
-  "13goingon30|2004": {
-   "match": {
-    "imdbId": "tt0337563",
-    "imdb": 6.4,
-    "metacritic": 57,
-    "rt": 65
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
   "2ailearasinda|2026": {
    "match": {
     "imdbId": "tt43350807"
@@ -1225,15 +1162,6 @@
    },
    "checked": "2026-12-26",
    "search": 3
-  },
-  "aftersun|2022": {
-   "match": {
-    "imdbId": "tt19770238",
-    "imdb": 7.6,
-    "metacritic": 95,
-    "rt": 96
-   },
-   "checked": "2026-12-20"
   },
   "aliangstessenseeleauf|1974": {
    "match": {
@@ -1299,11 +1227,6 @@
   "arewealone|2026": {
    "match": null,
    "checked": "2026-12-26",
-   "search": 3
-  },
-  "arrietty|2010": {
-   "match": null,
-   "checked": "2026-12-29",
    "search": 3
   },
   "asitisinheaven|2004": {
@@ -1372,11 +1295,6 @@
     "metacritic": 73
    },
    "checked": "2026-12-25",
-   "search": 3
-  },
-  "becoming|2025": {
-   "match": null,
-   "checked": "2026-12-27",
    "search": 3
   },
   "behemoth|2026": {
@@ -1461,13 +1379,6 @@
    "checked": "2026-12-29",
    "search": 3
   },
-  "btsworldtourariranginjakartaliveviewing|2026": {
-   "match": {
-    "imdbId": "tt50488328"
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
   "buddhaslostchildren|2006": {
    "match": {
     "imdbId": "tt0829118",
@@ -1492,6 +1403,16 @@
     "rt": 91
    },
    "checked": "2026-12-27",
+   "search": 3
+  },
+  "cabininthewoods|2011": {
+   "match": {
+    "imdbId": "tt1259521",
+    "imdb": 7.0,
+    "metacritic": 72,
+    "rt": 92
+   },
+   "checked": "2026-12-30",
    "search": 3
   },
   "camembert|2026": {
@@ -1561,17 +1482,6 @@
    "checked": "2026-12-29",
    "search": 3
   },
-  "cityofgod|2002": {
-   "match": {
-    "imdbId": "tt0317248",
-    "imdb": 8.6,
-    "metacritic": 79,
-    "rt": 91
-   },
-   "checked": "2026-12-22",
-   "search": 3,
-   "via": "tmdb"
-  },
   "clubkid|2026": {
    "match": {
     "imdbId": "tt38058097",
@@ -1589,16 +1499,6 @@
     "rt": 84
    },
    "checked": "2026-12-29",
-   "search": 3
-  },
-  "control|2007": {
-   "match": {
-    "imdbId": "tt0421082",
-    "imdb": 7.6,
-    "metacritic": 78,
-    "rt": 88
-   },
-   "checked": "2026-12-22",
    "search": 3
   },
   "corpoceleste|2011": {
@@ -1641,6 +1541,15 @@
    },
    "checked": "2026-12-20"
   },
+  "daisies|1966": {
+   "match": {
+    "imdbId": "tt0060959",
+    "imdb": 7.3,
+    "rt": 89
+   },
+   "checked": "2026-12-30",
+   "search": 3
+  },
   "damnation|2014": {
    "match": {
     "imdbId": "tt3345206",
@@ -1657,6 +1566,16 @@
    },
    "checked": "2026-12-20",
    "search": 2
+  },
+  "decameron|1971": {
+   "match": {
+    "imdbId": "tt0065622",
+    "imdb": 7.0,
+    "rt": 83
+   },
+   "checked": "2026-12-30",
+   "search": 3,
+   "via": "tmdb"
   },
   "devils|1971": {
    "match": {
@@ -1809,11 +1728,6 @@
    "checked": "2026-12-21",
    "search": 3
   },
-  "fantasia2000|2026": {
-   "match": null,
-   "checked": "2026-12-27",
-   "search": 3
-  },
   "fantasticmrfox|2009": {
    "match": {
     "imdbId": "tt0432283",
@@ -1847,16 +1761,10 @@
    "checked": "2026-12-27",
    "search": 3
   },
-  "festen|1998": {
-   "match": {
-    "imdbId": "tt0154420",
-    "imdb": 8.0,
-    "metacritic": 82,
-    "rt": 91
-   },
-   "checked": "2026-12-22",
-   "search": 3,
-   "via": "tmdb"
+  "filmcollegeenniomorriconedaysofheaven|1978": {
+   "match": null,
+   "checked": "2026-12-30",
+   "search": 3
   },
   "filmlecturethroughaglassdarklythelifeandfilmsofingmarbergman|2026": {
    "match": null,
@@ -1898,6 +1806,14 @@
    },
    "checked": "2026-12-20"
   },
+  "fourjourneys|2021": {
+   "match": {
+    "imdbId": "tt13155788",
+    "imdb": 7.3
+   },
+   "checked": "2026-12-30",
+   "search": 3
+  },
   "gaulleliberte|2026": {
    "match": {
     "imdbId": "tt35856133",
@@ -1934,36 +1850,6 @@
    },
    "checked": "2026-12-20"
   },
-  "godfatherpartiii|1990": {
-   "match": {
-    "imdbId": "tt0099674",
-    "imdb": 7.5,
-    "metacritic": 60,
-    "rt": 68
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
-  "godfatherpartii|1974": {
-   "match": {
-    "imdbId": "tt0071562",
-    "imdb": 9.0,
-    "metacritic": 90,
-    "rt": 96
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
-  "godfather|1972": {
-   "match": {
-    "imdbId": "tt0068646",
-    "imdb": 9.2,
-    "metacritic": 100,
-    "rt": 97
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
   "godzillaminuszero|2026": {
    "match": {
     "imdbId": "tt34384661",
@@ -1978,14 +1864,6 @@
     "imdb": 8.8,
     "metacritic": 90,
     "rt": 99
-   },
-   "checked": "2026-12-20"
-  },
-  "greatescaper|2024": {
-   "match": {
-    "imdbId": "tt14124080",
-    "imdb": 7.0,
-    "metacritic": 71
    },
    "checked": "2026-12-20"
   },
@@ -2048,6 +1926,14 @@
    "checked": "2026-12-22",
    "search": 3
   },
+  "hen|2025": {
+   "match": {
+    "imdbId": "tt29283995",
+    "rt": 100
+   },
+   "checked": "2026-12-30",
+   "search": 3
+  },
   "hexed|2026": {
    "match": {
     "imdbId": "tt38077943",
@@ -2072,6 +1958,16 @@
     "rt": 66
    },
    "checked": "2026-12-20"
+  },
+  "howling|1981": {
+   "match": {
+    "imdbId": "tt0082533",
+    "imdb": 6.5,
+    "metacritic": 68,
+    "rt": 77
+   },
+   "checked": "2026-12-30",
+   "search": 3
   },
   "howtorobabank|2026": {
    "match": {
@@ -2098,15 +1994,6 @@
    "checked": "2026-12-21",
    "search": 3,
    "via": "tmdb"
-  },
-  "icestorm|1997": {
-   "match": {
-    "imdbId": "tt0119349",
-    "imdb": 7.3,
-    "metacritic": 72,
-    "rt": 86
-   },
-   "checked": "2026-12-20"
   },
   "imkeller|2014": {
    "match": {
@@ -2135,14 +2022,6 @@
     "rt": 91
    },
    "checked": "2026-12-20"
-  },
-  "incomer|2026": {
-   "match": {
-    "imdbId": "tt36980182",
-    "rt": 95
-   },
-   "checked": "2026-12-22",
-   "search": 3
   },
   "indiasong|1974": {
    "match": {
@@ -2336,16 +2215,6 @@
    "search": 3,
    "via": "tmdb"
   },
-  "lastemperor|1987": {
-   "match": {
-    "imdbId": "tt0093389",
-    "imdb": 7.7,
-    "metacritic": 76,
-    "rt": 86
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
   "leviathan|2014": {
    "match": {
     "imdbId": "tt2802154",
@@ -2429,6 +2298,16 @@
    "checked": "2026-12-28",
    "search": 3
   },
+  "lordsofdogtown|2005": {
+   "match": {
+    "imdbId": "tt0355702",
+    "imdb": 7.1,
+    "metacritic": 56,
+    "rt": 55
+   },
+   "checked": "2026-12-30",
+   "search": 3
+  },
   "loveactually|2003": {
    "match": {
     "imdbId": "tt0314331",
@@ -2467,16 +2346,6 @@
     "imdb": 7.9
    },
    "checked": "2026-12-20"
-  },
-  "manchesterbythesea|2016": {
-   "match": {
-    "imdbId": "tt4034228",
-    "imdb": 7.8,
-    "metacritic": 96,
-    "rt": 96
-   },
-   "checked": "2026-12-22",
-   "search": 3
   },
   "manwhowouldbeking|1975": {
    "match": {
@@ -2618,6 +2487,16 @@
    },
    "checked": "2026-12-20"
   },
+  "murderbydeath|1976": {
+   "match": {
+    "imdbId": "tt0074937",
+    "imdb": 7.2,
+    "metacritic": 59,
+    "rt": 61
+   },
+   "checked": "2026-12-30",
+   "search": 3
+  },
   "mygeneration|2018": {
    "match": {
     "imdbId": "tt6264954",
@@ -2740,6 +2619,14 @@
    },
    "checked": "2026-12-20"
   },
+  "opname|1979": {
+   "match": {
+    "imdbId": "tt0079674",
+    "imdb": 8.1
+   },
+   "checked": "2026-12-30",
+   "search": 3
+  },
   "orlando|1992": {
    "match": {
     "imdbId": "tt0107756",
@@ -2774,17 +2661,6 @@
     "rt": 87
    },
    "checked": "2026-12-20"
-  },
-  "paradieshoffnung|2013": {
-   "match": {
-    "imdbId": "tt2371834",
-    "imdb": 6.7,
-    "metacritic": 78,
-    "rt": 88
-   },
-   "checked": "2026-12-21",
-   "search": 3,
-   "via": "tmdb"
   },
   "parasite|2019": {
    "match": {
@@ -2837,17 +2713,8 @@
   },
   "peuterfilmpretindekerstvakantie|2026": {
    "match": null,
-   "checked": "2026-12-23",
+   "checked": "2026-12-30",
    "search": 3
-  },
-  "pointbreak|1991": {
-   "match": {
-    "imdbId": "tt0102685",
-    "imdb": 7.3,
-    "metacritic": 60,
-    "rt": 69
-   },
-   "checked": "2026-12-20"
   },
   "primetime|2026": {
    "match": {
@@ -2916,6 +2783,17 @@
    },
    "checked": "2026-12-20",
    "search": 2
+  },
+  "roterhimmel|2023": {
+   "match": {
+    "imdbId": "tt26440619",
+    "imdb": 7.0,
+    "metacritic": 82,
+    "rt": 91
+   },
+   "checked": "2026-12-30",
+   "search": 3,
+   "via": "tmdb"
   },
   "royalballetandoperadenotenkraker|2026": {
    "match": null,
@@ -3003,7 +2881,7 @@
   },
   "silencetystnaden|1963": {
    "match": null,
-   "checked": "2026-12-23",
+   "checked": "2026-12-30",
    "search": 3
   },
   "singinintherain|1952": {
@@ -3076,16 +2954,6 @@
    "checked": "2026-12-28",
    "search": 3
   },
-  "stillalice|2014": {
-   "match": {
-    "imdbId": "tt3316960",
-    "imdb": 7.5,
-    "metacritic": 72,
-    "rt": 85
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
   "strangedays|1995": {
    "match": {
     "imdbId": "tt0114558",
@@ -3094,11 +2962,6 @@
     "rt": 70
    },
    "checked": "2026-12-20"
-  },
-  "streamingdiensteneenvloekofzegenvoordefilmindustrie|2026": {
-   "match": null,
-   "checked": "2026-12-28",
-   "search": 3
   },
   "summerwithmonika|1953": {
    "match": {
@@ -3173,14 +3036,13 @@
    },
    "checked": "2026-12-20"
   },
-  "tommy|1975": {
+  "toholdamountain|2026": {
    "match": {
-    "imdbId": "tt0073812",
-    "imdb": 6.6,
-    "metacritic": 66,
-    "rt": 71
+    "imdbId": "tt39150043",
+    "imdb": 7.7,
+    "rt": 95
    },
-   "checked": "2026-12-22",
+   "checked": "2026-12-30",
    "search": 3
   },
   "towongfoothanksforeverythingjulienewmar|1995": {
@@ -3414,25 +3276,6 @@
     "rt": 97
    },
    "checked": "2026-12-20"
-  },
-  "winterlight|1963": {
-   "match": {
-    "imdbId": "tt0057358",
-    "imdb": 8.0,
-    "rt": 80
-   },
-   "checked": "2026-12-22",
-   "search": 3
-  },
-  "witch|2015": {
-   "match": {
-    "imdbId": "tt4263482",
-    "imdb": 7.0,
-    "metacritic": 84,
-    "rt": 91
-   },
-   "checked": "2026-12-21",
-   "search": 3
   },
   "wolfshole|1987": {
    "match": {

@@ -3,7 +3,6 @@
  "films": {
   "101-dalmatiers": "en",
   "12-angry-men": "en",
-  "13-going-on-30": "en",
   "2-aile-arasinda": "tr",
   "3-women": "en",
   "500-miles": "en",
@@ -12,7 +11,6 @@
   "a-little-gray-wolf-will-come": "hr",
   "a-talent-for-murder": "en",
   "about-time": "en",
-  "aftersun": "en",
   "ali-angst-essen-seele-auf": "de",
   "all-of-a-sudden": "ja",
   "amarga-navidad": "es",
@@ -25,7 +23,6 @@
   "avengers-doomsday": "en",
   "back-to-the-future": "en",
   "backbeat": "en",
-  "becoming": "ja",
   "behemoth": "en",
   "big-fish": "en",
   "billy-preston-that-s-the-way-god-planned-it": "en",
@@ -33,7 +30,6 @@
   "bose-spiele-rimini-sparta": "de",
   "bottle-rocket": "en",
   "bride-of-frankenstein": "en",
-  "bts-world-tour-arirang-in-jakarta-live-viewing": "ko",
   "buddha-s-lost-children": "en",
   "buddy": "en",
   "cabaret": "en",
@@ -42,11 +38,10 @@
   "catch-me-if-you-can": "en",
   "chateau-moordland": "nl",
   "circus-royal": "nl",
-  "city-of-god": "pt",
   "club-kid": "en",
-  "control": "en",
   "corpo-celeste": "it",
   "coyote-vs-acme": "en",
+  "daisies": "cs",
   "damnation": "en",
   "de-eerste-zone": "nl",
   "de-gaulle-liberte": "fr",
@@ -74,10 +69,10 @@
   "fantastic-mr-fox": "en",
   "fargo": "en",
   "fatherland": "en",
-  "festen": "da",
   "fjord": "ro",
   "flesh-and-fuel": "fr",
   "foret-ivre": "fr",
+  "four-journeys": "zh",
   "george-michael-the-faith-tour": "en",
   "get-carter": "en",
   "ghost-dog-the-way-of-the-samurai": "en",
@@ -85,12 +80,14 @@
   "hadoota": "ar",
   "hamnet": "en",
   "heart-of-the-beast": "en",
+  "hen": "el",
   "het-geheim-van-hotel-new-york": "nl",
   "het-lied-van-de-zee": "en",
   "home-alone": "en",
   "how-to-rob-a-bank": "en",
   "i-play-rocky": "en",
   "i-swear": "en",
+  "il-decameron": "it",
   "im-keller": "de",
   "in-bloom": "en",
   "in-the-mood-for-love": "cn",
@@ -116,9 +113,9 @@
   "les-uns-et-les-autres": "fr",
   "leviathan": "ru",
   "lola-rennt": "de",
+  "lords-of-dogtown": "en",
   "love-actually": "en",
   "magische-jungle": "lv",
-  "manchester-by-the-sea": "en",
   "marie-antoinette": "en",
   "marketa-lazarova": "cs",
   "matilda": "en",
@@ -133,6 +130,7 @@
   "models": "de",
   "monster": "ja",
   "mouse": "en",
+  "murder-by-death": "en",
   "my-generation": "en",
   "my-heart-is-that-eternal-rose": "cn",
   "nagi-notes": "ja",
@@ -143,23 +141,23 @@
   "nomad": "cn",
   "nosferatu": "en",
   "obsession": "en",
+  "opname": "nl",
   "orlando": "en",
   "other-mommy": "en",
   "paddington-2": "en",
   "paper-tiger": "en",
-  "paradies-hoffnung": "de",
   "parasite": "ko",
   "paris-texas": "en",
   "paterson": "en",
   "performance": "en",
   "persona": "sv",
-  "point-break": "en",
   "primetime": "en",
   "queen-at-sea": "en",
   "racing-johnny": "nl",
   "rafadan-tayfa-gordion": "tr",
   "rehearsals-for-a-revolution": "fa",
   "rose": "de",
+  "roter-himmel": "de",
   "satantango": "hu",
   "scenes-from-a-marriage": "sv",
   "sense-and-sensibility": "en",
@@ -172,7 +170,6 @@
   "skeer": "nl",
   "spinoza": "nl",
   "spring-in-a-small-town": "zh",
-  "still-alice": "en",
   "strange-days": "en",
   "summer-with-monika": "sv",
   "supermarket-woman": "ja",
@@ -183,23 +180,18 @@
   "the-apartment": "en",
   "the-beloved": "es",
   "the-blues-brothers": "en",
+  "the-cabin-in-the-woods": "en",
   "the-cat-in-the-hat": "en",
   "the-company-of-wolves": "en",
   "the-court-jester": "en",
   "the-cycle-of-love": "en",
   "the-debut": "en",
   "the-devils": "en",
-  "the-godfather": "en",
-  "the-godfather-part-ii": "en",
-  "the-godfather-part-iii": "en",
   "the-good-the-bad-and-the-ugly": "it",
-  "the-great-escaper": "en",
   "the-holdovers": "en",
+  "the-howling": "en",
   "the-hunger-games-sunrise-on-the-reaping": "en",
-  "the-ice-storm": "en",
-  "the-incomer": "en",
   "the-italian-job": "en",
-  "the-last-emperor": "en",
   "the-lighthouse": "en",
   "the-long-kiss-goodnight": "en",
   "the-lord-of-the-rings-the-fellowship-of-the-ring": "en",
@@ -216,12 +208,11 @@
   "the-secret-agent": "pt",
   "the-seventh-seal": "sv",
   "the-tree-of-life": "en",
-  "the-witch": "en",
   "the-year-of-the-ghost": "zh",
   "time-and-water": "en",
   "tin-castle": "en",
+  "to-hold-a-mountain": "sr",
   "to-wong-foo-thanks-for-everything-julie-newmar": "en",
-  "tommy": "en",
   "trainspotting": "en",
   "tristan-forever": "fr",
   "turist": "sv",
@@ -243,7 +234,6 @@
   "wicker": "en",
   "wild-horse-nine": "en",
   "wildwood": "en",
-  "winter-light": "sv",
   "wolf": "nl",
   "wolf-s-hole": "cs",
   "wonka": "en",
@@ -262,11 +252,6 @@
   ],
   "12-angry-men": [
    "Drama"
-  ],
-  "13-going-on-30": [
-   "Comedy",
-   "Fantasy",
-   "Romance"
   ],
   "2-aile-arasinda": [
    "Comedy"
@@ -300,9 +285,6 @@
    "Drama",
    "Romance",
    "Fantasy"
-  ],
-  "aftersun": [
-   "Drama"
   ],
   "ali-angst-essen-seele-auf": [
    "Romance",
@@ -355,11 +337,6 @@
    "Drama",
    "Music"
   ],
-  "becoming": [
-   "Action",
-   "Drama",
-   "Comedy"
-  ],
   "behemoth": [
    "Horror"
   ],
@@ -386,9 +363,6 @@
   "bride-of-frankenstein": [
    "Horror",
    "Science Fiction"
-  ],
-  "bts-world-tour-arirang-in-jakarta-live-viewing": [
-   "Music"
   ],
   "buddha-s-lost-children": [
    "Documentary"
@@ -421,17 +395,9 @@
   "circus-royal": [
    "Documentary"
   ],
-  "city-of-god": [
-   "Drama",
-   "Crime"
-  ],
   "club-kid": [
    "Drama",
    "Comedy"
-  ],
-  "control": [
-   "Drama",
-   "Music"
   ],
   "corpo-celeste": [
    "Drama"
@@ -441,6 +407,10 @@
    "Adventure",
    "Family",
    "Animation"
+  ],
+  "daisies": [
+   "Comedy",
+   "Drama"
   ],
   "damnation": [
    "Documentary"
@@ -560,9 +530,6 @@
    "Drama",
    "History"
   ],
-  "festen": [
-   "Drama"
-  ],
   "fjord": [
    "Drama"
   ],
@@ -571,6 +538,9 @@
   ],
   "foret-ivre": [
    "Drama"
+  ],
+  "four-journeys": [
+   "Documentary"
   ],
   "george-michael-the-faith-tour": [
    "Music",
@@ -602,6 +572,12 @@
    "Adventure",
    "Thriller"
   ],
+  "hen": [
+   "Adventure",
+   "Comedy",
+   "Drama",
+   "Thriller"
+  ],
   "het-geheim-van-hotel-new-york": [
    "Documentary"
   ],
@@ -626,6 +602,11 @@
   "i-swear": [
    "Drama",
    "History"
+  ],
+  "il-decameron": [
+   "History",
+   "Drama",
+   "Comedy"
   ],
   "im-keller": [
    "Documentary"
@@ -732,6 +713,9 @@
    "Drama",
    "Thriller"
   ],
+  "lords-of-dogtown": [
+   "Drama"
+  ],
   "love-actually": [
    "Comedy",
    "Romance",
@@ -741,9 +725,6 @@
    "Animation",
    "Family",
    "Adventure"
-  ],
-  "manchester-by-the-sea": [
-   "Drama"
   ],
   "marie-antoinette": [
    "Drama",
@@ -803,6 +784,11 @@
    "Drama",
    "Comedy"
   ],
+  "murder-by-death": [
+   "Comedy",
+   "Crime",
+   "Mystery"
+  ],
   "my-generation": [
    "Documentary",
    "Music",
@@ -846,6 +832,9 @@
    "Horror",
    "Thriller"
   ],
+  "opname": [
+   "Drama"
+  ],
   "orlando": [
    "Drama",
    "Fantasy"
@@ -862,9 +851,6 @@
    "Crime",
    "Drama",
    "Thriller"
-  ],
-  "paradies-hoffnung": [
-   "Drama"
   ],
   "parasite": [
    "Comedy",
@@ -883,11 +869,6 @@
   ],
   "persona": [
    "Drama"
-  ],
-  "point-break": [
-   "Action",
-   "Thriller",
-   "Crime"
   ],
   "primetime": [
    "Thriller",
@@ -910,6 +891,11 @@
   ],
   "rose": [
    "Drama"
+  ],
+  "roter-himmel": [
+   "Drama",
+   "Romance",
+   "Comedy"
   ],
   "satantango": [
    "Drama"
@@ -958,9 +944,6 @@
    "Drama",
    "Romance"
   ],
-  "still-alice": [
-   "Drama"
-  ],
   "strange-days": [
    "Science Fiction",
    "Thriller"
@@ -1001,6 +984,10 @@
    "Comedy",
    "Crime"
   ],
+  "the-cabin-in-the-woods": [
+   "Horror",
+   "Mystery"
+  ],
   "the-cat-in-the-hat": [
    "Animation",
    "Fantasy",
@@ -1029,51 +1016,25 @@
    "History",
    "Horror"
   ],
-  "the-godfather": [
-   "Drama",
-   "Crime"
-  ],
-  "the-godfather-part-ii": [
-   "Drama",
-   "Crime"
-  ],
-  "the-godfather-part-iii": [
-   "Crime",
-   "Drama",
-   "Thriller"
-  ],
   "the-good-the-bad-and-the-ugly": [
    "Western"
-  ],
-  "the-great-escaper": [
-   "History",
-   "Drama",
-   "War"
   ],
   "the-holdovers": [
    "Drama",
    "Comedy"
+  ],
+  "the-howling": [
+   "Horror"
   ],
   "the-hunger-games-sunrise-on-the-reaping": [
    "Science Fiction",
    "Action",
    "Adventure"
   ],
-  "the-ice-storm": [
-   "Drama"
-  ],
-  "the-incomer": [
-   "Comedy",
-   "Drama"
-  ],
   "the-italian-job": [
    "Crime",
    "Comedy",
    "Thriller"
-  ],
-  "the-last-emperor": [
-   "Drama",
-   "History"
   ],
   "the-lighthouse": [
    "Drama",
@@ -1156,11 +1117,6 @@
    "Drama",
    "Fantasy"
   ],
-  "the-witch": [
-   "Horror",
-   "Fantasy",
-   "Mystery"
-  ],
   "the-year-of-the-ghost": [
    "Documentary"
   ],
@@ -1170,13 +1126,13 @@
   "tin-castle": [
    "Documentary"
   ],
+  "to-hold-a-mountain": [
+   "Documentary",
+   "Family"
+  ],
   "to-wong-foo-thanks-for-everything-julie-newmar": [
    "Comedy",
    "Drama"
-  ],
-  "tommy": [
-   "Drama",
-   "Music"
   ],
   "trainspotting": [
    "Drama",
@@ -1262,9 +1218,6 @@
    "Fantasy",
    "Adventure"
   ],
-  "winter-light": [
-   "Drama"
-  ],
   "wolf": [
    "Drama",
    "Thriller",
@@ -1318,15 +1271,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "13goingon30|2004": {
-   "language": "en",
-   "genres": [
-    "Comedy",
-    "Fantasy",
-    "Romance"
-   ],
-   "checked": "2026-12-24"
-  },
   "2ailearasinda|2026": {
    "language": "tr",
    "genres": [
@@ -1365,13 +1309,6 @@
     "Fantasy"
    ],
    "checked": "2026-12-26"
-  },
-  "aftersun|2022": {
-   "language": "en",
-   "genres": [
-    "Drama"
-   ],
-   "checked": "2026-12-24"
   },
   "aliangstessenseeleauf|1974": {
    "language": "de",
@@ -1433,11 +1370,6 @@
    "language": "nl",
    "genres": [],
    "checked": "2026-12-26"
-  },
-  "arrietty|2010": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-24"
   },
   "asitisinheaven|2004": {
    "language": "sv",
@@ -1515,15 +1447,6 @@
    ],
    "checked": "2026-12-25"
   },
-  "becoming|2025": {
-   "language": "ja",
-   "genres": [
-    "Action",
-    "Drama",
-    "Comedy"
-   ],
-   "checked": "2026-12-24"
-  },
   "behemoth|2026": {
    "language": "en",
    "genres": [
@@ -1596,13 +1519,6 @@
    ],
    "checked": "2026-12-29"
   },
-  "btsworldtourariranginjakartaliveviewing|2026": {
-   "language": "ko",
-   "genres": [
-    "Music"
-   ],
-   "checked": "2026-12-24"
-  },
   "buddhaslostchildren|2006": {
    "language": "en",
    "genres": [
@@ -1627,6 +1543,14 @@
     "Drama"
    ],
    "checked": "2026-12-27"
+  },
+  "cabininthewoods|2011": {
+   "language": "en",
+   "genres": [
+    "Horror",
+    "Mystery"
+   ],
+   "checked": "2026-12-30"
   },
   "camembert|2026": {
    "language": "fr",
@@ -1702,14 +1626,6 @@
    ],
    "checked": "2026-12-29"
   },
-  "cityofgod|2002": {
-   "language": "pt",
-   "genres": [
-    "Drama",
-    "Crime"
-   ],
-   "checked": "2026-12-24"
-  },
   "clubkid|2026": {
    "language": "en",
    "genres": [
@@ -1725,14 +1641,6 @@
     "Fantasy"
    ],
    "checked": "2026-12-29"
-  },
-  "control|2007": {
-   "language": "en",
-   "genres": [
-    "Drama",
-    "Music"
-   ],
-   "checked": "2026-12-24"
   },
   "corpoceleste|2011": {
    "language": "it",
@@ -1773,6 +1681,14 @@
    ],
    "checked": "2026-12-24"
   },
+  "daisies|1966": {
+   "language": "cs",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2026-12-30"
+  },
   "damnation|2014": {
    "language": "en",
    "genres": [
@@ -1786,6 +1702,15 @@
     "Comedy"
    ],
    "checked": "2026-12-24"
+  },
+  "decameron|1971": {
+   "language": "it",
+   "genres": [
+    "History",
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2026-12-30"
   },
   "devils|1971": {
    "language": "en",
@@ -1936,11 +1861,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "fantasia2000|2026": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-24"
-  },
   "fantasticmrfox|2009": {
    "language": "en",
    "genres": [
@@ -1973,12 +1893,10 @@
    "genres": [],
    "checked": "2026-12-27"
   },
-  "festen|1998": {
-   "language": "da",
-   "genres": [
-    "Drama"
-   ],
-   "checked": "2026-12-24"
+  "filmcollegeenniomorriconedaysofheaven|1978": {
+   "language": null,
+   "genres": [],
+   "checked": "2026-12-30"
   },
   "filmlecturethroughaglassdarklythelifeandfilmsofingmarbergman|2026": {
    "language": null,
@@ -2018,6 +1936,13 @@
     "Drama"
    ],
    "checked": "2026-12-24"
+  },
+  "fourjourneys|2021": {
+   "language": "zh",
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2026-12-30"
   },
   "gaulleliberte|2026": {
    "language": "fr",
@@ -2059,31 +1984,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "godfatherpartiii|1990": {
-   "language": "en",
-   "genres": [
-    "Crime",
-    "Drama",
-    "Thriller"
-   ],
-   "checked": "2026-12-24"
-  },
-  "godfatherpartii|1974": {
-   "language": "en",
-   "genres": [
-    "Drama",
-    "Crime"
-   ],
-   "checked": "2026-12-24"
-  },
-  "godfather|1972": {
-   "language": "en",
-   "genres": [
-    "Drama",
-    "Crime"
-   ],
-   "checked": "2026-12-24"
-  },
   "godzillaminuszero|2026": {
    "language": "ja",
    "genres": [
@@ -2097,15 +1997,6 @@
    "language": "it",
    "genres": [
     "Western"
-   ],
-   "checked": "2026-12-24"
-  },
-  "greatescaper|2024": {
-   "language": "en",
-   "genres": [
-    "History",
-    "Drama",
-    "War"
    ],
    "checked": "2026-12-24"
   },
@@ -2162,6 +2053,16 @@
    ],
    "checked": "2026-12-24"
   },
+  "hen|2025": {
+   "language": "el",
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Drama",
+    "Thriller"
+   ],
+   "checked": "2026-12-30"
+  },
   "hexed|2026": {
    "language": "en",
    "genres": [
@@ -2188,6 +2089,13 @@
     "Family"
    ],
    "checked": "2026-12-24"
+  },
+  "howling|1981": {
+   "language": "en",
+   "genres": [
+    "Horror"
+   ],
+   "checked": "2026-12-30"
   },
   "howtorobabank|2026": {
    "language": "en",
@@ -2216,13 +2124,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "icestorm|1997": {
-   "language": "en",
-   "genres": [
-    "Drama"
-   ],
-   "checked": "2026-12-24"
-  },
   "imkeller|2014": {
    "language": "de",
    "genres": [
@@ -2245,14 +2146,6 @@
     "Drama",
     "War",
     "Mystery"
-   ],
-   "checked": "2026-12-24"
-  },
-  "incomer|2026": {
-   "language": "en",
-   "genres": [
-    "Comedy",
-    "Drama"
    ],
    "checked": "2026-12-24"
   },
@@ -2444,14 +2337,6 @@
    ],
    "checked": "2026-12-29"
   },
-  "lastemperor|1987": {
-   "language": "en",
-   "genres": [
-    "Drama",
-    "History"
-   ],
-   "checked": "2026-12-24"
-  },
   "leviathan|2014": {
    "language": "ru",
    "genres": [
@@ -2528,6 +2413,13 @@
    "genres": [],
    "checked": "2026-12-24"
   },
+  "lordsofdogtown|2005": {
+   "language": "en",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-30"
+  },
   "loveactually|2003": {
    "language": "en",
    "genres": [
@@ -2567,13 +2459,6 @@
    "language": "nl",
    "genres": [
     "Documentary"
-   ],
-   "checked": "2026-12-24"
-  },
-  "manchesterbythesea|2016": {
-   "language": "en",
-   "genres": [
-    "Drama"
    ],
    "checked": "2026-12-24"
   },
@@ -2701,6 +2586,15 @@
    ],
    "checked": "2026-12-24"
   },
+  "murderbydeath|1976": {
+   "language": "en",
+   "genres": [
+    "Comedy",
+    "Crime",
+    "Mystery"
+   ],
+   "checked": "2026-12-30"
+  },
   "mygeneration|2018": {
    "language": "en",
    "genres": [
@@ -2820,6 +2714,13 @@
    ],
    "checked": "2026-12-24"
   },
+  "opname|1979": {
+   "language": "nl",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2026-12-30"
+  },
   "orlando|1992": {
    "language": "en",
    "genres": [
@@ -2850,13 +2751,6 @@
     "Crime",
     "Drama",
     "Thriller"
-   ],
-   "checked": "2026-12-24"
-  },
-  "paradieshoffnung|2013": {
-   "language": "de",
-   "genres": [
-    "Drama"
    ],
    "checked": "2026-12-24"
   },
@@ -2901,15 +2795,6 @@
   "peuterfilmpretindekerstvakantie|2026": {
    "language": null,
    "genres": [],
-   "checked": "2026-12-24"
-  },
-  "pointbreak|1991": {
-   "language": "en",
-   "genres": [
-    "Action",
-    "Thriller",
-    "Crime"
-   ],
    "checked": "2026-12-24"
   },
   "primetime|2026": {
@@ -2974,6 +2859,15 @@
     "Drama"
    ],
    "checked": "2026-12-24"
+  },
+  "roterhimmel|2023": {
+   "language": "de",
+   "genres": [
+    "Drama",
+    "Romance",
+    "Comedy"
+   ],
+   "checked": "2026-12-30"
   },
   "royalballetandoperadenotenkraker|2026": {
    "language": null,
@@ -3124,13 +3018,6 @@
    "genres": [],
    "checked": "2026-12-24"
   },
-  "stillalice|2014": {
-   "language": "en",
-   "genres": [
-    "Drama"
-   ],
-   "checked": "2026-12-24"
-  },
   "strangedays|1995": {
    "language": "en",
    "genres": [
@@ -3138,11 +3025,6 @@
     "Thriller"
    ],
    "checked": "2026-12-24"
-  },
-  "streamingdiensteneenvloekofzegenvoordefilmindustrie|2026": {
-   "language": null,
-   "genres": [],
-   "checked": "2026-12-28"
   },
   "summerwithmonika|1953": {
    "language": "sv",
@@ -3213,13 +3095,13 @@
    ],
    "checked": "2026-12-24"
   },
-  "tommy|1975": {
-   "language": "en",
+  "toholdamountain|2026": {
+   "language": "sr",
    "genres": [
-    "Drama",
-    "Music"
+    "Documentary",
+    "Family"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-30"
   },
   "towongfoothanksforeverythingjulienewmar|1995": {
    "language": "en",
@@ -3435,22 +3317,6 @@
     "Animation",
     "Fantasy",
     "Adventure"
-   ],
-   "checked": "2026-12-24"
-  },
-  "winterlight|1963": {
-   "language": "sv",
-   "genres": [
-    "Drama"
-   ],
-   "checked": "2026-12-24"
-  },
-  "witch|2015": {
-   "language": "en",
-   "genres": [
-    "Horror",
-    "Fantasy",
-    "Mystery"
    ],
    "checked": "2026-12-24"
   },
