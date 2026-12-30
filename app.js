@@ -1990,7 +1990,7 @@ function renderMovieCard(movie) {
       <div class="flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 class="text-xl font-bold text-white tracking-tight">${titleHtml}</h2>
+            <h2 class="text-xl font-bold text-white tracking-tight break-words hyphens-auto">${titleHtml}</h2>
             ${ratingsHtml ? `<div class="flex flex-wrap items-center gap-2 mt-2">${ratingsHtml}</div>` : ''}
             ${metaHtml}
           </div>
@@ -2026,7 +2026,7 @@ function renderPosterCard(movie, { titleHtml, ratingsHtml, metaHtml, sideHtml, r
         <div class="self-start sm:row-span-2">${poster}</div>
         <div class="min-w-0">
           <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight min-w-0">${titleHtml}</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight min-w-0 break-words hyphens-auto">${titleHtml}</h2>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:flex-col sm:items-end sm:gap-1.5">${sideHtml}
             </div>
           </div>

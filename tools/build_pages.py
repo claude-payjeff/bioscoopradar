@@ -112,6 +112,28 @@ def cinema_names_phrase(names):
     return f"{', '.join(names[:3])} en {len(names) - 3} andere"
 
 
+GENERIC_NAMES = {"bioscoop", "bios", "cinema", "cinemas", "filmhuis", "filmtheater", "theater"}
+
+
+def short_cinema_name(name, town):
+    """"Luxor Hoogeveen" in Hoogeveen is "Luxor"; "Cinema Amstelveen" stays whole, as "Cinema" alone says nothing."""
+    for place in (town, OFFICIAL_NAMES.get(town)):
+        if place and name.lower().endswith(" " + place.lower()):
+            rest = name[:-len(place)].strip()
+            if rest.lower() not in GENERIC_NAMES:
+                return rest
+    return name
+
+
+def town_title(name, cinema_names):
+    """The page title. A town with one or two cinemas names them, so someone looking for their cinema
+    ("luxor hoogeveen") sees at once that this result is about it. Long titles drop "vandaag"."""
+    shown = [short_cinema_name(c, name) for c in cinema_names] if 1 <= len(cinema_names) <= 2 else []
+    which = f" ({' en '.join(shown)})" if shown else ""
+    title = f"Bioscoop {name}{which}: films en filmtijden vandaag | Bioscoopradar"
+    return title.replace(" vandaag |", " |") if len(title) > 75 else title
+
+
 def town_texts(town, covered):
     name = town["name"]
     official = OFFICIAL_NAMES.get(name)
@@ -123,7 +145,7 @@ def town_texts(town, covered):
                    f"Bioscopen in {name}{also}: adressen en links naar het programma, "
                    f"en filmtijden van bioscopen in de buurt, vandaag en deze week.")
     return {
-        "title": f"Bioscoop {name}: films en filmtijden vandaag | Bioscoopradar",
+        "title": town_title(name, names),
         "description": description,
         "intro": {
             "nl": {"title": f"Bioscoop {name}: films en filmtijden",

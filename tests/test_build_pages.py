@@ -45,6 +45,16 @@ def test_slug_matches_the_app_rule():
     assert build_pages.slugify("Hoogezand-Sappemeer") == "hoogezand-sappemeer"
 
 
+def test_town_titles_name_one_or_two_cinemas():
+    title = build_pages.town_title
+    assert title("Hoogeveen", ["Luxor Hoogeveen"]) == "Bioscoop Hoogeveen (Luxor): films en filmtijden vandaag | Bioscoopradar"
+    assert title("Amstelveen", ["Cinema Amstelveen"]).startswith("Bioscoop Amstelveen (Cinema Amstelveen):")
+    assert title("Den Bosch", ["Kinepolis 's-Hertogenbosch"]).startswith("Bioscoop Den Bosch (Kinepolis):")
+    assert title("Alphen aan den Rijn", ["Theater Castellum Cinema", "Vue Alphen aan den Rijn"]) == \
+        "Bioscoop Alphen aan den Rijn (Theater Castellum Cinema en Vue): films en filmtijden | Bioscoopradar"   # long: no "vandaag"
+    assert title("Utrecht", ["A", "B", "C"]) == title("Nergens", []) .replace("Nergens", "Utrecht") == "Bioscoop Utrecht: films en filmtijden vandaag | Bioscoopradar"
+
+
 def test_town_pages(tmp_path):
     site = make_site(tmp_path)
     counts = build_pages.build(site)
@@ -52,7 +62,8 @@ def test_town_pages(tmp_path):
     assert sorted(p.name for p in (site / "bioscoop").iterdir()) == ["den-bosch", "oss"]   # 's-Hertogenbosch merged into Den Bosch
 
     page = (site / "bioscoop" / "den-bosch" / "index.html").read_text()
-    assert "<title>Bioscoop Den Bosch: films en filmtijden vandaag | Bioscoopradar</title>" in page
+    assert re.search(r"<title>Bioscoop Den Bosch \((Vue en Verkadefabriek|Verkadefabriek en Vue)\): films en filmtijden \| Bioscoopradar</title>", page)
+    assert "<title>Bioscoop Oss (Filmtheater &lt;Oss&gt;): films en filmtijden | Bioscoopradar</title>" in (site / "bioscoop/oss/index.html").read_text()
     assert '<link rel="canonical" href="https://bioscoopradar.nl/bioscoop/den-bosch/" />' in page
     description = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
     assert "Verkadefabriek" in description and "Kinepolis" not in description   # only cinemas we have times for
