@@ -155,6 +155,20 @@
    "judged": "2026-12-29",
    "seen": "2026-12-29"
   },
+  "scenes-from-a-marriage|scenes-from-a-marriage-digitale-restauratie": {
+   "verdict": "same",
+   "titles": [
+    "Scenes from a Marriage",
+    "Scenes from a Marriage (digitale restauratie)"
+   ],
+   "reason": "Both titles name the same 1974 Bergman film, and the added '(digitale restauratie)' label marks only a restored version of it.",
+   "judged": "2026-12-31",
+   "seen": "2026-12-31",
+   "merge": [
+    "scenes-from-a-marriage-digitale-restauratie",
+    "scenes-from-a-marriage"
+   ]
+  },
   "spinoza|spinoza-laatst-vertoning": {
    "verdict": "same",
    "titles": [
@@ -267,6 +281,13 @@
    "in": 2005,
    "out": 632,
    "usd": 0.000517
+  },
+  {
+   "date": "2026-12-31",
+   "pairs": 1,
+   "in": 996,
+   "out": 73,
+   "usd": 0.000136
   }
  ]
 }
