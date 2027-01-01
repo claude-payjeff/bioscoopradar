@@ -4036,5 +4036,8315 @@
    "usual": 0
   }
  ],
- "updatedAt": "2027-01-01T04:56:16+00:00"
+ "updatedAt": "2027-01-01T04:56:16+00:00",
+ "cinemas": {
+  "aan-de-slinger-houten": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 5
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 6
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "annexcinema-woerden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 131
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 133
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 133
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 118
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 98
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 113
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 77
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 72
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "artishock-soest": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 2
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 3
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 3
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 4
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "chasse-cinema-breda": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 162
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 155
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 153
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 134
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 118
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 100
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 86
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 136
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 135
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 116
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 101
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinecenter-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 159
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 161
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 162
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 143
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 123
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 84
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 151
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 151
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 134
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 125
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinecitta-tilburg": {
+   "history": [
+    {
+     "date": "2026-12-18",
+     "parsed": 146
+    },
+    {
+     "date": "2026-12-19",
+     "parsed": 146
+    }
+   ],
+   "lastOk": "2026-12-19",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinema-amstelveen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 22
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 25
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 19
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 19
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 25
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 29
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 26
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 25
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 22
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 19
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 22
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinema-de-vlugt-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 76
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 76
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 76
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 37
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 78
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 75
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 62
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 62
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinema-middelburg": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 30
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 30
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 30
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 25
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 24
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 28
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 26
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 27
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 26
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 25
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 30
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinema-oostereiland-hoorn": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 106
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 101
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 95
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 92
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "cinerama-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 258
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 252
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 245
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 180
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 145
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 209
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 210
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 198
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "concordia-enschede": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 81
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 85
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 83
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 70
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 92
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 91
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 82
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 77
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 67
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 58
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 63
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "corso-castricum": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 58
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 62
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 60
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 52
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 46
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 38
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 28
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 24
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-balie-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 57
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 57
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 59
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 53
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 58
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 69
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 72
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 61
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 56
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-cacaofabriek-helmond": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 81
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 78
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 71
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 87
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 84
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 89
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 88
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 87
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 74
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 65
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-drom-enkhuizen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 11
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 10
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-fabriek-zaandam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 54
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 54
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 60
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 63
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 61
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 60
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-filmhallen-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 350
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 353
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 355
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 312
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 268
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 223
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 180
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 136
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 323
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 322
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 282
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 268
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-lieve-vrouw-amersfoort": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 117
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 116
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 112
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 85
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 111
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 119
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-omval-diemen-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 15
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 12
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 13
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-sien-utrecht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 41
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 40
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 41
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 44
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 41
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 39
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 37
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 31
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 31
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "de-uitkijk-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 33
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 33
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 33
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 31
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 28
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 30
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 30
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 33
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 33
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 31
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 26
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 25
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "eye-filmmuseum-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 159
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 161
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 161
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 153
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 150
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 147
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 145
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 141
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 138
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 137
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 143
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "fc-hyena-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 62
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 62
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 40
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 70
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 65
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 61
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-alkmaar": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 101
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 92
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 85
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-botanique-breda": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 33
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 43
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 40
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 31
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 26
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 26
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 26
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 18
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 50
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 42
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 39
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-bussum": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 72
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 67
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 56
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 46
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 76
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 68
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 63
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-cavia-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 2
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 2
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 0
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 0
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 248
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 248
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 249
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 235
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 230
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 235
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 236
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 233
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 230
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 232
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 203
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 192
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-en-poppodium-gigant-apeldoorn": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 94
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 83
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 70
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 62
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 49
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 92
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 81
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 74
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmhuis-zevenaar": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 67
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 55
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 54
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 65
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 63
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 55
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 56
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmkoepel-haarlem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 235
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 237
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 237
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 208
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 150
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 121
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 92
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 191
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 183
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmtheater-cinebergen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 44
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 46
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 43
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 46
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 54
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 55
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 52
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 54
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 54
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 52
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 55
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmtheater-de-witt-dordrecht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 112
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 112
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 83
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 71
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 58
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 43
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 95
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 79
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 70
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmtheater-hilversum": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 181
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 150
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 128
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 164
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 149
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 137
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmtheater-luxor-zutphen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 50
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 50
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 50
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 46
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 47
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 47
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 49
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "filmtheater-voorschoten": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 16
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 11
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 10
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "fizi-zierikzee": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 15
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 13
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 14
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "flora-filmtheater-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 52
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 53
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 56
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 49
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 42
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 49
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 46
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 42
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 42
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 38
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 43
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "focus-filmtheater-arnhem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 193
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 191
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 183
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 185
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 181
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 182
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 155
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 140
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "forum-groningen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 243
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 241
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 242
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 219
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 139
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 204
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 197
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 170
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 156
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "fraterhuis-zwolle": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 69
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 69
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 59
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 52
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 45
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 37
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 30
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 62
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 60
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 50
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 46
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "haventheater-ijmuiden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 18
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 3
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 3
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 5
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 6
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "heerenstraat-theater-wageningen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 119
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 119
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 119
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 106
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 89
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 83
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 68
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 62
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "het-documentaire-paviljoen-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 11
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 8
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 9
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "ketelhuis-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 101
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 101
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 85
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 65
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 88
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 83
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "kijkhuis-leiden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 68
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 66
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 58
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 56
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 52
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "kino-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 253
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 253
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 249
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 223
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 193
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 137
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 242
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 244
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 220
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 194
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "kriterion-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 77
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 83
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 87
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 65
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 65
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 51
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 38
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 67
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 62
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lab-1-eindhoven": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 172
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 230
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 229
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 201
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 214
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 186
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 166
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lab111-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 149
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 146
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 144
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 121
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 140
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 141
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 140
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 149
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 151
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 150
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 161
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lantarenvenster-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 263
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 258
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 232
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 202
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 138
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 221
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 219
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 190
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 173
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "ledeltheater-oostburg": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 21
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 16
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 16
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 19
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 15
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 14
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lido-leiden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 167
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 155
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 155
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 155
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 155
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 134
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 149
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 146
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 125
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 115
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "louis-hartloopercomplex-utrecht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 198
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 201
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 187
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 185
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 183
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 184
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 150
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 139
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lumen-delft": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 127
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 127
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 126
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 118
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 122
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 93
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 109
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 104
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 109
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lumiere-maastricht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 218
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 203
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 211
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 242
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 240
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 193
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 157
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 142
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "lux-nijmegen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 284
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 282
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 280
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 262
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 256
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 255
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 252
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 250
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 256
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 256
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 222
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 205
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "mimik-deventer": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 205
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 200
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 184
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 193
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 191
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 182
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 174
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 176
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 150
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 134
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "movie-w-wageningen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 4
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 3
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 5
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 5
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "natlab-eindhoven": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 177
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 195
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 186
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 183
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 151
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 137
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "rialto-de-pijp-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 93
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 94
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 89
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 103
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 100
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 98
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 82
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 83
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "rialto-silo-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 67
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 127
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 124
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 146
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 145
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 144
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 142
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 140
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 120
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 122
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "rialto-vu-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 78
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 82
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 73
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 62
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 76
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 86
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 59
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 55
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "schuur-haarlem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 93
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 87
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 84
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 82
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 80
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 76
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "slachtstraat-utrecht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 106
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 107
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 109
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 94
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 88
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "slieker-film-leeuwarden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 109
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 109
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 87
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 73
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 64
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "springhaver-utrecht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 81
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 81
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 82
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 76
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 75
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 74
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 73
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 73
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 73
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 73
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 63
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 59
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "studio-k-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 75
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 77
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 63
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 100
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 89
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "t-beest-goes": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 6
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 5
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 5
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "the-movies-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 154
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 155
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 158
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 140
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 121
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 83
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 63
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 146
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 146
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 129
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 123
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "the-pulse-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 143
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 119
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 94
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 174
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 150
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 153
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "theater-dakota-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 18
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 18
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 13
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 15
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 16
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 16
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 14
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 18
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "trianon-leiden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 103
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 105
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 101
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 87
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 102
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 100
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 86
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 78
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "verkadefabriek-den-bosch": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 153
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 152
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 153
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 145
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 145
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 165
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 161
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 163
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 162
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 142
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 131
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "visum-mundi-wageningen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 24
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 24
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 24
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 18
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 22
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 21
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 18
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 14
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 12
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 8
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 8
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "wenneker-cinema-schiedam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 10
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 5
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 7
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 8
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 9
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 10
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 12
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "worm-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 1
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 1
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 1
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 0
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 0
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 0
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  },
+  "kinepolis-almere": {
+   "history": [
+    {
+     "date": "2026-12-18",
+     "parsed": 174
+    }
+   ],
+   "lastOk": "2026-12-18",
+   "problemSince": null,
+   "source": "interim"
+  },
+  "pathe-amsterdam-noord": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 312
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 453
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 464
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 455
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 446
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 447
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 441
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 425
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 408
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 393
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 331
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 298
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-arena-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 390
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 563
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 574
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 565
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 550
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 552
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 546
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 533
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 520
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 505
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 431
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 387
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-de-munt-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 328
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 479
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 497
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 489
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 486
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 486
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 482
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 474
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 465
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 453
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 389
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 354
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-tuschinski-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 137
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 203
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 207
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 205
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 200
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 200
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 165
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 150
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "vue-alkmaar": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 267
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 279
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 291
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 290
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 288
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 286
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 284
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 271
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 258
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 247
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 210
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 186
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-alphen-aan-den-rijn": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 162
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 167
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 151
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 131
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 121
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 98
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 85
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-amersfoort": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 272
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 284
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 295
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 294
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 294
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 299
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 301
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 290
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 267
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 228
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 203
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 513
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 536
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 553
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 547
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 553
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 568
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 574
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 541
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 511
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 477
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 404
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 357
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-apeldoorn": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 283
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 292
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 291
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 286
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 285
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 287
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 266
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 261
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 245
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 208
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 185
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-arnhem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 133
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 201
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 206
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 204
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 206
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 194
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 181
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 144
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 127
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-den-bosch-s-hertogenbosch": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 311
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 324
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 333
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 331
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 329
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 330
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 331
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 313
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 297
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 283
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 240
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 213
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-deventer": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 221
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 231
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 238
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 239
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 239
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 241
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 240
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 221
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 197
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 170
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 151
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-doetinchem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 262
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 271
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 280
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 275
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 274
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 276
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 273
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 255
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 241
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 228
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 193
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 171
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-eindhoven": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 303
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 318
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 332
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 330
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 327
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 326
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 323
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 301
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 261
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 217
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 191
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-enschede": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 267
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 366
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 382
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 378
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 376
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 379
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 377
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 357
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 341
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 321
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 272
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 242
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-gorinchem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 159
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 230
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 254
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 253
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 258
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 261
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 247
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 236
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 224
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 193
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 173
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-heerhugowaard": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 206
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 215
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 215
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 219
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 191
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 177
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 163
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 135
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 119
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-hilversum": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 252
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 266
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 276
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 279
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 281
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 280
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 266
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 251
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 234
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 200
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 175
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-hoogezand": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 227
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 241
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 250
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 250
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 250
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 253
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 254
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 227
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 160
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 139
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-hoorn": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 201
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 211
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 209
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 201
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 184
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 159
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 141
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-kerkrade": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 376
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 397
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 411
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 410
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 410
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 414
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 413
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 385
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 361
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 338
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 284
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 251
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-nijmegen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 308
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 319
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 328
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 328
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 327
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 330
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 330
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 315
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 301
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 288
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 246
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 218
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-purmerend": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 194
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 194
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 209
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 208
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 209
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 213
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 213
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 176
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 165
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 136
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 119
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "vue-vlaardingen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 229
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 242
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 251
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 251
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 251
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 254
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 251
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 231
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 214
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 167
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 146
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vue"
+  },
+  "c-cinema-etten-leur": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 152
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 161
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 171
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 154
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 130
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 113
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 72
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 134
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 101
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 87
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "ccinema"
+  },
+  "c-cinema-kiek-in-de-pot-bergen-op-zoom": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 172
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 144
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 124
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 150
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 141
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 115
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 99
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "ccinema"
+  },
+  "c-cinema-roosendaal": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 175
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 183
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 195
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 175
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 128
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 81
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 153
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 143
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 117
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 103
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "ccinema"
+  },
+  "cinema-gouda": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 205
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 225
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 221
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 217
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 187
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 178
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 174
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 149
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 132
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cinemagouda"
+  },
+  "cineworld-beverwijk": {
+   "history": [
+    {
+     "date": "2026-12-19",
+     "parsed": 175
+    },
+    {
+     "date": "2026-12-20",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-21",
+     "parsed": 167
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 181
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 184
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 167
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 147
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 135
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 110
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 85
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 60
+    }
+   ],
+   "lastOk": "2026-12-29",
+   "problemSince": null,
+   "source": "jsonld"
+  },
+  "kok-cinemaxx-harderwijk": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 163
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 185
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 149
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 174
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 153
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 132
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 121
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 95
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 95
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "jsonld"
+  },
+  "kok-cinemaxx-lelystad": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 167
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 154
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 147
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 176
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 151
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 132
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 100
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 100
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "jsonld"
+  },
+  "luxor-hoogeveen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 187
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 195
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 205
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 161
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 140
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 112
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 157
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 136
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 120
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 92
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 92
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "luxor"
+  },
+  "luxor-meppel": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 133
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 137
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 142
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 131
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 112
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 93
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 77
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 58
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 60
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 60
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "luxor"
+  },
+  "luxor-steenwijk": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 108
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 99
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 86
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 72
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 58
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 82
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 71
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 63
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 49
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 49
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "luxor"
+  },
+  "pathe-amersfoort": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 286
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 285
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 280
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 277
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 270
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 265
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 224
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 200
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-arnhem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 224
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 326
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 340
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 335
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 329
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 333
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 332
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 326
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 319
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 314
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 270
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 245
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-breda": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 184
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 271
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 283
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 267
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 273
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 272
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 266
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 256
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 250
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 213
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 192
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-buitenhof-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 133
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 196
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 204
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 200
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 194
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 191
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 187
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 161
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 148
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-city-amsterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 164
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 237
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 243
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 238
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 229
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 228
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 229
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 226
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 226
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 223
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 194
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 178
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-de-kuip-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 386
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 573
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 590
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 587
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 579
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 579
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 574
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 562
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 549
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 535
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 457
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 411
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-delft": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 195
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 282
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 293
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 288
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 279
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 279
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 271
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 268
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 223
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 202
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-ede": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 206
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 309
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 318
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 312
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 307
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 314
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 315
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 306
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 298
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 290
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 248
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 224
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-eindhoven": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 213
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 321
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 331
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 328
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 324
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 326
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 313
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 304
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 305
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 297
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 258
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 233
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-groningen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 185
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 273
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 280
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 277
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 261
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 255
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 246
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 211
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 190
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-haarlem": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 219
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 323
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 333
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 333
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 329
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 329
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 327
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 318
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 310
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 302
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 259
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 233
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-helmond": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 137
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 203
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 211
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 208
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 204
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 205
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 202
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 197
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 191
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 185
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 157
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 143
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-leeuwarden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 176
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 261
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 274
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 270
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 263
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 266
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 266
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 259
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 252
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 243
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 207
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 190
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-maastricht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 275
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 282
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 281
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 277
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 278
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 277
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 274
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 271
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 232
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 211
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-nijmegen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 208
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 302
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 312
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 308
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 300
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 300
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 298
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 292
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 288
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 282
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 243
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 221
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-rembrandt-utrecht": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 64
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 95
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 98
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 97
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 95
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 95
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 92
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 89
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 86
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 74
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 67
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-scheveningen-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 291
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 302
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 301
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 292
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 293
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 292
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 279
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 272
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 264
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 226
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 201
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-schiedam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 276
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 402
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 416
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 413
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 406
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 409
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 406
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 400
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 399
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 401
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 348
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 312
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-schouwburgplein-rotterdam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 198
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 289
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 299
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 291
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 283
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 287
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 285
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 277
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 262
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 253
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 216
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 197
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-spuimarkt-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 237
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 351
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 362
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 357
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 350
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 354
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 356
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 345
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 337
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 324
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 273
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 246
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-tilburg-centrum": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 275
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 284
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 280
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 270
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 271
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 262
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 258
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 251
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 216
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 197
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-tilburg-stappegoor": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 314
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 458
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 475
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 468
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 452
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 454
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 450
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 442
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 434
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 422
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 360
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 326
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-utrecht-leidsche-rijn": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 263
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 274
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 272
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 272
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 262
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 257
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 250
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 214
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 194
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-vlissingen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 195
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 281
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 282
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 276
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 269
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 265
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 255
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 241
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 228
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 196
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 178
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-ypenburg-den-haag": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 242
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 352
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 363
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 360
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 352
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 352
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 348
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 340
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 333
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 325
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 280
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 252
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-zaandam": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 151
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 222
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 221
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 215
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 215
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 214
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 207
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 196
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 161
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 143
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "pathe-zwolle": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 220
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 325
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 337
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 337
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 326
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 327
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 328
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 328
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 327
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 322
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 279
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 251
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pathe"
+  },
+  "cinema-floralis-lisse": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 19
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 21
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 20
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 17
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 15
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 15
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 12
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 14
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pauly"
+  },
+  "service-bioscoop-industry-cuijk": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 119
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 114
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 115
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 116
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 103
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 90
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 85
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 69
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 59
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pauly"
+  },
+  "servicebioscoop-industry-veghel": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 183
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 154
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 135
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 101
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 86
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "pauly"
+  },
+  "cine-twins-malden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 244
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 252
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 256
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 222
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 154
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 122
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 208
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 160
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 158
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "rsb"
+  },
+  "cinelounge-houten": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 163
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 173
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 103
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 138
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 128
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 106
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 105
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "rsb"
+  },
+  "cinema-gold-veldhoven": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 162
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 172
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 125
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 103
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 138
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 128
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 106
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 105
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "rsb"
+  },
+  "cinema-roma-wijchen": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 244
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 252
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 260
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 256
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 222
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 154
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 122
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 208
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 192
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 160
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 158
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "rsb"
+  },
+  "take-ten-uden": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 162
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 166
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 174
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 171
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 148
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 126
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 103
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 138
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 128
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 106
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 105
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "rsb"
+  },
+  "bios-hardenberg": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 111
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 95
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 79
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 63
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 48
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 72
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 65
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 49
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 49
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "tricket"
+  },
+  "movieskoop-cinemas-emmeloord": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 160
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 140
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 120
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 100
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 80
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 60
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 104
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 96
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 76
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 68
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "tricket"
+  },
+  "foroxity-filmarena-roermond": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 181
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 191
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 188
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 179
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 190
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 199
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 170
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 159
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 150
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 123
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 106
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vista"
+  },
+  "foroxity-sittard": {
+   "history": [
+    {
+     "date": "2026-12-21",
+     "parsed": 201
+    },
+    {
+     "date": "2026-12-22",
+     "parsed": 210
+    },
+    {
+     "date": "2026-12-23",
+     "parsed": 216
+    },
+    {
+     "date": "2026-12-24",
+     "parsed": 212
+    },
+    {
+     "date": "2026-12-25",
+     "parsed": 204
+    },
+    {
+     "date": "2026-12-26",
+     "parsed": 214
+    },
+    {
+     "date": "2026-12-27",
+     "parsed": 221
+    },
+    {
+     "date": "2026-12-28",
+     "parsed": 189
+    },
+    {
+     "date": "2026-12-29",
+     "parsed": 182
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 169
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 142
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 125
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "vista"
+  },
+  "theater-de-bussel-oosterhout": {
+   "history": [
+    {
+     "date": "2026-12-29",
+     "parsed": 1
+    },
+    {
+     "date": "2026-12-30",
+     "parsed": 1
+    },
+    {
+     "date": "2026-12-31",
+     "parsed": 1
+    },
+    {
+     "date": "2027-01-01",
+     "parsed": 1
+    }
+   ],
+   "lastOk": "2027-01-01",
+   "problemSince": null,
+   "source": "cineville"
+  }
+ },
+ "sourcesRead": [
+  "ccinema",
+  "cinemagouda",
+  "cineville",
+  "jsonld",
+  "luxor",
+  "pathe",
+  "pauly",
+  "rsb",
+  "tricket",
+  "vista",
+  "vue"
+ ]
 }

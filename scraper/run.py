@@ -258,7 +258,7 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             film_tags[ref] = special_label(title)[1] + ([ENGLISH_SUBS] if english_subs else [])
 
         claimed = {cid for cid in mapping.values() if cid and cid not in cinema_source}
-        added, cinemas_used = 0, set()
+        added, cinemas_used, per_cinema = 0, set(), {}
         for s in res.screenings:
             cid = mapping.get(s.cinema)
             if not cid or cid not in claimed or s.start[:10] not in days or s.film not in film_ids:
@@ -266,6 +266,7 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             flags = list(s.flags) + [t for t in film_tags[s.film] if t not in s.flags]
             rows.add((film_ids[s.film], cid, s.start, s.version, s.url, ",".join(flags)))
             cinemas_used.add(cid)
+            per_cinema[cid] = per_cinema.get(cid, 0) + 1
             added += 1
         for cid in cinemas_used:
             cinema_source[cid] = name
@@ -301,6 +302,9 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
                     carried += 1
             for cid in keep:
                 cinema_source[cid] = name
+            status_carried = sorted(keep)
+        else:
+            status_carried = []
 
         status[name] = {
             # A few failed requests out of thousands still counts as working.
@@ -314,6 +318,10 @@ def build(results: dict, registry: Registry, previous: dict | None = None, rules
             "unmappedCinemas": unmapped,
             "errors": res.errors[:15],
             "errorCount": len(res.errors),
+            # Showings read per cinema, and the cinemas given yesterday's times: scraper/health.py
+            # warns when one that usually has plenty suddenly has none.
+            "perCinema": dict(sorted(per_cinema.items())),
+            "carriedCinemas": status_carried,
         }
         if res.via == "relay" and any(why in e for e in res.errors for why in BOARD_OFFLINE):
             status[name]["boardOffline"] = True

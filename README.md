@@ -135,6 +135,10 @@ Each small-venue parser keeps a short history in `data/health.json`: how many sc
 - **down:** timeouts, connection errors, 5xx. Reported only when it lasts into a second day.
 - **blocked:** 403/429 or a bot check. Labelled `needs-human`: we don't get past bot checks.
 
+The cinemas of the other sources (chains and shared platforms) are watched one by one as well, under `cinemas` in the same file:
+
+- **empty:** its source worked, but a cinema that usually has 8 or more showings has none, or less than a quarter of its usual count. Reported at once, the first morning: Cineworld Beverwijk once disappeared this way when its site changed how it writes dates. A cinema that moved to another source, or got yesterday's times because it failed, isn't counted. If more than four cinemas of one source drop at once, the source gets one issue instead. These are never handed to the repair job.
+
 The nightly run opens one GitHub issue per problem site (label `scraper-broken`, so GitHub emails the owner) and closes it when the site works again. Meanwhile the site's earlier screenings stay listed until they have passed.
 
 For **changed** sites (at most two a night) the `repair` job tries to fix the parser:

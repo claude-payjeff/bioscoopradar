@@ -17,6 +17,14 @@ for it. A problem is one of:
 `changed` from a parser error is reported at once; everything else only once it has
 lasted into a second day, so one bad night doesn't open an issue. A site that is quiet
 by nature (a film a month) has a low usual count and is never flagged for being empty.
+
+The chains and shared platforms (Vue, Pathé, Cineville, Luxor, C-Cinema, JSON-LD ...) are
+watched per cinema too ("cinemas" in health.json): a cinema that usually has plenty of
+showings but has none, or under a quarter, while its source otherwise worked, is reported
+at once as `empty` (Cineworld Beverwijk vanished that way when its date format changed).
+A source that fails as a whole already turns the run red, so its cinemas aren't listed
+one by one; nor are cinemas given yesterday's times. When more than FEW cinemas of one
+source drop at once, that source gets one issue instead of one per cinema.
 """
 from __future__ import annotations
 
@@ -38,6 +46,8 @@ LABEL = "scraper-broken"
 HUMAN = "needs-human"
 FIXABLE = {"changed"}
 MAX_REPAIRS = 2      # sites handed to the repair job per night
+CINEMA_KEEP = 12     # days of history per cinema of the other sources (usual() looks at 10)
+FEW = 4              # more cinemas than this dropping in one source: one issue for the source
 
 _BLOCKED = re.compile(r"\b(403|429)\b|forbidden|captcha|challenge|cloudflare|just a moment|access denied|\bbot\b", re.I)
 _DOWN = re.compile(r"timeout|timed out|connection|resolve|ssl|\b5\d\d\b|server error|max retries|temporarily", re.I)
@@ -88,9 +98,55 @@ def update(status: dict, health: dict, today: str) -> dict:
         if (kind == "changed" and entry["error"]) or lasting:
             problems.append({"site": cid, "kind": kind, "since": site["problemSince"], "detail": text,
                              "module": site["module"], "lastOk": site["lastOk"], "usual": usual(history)})
+    problems += update_cinemas(status, health, today)
     health["problems"] = problems
     health["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     return health
+
+
+def update_cinemas(status: dict, health: dict, today: str) -> list[dict]:
+    """Per-cinema history for the sources other than indie; returns today's `empty` problems."""
+    cinemas = health.setdefault("cinemas", {})
+    health["sourcesRead"] = []
+    found: dict[str, list[dict]] = {}
+    # Where each cinema's showings came from tonight: one that moved to another source isn't empty.
+    read_by = {cid: name for name, src in status.get("sources", {}).items()
+               for cid, n in {**(src.get("perCinema") or {}), **(src.get("sites") or {})}.items() if n}
+    for name, src in sorted(status.get("sources", {}).items()):
+        if name == "indie" or src.get("skipped") or "perCinema" not in src or not src.get("cinemas"):
+            continue  # not read tonight, or failed as a whole (that turns the run red already)
+        counts, carried = src["perCinema"], set(src.get("carriedCinemas") or [])
+        health["sourcesRead"].append(name)
+        known = {cid for cid, c in cinemas.items() if c.get("source") == name}
+        for cid in sorted(known | set(counts)):
+            if cid in carried or read_by.get(cid, name) != name:
+                continue
+            c = cinemas.setdefault(cid, {"history": [], "lastOk": None, "problemSince": None})
+            if c.get("source") not in (None, name):
+                c["history"] = []  # moved to another source: start its history afresh
+            c["source"] = name
+            history = [h for h in c["history"] if h["date"] != today]
+            entry = {"date": today, "parsed": counts.get(cid, 0)}
+            c["history"] = (history + [entry])[-CINEMA_KEEP:]
+            typical = usual(history)
+            if typical >= 8 and entry["parsed"] < typical / 4:
+                c["problemSince"] = c["problemSince"] or today
+                what = "no showings" if not entry["parsed"] else f"only {entry['parsed']} showings"
+                found.setdefault(name, []).append({"site": cid, "kind": "empty", "since": c["problemSince"],
+                    "detail": f"{what} tonight (usually about {typical:g})", "module": f"source {name}",
+                    "lastOk": c["lastOk"], "usual": typical})
+            else:
+                c["lastOk"], c["problemSince"] = today, None
+    problems = []
+    for name, ps in found.items():
+        if len(ps) > FEW:
+            problems.append({"site": name, "kind": "empty", "since": min(p["since"] for p in ps),
+                             "detail": f"{len(ps)} cinemas with far fewer showings than usual:\n"
+                                       + "\n".join(f"{p['site']}: {p['detail']}" for p in ps),
+                             "module": f"source {name}", "lastOk": None, "usual": 0})
+        else:
+            problems += ps
+    return problems
 
 
 # --- GitHub issues -----------------------------------------------------------
@@ -107,7 +163,9 @@ def issue_body(p: dict) -> str:
     what = {"changed": "The page loads, but the parser no longer reads it (the site probably changed). "
                        "The repair job will try to fix the parser.",
             "down": "The site doesn't answer properly. Nothing to fix in the parser unless this lasts.",
-            "blocked": "The site refuses us (403/429 or a bot check). This needs a person: we don't get past bot checks."}
+            "blocked": "The site refuses us (403/429 or a bot check). This needs a person: we don't get past bot checks.",
+            "empty": "Its source worked tonight, but this cinema came back (nearly) empty. Check the cinema's own "
+                     "programme: if it does list showings, the site probably changed how it writes them."}
     return (f"**{p['site']}** ({p['kind']}) since {p['since']}; last good run: {p['lastOk'] or 'unknown'}.\n\n"
             f"{what[p['kind']]}\n\n```\n{p['detail']}\n```\n\nParser: `{p['module']}`. Its earlier screenings "
             "stay on the site until they have passed. This issue closes itself when the site works again.")
@@ -130,11 +188,17 @@ def sync_issues(health: dict) -> list[str]:
             issue = {"labels": [{"name": x} for x in labels]}
         if p["kind"] in FIXABLE and HUMAN not in {x["name"] for x in issue["labels"]}:
             repair.append(cid)
+    cinemas = health.get("cinemas", {})
     for cid, issue in by_site.items():
-        site = health["sites"].get(cid)
-        if cid not in problems and site and site["problemSince"] is None:
+        site = health["sites"].get(cid) or cinemas.get(cid)
+        source_fine = cid in health.get("sourcesRead", [])  # a whole-source issue, and the source was read
+        if cid in problems:
+            continue
+        if site and site["problemSince"] is None:
             n = site["history"][-1]["parsed"] if site["history"] else 0
             gh("issue", "close", str(issue["number"]), "--comment", f"Working again: {n} screenings read on {site['lastOk']}.")
+        elif not site and source_fine:
+            gh("issue", "close", str(issue["number"]), "--comment", "Working again: its cinemas have their usual showings.")
     return repair[:MAX_REPAIRS]
 
 

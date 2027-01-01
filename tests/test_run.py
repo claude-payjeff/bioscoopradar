@@ -75,6 +75,8 @@ def test_a_failed_cinema_of_a_working_source_carries_over():
     # Bussum (failed) keeps yesterday's show; Hilversum (read fine) only has today's data.
     assert sorted((s[1], s[2][11:]) for s in screenings) == [("filmhuis-bussum", "20:00"), ("vue-hilversum", "18:00")]
     assert sources == {"filmhuis-bussum": "rsb", "vue-hilversum": "rsb"} and status["rsb"]["carriedOver"] == 1
+    # scraper/health.py warns per cinema from these, and leaves carried-over cinemas alone
+    assert status["rsb"]["carriedCinemas"] == ["filmhuis-bussum"] and status["rsb"]["perCinema"] == {"vue-hilversum": 1}
 
 
 def test_checked_cinema_without_films_this_week_is_covered():

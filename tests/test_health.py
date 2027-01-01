@@ -130,3 +130,64 @@ def test_bot_check_pages_are_blocked_not_changed():
     # The small-venue runner puts this in front of the error when a response looked like a bot check.
     error = "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
     assert health.classify_error(error) == "blocked"
+
+
+def chain(day_counts, carried=(), **extra):
+    """A status with one non-indie source whose cinemas read the given number of showings."""
+    return {"sources": {"jsonld": {"cinemas": sum(1 for n in day_counts.values() if n), "perCinema": day_counts,
+                                   "carriedCinemas": list(carried)}, **extra}}
+
+
+def chain_days(days):
+    h = {}
+    for i, counts in enumerate(days):
+        health.update(chain(counts), h, f"2027-01-{i + 1:02d}")
+    return h
+
+
+def test_a_chain_cinema_that_goes_empty_is_reported_at_once():
+    h = chain_days([{"a": 100, "b": 50}] * 3 + [{"b": 50}])
+    assert [(p["site"], p["kind"]) for p in h["problems"]] == [("a", "empty")]
+    assert "no showings tonight (usually about 100)" in h["problems"][0]["detail"]
+    assert h["cinemas"]["a"]["problemSince"] == "2027-01-04"
+    h = chain_days([{"a": 100, "b": 50}] * 3 + [{"a": 20, "b": 50}])
+    assert "only 20 showings" in h["problems"][0]["detail"]
+    h = chain_days([{"a": 100, "b": 50}] * 3 + [{"a": 30, "b": 50}])   # fewer, but not a quarter
+    assert h["problems"] == []
+
+
+def test_a_chain_cinema_is_fine_again_when_it_comes_back():
+    h = chain_days([{"a": 100}] * 3 + [{"a": 0, "b": 5}, {"a": 90, "b": 5}])
+    assert h["problems"] == [] and h["cinemas"]["a"]["problemSince"] is None and h["cinemas"]["a"]["lastOk"] == "2027-01-05"
+
+
+def test_small_new_carried_or_moved_cinemas_are_not_reported():
+    assert chain_days([{"q": 5}] * 3 + [{"q": 0, "a": 1}])["problems"] == []        # quiet by nature
+    assert chain_days([{"a": 100}, {"b": 1}])["problems"] == []                      # no usual count yet
+    h = chain_days([{"a": 100, "b": 1}] * 3)
+    health.update(chain({"b": 1}, carried=["a"]), h, "2027-01-04")                  # got yesterday's times
+    assert h["problems"] == []
+    h = chain_days([{"a": 100, "b": 1}] * 3)
+    moved = chain({"b": 1}, indie={"sites": {"a": {"module": "m.py", "parsed": 90, "error": ""}}})
+    health.update(moved, h, "2027-01-04")                                            # now read by its own parser
+    assert [p for p in h["problems"] if p["kind"] == "empty"] == []
+
+
+def test_a_failed_source_is_left_to_the_red_run():
+    h = chain_days([{"a": 100, "b": 100}] * 3)
+    health.update(chain({}), h, "2027-01-04")
+    assert h["problems"] == [] and "jsonld" not in h["sourcesRead"]
+
+
+def test_many_cinemas_of_one_source_make_one_problem():
+    full = {c: 50 for c in "abcdefg"}
+    h = chain_days([full] * 3 + [{"a": 50, "b": 50}])
+    assert [(p["site"], p["kind"]) for p in h["problems"]] == [("jsonld", "empty")]
+    assert "5 cinemas" in h["problems"][0]["detail"]
+
+
+def test_issue_text_for_an_empty_cinema():
+    h = chain_days([{"a": 100, "b": 50}] * 3 + [{"b": 50}])
+    body = health.issue_body(h["problems"][0])
+    assert "**a** (empty) since 2027-01-04" in body and "Check the cinema's own programme" in body
+    assert "empty" not in health.FIXABLE   # never handed to the parser repair job
