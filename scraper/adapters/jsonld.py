@@ -33,7 +33,7 @@ _JSONLD = re.compile(r'<script type="application/ld(?:\+|&#x2B;|&#43;)json"[^>]*
 _FORMAT = re.compile(r"\s+(2D|3D)\s*$", re.I)
 _LABEL = re.compile(r"\s*\((?:filmtheater|filmhuis|\d{1,2}\+)\)\s*$", re.I)
 _SERIES = re.compile(r"^(?:peuter- en kleuterbios|kleuterbios|ladiesnight|ladies night|seniorenbios|poolse film:)\s*:?\s*", re.I)
-_DMY = re.compile(r"^(\d{2})-(\d{2})-(\d{4})[ T](\d{2}):(\d{2})")
+_DMY = re.compile(r"^(\d{1,2})-(\d{1,2})-(\d{4})[ T](\d{1,2}):(\d{2})")   # "01-01-2027 20:00" or, since Dec 2026, "1-1-2027 20:00:00"
 
 
 def screening_events(page: str) -> list[dict]:
@@ -75,7 +75,8 @@ def local_start(value: str) -> str:
     value = (value or "").strip()
     m = _DMY.match(value)
     if m:
-        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}T{m.group(4)}:{m.group(5)}"
+        d, mo, y, h, mi = (int(x) for x in m.groups())
+        return f"{y}-{mo:02d}-{d:02d}T{h:02d}:{mi:02d}"
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:

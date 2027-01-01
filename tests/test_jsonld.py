@@ -88,3 +88,12 @@ def test_dates_languages_and_formats():
     kok.add_events("https://x.nl/films", [{"@type": "ScreeningEvent", "name": "Film", "startDate": "2026-12-19T20:00:00+01:00",
                                          "videoFormat": "3D", "url": "https://x.nl/t/1"}], "x", {"2026-12-19"}, result)
     assert result.screenings[0].flags == ("3D",)
+
+
+def test_dates_without_leading_zeros():
+    """Cineworld writes "1-1-2027 20:00:00" since the end of 2026."""
+    page = ('<script type="application/ld+json">{"@type": "ScreeningEvent", "name": "Rose", "startDate": "1-1-2027 20:00:00", '
+            '"url": "https://www.cineworld.nl/film/rose/1"}</script>')
+    result = SourceResult("jsonld")
+    kok.add_events("https://www.cineworld.nl/films", kok.screening_events(page), "cineworld-beverwijk", {"2027-01-01"}, result)
+    assert [s.start for s in result.screenings] == ["2027-01-01T20:00"]
