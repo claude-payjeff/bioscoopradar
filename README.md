@@ -137,11 +137,11 @@ Each small-venue parser keeps a short history in `data/health.json`: how many sc
 
 The cinemas of the other sources (chains and shared platforms) are watched one by one as well, under `cinemas` in the same file:
 
-- **empty:** its source worked, but a cinema that usually has 8 or more showings has none, or less than a quarter of its usual count. Reported at once, the first morning: Cineworld Beverwijk once disappeared this way when its site changed how it writes dates. A cinema that moved to another source, or got yesterday's times because it failed, isn't counted. If more than four cinemas of one source drop at once, the source gets one issue instead. These are never handed to the repair job.
+- **empty:** its source worked, but a cinema that usually has 8 or more showings has none, or less than a quarter of its usual count. Reported at once, the first morning: Cineworld Beverwijk once disappeared this way when its site changed how it writes dates. A cinema that moved to another source, or got yesterday's times because it failed, isn't counted. If more than four cinemas of one source drop at once, the source gets one issue instead. When the source is one of the shared readers we wrote ourselves (RSB, Luxor, C-Cinema, JSON-LD, Tricket, Pauly, Vista, Cinema Gouda: `REPAIRABLE` in `scraper/repair.py`), the issue goes to the repair job below, which may then change only that reader, `tests/test_<source>.py` and `tests/fixtures/<source>/`, and must keep every cinema of the reader at 30% or more of its usual count. Vue, Pathé, Cineville and Kinepolis are left to a person.
 
 The nightly run opens one GitHub issue per problem site (label `scraper-broken`, so GitHub emails the owner) and closes it when the site works again. Meanwhile the site's earlier screenings stay listed until they have passed.
 
-For **changed** sites (at most two a night) the `repair` job tries to fix the parser:
+For **changed** sites and **empty** cinemas of a shared reader (at most two a night) the `repair` job tries to fix the parser:
 
 1. `python -m scraper.repair record <id>` saves tonight's responses from the site in `.repair/<id>/`.
 2. Claude Code edits the parser offline, on those saved pages: Claude Haiku first, then Sonnet, then Opus if the cheaper model's fix isn't accepted. Each attempt has a spending cap ($0.25, $1.50, $3.00). It may only read files, edit the parser, its test and its fixture, and run `python -m scraper.repair parse <id>` (the parser on the saved pages) and the tests. It has no web access, no git and no other commands.

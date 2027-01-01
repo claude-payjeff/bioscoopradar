@@ -190,4 +190,55 @@ def test_issue_text_for_an_empty_cinema():
     h = chain_days([{"a": 100, "b": 50}] * 3 + [{"b": 50}])
     body = health.issue_body(h["problems"][0])
     assert "**a** (empty) since 2027-01-04" in body and "Check the cinema's own programme" in body
-    assert "empty" not in health.FIXABLE   # never handed to the parser repair job
+    assert health.repairable(h["problems"][0])   # jsonld is a shared reader the repair may change
+    assert not health.repairable({**h["problems"][0], "source": "pathe"})   # Pathé is left to a person
+
+
+def test_repair_targets_for_shared_readers(tmp_path, monkeypatch):
+    monkeypatch.setattr(repair, "HEALTH", tmp_path / "health.json")
+    (tmp_path / "health.json").write_text(json.dumps({"cinemas": {"cineworld-beverwijk": {"source": "jsonld"},
+                                                                  "kok-cinemaxx-lelystad": {"source": "jsonld"},
+                                                                  "pathe-arena": {"source": "pathe"}}}))
+    t = repair.Target("cineworld-beverwijk")
+    assert (t.module, t.test, t.fixtures) == ("scraper/adapters/jsonld.py", "tests/test_jsonld.py", "tests/fixtures/jsonld/")
+    assert repair.Target("jsonld").module == t.module                       # a whole-source issue
+    assert repair.cinemas_of("jsonld") == ["cineworld-beverwijk", "kok-cinemaxx-lelystad"]
+    assert "Edit(scraper/adapters/jsonld.py)" in t.tools() and "scraper/adapters/indie" not in t.tools()
+    assert repair.check_paths(["scraper/adapters/jsonld.py", "tests/test_jsonld.py", "tests/fixtures/jsonld/x.html"],
+                              t.module, t.test, t.fixtures) == []
+    assert repair.check_paths(["scraper/common.py", "tests/test_indie.py"], t.module, t.test, t.fixtures) == \
+        ["not allowed to change scraper/common.py", "not allowed to change tests/test_indie.py"]
+    assert all(not repair.check_module((repair.ROOT / f"scraper/adapters/{s}.py").read_text()) for s in repair.REPAIRABLE)
+    try:
+        repair.Target("pathe-arena")                                         # not a reader the repair may change
+        raise AssertionError("pathe-arena should not be a repair target")
+    except SystemExit:
+        pass
+
+
+def test_shared_reader_is_recorded_and_replayed(tmp_path, monkeypatch):
+    """A shared reader's pages are saved in one folder and read back offline."""
+    from scraper.adapters import jsonld
+    monkeypatch.setattr(repair, "HEALTH", tmp_path / "health.json")
+    monkeypatch.setattr(repair, "WORK", tmp_path / "work")
+    (tmp_path / "health.json").write_text(json.dumps({"cinemas": {"cineworld-beverwijk": {"source": "jsonld"}}}))
+    monkeypatch.setattr(jsonld, "CINEMAS", {"https://www.cineworld.nl/films": "cineworld-beverwijk"})
+    page = ('<script type="application/ld+json">{"@type": "ScreeningEvent", "name": "Rose", '
+            f'"startDate": "{repair.today_nl().strftime("%-d-%-m-%Y")} 23:59:00", "url": "https://www.cineworld.nl/film/rose/1"}}</script>')
+
+    class Fake(repair.RecordingSession):
+        def request(self, method, url, **kw):  # no network: answer like the site would
+            r = repair.requests.models.Response()
+            r.status_code, r._content, r.encoding = 200, page.encode(), "utf-8"
+            r.headers = repair.CaseInsensitiveDict({"content-type": "text/html"})
+            r.request, r.url = repair.requests.Request(method, url).prepare(), url
+            key = repair._key(self.prepare_request(repair.requests.Request(method, url)))
+            name = f"{len(self.index) + 1:03d}.html"
+            (self.folder / name).write_bytes(r.content)
+            self.index.append({"key": key, "file": name, "method": method, "url": url, "status": 200,
+                               "encoding": "utf-8", "headers": dict(r.headers)})
+            return r
+    monkeypatch.setattr(repair, "RecordingSession", Fake)
+    repair.record("cineworld-beverwijk")
+    shows = repair.parse("cineworld-beverwijk")
+    assert [(s.title, s.cinema) for s in shows] == [("Rose", "cineworld-beverwijk")]

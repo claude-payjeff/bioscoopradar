@@ -21,7 +21,8 @@ by nature (a film a month) has a low usual count and is never flagged for being 
 The chains and shared platforms (Vue, Pathé, Cineville, Luxor, C-Cinema, JSON-LD ...) are
 watched per cinema too ("cinemas" in health.json): a cinema that usually has plenty of
 showings but has none, or under a quarter, while its source otherwise worked, is reported
-at once as `empty` (Cineworld Beverwijk vanished that way when its date format changed).
+at once as `empty` (Cineworld Beverwijk vanished that way when its date format changed),
+and handed to the repair job if its reader is one the repair may change.
 A source that fails as a whole already turns the run red, so its cinemas aren't listed
 one by one; nor are cinemas given yesterday's times. When more than FEW cinemas of one
 source drop at once, that source gets one issue instead of one per cinema.
@@ -133,7 +134,7 @@ def update_cinemas(status: dict, health: dict, today: str) -> list[dict]:
                 c["problemSince"] = c["problemSince"] or today
                 what = "no showings" if not entry["parsed"] else f"only {entry['parsed']} showings"
                 found.setdefault(name, []).append({"site": cid, "kind": "empty", "since": c["problemSince"],
-                    "detail": f"{what} tonight (usually about {typical:g})", "module": f"source {name}",
+                    "detail": f"{what} tonight (usually about {typical:g})", "module": f"source {name}", "source": name,
                     "lastOk": c["lastOk"], "usual": typical})
             else:
                 c["lastOk"], c["problemSince"] = today, None
@@ -143,7 +144,7 @@ def update_cinemas(status: dict, health: dict, today: str) -> list[dict]:
             problems.append({"site": name, "kind": "empty", "since": min(p["since"] for p in ps),
                              "detail": f"{len(ps)} cinemas with far fewer showings than usual:\n"
                                        + "\n".join(f"{p['site']}: {p['detail']}" for p in ps),
-                             "module": f"source {name}", "lastOk": None, "usual": 0})
+                             "module": f"source {name}", "source": name, "lastOk": None, "usual": 0})
         else:
             problems += ps
     return problems
@@ -171,6 +172,13 @@ def issue_body(p: dict) -> str:
             "stay on the site until they have passed. This issue closes itself when the site works again.")
 
 
+def repairable(p: dict) -> bool:
+    """Handed to the repair job: a small venue's parser that changed, or a cinema of a shared reader
+    it may change (scraper/repair.py REPAIRABLE) that came back empty."""
+    from .repair import REPAIRABLE
+    return p["kind"] in FIXABLE or (p["kind"] == "empty" and p.get("source") in REPAIRABLE)
+
+
 def sync_issues(health: dict) -> list[str]:
     """Open/close issues; return the sites to hand to the repair job."""
     gh("label", "create", LABEL, "--color", "d93f0b", "--description", "A cinema site's parser stopped working", "--force")
@@ -186,7 +194,7 @@ def sync_issues(health: dict) -> list[str]:
             labels = [LABEL] + ([HUMAN] if p["kind"] == "blocked" else [])
             gh("issue", "create", "--title", issue_title(cid), "--body", issue_body(p), *sum((["--label", x] for x in labels), []))
             issue = {"labels": [{"name": x} for x in labels]}
-        if p["kind"] in FIXABLE and HUMAN not in {x["name"] for x in issue["labels"]}:
+        if repairable(p) and HUMAN not in {x["name"] for x in issue["labels"]}:
             repair.append(cid)
     cinemas = health.get("cinemas", {})
     for cid, issue in by_site.items():

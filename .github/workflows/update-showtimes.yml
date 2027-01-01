@@ -251,6 +251,8 @@ jobs:
     uses: ./.github/workflows/film-duplicates.yml
 
   # Automatic parser repair: a cheap model first, stronger ones only if its fix fails.
+  # Targets: small venues whose parser broke, and cinemas of the shared readers
+  # (scraper/repair.py REPAIRABLE) that came back empty while their source worked.
   # The model works offline on tonight's saved pages; scraper/repair.py decides
   # whether a fix may be pushed (allowed files, allowed code, tests, a live check).
   # Signs in to the Claude API with Workload Identity Federation: GitHub's OIDC
@@ -342,6 +344,8 @@ jobs:
             export ANTHROPIC_AUTH_TOKEN
           }
           python -m scraper.repair prompt "$SITE" > "$RUNNER_TEMP/prompt.txt"
+          # Only this target's parser, test and fixtures may be edited (a small venue's or a shared reader's).
+          tools=$(python -m scraper.repair tools "$SITE")
           # Model and the most one attempt may cost (US dollars).
           for attempt in claude-haiku-5-5:0.25 claude-sonnet-5-5:1.50 claude-opus-5-5:3.00; do
             model=${attempt%%:*} budget=${attempt#*:}
@@ -349,7 +353,7 @@ jobs:
             sign_in
             echo "::group::$model"
             claude -p "$(cat "$RUNNER_TEMP/prompt.txt")" --model "$model" --max-budget-usd "$budget" --output-format json --no-session-persistence \
-              --allowedTools "Read,Grep,Glob,Edit(scraper/adapters/indie/**),Edit(tests/**),Write(tests/fixtures/indie/**),Bash(python -m scraper.repair parse:*),Bash(python -m pytest:*)" \
+              --allowedTools "$tools" \
               > "$RUNNER_TEMP/claude.json" || true
             python -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('result','')); print(f\"cost \${d.get('total_cost_usd',0):.3f}, {d.get('num_turns','?')} turns\")" "$RUNNER_TEMP/claude.json" \
               | tee "$RUNNER_TEMP/answer.txt" || true
@@ -380,7 +384,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config core.hooksPath /dev/null
-          git add -A -- scraper/adapters/indie tests
+          git add -A -- scraper/adapters tests   # verify allowed only this target's parser, test and fixtures
           git commit -q -m "Repair the $SITE parser (automatic, $MODEL)" -m "$(head -c 1500 "$RUNNER_TEMP/answer.txt")"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for i in 1 2 3; do
