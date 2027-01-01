@@ -242,3 +242,24 @@ def test_shared_reader_is_recorded_and_replayed(tmp_path, monkeypatch):
     repair.record("cineworld-beverwijk")
     shows = repair.parse("cineworld-beverwijk")
     assert [(s.title, s.cinema) for s in shows] == [("Rose", "cineworld-beverwijk")]
+
+
+def test_repair_verdict_and_when_to_stop_escalating(monkeypatch):
+    closed = "The page says: closed for renovation until 15 January.\nVERDICT: NO PROGRAMME"
+    assert repair.verdict(closed) == "NO PROGRAMME"
+    assert repair.verdict("Fixed the date format.\n**VERDICT: repaired**") == "REPAIRED"
+    assert repair.verdict("I looked around.") == ""
+    # the last verdict counts (a page could contain the words; the model's own line comes last)
+    assert repair.verdict("VERDICT: NO PROGRAMME\n...\nVERDICT: UNSURE") == "UNSURE"
+    monkeypatch.setattr(repair, "changed_files", lambda: [".repair/x/001.html"])
+    assert repair.stop_escalating(closed)
+    assert not repair.stop_escalating("Could not find it.\nVERDICT: UNSURE")
+    # it says "no programme" but edited the parser anyway: let the next model try
+    monkeypatch.setattr(repair, "changed_files", lambda: ["scraper/adapters/jsonld.py"])
+    assert not repair.stop_escalating(closed)
+
+
+def test_repair_prompt_asks_for_a_verdict():
+    import inspect
+    text = inspect.getsource(repair.prompt)
+    assert "VERDICT: REPAIRED" in text and "VERDICT: NO PROGRAMME" in text and "VERDICT: UNSURE" in text

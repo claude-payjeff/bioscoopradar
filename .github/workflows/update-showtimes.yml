@@ -362,6 +362,10 @@ jobs:
             if env -u ANTHROPIC_API_KEY python -m scraper.repair verify "$SITE" | tee "$RUNNER_TEMP/verify.txt"; then
               echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "model=$model" >> "$GITHUB_OUTPUT"; exit 0
             fi
+            # "No programme on the site" and nothing changed: a stronger model would read the same page.
+            if python -m scraper.repair stop "$SITE" "$RUNNER_TEMP/answer.txt"; then
+              echo "result=noprogramme" >> "$GITHUB_OUTPUT"; echo "model=$model" >> "$GITHUB_OUTPUT"; exit 0
+            fi
           done
           echo "result=failed" >> "$GITHUB_OUTPUT"
 
@@ -398,13 +402,21 @@ jobs:
           true
 
       - name: Hand over to a person
-        if: ${{ !cancelled() && steps.fix.outputs.result == 'failed' && env.TEST_RUN == '' }}
+        if: ${{ !cancelled() && (steps.fix.outputs.result == 'failed' || steps.fix.outputs.result == 'noprogramme') && env.TEST_RUN == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.fix.outputs.result }}
+          MODEL: ${{ steps.fix.outputs.model }}
         run: |
           n=$(gh issue list --label scraper-broken --state open --json number,title -q ".[] | select(.title == \"Scraper: $SITE\") | .number")
           [ -n "$n" ] || exit 0
           gh issue edit "$n" --add-label needs-human
+          if [ "$RESULT" = noprogramme ]; then
+            gh issue comment "$n" --body "The repair ($MODEL) found no programme on the cinema's own site, so nothing was changed and no stronger model was tried. If the cinema is closed, this issue closes itself once it lists showings again. Its reading:
+
+          $(head -c 2000 "$RUNNER_TEMP/answer.txt")"
+            exit 0
+          fi
           gh issue comment "$n" --body "Automatic repair produced no accepted fix, so this needs a person. Last check:
 
           \`\`\`

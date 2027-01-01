@@ -13,6 +13,7 @@ or the name of such a source when several of its cinemas broke at once. A shared
 recorded, replayed and checked as a whole: every cinema it reads must still work.
 
     python -m scraper.repair tools <cinema-id>    # the model's --allowedTools for this target
+    python -m scraper.repair stop <cinema-id> <answer-file>  # exit 0: "no programme", nothing changed
 
 The model works offline: it reads the saved pages, edits the parser, its fixture and
 its test, and runs `parse` and the tests. Everything it is allowed to change is checked
@@ -283,7 +284,28 @@ Rules:
 - If the site now shows a bot check, a login, or no programme at all (for instance the cinema is closed),
   don't work around it: change nothing and say so.
 - When you are done, reply with two or three sentences: what changed on the site and what you changed.
+  If the site has no programme for this cinema (closed, on holiday, nothing scheduled yet), quote or
+  describe what the page says instead.
+- End your reply with exactly one of these lines:
+  VERDICT: REPAIRED       (you changed the parser and `parse` now finds the screenings)
+  VERDICT: NO PROGRAMME   (the site itself lists nothing to read; you changed nothing)
+  VERDICT: UNSURE         (anything else)
 """
+
+
+_VERDICT = re.compile(r"^\W*VERDICT:\s*(REPAIRED|NO PROGRAMME|UNSURE)\W*$", re.M | re.I)
+
+
+def verdict(answer: str) -> str:
+    """The model's last VERDICT line, upper case ('' when it gave none)."""
+    found = _VERDICT.findall(answer or "")
+    return found[-1].upper() if found else ""
+
+
+def stop_escalating(answer: str) -> bool:
+    """A model that says the site has no programme, and changed nothing, settles it: stronger models
+    would only be paid to read the same empty page. A person gets the issue with its explanation."""
+    return verdict(answer) == "NO PROGRAMME" and not [f for f in changed_files() if not f.startswith(".repair/")]
 
 
 # --- verify ------------------------------------------------------------------
@@ -402,7 +424,7 @@ def verify(cid: str, live: bool = True) -> list[str]:
 
 def main(argv=None):
     args = argv if argv is not None else sys.argv[1:]
-    if len(args) < 2 or args[0] not in {"record", "parse", "prompt", "verify", "botcheck", "sabotage", "tools"}:
+    if len(args) < 2 or args[0] not in {"record", "parse", "prompt", "verify", "botcheck", "sabotage", "tools", "stop"}:
         sys.exit(__doc__)
     cmd, cid = args[0], args[1]
     if cmd == "record":
@@ -415,6 +437,8 @@ def main(argv=None):
         print(prompt(cid))
     elif cmd == "tools":
         print(Target(cid).tools())
+    elif cmd == "stop":  # `stop <cinema-id> <answer-file>`: exit 0 when the model found no programme and changed nothing
+        sys.exit(0 if stop_escalating(Path(args[2]).read_text(encoding="utf-8")) else 1)
     elif cmd == "botcheck":  # exit 0 when tonight's saved responses look like a bot check
         sys.exit(0 if json.loads((WORK / cid / "index.json").read_text()).get("botCheck") else 1)
     else:
