@@ -6,6 +6,7 @@
   "2-aile-arasinda": "tr",
   "3-women": "en",
   "500-miles": "en",
+  "a-bout-de-souffle": "fr",
   "a-heart-in-winter": "fr",
   "a-knight-s-tale": "en",
   "a-little-gray-wolf-will-come": "hr",
@@ -15,6 +16,7 @@
   "all-of-a-sudden": "ja",
   "amarga-navidad": "es",
   "amsterdam-wildlife-by-night": "en",
+  "an-american-werewolf-in-london": "en",
   "angry-birds-3": "en",
   "are-we-alone": "nl",
   "asterix-het-koninkrijk-van-nubie": "fr",
@@ -23,6 +25,7 @@
   "back-to-the-future": "en",
   "behemoth": "en",
   "belle-de-jour": "fr",
+  "bergman-a-year-in-a-life": "sv",
   "billy-preston-that-s-the-way-god-planned-it": "en",
   "blue-heron": "en",
   "bottle-rocket": "en",
@@ -37,6 +40,7 @@
   "chateau-moordland": "nl",
   "circus-royal": "nl",
   "club-kid": "en",
+  "come-drink-with-me": "zh",
   "corpo-celeste": "it",
   "coward": "fr",
   "coyote-vs-acme": "en",
@@ -147,13 +151,13 @@
   "rehearsals-for-a-revolution": "fa",
   "rose": "de",
   "roter-himmel": "de",
+  "rushmore": "en",
+  "safari": "de",
   "satantango": "hu",
   "scenes-from-a-marriage": "sv",
   "sense-and-sensibility": "en",
   "sex-lies-and-videotape": "en",
-  "shaun-het-schaap-het-beest-van-de-boerderij": "en",
   "sherman-s-march": "en",
-  "singin-in-the-rain": "en",
   "sirat": "es",
   "sjakie-en-de-chocoladefabriek": "en",
   "skeer": "nl",
@@ -162,6 +166,7 @@
   "summer-with-monika": "sv",
   "synecdoche-new-york": "en",
   "taal-is-zeg-maar-echt-mijn-ding": "nl",
+  "tender-loving-care": "en",
   "the-36th-chamber-of-shaolin": "zh",
   "the-apartment": "en",
   "the-beloved": "es",
@@ -178,6 +183,7 @@
   "the-howling": "en",
   "the-hunger-games-sunrise-on-the-reaping": "en",
   "the-italian-job": "en",
+  "the-juniper-tree": "is",
   "the-lighthouse": "en",
   "the-long-kiss-goodnight": "en",
   "the-lord-of-the-rings-the-fellowship-of-the-ring": "en",
@@ -192,11 +198,14 @@
   "the-tree-of-life": "en",
   "the-virgin-spring": "sv",
   "the-year-of-the-ghost": "zh",
+  "through-a-glass-darkly": "sv",
+  "ticket-to-taste-champagne": "nl",
   "time-and-water": "en",
   "tin-castle": "en",
   "to-hold-a-mountain": "sr",
   "to-wong-foo-thanks-for-everything-julie-newmar": "en",
   "toute-une-nuit": "fr",
+  "toutes-directions": "nl",
   "trainspotting": "en",
   "tristan-forever": "fr",
   "turist": "sv",
@@ -212,13 +221,12 @@
   "werckmeister-harmoniak": "hu",
   "werwulf": "en",
   "when-harry-met-sally": "en",
-  "whisper-of-the-heart": "ja",
   "whispers-in-may": "cn",
   "wicker": "en",
   "wild-horse-nine": "en",
   "wildwood": "en",
+  "willy-wonka-the-chocolate-factory": "en",
   "wolf": "nl",
-  "wolf-s-hole": "cs",
   "yi-yi": "zh",
   "you-can-see-everything": "en",
   "your-name": "ja",
@@ -244,6 +252,11 @@
   "500-miles": [
    "Drama",
    "Comedy"
+  ],
+  "a-bout-de-souffle": [
+   "Drama",
+   "Crime",
+   "Romance"
   ],
   "a-heart-in-winter": [
    "Drama",
@@ -278,6 +291,10 @@
   "amarga-navidad": [
    "Drama",
    "Comedy"
+  ],
+  "an-american-werewolf-in-london": [
+   "Comedy",
+   "Horror"
   ],
   "angry-birds-3": [
    "Adventure",
@@ -315,6 +332,10 @@
   "belle-de-jour": [
    "Drama",
    "Romance"
+  ],
+  "bergman-a-year-in-a-life": [
+   "Documentary",
+   "History"
   ],
   "billy-preston-that-s-the-way-god-planned-it": [
    "Documentary",
@@ -371,6 +392,10 @@
   "club-kid": [
    "Drama",
    "Comedy"
+  ],
+  "come-drink-with-me": [
+   "Action",
+   "Adventure"
   ],
   "corpo-celeste": [
    "Drama"
@@ -829,6 +854,13 @@
    "Romance",
    "Comedy"
   ],
+  "rushmore": [
+   "Comedy",
+   "Drama"
+  ],
+  "safari": [
+   "Documentary"
+  ],
   "satantango": [
    "Drama"
   ],
@@ -843,18 +875,8 @@
   "sex-lies-and-videotape": [
    "Drama"
   ],
-  "shaun-het-schaap-het-beest-van-de-boerderij": [
-   "Animation",
-   "Science Fiction",
-   "Comedy",
-   "Family"
-  ],
   "sherman-s-march": [
    "Documentary"
-  ],
-  "singin-in-the-rain": [
-   "Comedy",
-   "Romance"
   ],
   "sirat": [
    "Drama",
@@ -886,6 +908,10 @@
   "taal-is-zeg-maar-echt-mijn-ding": [
    "Comedy",
    "Romance"
+  ],
+  "tender-loving-care": [
+   "Drama",
+   "Comedy"
   ],
   "the-36th-chamber-of-shaolin": [
    "Action",
@@ -956,6 +982,10 @@
    "Comedy",
    "Thriller"
   ],
+  "the-juniper-tree": [
+   "Drama",
+   "Fantasy"
+  ],
   "the-lighthouse": [
    "Drama",
    "Fantasy",
@@ -1022,6 +1052,12 @@
   "the-year-of-the-ghost": [
    "Documentary"
   ],
+  "through-a-glass-darkly": [
+   "Drama"
+  ],
+  "ticket-to-taste-champagne": [
+   "Drama"
+  ],
   "time-and-water": [
    "Documentary"
   ],
@@ -1039,6 +1075,10 @@
   "toute-une-nuit": [
    "Drama",
    "Romance"
+  ],
+  "toutes-directions": [
+   "Comedy",
+   "Drama"
   ],
   "trainspotting": [
    "Drama",
@@ -1094,11 +1134,6 @@
    "Romance",
    "Drama"
   ],
-  "whisper-of-the-heart": [
-   "Animation",
-   "Drama",
-   "Family"
-  ],
   "whispers-in-may": [
    "Documentary",
    "Drama"
@@ -1118,15 +1153,15 @@
    "Fantasy",
    "Adventure"
   ],
+  "willy-wonka-the-chocolate-factory": [
+   "Family",
+   "Fantasy",
+   "Comedy"
+  ],
   "wolf": [
    "Drama",
    "Thriller",
    "Crime"
-  ],
-  "wolf-s-hole": [
-   "Drama",
-   "Horror",
-   "Science Fiction"
   ],
   "yi-yi": [
    "Drama"
@@ -1228,6 +1263,14 @@
    ],
    "checked": "2026-12-24"
   },
+  "americanwerewolfinlondon|1981": {
+   "language": "en",
+   "genres": [
+    "Comedy",
+    "Horror"
+   ],
+   "checked": "2027-01-01"
+  },
   "amsterdamwildlifebynight|2026": {
    "language": "en",
    "genres": [],
@@ -1257,6 +1300,11 @@
    "language": "nl",
    "genres": [],
    "checked": "2026-12-26"
+  },
+  "astearsgoby|1988": {
+   "language": null,
+   "genres": [],
+   "checked": "2027-01-01"
   },
   "asterixleroyaumedenubie|2026": {
    "language": "fr",
@@ -1307,6 +1355,15 @@
    ],
    "checked": "2026-12-27"
   },
+  "batailledegaullejecristonnom|2026": {
+   "language": "fr",
+   "genres": [
+    "History",
+    "Drama",
+    "War"
+   ],
+   "checked": "2027-01-01"
+  },
   "batailledegaullelagedefer|2026": {
    "language": "fr",
    "genres": [
@@ -1330,6 +1387,14 @@
     "Romance"
    ],
    "checked": "2026-12-31"
+  },
+  "bergmanayearinalife|2018": {
+   "language": "sv",
+   "genres": [
+    "Documentary",
+    "History"
+   ],
+   "checked": "2027-01-01"
   },
   "billyprestonthatsthewaygodplannedit|2026": {
    "language": "en",
@@ -1362,6 +1427,15 @@
     "Drama"
    ],
    "checked": "2026-12-25"
+  },
+  "boutdesouffle|1960": {
+   "language": "fr",
+   "genres": [
+    "Drama",
+    "Crime",
+    "Romance"
+   ],
+   "checked": "2027-01-01"
   },
   "brideoffrankenstein|1935": {
    "language": "en",
@@ -1494,6 +1568,14 @@
     "Comedy"
    ],
    "checked": "2026-12-24"
+  },
+  "comedrinkwithme|1966": {
+   "language": "zh",
+   "genres": [
+    "Action",
+    "Adventure"
+   ],
+   "checked": "2027-01-01"
   },
   "companyofwolves|1985": {
    "language": "en",
@@ -1786,15 +1868,6 @@
    ],
    "checked": "2026-12-30"
   },
-  "gaulleliberte|2026": {
-   "language": "fr",
-   "genres": [
-    "History",
-    "Drama",
-    "War"
-   ],
-   "checked": "2026-12-24"
-  },
   "geheimvanhotelnewyork|2026": {
    "language": "nl",
    "genres": [
@@ -2069,6 +2142,14 @@
     "Action"
    ],
    "checked": "2026-12-24"
+  },
+  "junipertree|1990": {
+   "language": "is",
+   "genres": [
+    "Drama",
+    "Fantasy"
+   ],
+   "checked": "2027-01-01"
   },
   "juror2|2024": {
    "language": "en",
@@ -2629,6 +2710,21 @@
    "genres": [],
    "checked": "2026-12-31"
   },
+  "rushmore|1998": {
+   "language": "en",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2027-01-01"
+  },
+  "safari|2016": {
+   "language": "de",
+   "genres": [
+    "Documentary"
+   ],
+   "checked": "2027-01-01"
+  },
   "satantango|1994": {
    "language": "hu",
    "genres": [
@@ -2683,28 +2779,10 @@
    ],
    "checked": "2026-12-28"
   },
-  "shaunhetschaaphetbeestvandeboerderij|2026": {
-   "language": "en",
-   "genres": [
-    "Animation",
-    "Science Fiction",
-    "Comedy",
-    "Family"
-   ],
-   "checked": "2026-12-29"
-  },
   "shermansmarch|1985": {
    "language": "en",
    "genres": [
     "Documentary"
-   ],
-   "checked": "2026-12-24"
-  },
-  "singinintherain|1952": {
-   "language": "en",
-   "genres": [
-    "Comedy",
-    "Romance"
    ],
    "checked": "2026-12-24"
   },
@@ -2807,6 +2885,28 @@
    ],
    "checked": "2026-12-24"
   },
+  "tenderlovingcare|2026": {
+   "language": "en",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "checked": "2027-01-01"
+  },
+  "throughaglassdarkly|1961": {
+   "language": "sv",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2027-01-01"
+  },
+  "tickettotastechampagne|2026": {
+   "language": "nl",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2027-01-01"
+  },
   "timeandwater|2026": {
    "language": "en",
    "genres": [
@@ -2828,6 +2928,14 @@
     "Family"
    ],
    "checked": "2026-12-30"
+  },
+  "toutesdirections|2026": {
+   "language": "nl",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2027-01-01"
   },
   "touteunenuit|1982": {
    "language": "fr",
@@ -2996,15 +3104,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "whisperoftheheart|1995": {
-   "language": "ja",
-   "genres": [
-    "Animation",
-    "Drama",
-    "Family"
-   ],
-   "checked": "2026-12-24"
-  },
   "whispersinmay|2026": {
    "language": "cn",
    "genres": [
@@ -3040,14 +3139,14 @@
    ],
    "checked": "2026-12-24"
   },
-  "wolfshole|1987": {
-   "language": "cs",
+  "willywonkaandthechocolatefactory|1971": {
+   "language": "en",
    "genres": [
-    "Drama",
-    "Horror",
-    "Science Fiction"
+    "Family",
+    "Fantasy",
+    "Comedy"
    ],
-   "checked": "2026-12-29"
+   "checked": "2027-01-01"
   },
   "wolf|2013": {
    "language": "nl",
