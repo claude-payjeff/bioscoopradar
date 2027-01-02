@@ -1,9 +1,10 @@
 {
- "checked": "2027-01-01",
- "links": 154,
- "ok": 137,
+ "checked": "2027-01-02",
+ "links": 155,
+ "ok": 138,
  "unchecked": [
   "cinema-gouda",
+  "cineworld-beverwijk",
   "concordia-enschede",
   "corso-castricum",
   "de-koornbeurs-franeker",
@@ -11,7 +12,6 @@
   "de-nieuwe-kolk-assen",
   "filmhuis-botanique-breda",
   "filmhuis-en-poppodium-gigant-apeldoorn",
-  "filmhuis-nienoord-leek",
   "forum-groningen",
   "forum-sittard",
   "heerenstraat-theater-wageningen",

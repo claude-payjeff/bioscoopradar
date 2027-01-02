@@ -28,8 +28,10 @@
   "bergman-a-year-in-a-life": "sv",
   "billy-preston-that-s-the-way-god-planned-it": "en",
   "blue-heron": "en",
+  "boomers": "nl",
   "bottle-rocket": "en",
   "bride-of-frankenstein": "en",
+  "broken-flowers": "en",
   "buddha-s-lost-children": "en",
   "buddy": "en",
   "cabaret": "en",
@@ -39,11 +41,11 @@
   "charade": "en",
   "chateau-moordland": "nl",
   "circus-royal": "nl",
+  "cleo-de-5-a-7": "fr",
   "club-kid": "en",
   "come-drink-with-me": "zh",
   "corpo-celeste": "it",
   "coward": "fr",
-  "coyote-vs-acme": "en",
   "daisies": "cs",
   "damnation": "en",
   "de-eerste-zone": "nl",
@@ -106,6 +108,7 @@
   "la-vie-d-une-femme": "fr",
   "laatbloeier": "nl",
   "le-fabuleux-destin-d-amelie-poulain": "fr",
+  "les-olympiades": "fr",
   "les-uns-et-les-autres": "fr",
   "leviathan": "ru",
   "lola-rennt": "de",
@@ -130,7 +133,6 @@
   "national-theatre-live-fleabag": "en",
   "national-theatre-live-the-misanthrope": "en",
   "naza": "en",
-  "no-country-for-old-men": "en",
   "nomad": "cn",
   "obsession": "en",
   "opname": "nl",
@@ -138,6 +140,7 @@
   "other-mommy": "en",
   "paddington-2": "en",
   "paper-tiger": "en",
+  "paradies-liebe": "de",
   "parasite": "ko",
   "paris-texas": "en",
   "paterson": "en",
@@ -159,15 +162,12 @@
   "sex-lies-and-videotape": "en",
   "sherman-s-march": "en",
   "sirat": "es",
-  "sjakie-en-de-chocoladefabriek": "en",
   "skeer": "nl",
   "spinoza": "nl",
   "strange-days": "en",
   "summer-with-monika": "sv",
-  "synecdoche-new-york": "en",
   "taal-is-zeg-maar-echt-mijn-ding": "nl",
   "tender-loving-care": "en",
-  "the-36th-chamber-of-shaolin": "zh",
   "the-apartment": "en",
   "the-beloved": "es",
   "the-cabin-in-the-woods": "en",
@@ -192,7 +192,6 @@
   "the-mule": "en",
   "the-odyssey": "en",
   "the-only-living-pickpocket-in-new-york": "en",
-  "the-return": "ru",
   "the-secret-agent": "pt",
   "the-seventh-seal": "sv",
   "the-tree-of-life": "en",
@@ -211,6 +210,7 @@
   "turist": "sv",
   "twelve-monkeys": "en",
   "uncle-boonmee-who-can-recall-his-past-lives": "th",
+  "valley-of-the-bees": "cs",
   "vergeet-ons-niet-terug-naar-de-molukken": "nl",
   "victorian-psycho": "en",
   "vier-minus-drei": "de",
@@ -226,7 +226,7 @@
   "wild-horse-nine": "en",
   "wildwood": "en",
   "willy-wonka-the-chocolate-factory": "en",
-  "wolf": "nl",
+  "wolf": "en",
   "yi-yi": "zh",
   "you-can-see-everything": "en",
   "your-name": "ja",
@@ -344,6 +344,10 @@
   "blue-heron": [
    "Drama"
   ],
+  "boomers": [
+   "Comedy",
+   "Drama"
+  ],
   "bottle-rocket": [
    "Comedy",
    "Crime",
@@ -352,6 +356,10 @@
   "bride-of-frankenstein": [
    "Horror",
    "Science Fiction"
+  ],
+  "broken-flowers": [
+   "Comedy",
+   "Drama"
   ],
   "buddha-s-lost-children": [
    "Documentary"
@@ -389,6 +397,9 @@
   "circus-royal": [
    "Documentary"
   ],
+  "cleo-de-5-a-7": [
+   "Drama"
+  ],
   "club-kid": [
    "Drama",
    "Comedy"
@@ -404,12 +415,6 @@
    "Drama",
    "Romance",
    "War"
-  ],
-  "coyote-vs-acme": [
-   "Comedy",
-   "Adventure",
-   "Family",
-   "Animation"
   ],
   "daisies": [
    "Comedy",
@@ -669,6 +674,10 @@
    "Comedy",
    "Romance"
   ],
+  "les-olympiades": [
+   "Drama",
+   "Romance"
+  ],
   "les-uns-et-les-autres": [
    "Drama",
    "Music"
@@ -770,11 +779,6 @@
   "naza": [
    "Documentary"
   ],
-  "no-country-for-old-men": [
-   "Crime",
-   "Thriller",
-   "Western"
-  ],
   "nomad": [
    "Drama",
    "Romance",
@@ -803,6 +807,9 @@
    "Crime",
    "Drama",
    "Thriller"
+  ],
+  "paradies-liebe": [
+   "Drama"
   ],
   "parasite": [
    "Comedy",
@@ -882,12 +889,6 @@
    "Drama",
    "Thriller"
   ],
-  "sjakie-en-de-chocoladefabriek": [
-   "Adventure",
-   "Comedy",
-   "Family",
-   "Fantasy"
-  ],
   "skeer": [
    "Comedy"
   ],
@@ -902,9 +903,6 @@
    "Drama",
    "Romance"
   ],
-  "synecdoche-new-york": [
-   "Drama"
-  ],
   "taal-is-zeg-maar-echt-mijn-ding": [
    "Comedy",
    "Romance"
@@ -912,10 +910,6 @@
   "tender-loving-care": [
    "Drama",
    "Comedy"
-  ],
-  "the-36th-chamber-of-shaolin": [
-   "Action",
-   "Adventure"
   ],
   "the-apartment": [
    "Comedy",
@@ -1028,10 +1022,6 @@
    "Thriller",
    "Crime"
   ],
-  "the-return": [
-   "Drama",
-   "Mystery"
-  ],
   "the-secret-agent": [
    "Thriller",
    "Drama",
@@ -1099,6 +1089,10 @@
    "Drama",
    "Fantasy"
   ],
+  "valley-of-the-bees": [
+   "Drama",
+   "History"
+  ],
   "vergeet-ons-niet-terug-naar-de-molukken": [
    "Documentary"
   ],
@@ -1159,9 +1153,9 @@
    "Comedy"
   ],
   "wolf": [
+   "Horror",
    "Drama",
-   "Thriller",
-   "Crime"
+   "Romance"
   ],
   "yi-yi": [
    "Drama"
@@ -1207,14 +1201,6 @@
     "Comedy"
    ],
    "checked": "2026-12-27"
-  },
-  "36thchamberofshaolin|1978": {
-   "language": "zh",
-   "genres": [
-    "Action",
-    "Adventure"
-   ],
-   "checked": "2026-12-25"
   },
   "3women|1977": {
    "language": "en",
@@ -1419,6 +1405,14 @@
    ],
    "checked": "2026-12-24"
   },
+  "boomers|2026": {
+   "language": "nl",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2027-01-02"
+  },
   "bottlerocket|1996": {
    "language": "en",
    "genres": [
@@ -1444,6 +1438,14 @@
     "Science Fiction"
    ],
    "checked": "2026-12-29"
+  },
+  "brokenflowers|2005": {
+   "language": "en",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "checked": "2027-01-02"
   },
   "buddhaslostchildren|2006": {
    "language": "en",
@@ -1561,6 +1563,13 @@
    ],
    "checked": "2026-12-29"
   },
+  "cleode5a7|1962": {
+   "language": "fr",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2027-01-02"
+  },
   "clubkid|2026": {
    "language": "en",
    "genres": [
@@ -1609,16 +1618,6 @@
     "War"
    ],
    "checked": "2026-12-31"
-  },
-  "coyotevsacme|2026": {
-   "language": "en",
-   "genres": [
-    "Comedy",
-    "Adventure",
-    "Family",
-    "Animation"
-   ],
-   "checked": "2026-12-24"
   },
   "cursusdegroteregisseurs|2026": {
    "language": null,
@@ -1817,6 +1816,11 @@
    "genres": [],
    "checked": "2026-12-27"
   },
+  "fforfake|1973": {
+   "language": null,
+   "genres": [],
+   "checked": "2027-01-02"
+  },
   "filmcollegeenniomorriconedaysofheaven|1978": {
    "language": null,
    "genres": [],
@@ -1890,6 +1894,11 @@
     "Thriller"
    ],
    "checked": "2026-12-24"
+  },
+  "goodnews|1990": {
+   "language": null,
+   "genres": [],
+   "checked": "2027-01-02"
   },
   "goodthebadandtheugly|1966": {
    "language": "it",
@@ -2117,7 +2126,7 @@
   "iwantherdead|2025": {
    "language": null,
    "genres": [],
-   "checked": "2026-12-26"
+   "checked": "2027-01-02"
   },
   "jeannedielman23quaiducommerce1080bruxelles|1975": {
    "language": "fr",
@@ -2213,7 +2222,7 @@
   "kusamainholland|2026": {
    "language": null,
    "genres": [],
-   "checked": "2026-12-26"
+   "checked": "2027-01-02"
   },
   "laatbloeier|2026": {
    "language": "nl",
@@ -2226,7 +2235,7 @@
   "lahavshanibeinthemoment|2026": {
    "language": null,
    "genres": [],
-   "checked": "2026-12-26"
+   "checked": "2027-01-02"
   },
   "laland|2016": {
    "language": "en",
@@ -2462,6 +2471,11 @@
    ],
    "checked": "2026-12-30"
   },
+  "myfairlady1964|2027": {
+   "language": null,
+   "genres": [],
+   "checked": "2027-01-02"
+  },
   "mygeneration|2018": {
    "language": "en",
    "genres": [
@@ -2511,15 +2525,6 @@
    ],
    "checked": "2026-12-24"
   },
-  "nocountryforoldmen|2007": {
-   "language": "en",
-   "genres": [
-    "Crime",
-    "Thriller",
-    "Western"
-   ],
-   "checked": "2026-12-29"
-  },
   "nomad|1982": {
    "language": "cn",
    "genres": [
@@ -2545,6 +2550,14 @@
     "Fantasy"
    ],
    "checked": "2026-12-24"
+  },
+  "olympiades|2020": {
+   "language": "fr",
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "checked": "2027-01-02"
   },
   "onlylivingpickpocketinnewyork|2026": {
    "language": "en",
@@ -2594,6 +2607,13 @@
     "Thriller"
    ],
    "checked": "2026-12-24"
+  },
+  "paradiesliebe|2012": {
+   "language": "de",
+   "genres": [
+    "Drama"
+   ],
+   "checked": "2027-01-02"
   },
   "parasite|2019": {
    "language": "ko",
@@ -2681,13 +2701,10 @@
    ],
    "checked": "2026-12-27"
   },
-  "return|2003": {
-   "language": "ru",
-   "genres": [
-    "Drama",
-    "Mystery"
-   ],
-   "checked": "2026-12-25"
+  "rondleidingtuschinskimetgids|2025": {
+   "language": null,
+   "genres": [],
+   "checked": "2027-01-02"
   },
   "rose|2026": {
    "language": "de",
@@ -2794,16 +2811,6 @@
    ],
    "checked": "2026-12-27"
   },
-  "sjakieendechocoladefabriek|2005": {
-   "language": "en",
-   "genres": [
-    "Adventure",
-    "Comedy",
-    "Family",
-    "Fantasy"
-   ],
-   "checked": "2026-12-24"
-  },
   "skeer|2026": {
    "language": "nl",
    "genres": [
@@ -2851,13 +2858,6 @@
    "genres": [
     "Drama",
     "Romance"
-   ],
-   "checked": "2026-12-24"
-  },
-  "synecdochenewyork|2008": {
-   "language": "en",
-   "genres": [
-    "Drama"
    ],
    "checked": "2026-12-24"
   },
@@ -2992,6 +2992,11 @@
    ],
    "checked": "2026-12-24"
   },
+  "twochristmasesonelesya|2027": {
+   "language": null,
+   "genres": [],
+   "checked": "2027-01-02"
+  },
   "uncleboonmeewhocanrecallhispastlives|2010": {
    "language": "th",
    "genres": [
@@ -3012,6 +3017,14 @@
     "Music"
    ],
    "checked": "2026-12-24"
+  },
+  "valleyofthebees|1968": {
+   "language": "cs",
+   "genres": [
+    "Drama",
+    "History"
+   ],
+   "checked": "2027-01-02"
   },
   "vergeetonsnietterugnaardemolukken|2026": {
    "language": "nl",
@@ -3051,13 +3064,13 @@
    ],
    "checked": "2026-12-24"
   },
-  "violettavillas|2027": {
+  "violettavillas|2026": {
    "language": "pl",
    "genres": [
     "Drama",
     "History"
    ],
-   "checked": "2026-12-25"
+   "checked": "2027-01-02"
   },
   "violette|2026": {
    "language": "fr",
@@ -3148,14 +3161,14 @@
    ],
    "checked": "2027-01-01"
   },
-  "wolf|2013": {
-   "language": "nl",
+  "wolf|1994": {
+   "language": "en",
    "genres": [
+    "Horror",
     "Drama",
-    "Thriller",
-    "Crime"
+    "Romance"
    ],
-   "checked": "2026-12-29"
+   "checked": "2027-01-02"
   },
   "yearoftheghost|2026": {
    "language": "zh",

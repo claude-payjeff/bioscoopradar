@@ -66,9 +66,14 @@
      "date": "2027-01-01",
      "parsed": 43,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 39,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/amphion.py"
   },
@@ -138,9 +143,14 @@
      "date": "2027-01-01",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/ticketunie.py"
   },
@@ -210,9 +220,14 @@
      "date": "2027-01-01",
      "parsed": 3,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/roden.py"
   },
@@ -282,9 +297,14 @@
      "date": "2027-01-01",
      "parsed": 18,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 16,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/texel.py"
   },
@@ -354,9 +374,14 @@
      "date": "2027-01-01",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/zevenskoop.py"
   },
@@ -426,9 +451,14 @@
      "date": "2027-01-01",
      "parsed": 2,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/ticketunie.py"
   },
@@ -498,9 +528,14 @@
      "date": "2027-01-01",
      "parsed": 3,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -570,9 +605,14 @@
      "date": "2027-01-01",
      "parsed": 8,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 8,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/meerpaal.py"
   },
@@ -642,9 +682,14 @@
      "date": "2027-01-01",
      "parsed": 188,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 163,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/nieuwekolk.py"
   },
@@ -714,9 +759,14 @@
      "date": "2027-01-01",
      "parsed": 12,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 12,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/itix.py"
   },
@@ -786,9 +836,14 @@
      "date": "2027-01-01",
      "parsed": 20,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 20,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/eci.py"
   },
@@ -858,9 +913,14 @@
      "date": "2027-01-01",
      "parsed": 35,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 35,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/cameo.py"
   },
@@ -930,9 +990,14 @@
      "date": "2027-01-01",
      "parsed": 23,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 23,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/despiegel.py"
   },
@@ -1002,9 +1067,14 @@
      "date": "2027-01-01",
      "parsed": 24,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 24,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/zwartedoos.py"
   },
@@ -1074,9 +1144,14 @@
      "date": "2027-01-01",
      "parsed": 15,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 15,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/dieren.py"
   },
@@ -1146,9 +1221,14 @@
      "date": "2027-01-01",
      "parsed": 74,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 70,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/filmhuisgouda.py"
   },
@@ -1218,9 +1298,14 @@
      "date": "2027-01-01",
      "parsed": 24,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 23,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/hetdoek.py"
   },
@@ -1290,9 +1375,14 @@
      "date": "2027-01-01",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/cpunt.py"
   },
@@ -1362,10 +1452,15 @@
      "date": "2027-01-01",
      "parsed": 0,
      "error": "ConnectionError: HTTPSConnectionPool(host='filmhuisnienoord.nl', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=9%2C55%2C11&per_page=20&_fields=link%2Ctitle%2Ccontent%2Ccategories (Caused by NewConnectionError(\"HTTPSConnection(host='filmhuisnienoord.nl', port=443): Failed "
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 24,
+     "error": ""
     }
    ],
-   "lastOk": "2026-12-31",
-   "problemSince": "2027-01-01",
+   "lastOk": "2027-01-02",
+   "problemSince": null,
    "module": "scraper/adapters/indie/nienoord.py"
   },
   "filmhuis-oldenzaal": {
@@ -1434,9 +1529,14 @@
      "date": "2027-01-01",
      "parsed": 11,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 11,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/oldenzaal.py"
   },
@@ -1506,9 +1606,14 @@
      "date": "2027-01-01",
      "parsed": 11,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 11,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/oosterbeek.py"
   },
@@ -1578,9 +1683,14 @@
      "date": "2027-01-01",
      "parsed": 40,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 40,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/forumsittard.py"
   },
@@ -1650,9 +1760,14 @@
      "date": "2027-01-01",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/veur.py"
   },
@@ -1722,9 +1837,14 @@
      "date": "2027-01-01",
      "parsed": 20,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 20,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/lingefilm.py"
   },
@@ -1792,6 +1912,11 @@
     },
     {
      "date": "2027-01-01",
+     "parsed": 0,
+     "error": "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
+    },
+    {
+     "date": "2027-01-02",
      "parsed": 0,
      "error": "bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
     }
@@ -1866,9 +1991,14 @@
      "date": "2027-01-01",
      "parsed": 67,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 71,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/omniversum.py"
   },
@@ -1938,9 +2068,14 @@
      "date": "2027-01-01",
      "parsed": 63,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 51,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/quatro.py"
   },
@@ -2010,9 +2145,14 @@
      "date": "2027-01-01",
      "parsed": 11,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 11,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/rkzbios.py"
   },
@@ -2082,9 +2222,14 @@
      "date": "2027-01-01",
      "parsed": 10,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 10,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/scagon.py"
   },
@@ -2154,9 +2299,14 @@
      "date": "2027-01-01",
      "parsed": 41,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 44,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/castellum.py"
   },
@@ -2226,9 +2376,14 @@
      "date": "2027-01-01",
      "parsed": 6,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/ticketunie.py"
   },
@@ -2298,9 +2453,14 @@
      "date": "2027-01-01",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/hofnar.py"
   },
@@ -2370,9 +2530,14 @@
      "date": "2027-01-01",
      "parsed": 4,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -2442,9 +2607,14 @@
      "date": "2027-01-01",
      "parsed": 12,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 10,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/demuze.py"
   },
@@ -2514,9 +2684,14 @@
      "date": "2027-01-01",
      "parsed": 2,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/decirkel.py"
   },
@@ -2586,9 +2761,14 @@
      "date": "2027-01-01",
      "parsed": 3,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -2658,9 +2838,14 @@
      "date": "2027-01-01",
      "parsed": 30,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 30,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/itix.py"
   },
@@ -2730,9 +2915,14 @@
      "date": "2027-01-01",
      "parsed": 3,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -2802,9 +2992,14 @@
      "date": "2027-01-01",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/ventilator.py"
   },
@@ -2874,9 +3069,14 @@
      "date": "2027-01-01",
      "parsed": 27,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 30,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/peppered.py"
   },
@@ -2946,9 +3146,14 @@
      "date": "2027-01-01",
      "parsed": 168,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 144,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/cinecitta.py"
   },
@@ -3013,9 +3218,14 @@
      "date": "2027-01-01",
      "parsed": 8,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 8,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/activetickets.py"
   },
@@ -3080,9 +3290,14 @@
      "date": "2027-01-01",
      "parsed": 10,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 10,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/koornbeurs.py"
   },
@@ -3147,9 +3362,14 @@
      "date": "2027-01-01",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/molenberg.py"
   },
@@ -3214,9 +3434,14 @@
      "date": "2027-01-01",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/ruchte.py"
   },
@@ -3281,9 +3506,14 @@
      "date": "2027-01-01",
      "parsed": 7,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 7,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/deweijer.py"
   },
@@ -3348,9 +3578,14 @@
      "date": "2027-01-01",
      "parsed": 2,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 2,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/dru.py"
   },
@@ -3415,9 +3650,14 @@
      "date": "2027-01-01",
      "parsed": 3,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 3,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/depul.py"
   },
@@ -3482,9 +3722,14 @@
      "date": "2027-01-01",
      "parsed": 1,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 1,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/denekamp.py"
   },
@@ -3549,9 +3794,14 @@
      "date": "2027-01-01",
      "parsed": 35,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 35,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/stager.py"
   },
@@ -3616,9 +3866,14 @@
      "date": "2027-01-01",
      "parsed": 48,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 48,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/fulco.py"
   },
@@ -3683,9 +3938,14 @@
      "date": "2027-01-01",
      "parsed": 6,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 6,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/postkantoor.py"
   },
@@ -3750,9 +4010,14 @@
      "date": "2027-01-01",
      "parsed": 9,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 9,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/stager.py"
   },
@@ -3817,9 +4082,14 @@
      "date": "2027-01-01",
      "parsed": 6,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 6,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/kappen.py"
   },
@@ -3884,9 +4154,14 @@
      "date": "2027-01-01",
      "parsed": 5,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 5,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/kattendans.py"
   },
@@ -3951,9 +4226,14 @@
      "date": "2027-01-01",
      "parsed": 4,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 4,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/activetickets.py"
   },
@@ -4018,9 +4298,14 @@
      "date": "2027-01-01",
      "parsed": 4,
      "error": ""
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 4,
+     "error": ""
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "module": "scraper/adapters/indie/stager.py"
   }
@@ -4036,14 +4321,10 @@
    "usual": 0
   }
  ],
- "updatedAt": "2027-01-01T04:56:16+00:00",
+ "updatedAt": "2027-01-02T04:50:34+00:00",
  "cinemas": {
   "aan-de-slinger-houten": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 5
-    },
     {
      "date": "2026-12-22",
      "parsed": 7
@@ -4087,18 +4368,18 @@
     {
      "date": "2027-01-01",
      "parsed": 6
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 6
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "annexcinema-woerden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 131
-    },
     {
      "date": "2026-12-22",
      "parsed": 133
@@ -4142,18 +4423,18 @@
     {
      "date": "2027-01-01",
      "parsed": 72
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 73
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "artishock-soest": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 6
-    },
     {
      "date": "2026-12-22",
      "parsed": 5
@@ -4197,18 +4478,18 @@
     {
      "date": "2027-01-01",
      "parsed": 4
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 4
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "chasse-cinema-breda": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 162
-    },
     {
      "date": "2026-12-22",
      "parsed": 155
@@ -4252,18 +4533,18 @@
     {
      "date": "2027-01-01",
      "parsed": 101
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 101
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "cinecenter-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 159
-    },
     {
      "date": "2026-12-22",
      "parsed": 161
@@ -4307,9 +4588,13 @@
     {
      "date": "2027-01-01",
      "parsed": 125
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 111
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
@@ -4330,10 +4615,6 @@
   },
   "cinema-amstelveen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 17
-    },
     {
      "date": "2026-12-22",
      "parsed": 22
@@ -4377,18 +4658,18 @@
     {
      "date": "2027-01-01",
      "parsed": 22
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 25
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "cinema-de-vlugt-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 76
-    },
     {
      "date": "2026-12-22",
      "parsed": 76
@@ -4432,18 +4713,18 @@
     {
      "date": "2027-01-01",
      "parsed": 62
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 53
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "cinema-middelburg": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 30
-    },
     {
      "date": "2026-12-22",
      "parsed": 30
@@ -4487,18 +4768,18 @@
     {
      "date": "2027-01-01",
      "parsed": 30
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 33
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "cinema-oostereiland-hoorn": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 106
-    },
     {
      "date": "2026-12-22",
      "parsed": 111
@@ -4542,18 +4823,18 @@
     {
      "date": "2027-01-01",
      "parsed": 92
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 85
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "cinerama-rotterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 260
-    },
     {
      "date": "2026-12-22",
      "parsed": 258
@@ -4597,18 +4878,18 @@
     {
      "date": "2027-01-01",
      "parsed": 198
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 177
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "concordia-enschede": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 81
-    },
     {
      "date": "2026-12-22",
      "parsed": 85
@@ -4652,18 +4933,18 @@
     {
      "date": "2027-01-01",
      "parsed": 63
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 61
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "corso-castricum": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 74
-    },
     {
      "date": "2026-12-22",
      "parsed": 74
@@ -4707,18 +4988,18 @@
     {
      "date": "2027-01-01",
      "parsed": 24
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 24
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-balie-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 57
-    },
     {
      "date": "2026-12-22",
      "parsed": 57
@@ -4762,18 +5043,18 @@
     {
      "date": "2027-01-01",
      "parsed": 56
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 56
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-cacaofabriek-helmond": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 80
-    },
     {
      "date": "2026-12-22",
      "parsed": 80
@@ -4817,18 +5098,18 @@
     {
      "date": "2027-01-01",
      "parsed": 65
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 65
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-drom-enkhuizen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 11
-    },
     {
      "date": "2026-12-22",
      "parsed": 13
@@ -4872,18 +5153,18 @@
     {
      "date": "2027-01-01",
      "parsed": 10
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 10
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-fabriek-zaandam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 48
-    },
     {
      "date": "2026-12-22",
      "parsed": 51
@@ -4927,18 +5208,18 @@
     {
      "date": "2027-01-01",
      "parsed": 60
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 48
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-filmhallen-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 350
-    },
     {
      "date": "2026-12-22",
      "parsed": 353
@@ -4982,18 +5263,18 @@
     {
      "date": "2027-01-01",
      "parsed": 268
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 233
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-lieve-vrouw-amersfoort": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 117
-    },
     {
      "date": "2026-12-22",
      "parsed": 116
@@ -5037,18 +5318,18 @@
     {
      "date": "2027-01-01",
      "parsed": 119
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 110
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-omval-diemen-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 5
-    },
     {
      "date": "2026-12-22",
      "parsed": 10
@@ -5092,18 +5373,18 @@
     {
      "date": "2027-01-01",
      "parsed": 13
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 14
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-sien-utrecht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 47
-    },
     {
      "date": "2026-12-22",
      "parsed": 47
@@ -5147,18 +5428,18 @@
     {
      "date": "2027-01-01",
      "parsed": 31
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 27
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "de-uitkijk-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 33
-    },
     {
      "date": "2026-12-22",
      "parsed": 33
@@ -5202,18 +5483,18 @@
     {
      "date": "2027-01-01",
      "parsed": 25
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 25
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "eye-filmmuseum-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 159
-    },
     {
      "date": "2026-12-22",
      "parsed": 161
@@ -5257,18 +5538,18 @@
     {
      "date": "2027-01-01",
      "parsed": 143
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 146
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "fc-hyena-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 80
-    },
     {
      "date": "2026-12-22",
      "parsed": 80
@@ -5312,18 +5593,18 @@
     {
      "date": "2027-01-01",
      "parsed": 61
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 61
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-alkmaar": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 114
-    },
     {
      "date": "2026-12-22",
      "parsed": 114
@@ -5367,18 +5648,18 @@
     {
      "date": "2027-01-01",
      "parsed": 85
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 78
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-botanique-breda": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 33
-    },
     {
      "date": "2026-12-22",
      "parsed": 43
@@ -5422,18 +5703,18 @@
     {
      "date": "2027-01-01",
      "parsed": 39
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 39
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-bussum": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 79
-    },
     {
      "date": "2026-12-22",
      "parsed": 79
@@ -5477,18 +5758,18 @@
     {
      "date": "2027-01-01",
      "parsed": 63
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 58
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-cavia-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 4
-    },
     {
      "date": "2026-12-22",
      "parsed": 2
@@ -5532,18 +5813,18 @@
     {
      "date": "2027-01-01",
      "parsed": 0
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 0
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 248
-    },
     {
      "date": "2026-12-22",
      "parsed": 248
@@ -5587,18 +5868,18 @@
     {
      "date": "2027-01-01",
      "parsed": 192
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 170
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-en-poppodium-gigant-apeldoorn": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 90
-    },
     {
      "date": "2026-12-22",
      "parsed": 97
@@ -5642,18 +5923,18 @@
     {
      "date": "2027-01-01",
      "parsed": 74
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 75
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmhuis-zevenaar": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 66
-    },
     {
      "date": "2026-12-22",
      "parsed": 67
@@ -5697,18 +5978,18 @@
     {
      "date": "2027-01-01",
      "parsed": 56
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 53
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmkoepel-haarlem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 235
-    },
     {
      "date": "2026-12-22",
      "parsed": 237
@@ -5752,18 +6033,18 @@
     {
      "date": "2027-01-01",
      "parsed": 183
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 161
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmtheater-cinebergen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 44
-    },
     {
      "date": "2026-12-22",
      "parsed": 46
@@ -5807,18 +6088,18 @@
     {
      "date": "2027-01-01",
      "parsed": 55
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 54
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmtheater-de-witt-dordrecht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 111
-    },
     {
      "date": "2026-12-22",
      "parsed": 112
@@ -5862,18 +6143,18 @@
     {
      "date": "2027-01-01",
      "parsed": 70
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 59
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmtheater-hilversum": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 190
-    },
     {
      "date": "2026-12-22",
      "parsed": 190
@@ -5917,18 +6198,18 @@
     {
      "date": "2027-01-01",
      "parsed": 137
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 123
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmtheater-luxor-zutphen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 50
-    },
     {
      "date": "2026-12-22",
      "parsed": 50
@@ -5972,18 +6253,18 @@
     {
      "date": "2027-01-01",
      "parsed": 49
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 49
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "filmtheater-voorschoten": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 11
-    },
     {
      "date": "2026-12-22",
      "parsed": 12
@@ -6027,18 +6308,18 @@
     {
      "date": "2027-01-01",
      "parsed": 10
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 10
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "fizi-zierikzee": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 13
-    },
     {
      "date": "2026-12-22",
      "parsed": 13
@@ -6082,18 +6363,18 @@
     {
      "date": "2027-01-01",
      "parsed": 14
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 12
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "flora-filmtheater-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 52
-    },
     {
      "date": "2026-12-22",
      "parsed": 53
@@ -6137,18 +6418,18 @@
     {
      "date": "2027-01-01",
      "parsed": 43
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 49
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "focus-filmtheater-arnhem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 193
-    },
     {
      "date": "2026-12-22",
      "parsed": 190
@@ -6192,18 +6473,18 @@
     {
      "date": "2027-01-01",
      "parsed": 140
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 119
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "forum-groningen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 243
-    },
     {
      "date": "2026-12-22",
      "parsed": 241
@@ -6247,18 +6528,18 @@
     {
      "date": "2027-01-01",
      "parsed": 156
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 136
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "fraterhuis-zwolle": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 69
-    },
     {
      "date": "2026-12-22",
      "parsed": 68
@@ -6302,18 +6583,18 @@
     {
      "date": "2027-01-01",
      "parsed": 46
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 38
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "haventheater-ijmuiden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 18
-    },
     {
      "date": "2026-12-22",
      "parsed": 14
@@ -6357,18 +6638,18 @@
     {
      "date": "2027-01-01",
      "parsed": 6
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 6
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "heerenstraat-theater-wageningen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 119
-    },
     {
      "date": "2026-12-22",
      "parsed": 119
@@ -6412,18 +6693,18 @@
     {
      "date": "2027-01-01",
      "parsed": 62
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 50
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "het-documentaire-paviljoen-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 8
-    },
     {
      "date": "2026-12-22",
      "parsed": 8
@@ -6467,18 +6748,18 @@
     {
      "date": "2027-01-01",
      "parsed": 9
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 9
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "ketelhuis-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 99
-    },
     {
      "date": "2026-12-22",
      "parsed": 101
@@ -6522,18 +6803,18 @@
     {
      "date": "2027-01-01",
      "parsed": 83
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 79
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "kijkhuis-leiden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 68
-    },
     {
      "date": "2026-12-22",
      "parsed": 68
@@ -6577,18 +6858,18 @@
     {
      "date": "2027-01-01",
      "parsed": 52
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 45
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "kino-rotterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 253
-    },
     {
      "date": "2026-12-22",
      "parsed": 253
@@ -6632,18 +6913,18 @@
     {
      "date": "2027-01-01",
      "parsed": 194
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 179
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "kriterion-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 77
-    },
     {
      "date": "2026-12-22",
      "parsed": 83
@@ -6687,18 +6968,18 @@
     {
      "date": "2027-01-01",
      "parsed": 62
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 64
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lab-1-eindhoven": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 172
-    },
     {
      "date": "2026-12-22",
      "parsed": 230
@@ -6742,18 +7023,18 @@
     {
      "date": "2027-01-01",
      "parsed": 166
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 142
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lab111-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 149
-    },
     {
      "date": "2026-12-22",
      "parsed": 146
@@ -6797,18 +7078,18 @@
     {
      "date": "2027-01-01",
      "parsed": 161
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 162
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lantarenvenster-rotterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 263
-    },
     {
      "date": "2026-12-22",
      "parsed": 260
@@ -6852,18 +7133,18 @@
     {
      "date": "2027-01-01",
      "parsed": 173
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 151
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "ledeltheater-oostburg": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 17
-    },
     {
      "date": "2026-12-22",
      "parsed": 20
@@ -6907,18 +7188,18 @@
     {
      "date": "2027-01-01",
      "parsed": 14
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 14
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lido-leiden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 169
-    },
     {
      "date": "2026-12-22",
      "parsed": 167
@@ -6962,18 +7243,18 @@
     {
      "date": "2027-01-01",
      "parsed": 115
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 94
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "louis-hartloopercomplex-utrecht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 198
-    },
     {
      "date": "2026-12-22",
      "parsed": 199
@@ -7017,18 +7298,18 @@
     {
      "date": "2027-01-01",
      "parsed": 139
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 115
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lumen-delft": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 127
-    },
     {
      "date": "2026-12-22",
      "parsed": 127
@@ -7072,18 +7353,18 @@
     {
      "date": "2027-01-01",
      "parsed": 109
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 113
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lumiere-maastricht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 218
-    },
     {
      "date": "2026-12-22",
      "parsed": 216
@@ -7127,18 +7408,18 @@
     {
      "date": "2027-01-01",
      "parsed": 142
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 121
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "lux-nijmegen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 284
-    },
     {
      "date": "2026-12-22",
      "parsed": 282
@@ -7182,18 +7463,18 @@
     {
      "date": "2027-01-01",
      "parsed": 205
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 175
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "mimik-deventer": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 205
-    },
     {
      "date": "2026-12-22",
      "parsed": 200
@@ -7237,18 +7518,18 @@
     {
      "date": "2027-01-01",
      "parsed": 134
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 115
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "movie-w-wageningen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 4
-    },
     {
      "date": "2026-12-22",
      "parsed": 5
@@ -7292,18 +7573,18 @@
     {
      "date": "2027-01-01",
      "parsed": 5
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 6
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "natlab-eindhoven": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 190
-    },
     {
      "date": "2026-12-22",
      "parsed": 188
@@ -7347,18 +7628,18 @@
     {
      "date": "2027-01-01",
      "parsed": 137
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 114
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "rialto-de-pijp-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 93
-    },
     {
      "date": "2026-12-22",
      "parsed": 110
@@ -7402,18 +7683,18 @@
     {
      "date": "2027-01-01",
      "parsed": 83
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 73
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "rialto-silo-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 67
-    },
     {
      "date": "2026-12-22",
      "parsed": 148
@@ -7457,18 +7738,18 @@
     {
      "date": "2027-01-01",
      "parsed": 122
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 105
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "rialto-vu-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 78
-    },
     {
      "date": "2026-12-22",
      "parsed": 80
@@ -7512,18 +7793,18 @@
     {
      "date": "2027-01-01",
      "parsed": 55
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 55
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "schuur-haarlem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 96
-    },
     {
      "date": "2026-12-22",
      "parsed": 97
@@ -7567,18 +7848,18 @@
     {
      "date": "2027-01-01",
      "parsed": 76
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 76
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "slachtstraat-utrecht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 114
-    },
     {
      "date": "2026-12-22",
      "parsed": 114
@@ -7622,18 +7903,18 @@
     {
      "date": "2027-01-01",
      "parsed": 88
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 78
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "slieker-film-leeuwarden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 111
-    },
     {
      "date": "2026-12-22",
      "parsed": 110
@@ -7677,18 +7958,18 @@
     {
      "date": "2027-01-01",
      "parsed": 64
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 53
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "springhaver-utrecht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 81
-    },
     {
      "date": "2026-12-22",
      "parsed": 81
@@ -7732,18 +8013,18 @@
     {
      "date": "2027-01-01",
      "parsed": 59
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 50
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "studio-k-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 105
-    },
     {
      "date": "2026-12-22",
      "parsed": 105
@@ -7787,18 +8068,18 @@
     {
      "date": "2027-01-01",
      "parsed": 89
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 79
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "t-beest-goes": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 9
-    },
     {
      "date": "2026-12-22",
      "parsed": 10
@@ -7842,18 +8123,18 @@
     {
      "date": "2027-01-01",
      "parsed": 5
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 5
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "the-movies-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 154
-    },
     {
      "date": "2026-12-22",
      "parsed": 155
@@ -7897,18 +8178,18 @@
     {
      "date": "2027-01-01",
      "parsed": 123
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 110
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "the-pulse-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 216
-    },
     {
      "date": "2026-12-22",
      "parsed": 217
@@ -7952,18 +8233,18 @@
     {
      "date": "2027-01-01",
      "parsed": 153
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 138
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "theater-dakota-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 18
-    },
     {
      "date": "2026-12-22",
      "parsed": 17
@@ -8007,18 +8288,18 @@
     {
      "date": "2027-01-01",
      "parsed": 18
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 20
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "trianon-leiden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 103
-    },
     {
      "date": "2026-12-22",
      "parsed": 105
@@ -8062,18 +8343,18 @@
     {
      "date": "2027-01-01",
      "parsed": 78
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 65
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "verkadefabriek-den-bosch": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 153
-    },
     {
      "date": "2026-12-22",
      "parsed": 152
@@ -8117,18 +8398,18 @@
     {
      "date": "2027-01-01",
      "parsed": 131
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 111
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "visum-mundi-wageningen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 24
-    },
     {
      "date": "2026-12-22",
      "parsed": 24
@@ -8172,18 +8453,18 @@
     {
      "date": "2027-01-01",
      "parsed": 8
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 8
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "wenneker-cinema-schiedam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 8
-    },
     {
      "date": "2026-12-22",
      "parsed": 9
@@ -8227,18 +8508,18 @@
     {
      "date": "2027-01-01",
      "parsed": 12
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 13
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
   "worm-rotterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 1
-    },
     {
      "date": "2026-12-22",
      "parsed": 1
@@ -8282,9 +8563,13 @@
     {
      "date": "2027-01-01",
      "parsed": 0
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 0
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   },
@@ -8301,10 +8586,6 @@
   },
   "pathe-amsterdam-noord": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 312
-    },
     {
      "date": "2026-12-22",
      "parsed": 453
@@ -8348,18 +8629,18 @@
     {
      "date": "2027-01-01",
      "parsed": 298
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 248
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-arena-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 390
-    },
     {
      "date": "2026-12-22",
      "parsed": 563
@@ -8403,18 +8684,18 @@
     {
      "date": "2027-01-01",
      "parsed": 387
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 328
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-de-munt-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 328
-    },
     {
      "date": "2026-12-22",
      "parsed": 479
@@ -8458,18 +8739,18 @@
     {
      "date": "2027-01-01",
      "parsed": 354
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 295
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-tuschinski-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 137
-    },
     {
      "date": "2026-12-22",
      "parsed": 203
@@ -8513,18 +8794,18 @@
     {
      "date": "2027-01-01",
      "parsed": 150
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 132
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "vue-alkmaar": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 267
-    },
     {
      "date": "2026-12-22",
      "parsed": 279
@@ -8568,18 +8849,18 @@
     {
      "date": "2027-01-01",
      "parsed": 186
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 153
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-alphen-aan-den-rijn": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 104
-    },
     {
      "date": "2026-12-22",
      "parsed": 162
@@ -8623,18 +8904,18 @@
     {
      "date": "2027-01-01",
      "parsed": 85
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 65
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-amersfoort": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 272
-    },
     {
      "date": "2026-12-22",
      "parsed": 284
@@ -8678,18 +8959,18 @@
     {
      "date": "2027-01-01",
      "parsed": 203
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 167
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 513
-    },
     {
      "date": "2026-12-22",
      "parsed": 536
@@ -8733,18 +9014,18 @@
     {
      "date": "2027-01-01",
      "parsed": 357
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 287
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-apeldoorn": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 192
-    },
     {
      "date": "2026-12-22",
      "parsed": 283
@@ -8788,18 +9069,18 @@
     {
      "date": "2027-01-01",
      "parsed": 185
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 149
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-arnhem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 133
-    },
     {
      "date": "2026-12-22",
      "parsed": 201
@@ -8843,18 +9124,18 @@
     {
      "date": "2027-01-01",
      "parsed": 127
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 102
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-den-bosch-s-hertogenbosch": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 311
-    },
     {
      "date": "2026-12-22",
      "parsed": 324
@@ -8898,18 +9179,18 @@
     {
      "date": "2027-01-01",
      "parsed": 213
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 173
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-deventer": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 221
-    },
     {
      "date": "2026-12-22",
      "parsed": 231
@@ -8953,18 +9234,18 @@
     {
      "date": "2027-01-01",
      "parsed": 151
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 120
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-doetinchem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 262
-    },
     {
      "date": "2026-12-22",
      "parsed": 271
@@ -9008,18 +9289,18 @@
     {
      "date": "2027-01-01",
      "parsed": 171
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 138
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-eindhoven": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 303
-    },
     {
      "date": "2026-12-22",
      "parsed": 318
@@ -9063,18 +9344,18 @@
     {
      "date": "2027-01-01",
      "parsed": 191
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 155
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-enschede": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 267
-    },
     {
      "date": "2026-12-22",
      "parsed": 366
@@ -9118,18 +9399,18 @@
     {
      "date": "2027-01-01",
      "parsed": 242
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 198
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-gorinchem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 159
-    },
     {
      "date": "2026-12-22",
      "parsed": 230
@@ -9173,18 +9454,18 @@
     {
      "date": "2027-01-01",
      "parsed": 173
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 141
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-heerhugowaard": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 192
-    },
     {
      "date": "2026-12-22",
      "parsed": 206
@@ -9228,18 +9509,18 @@
     {
      "date": "2027-01-01",
      "parsed": 119
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 94
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-hilversum": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 252
-    },
     {
      "date": "2026-12-22",
      "parsed": 266
@@ -9283,18 +9564,18 @@
     {
      "date": "2027-01-01",
      "parsed": 175
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 142
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-hoogezand": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 227
-    },
     {
      "date": "2026-12-22",
      "parsed": 241
@@ -9338,18 +9619,18 @@
     {
      "date": "2027-01-01",
      "parsed": 139
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 109
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-hoorn": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 190
-    },
     {
      "date": "2026-12-22",
      "parsed": 201
@@ -9393,18 +9674,18 @@
     {
      "date": "2027-01-01",
      "parsed": 141
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 116
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-kerkrade": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 376
-    },
     {
      "date": "2026-12-22",
      "parsed": 397
@@ -9448,18 +9729,18 @@
     {
      "date": "2027-01-01",
      "parsed": 251
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 201
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-nijmegen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 308
-    },
     {
      "date": "2026-12-22",
      "parsed": 319
@@ -9503,18 +9784,18 @@
     {
      "date": "2027-01-01",
      "parsed": 218
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 179
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-purmerend": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 194
-    },
     {
      "date": "2026-12-22",
      "parsed": 194
@@ -9558,18 +9839,18 @@
     {
      "date": "2027-01-01",
      "parsed": 119
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 94
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "vue-vlaardingen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 229
-    },
     {
      "date": "2026-12-22",
      "parsed": 242
@@ -9613,18 +9894,18 @@
     {
      "date": "2027-01-01",
      "parsed": 146
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 116
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vue"
   },
   "c-cinema-etten-leur": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 152
-    },
     {
      "date": "2026-12-22",
      "parsed": 161
@@ -9668,18 +9949,18 @@
     {
      "date": "2027-01-01",
      "parsed": 87
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 70
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "ccinema"
   },
   "c-cinema-kiek-in-de-pot-bergen-op-zoom": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 172
-    },
     {
      "date": "2026-12-22",
      "parsed": 179
@@ -9723,18 +10004,18 @@
     {
      "date": "2027-01-01",
      "parsed": 99
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 80
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "ccinema"
   },
   "c-cinema-roosendaal": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 175
-    },
     {
      "date": "2026-12-22",
      "parsed": 183
@@ -9778,18 +10059,18 @@
     {
      "date": "2027-01-01",
      "parsed": 103
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 84
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "ccinema"
   },
   "cinema-gouda": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 205
-    },
     {
      "date": "2026-12-22",
      "parsed": 216
@@ -9833,9 +10114,13 @@
     {
      "date": "2027-01-01",
      "parsed": 132
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 106
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cinemagouda"
   },
@@ -9884,18 +10169,18 @@
     {
      "date": "2026-12-29",
      "parsed": 60
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 69
     }
    ],
-   "lastOk": "2026-12-29",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "jsonld"
   },
   "kok-cinemaxx-harderwijk": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 163
-    },
     {
      "date": "2026-12-22",
      "parsed": 169
@@ -9939,18 +10224,18 @@
     {
      "date": "2027-01-01",
      "parsed": 95
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 80
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "jsonld"
   },
   "kok-cinemaxx-lelystad": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 160
-    },
     {
      "date": "2026-12-22",
      "parsed": 167
@@ -9994,18 +10279,18 @@
     {
      "date": "2027-01-01",
      "parsed": 100
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 82
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "jsonld"
   },
   "luxor-hoogeveen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 187
-    },
     {
      "date": "2026-12-22",
      "parsed": 195
@@ -10049,18 +10334,18 @@
     {
      "date": "2027-01-01",
      "parsed": 92
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 79
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "luxor"
   },
   "luxor-meppel": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 133
-    },
     {
      "date": "2026-12-22",
      "parsed": 137
@@ -10104,18 +10389,18 @@
     {
      "date": "2027-01-01",
      "parsed": 60
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 53
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "luxor"
   },
   "luxor-steenwijk": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 99
-    },
     {
      "date": "2026-12-22",
      "parsed": 104
@@ -10159,18 +10444,18 @@
     {
      "date": "2027-01-01",
      "parsed": 49
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 44
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "luxor"
   },
   "pathe-amersfoort": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 189
-    },
     {
      "date": "2026-12-22",
      "parsed": 278
@@ -10214,18 +10499,18 @@
     {
      "date": "2027-01-01",
      "parsed": 200
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 169
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-arnhem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 224
-    },
     {
      "date": "2026-12-22",
      "parsed": 326
@@ -10269,18 +10554,18 @@
     {
      "date": "2027-01-01",
      "parsed": 245
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 207
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-breda": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 184
-    },
     {
      "date": "2026-12-22",
      "parsed": 271
@@ -10324,18 +10609,18 @@
     {
      "date": "2027-01-01",
      "parsed": 192
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 165
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-buitenhof-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 133
-    },
     {
      "date": "2026-12-22",
      "parsed": 196
@@ -10379,18 +10664,18 @@
     {
      "date": "2027-01-01",
      "parsed": 148
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 128
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-city-amsterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 164
-    },
     {
      "date": "2026-12-22",
      "parsed": 237
@@ -10434,18 +10719,18 @@
     {
      "date": "2027-01-01",
      "parsed": 178
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 157
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-de-kuip-rotterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 386
-    },
     {
      "date": "2026-12-22",
      "parsed": 573
@@ -10489,18 +10774,18 @@
     {
      "date": "2027-01-01",
      "parsed": 411
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 344
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-delft": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 195
-    },
     {
      "date": "2026-12-22",
      "parsed": 282
@@ -10544,18 +10829,18 @@
     {
      "date": "2027-01-01",
      "parsed": 202
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 176
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-ede": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 206
-    },
     {
      "date": "2026-12-22",
      "parsed": 309
@@ -10599,18 +10884,18 @@
     {
      "date": "2027-01-01",
      "parsed": 224
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 191
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-eindhoven": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 213
-    },
     {
      "date": "2026-12-22",
      "parsed": 321
@@ -10654,18 +10939,18 @@
     {
      "date": "2027-01-01",
      "parsed": 233
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 197
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-groningen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 185
-    },
     {
      "date": "2026-12-22",
      "parsed": 273
@@ -10709,18 +10994,18 @@
     {
      "date": "2027-01-01",
      "parsed": 190
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 159
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-haarlem": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 219
-    },
     {
      "date": "2026-12-22",
      "parsed": 323
@@ -10764,18 +11049,18 @@
     {
      "date": "2027-01-01",
      "parsed": 233
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 196
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-helmond": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 137
-    },
     {
      "date": "2026-12-22",
      "parsed": 203
@@ -10819,18 +11104,18 @@
     {
      "date": "2027-01-01",
      "parsed": 143
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 120
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-leeuwarden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 176
-    },
     {
      "date": "2026-12-22",
      "parsed": 261
@@ -10874,18 +11159,18 @@
     {
      "date": "2027-01-01",
      "parsed": 190
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 165
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-maastricht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 188
-    },
     {
      "date": "2026-12-22",
      "parsed": 275
@@ -10929,18 +11214,18 @@
     {
      "date": "2027-01-01",
      "parsed": 211
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 179
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-nijmegen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 208
-    },
     {
      "date": "2026-12-22",
      "parsed": 302
@@ -10984,18 +11269,18 @@
     {
      "date": "2027-01-01",
      "parsed": 221
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 188
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-rembrandt-utrecht": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 64
-    },
     {
      "date": "2026-12-22",
      "parsed": 95
@@ -11039,18 +11324,18 @@
     {
      "date": "2027-01-01",
      "parsed": 67
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 58
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-scheveningen-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 199
-    },
     {
      "date": "2026-12-22",
      "parsed": 291
@@ -11094,18 +11379,18 @@
     {
      "date": "2027-01-01",
      "parsed": 201
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 172
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-schiedam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 276
-    },
     {
      "date": "2026-12-22",
      "parsed": 402
@@ -11149,18 +11434,18 @@
     {
      "date": "2027-01-01",
      "parsed": 312
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 267
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-schouwburgplein-rotterdam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 198
-    },
     {
      "date": "2026-12-22",
      "parsed": 289
@@ -11204,18 +11489,18 @@
     {
      "date": "2027-01-01",
      "parsed": 197
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 169
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-spuimarkt-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 237
-    },
     {
      "date": "2026-12-22",
      "parsed": 351
@@ -11259,18 +11544,18 @@
     {
      "date": "2027-01-01",
      "parsed": 246
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 206
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-tilburg-centrum": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 188
-    },
     {
      "date": "2026-12-22",
      "parsed": 275
@@ -11314,18 +11599,18 @@
     {
      "date": "2027-01-01",
      "parsed": 197
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 169
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-tilburg-stappegoor": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 314
-    },
     {
      "date": "2026-12-22",
      "parsed": 458
@@ -11369,18 +11654,18 @@
     {
      "date": "2027-01-01",
      "parsed": 326
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 280
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-utrecht-leidsche-rijn": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 169
-    },
     {
      "date": "2026-12-22",
      "parsed": 263
@@ -11424,18 +11709,18 @@
     {
      "date": "2027-01-01",
      "parsed": 194
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 161
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-vlissingen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 195
-    },
     {
      "date": "2026-12-22",
      "parsed": 281
@@ -11479,18 +11764,18 @@
     {
      "date": "2027-01-01",
      "parsed": 178
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 148
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-ypenburg-den-haag": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 242
-    },
     {
      "date": "2026-12-22",
      "parsed": 352
@@ -11534,18 +11819,18 @@
     {
      "date": "2027-01-01",
      "parsed": 252
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 214
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-zaandam": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 151
-    },
     {
      "date": "2026-12-22",
      "parsed": 216
@@ -11589,18 +11874,18 @@
     {
      "date": "2027-01-01",
      "parsed": 143
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 121
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "pathe-zwolle": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 220
-    },
     {
      "date": "2026-12-22",
      "parsed": 325
@@ -11644,18 +11929,18 @@
     {
      "date": "2027-01-01",
      "parsed": 251
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 219
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pathe"
   },
   "cinema-floralis-lisse": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 20
-    },
     {
      "date": "2026-12-22",
      "parsed": 20
@@ -11699,18 +11984,18 @@
     {
      "date": "2027-01-01",
      "parsed": 14
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 17
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pauly"
   },
   "service-bioscoop-industry-cuijk": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 125
-    },
     {
      "date": "2026-12-22",
      "parsed": 125
@@ -11754,18 +12039,18 @@
     {
      "date": "2027-01-01",
      "parsed": 59
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 49
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pauly"
   },
   "servicebioscoop-industry-veghel": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 192
-    },
     {
      "date": "2026-12-22",
      "parsed": 192
@@ -11809,18 +12094,18 @@
     {
      "date": "2027-01-01",
      "parsed": 86
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 72
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "pauly"
   },
   "cine-twins-malden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 244
-    },
     {
      "date": "2026-12-22",
      "parsed": 252
@@ -11864,18 +12149,18 @@
     {
      "date": "2027-01-01",
      "parsed": 158
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 134
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "rsb"
   },
   "cinelounge-houten": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 163
-    },
     {
      "date": "2026-12-22",
      "parsed": 166
@@ -11919,18 +12204,18 @@
     {
      "date": "2027-01-01",
      "parsed": 105
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 89
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "rsb"
   },
   "cinema-gold-veldhoven": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 162
-    },
     {
      "date": "2026-12-22",
      "parsed": 166
@@ -11974,18 +12259,18 @@
     {
      "date": "2027-01-01",
      "parsed": 105
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 89
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "rsb"
   },
   "cinema-roma-wijchen": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 244
-    },
     {
      "date": "2026-12-22",
      "parsed": 252
@@ -12029,18 +12314,18 @@
     {
      "date": "2027-01-01",
      "parsed": 158
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 134
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "rsb"
   },
   "take-ten-uden": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 162
-    },
     {
      "date": "2026-12-22",
      "parsed": 166
@@ -12084,18 +12369,18 @@
     {
      "date": "2027-01-01",
      "parsed": 105
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 89
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "rsb"
   },
   "bios-hardenberg": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 111
-    },
     {
      "date": "2026-12-22",
      "parsed": 111
@@ -12139,18 +12424,18 @@
     {
      "date": "2027-01-01",
      "parsed": 49
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 40
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "tricket"
   },
   "movieskoop-cinemas-emmeloord": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 160
-    },
     {
      "date": "2026-12-22",
      "parsed": 160
@@ -12194,18 +12479,18 @@
     {
      "date": "2027-01-01",
      "parsed": 68
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 56
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "tricket"
   },
   "foroxity-filmarena-roermond": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 181
-    },
     {
      "date": "2026-12-22",
      "parsed": 189
@@ -12249,18 +12534,18 @@
     {
      "date": "2027-01-01",
      "parsed": 106
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 90
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vista"
   },
   "foroxity-sittard": {
    "history": [
-    {
-     "date": "2026-12-21",
-     "parsed": 201
-    },
     {
      "date": "2026-12-22",
      "parsed": 210
@@ -12304,9 +12589,13 @@
     {
      "date": "2027-01-01",
      "parsed": 125
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 107
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "vista"
   },
@@ -12327,9 +12616,13 @@
     {
      "date": "2027-01-01",
      "parsed": 1
+    },
+    {
+     "date": "2027-01-02",
+     "parsed": 1
     }
    ],
-   "lastOk": "2027-01-01",
+   "lastOk": "2027-01-02",
    "problemSince": null,
    "source": "cineville"
   }

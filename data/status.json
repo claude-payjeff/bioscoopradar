@@ -1,14 +1,14 @@
 {
- "updatedAt": "2027-01-01T04:56:15Z",
- "cinemasWithShowtimes": 205,
+ "updatedAt": "2027-01-02T04:50:33Z",
+ "cinemasWithShowtimes": 206,
  "cinemasInRegistry": 250,
- "films": 298,
- "screenings": 19407,
+ "films": 305,
+ "screenings": 16815,
  "sources": {
   "vue": {
    "ok": true,
    "cinemas": 20,
-   "screenings": 3592,
+   "screenings": 2899,
    "carriedOver": 0,
    "films": 62,
    "requests": 22,
@@ -16,35 +16,171 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
+   "perCinema": {
+    "vue-alkmaar": 153,
+    "vue-alphen-aan-den-rijn": 65,
+    "vue-amersfoort": 167,
+    "vue-amsterdam": 287,
+    "vue-apeldoorn": 149,
+    "vue-arnhem": 102,
+    "vue-den-bosch-s-hertogenbosch": 173,
+    "vue-deventer": 120,
+    "vue-doetinchem": 138,
+    "vue-eindhoven": 155,
+    "vue-enschede": 198,
+    "vue-gorinchem": 141,
+    "vue-heerhugowaard": 94,
+    "vue-hilversum": 142,
+    "vue-hoogezand": 109,
+    "vue-hoorn": 116,
+    "vue-kerkrade": 201,
+    "vue-nijmegen": 179,
+    "vue-purmerend": 94,
+    "vue-vlaardingen": 116
+   },
+   "carriedCinemas": [],
    "seconds": 11.2
   },
   "pathe": {
    "ok": true,
    "cinemas": 31,
-   "screenings": 6974,
+   "screenings": 5928,
    "carriedOver": 0,
-   "films": 56,
-   "requests": 3155,
+   "films": 57,
+   "requests": 2693,
    "via": "relay",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2185.4
+   "perCinema": {
+    "pathe-amersfoort": 169,
+    "pathe-amsterdam-noord": 248,
+    "pathe-arena-amsterdam": 328,
+    "pathe-arnhem": 207,
+    "pathe-breda": 165,
+    "pathe-buitenhof-den-haag": 128,
+    "pathe-city-amsterdam": 157,
+    "pathe-de-kuip-rotterdam": 344,
+    "pathe-de-munt-amsterdam": 295,
+    "pathe-delft": 176,
+    "pathe-ede": 191,
+    "pathe-eindhoven": 197,
+    "pathe-groningen": 159,
+    "pathe-haarlem": 196,
+    "pathe-helmond": 120,
+    "pathe-leeuwarden": 165,
+    "pathe-maastricht": 179,
+    "pathe-nijmegen": 188,
+    "pathe-rembrandt-utrecht": 58,
+    "pathe-scheveningen-den-haag": 172,
+    "pathe-schiedam": 267,
+    "pathe-schouwburgplein-rotterdam": 169,
+    "pathe-spuimarkt-den-haag": 206,
+    "pathe-tilburg-centrum": 169,
+    "pathe-tilburg-stappegoor": 280,
+    "pathe-tuschinski-amsterdam": 132,
+    "pathe-utrecht-leidsche-rijn": 161,
+    "pathe-vlissingen": 148,
+    "pathe-ypenburg-den-haag": 214,
+    "pathe-zaandam": 121,
+    "pathe-zwolle": 219
+   },
+   "carriedCinemas": [],
+   "seconds": 1912.8
   },
   "cineville": {
    "ok": true,
    "cinemas": 76,
-   "screenings": 6195,
+   "screenings": 5625,
    "carriedOver": 0,
-   "films": 240,
-   "requests": 13,
+   "films": 243,
+   "requests": 12,
    "via": "direct",
    "unmappedCinemas": [
     "Landvast (landvast)"
    ],
    "errors": [],
    "errorCount": 0,
-   "seconds": 8.4
+   "perCinema": {
+    "aan-de-slinger-houten": 6,
+    "annexcinema-woerden": 73,
+    "artishock-soest": 4,
+    "chasse-cinema-breda": 101,
+    "cinecenter-amsterdam": 111,
+    "cinema-amstelveen": 25,
+    "cinema-de-vlugt-amsterdam": 53,
+    "cinema-middelburg": 33,
+    "cinema-oostereiland-hoorn": 85,
+    "cinerama-rotterdam": 177,
+    "concordia-enschede": 61,
+    "corso-castricum": 24,
+    "de-balie-amsterdam": 56,
+    "de-cacaofabriek-helmond": 65,
+    "de-drom-enkhuizen": 10,
+    "de-fabriek-zaandam": 48,
+    "de-filmhallen-amsterdam": 233,
+    "de-lieve-vrouw-amersfoort": 110,
+    "de-omval-diemen-amsterdam": 14,
+    "de-sien-utrecht": 27,
+    "de-uitkijk-amsterdam": 25,
+    "eye-filmmuseum-amsterdam": 146,
+    "fc-hyena-amsterdam": 61,
+    "filmhuis-alkmaar": 78,
+    "filmhuis-botanique-breda": 39,
+    "filmhuis-bussum": 58,
+    "filmhuis-den-haag": 170,
+    "filmhuis-en-poppodium-gigant-apeldoorn": 75,
+    "filmhuis-zevenaar": 53,
+    "filmkoepel-haarlem": 161,
+    "filmtheater-cinebergen": 54,
+    "filmtheater-de-witt-dordrecht": 59,
+    "filmtheater-hilversum": 123,
+    "filmtheater-luxor-zutphen": 49,
+    "filmtheater-voorschoten": 10,
+    "fizi-zierikzee": 12,
+    "flora-filmtheater-den-haag": 49,
+    "focus-filmtheater-arnhem": 119,
+    "forum-groningen": 136,
+    "fraterhuis-zwolle": 38,
+    "haventheater-ijmuiden": 6,
+    "heerenstraat-theater-wageningen": 50,
+    "het-documentaire-paviljoen-amsterdam": 9,
+    "ketelhuis-amsterdam": 79,
+    "kijkhuis-leiden": 45,
+    "kino-rotterdam": 179,
+    "kriterion-amsterdam": 64,
+    "lab-1-eindhoven": 142,
+    "lab111-amsterdam": 162,
+    "lantarenvenster-rotterdam": 151,
+    "ledeltheater-oostburg": 14,
+    "lido-leiden": 94,
+    "louis-hartloopercomplex-utrecht": 115,
+    "lumen-delft": 113,
+    "lumiere-maastricht": 121,
+    "lux-nijmegen": 175,
+    "mimik-deventer": 115,
+    "movie-w-wageningen": 6,
+    "natlab-eindhoven": 114,
+    "rialto-de-pijp-amsterdam": 73,
+    "rialto-silo-amsterdam": 105,
+    "rialto-vu-amsterdam": 55,
+    "schuur-haarlem": 76,
+    "slachtstraat-utrecht": 78,
+    "slieker-film-leeuwarden": 53,
+    "springhaver-utrecht": 50,
+    "studio-k-amsterdam": 79,
+    "t-beest-goes": 5,
+    "the-movies-amsterdam": 110,
+    "the-pulse-amsterdam": 138,
+    "theater-dakota-den-haag": 20,
+    "theater-de-bussel-oosterhout": 1,
+    "trianon-leiden": 65,
+    "verkadefabriek-den-bosch": 111,
+    "visum-mundi-wageningen": 8,
+    "wenneker-cinema-schiedam": 13
+   },
+   "carriedCinemas": [],
+   "seconds": 7.5
   },
   "kinepolis": {
    "ok": false,
@@ -59,12 +195,14 @@
     "Kinepolis' firewall refuses plain requests to its API and its web pages, from home connections too (Dec 2026); waiting for permission from Kinepolis"
    ],
    "errorCount": 1,
+   "perCinema": {},
+   "carriedCinemas": [],
    "skipped": true
   },
   "rsb": {
    "ok": true,
    "cinemas": 5,
-   "screenings": 631,
+   "screenings": 535,
    "carriedOver": 0,
    "films": 87,
    "requests": 5,
@@ -72,51 +210,77 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 5.6
+   "perCinema": {
+    "cine-twins-malden": 134,
+    "cinelounge-houten": 89,
+    "cinema-gold-veldhoven": 89,
+    "cinema-roma-wijchen": 134,
+    "take-ten-uden": 89
+   },
+   "carriedCinemas": [],
+   "seconds": 4.9
   },
   "luxor": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 201,
+   "screenings": 176,
    "carriedOver": 0,
-   "films": 20,
+   "films": 21,
    "requests": 1,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
+   "perCinema": {
+    "luxor-hoogeveen": 79,
+    "luxor-meppel": 53,
+    "luxor-steenwijk": 44
+   },
+   "carriedCinemas": [],
    "seconds": 1.8
   },
   "ccinema": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 289,
+   "screenings": 234,
    "carriedOver": 0,
-   "films": 19,
+   "films": 20,
    "requests": 1,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 122.3
+   "perCinema": {
+    "c-cinema-etten-leur": 70,
+    "c-cinema-kiek-in-de-pot-bergen-op-zoom": 80,
+    "c-cinema-roosendaal": 84
+   },
+   "carriedCinemas": [],
+   "seconds": 121.6
   },
   "jsonld": {
    "ok": true,
-   "cinemas": 2,
-   "screenings": 195,
+   "cinemas": 3,
+   "screenings": 231,
    "carriedOver": 0,
-   "films": 20,
+   "films": 37,
    "requests": 3,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 3.0
+   "perCinema": {
+    "cineworld-beverwijk": 69,
+    "kok-cinemaxx-harderwijk": 80,
+    "kok-cinemaxx-lelystad": 82
+   },
+   "carriedCinemas": [],
+   "seconds": 2.9
   },
   "tricket": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 117,
+   "screenings": 96,
    "carriedOver": 0,
    "films": 28,
    "requests": 2,
@@ -124,25 +288,36 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.3
+   "perCinema": {
+    "bios-hardenberg": 40,
+    "movieskoop-cinemas-emmeloord": 56
+   },
+   "carriedCinemas": [],
+   "seconds": 1.4
   },
   "pauly": {
    "ok": true,
    "cinemas": 3,
-   "screenings": 159,
+   "screenings": 138,
    "carriedOver": 0,
-   "films": 41,
+   "films": 40,
    "requests": 3,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.3
+   "perCinema": {
+    "cinema-floralis-lisse": 17,
+    "service-bioscoop-industry-cuijk": 49,
+    "servicebioscoop-industry-veghel": 72
+   },
+   "carriedCinemas": [],
+   "seconds": 2.2
   },
   "vista": {
    "ok": true,
    "cinemas": 2,
-   "screenings": 231,
+   "screenings": 197,
    "carriedOver": 0,
    "films": 20,
    "requests": 2,
@@ -150,12 +325,17 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 2.9
+   "perCinema": {
+    "foroxity-filmarena-roermond": 90,
+    "foroxity-sittard": 107
+   },
+   "carriedCinemas": [],
+   "seconds": 1.9
   },
   "cinemagouda": {
    "ok": true,
    "cinemas": 1,
-   "screenings": 132,
+   "screenings": 106,
    "carriedOver": 0,
    "films": 29,
    "requests": 1,
@@ -163,40 +343,96 @@
    "unmappedCinemas": [],
    "errors": [],
    "errorCount": 0,
-   "seconds": 1.2
+   "perCinema": {
+    "cinema-gouda": 106
+   },
+   "carriedCinemas": [],
+   "seconds": 0.8
   },
   "indie": {
    "ok": true,
-   "cinemas": 47,
-   "screenings": 690,
-   "carriedOver": 1,
-   "films": 243,
-   "requests": 141,
+   "cinemas": 48,
+   "screenings": 650,
+   "carriedOver": 0,
+   "films": 251,
+   "requests": 142,
    "via": "direct",
    "unmappedCinemas": [],
    "errors": [
-    "filmhuis-nienoord-leek: ConnectionError: HTTPSConnectionPool(host='filmhuisnienoord.nl', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=9%2C55%2C11&per_page=20&_fields=link%2Ctitle%2Ccontent%2Ccategories (Caused by NewConnectionError(\"HTTPSConnection(host='filmhuisnienoord.nl', port=443): Failed ",
     "melkweg-cinema-amsterdam: bot check: the site answered with a challenge page; ValueError: no __NEXT_DATA__ on the film page"
    ],
-   "errorCount": 2,
+   "errorCount": 1,
+   "perCinema": {
+    "amphion-doetinchem": 39,
+    "arto-theater-schoonhoven": 1,
+    "bioscoop-calypso-theater-wijk-bij-duurstede": 1,
+    "cinecitta-tilburg": 144,
+    "cinema-texel-den-burg": 16,
+    "cinema-zevenskoop-den-helder": 3,
+    "city-of-wesopa-weesp": 3,
+    "de-koornbeurs-franeker": 1,
+    "de-lawei-drachten": 3,
+    "de-meerpaal-dronten": 4,
+    "de-molenberg-delfzijl": 2,
+    "de-nieuwe-kolk-assen": 81,
+    "de-reggehof-goor": 2,
+    "de-ruchte-someren": 1,
+    "de-weijer-boxmeer": 1,
+    "dru-cultuurfabriek-ulft": 2,
+    "eci-cultuurfabriek-roermond": 20,
+    "filmhuis-cameo-zoetermeer": 8,
+    "filmhuis-de-pul-uden": 1,
+    "filmhuis-de-spiegel-royal-heerlen": 6,
+    "filmhuis-de-zwarte-doos-eindhoven": 3,
+    "filmhuis-dieren": 3,
+    "filmhuis-doesburg": 4,
+    "filmhuis-gouda": 19,
+    "filmhuis-hoofddorp": 1,
+    "filmhuis-nienoord-leek": 2,
+    "filmhuis-oldenzaal": 1,
+    "filmhuis-oosterbeek": 4,
+    "forum-sittard": 9,
+    "fulcotheater-ijsselstein": 18,
+    "islemunda-rotterdam": 2,
+    "lingefilm-geldermalsen": 6,
+    "museon-omniversum-den-haag": 71,
+    "quatro-cinema-heerlen": 51,
+    "rkz-bios-groningen": 3,
+    "scagon-de-luxe-schagen": 4,
+    "theater-castellum-cinema-alphen-aan-den-rijn": 44,
+    "theater-de-fransche-school-culemborg": 7,
+    "theater-de-hofnar-valkenswaard": 3,
+    "theater-de-leest-waalwijk": 5,
+    "theater-de-muze-noordwijk": 8,
+    "theater-en-filmhuis-de-cirkel-heemskerk": 2,
+    "theater-het-kruispunt-barendrecht": 3,
+    "theater-hof-88-almelo": 3,
+    "theaterkerk-bemmel": 1,
+    "veluvine-nunspeet": 3,
+    "vera-zienema-groningen": 1,
+    "westland-theater-de-naald-naaldwijk": 30
+   },
+   "carriedCinemas": [
+    "melkweg-cinema-amsterdam"
+   ],
    "sites": {
     "quatro-cinema-heerlen": {
      "module": "scraper/adapters/indie/quatro.py",
-     "parsed": 63,
-     "inWindow": 63,
+     "parsed": 51,
+     "inWindow": 51,
      "error": "",
      "requests": 1
     },
     "forum-sittard": {
      "module": "scraper/adapters/indie/forumsittard.py",
      "parsed": 40,
-     "inWindow": 8,
+     "inWindow": 9,
      "error": "",
      "requests": 1
     },
     "filmhuis-gouda": {
      "module": "scraper/adapters/indie/filmhuisgouda.py",
-     "parsed": 74,
+     "parsed": 70,
      "inWindow": 19,
      "error": "",
      "requests": 1
@@ -204,28 +440,28 @@
     "lingefilm-geldermalsen": {
      "module": "scraper/adapters/indie/lingefilm.py",
      "parsed": 20,
-     "inWindow": 5,
+     "inWindow": 6,
      "error": "",
      "requests": 1
     },
     "cinema-zevenskoop-den-helder": {
      "module": "scraper/adapters/indie/zevenskoop.py",
      "parsed": 5,
-     "inWindow": 4,
+     "inWindow": 3,
      "error": "",
      "requests": 1
     },
     "theater-castellum-cinema-alphen-aan-den-rijn": {
      "module": "scraper/adapters/indie/castellum.py",
-     "parsed": 41,
-     "inWindow": 41,
+     "parsed": 44,
+     "inWindow": 44,
      "error": "",
      "requests": 8
     },
     "de-nieuwe-kolk-assen": {
      "module": "scraper/adapters/indie/nieuwekolk.py",
-     "parsed": 188,
-     "inWindow": 97,
+     "parsed": 163,
+     "inWindow": 81,
      "error": "",
      "requests": 1
     },
@@ -238,21 +474,21 @@
     },
     "theater-en-filmhuis-de-cirkel-heemskerk": {
      "module": "scraper/adapters/indie/decirkel.py",
-     "parsed": 2,
+     "parsed": 3,
      "inWindow": 2,
      "error": "",
      "requests": 1
     },
     "cinema-texel-den-burg": {
      "module": "scraper/adapters/indie/texel.py",
-     "parsed": 18,
-     "inWindow": 18,
+     "parsed": 16,
+     "inWindow": 16,
      "error": "",
      "requests": 1
     },
     "theater-de-muze-noordwijk": {
      "module": "scraper/adapters/indie/demuze.py",
-     "parsed": 12,
+     "parsed": 10,
      "inWindow": 8,
      "error": "",
      "requests": 1
@@ -260,7 +496,7 @@
     "rkz-bios-groningen": {
      "module": "scraper/adapters/indie/rkzbios.py",
      "parsed": 11,
-     "inWindow": 2,
+     "inWindow": 3,
      "error": "",
      "requests": 1
     },
@@ -273,15 +509,15 @@
     },
     "museon-omniversum-den-haag": {
      "module": "scraper/adapters/indie/omniversum.py",
-     "parsed": 67,
-     "inWindow": 67,
+     "parsed": 71,
+     "inWindow": 71,
      "error": "",
      "requests": 8
     },
     "filmhuis-de-spiegel-royal-heerlen": {
      "module": "scraper/adapters/indie/despiegel.py",
      "parsed": 23,
-     "inWindow": 5,
+     "inWindow": 6,
      "error": "",
      "requests": 1
     },
@@ -294,10 +530,10 @@
     },
     "filmhuis-nienoord-leek": {
      "module": "scraper/adapters/indie/nienoord.py",
-     "parsed": 0,
-     "inWindow": 0,
-     "error": "ConnectionError: HTTPSConnectionPool(host='filmhuisnienoord.nl', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=9%2C55%2C11&per_page=20&_fields=link%2Ctitle%2Ccontent%2Ccategories (Caused by NewConnectionError(\"HTTPSConnection(host='filmhuisnienoord.nl', port=443): Failed ",
-     "requests": 3
+     "parsed": 24,
+     "inWindow": 2,
+     "error": "",
+     "requests": 1
     },
     "melkweg-cinema-amsterdam": {
      "module": "scraper/adapters/indie/melkweg.py",
@@ -371,15 +607,15 @@
     },
     "filmhuis-het-doek-lichtenvoorde": {
      "module": "scraper/adapters/indie/hetdoek.py",
-     "parsed": 24,
+     "parsed": 23,
      "inWindow": 0,
      "error": "",
      "requests": 1
     },
     "amphion-doetinchem": {
      "module": "scraper/adapters/indie/amphion.py",
-     "parsed": 43,
-     "inWindow": 43,
+     "parsed": 39,
+     "inWindow": 39,
      "error": "",
      "requests": 8
     },
@@ -392,10 +628,10 @@
     },
     "cinecitta-tilburg": {
      "module": "scraper/adapters/indie/cinecitta.py",
-     "parsed": 168,
-     "inWindow": 168,
+     "parsed": 144,
+     "inWindow": 144,
      "error": "",
-     "requests": 34
+     "requests": 33
     },
     "de-weijer-boxmeer": {
      "module": "scraper/adapters/indie/deweijer.py",
@@ -423,7 +659,7 @@
      "parsed": 3,
      "inWindow": 1,
      "error": "",
-     "requests": 3
+     "requests": 4
     },
     "de-molenberg-delfzijl": {
      "module": "scraper/adapters/indie/molenberg.py",
@@ -476,36 +712,36 @@
     },
     "city-of-wesopa-weesp": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 2,
-     "inWindow": 2,
+     "parsed": 3,
+     "inWindow": 3,
      "error": "",
-     "requests": 6
+     "requests": 7
     },
     "bioscoop-calypso-theater-wijk-bij-duurstede": {
      "module": "scraper/adapters/indie/ticketunie.py",
      "parsed": 1,
      "inWindow": 1,
      "error": "",
-     "requests": 4
+     "requests": 5
     },
     "theater-de-fransche-school-culemborg": {
      "module": "scraper/adapters/indie/ticketunie.py",
-     "parsed": 6,
-     "inWindow": 6,
+     "parsed": 7,
+     "inWindow": 7,
      "error": "",
-     "requests": 8
+     "requests": 9
     },
     "theater-de-leest-waalwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 4,
-     "inWindow": 4,
+     "parsed": 5,
+     "inWindow": 5,
      "error": "",
      "requests": 1
     },
     "westland-theater-de-naald-naaldwijk": {
      "module": "scraper/adapters/indie/peppered.py",
-     "parsed": 27,
-     "inWindow": 27,
+     "parsed": 30,
+     "inWindow": 30,
      "error": "",
      "requests": 2
     },
@@ -580,27 +816,15 @@
      "requests": 1
     }
    },
-   "seconds": 259.3
+   "seconds": 157.4
   }
  },
  "possibleDuplicateFilms": [
   [
-   "the-hunger-games-sunrise-on-the-reaping",
-   "The Hunger Games: Sunrise on the Reaping",
-   "the-hunger-games",
-   "The Hunger Games"
-  ],
-  [
-   "the-cycle-of-love",
-   "The Cycle of Love",
-   "arthouse-avond-keuzefilm-the-cycle-of-love",
-   "Arthouse Avond Keuzefilm: The Cycle of Love"
-  ],
-  [
-   "film-lecture-through-a-glass-darkly-the-life-and-films-of-ingmar-bergman",
-   "Film Lecture: Through A Glass Darkly: The Life And Films Of Ingmar Bergman",
-   "through-a-glass-darkly",
-   "Through a Glass Darkly"
+   "mean-girls",
+   "Mean Girls",
+   "the-girls",
+   "The Girls"
   ]
  ]
 }

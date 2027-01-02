@@ -120,6 +120,12 @@
    "metacritic": 95,
    "rt": 97
   },
+  "broken-flowers": {
+   "imdbId": "tt0412019",
+   "imdb": 7.1,
+   "metacritic": 79,
+   "rt": 87
+  },
   "buddha-s-lost-children": {
    "imdbId": "tt0829118",
    "imdb": 7.8
@@ -148,6 +154,12 @@
    "metacritic": 83,
    "rt": 95
   },
+  "cleo-de-5-a-7": {
+   "imdbId": "tt0055852",
+   "imdb": 7.8,
+   "metacritic": 87,
+   "rt": 93
+  },
   "club-kid": {
    "imdbId": "tt38058097",
    "imdb": 8.1,
@@ -170,12 +182,6 @@
    "imdb": 6.9,
    "metacritic": 68,
    "rt": 95
-  },
-  "coyote-vs-acme": {
-   "imdbId": "tt1756855",
-   "imdb": 7.3,
-   "metacritic": 77,
-   "rt": 96
   },
   "daisies": {
    "imdbId": "tt0060959",
@@ -439,6 +445,12 @@
    "metacritic": 70,
    "rt": 90
   },
+  "les-olympiades": {
+   "imdbId": "tt12708658",
+   "imdb": 7.0,
+   "metacritic": 76,
+   "rt": 82
+  },
   "les-uns-et-les-autres": {
    "imdbId": "tt0083260",
    "imdb": 7.3
@@ -558,12 +570,6 @@
    "metacritic": 94,
    "rt": 100
   },
-  "no-country-for-old-men": {
-   "imdbId": "tt0477348",
-   "imdb": 8.2,
-   "metacritic": 92,
-   "rt": 93
-  },
   "nomad": {
    "imdbId": "tt0084248",
    "imdb": 6.8
@@ -599,6 +605,12 @@
    "imdb": 7.0,
    "metacritic": 79,
    "rt": 87
+  },
+  "paradies-liebe": {
+   "imdbId": "tt1403214",
+   "imdb": 7.0,
+   "metacritic": 65,
+   "rt": 76
   },
   "parasite": {
    "imdbId": "tt6751668",
@@ -706,12 +718,6 @@
    "metacritic": 84,
    "rt": 90
   },
-  "sjakie-en-de-chocoladefabriek": {
-   "imdbId": "tt0367594",
-   "imdb": 6.7,
-   "metacritic": 72,
-   "rt": 83
-  },
   "strange-days": {
    "imdbId": "tt0114558",
    "imdb": 7.2,
@@ -723,12 +729,6 @@
    "imdb": 7.5,
    "rt": 100
   },
-  "synecdoche-new-york": {
-   "imdbId": "tt0383028",
-   "imdb": 7.5,
-   "metacritic": 67,
-   "rt": 69
-  },
   "taal-is-zeg-maar-echt-mijn-ding": {
    "imdbId": "tt6867650",
    "imdb": 5.6
@@ -736,11 +736,6 @@
   "tender-loving-care": {
    "imdbId": "tt35638092",
    "rt": 100
-  },
-  "the-36th-chamber-of-shaolin": {
-   "imdbId": "tt0078243",
-   "imdb": 7.6,
-   "rt": 83
   },
   "the-apartment": {
    "imdbId": "tt0053604",
@@ -868,11 +863,6 @@
    "imdbId": "tt36482679",
    "rt": 97
   },
-  "the-return": {
-   "imdbId": "tt0376968",
-   "imdb": 7.9,
-   "metacritic": 82
-  },
   "the-secret-agent": {
    "imdbId": "tt27847051",
    "imdb": 7.2,
@@ -958,6 +948,10 @@
    "metacritic": 87,
    "rt": 90
   },
+  "valley-of-the-bees": {
+   "imdbId": "tt0122770",
+   "imdb": 7.8
+  },
   "victorian-psycho": {
    "imdbId": "tt34374553",
    "imdb": 6.1,
@@ -1009,9 +1003,9 @@
    "rt": 84
   },
   "wolf": {
-   "imdbId": "tt2504404",
-   "imdb": 7.3,
-   "metacritic": 52
+   "imdbId": "tt0111742",
+   "imdb": 6.3,
+   "rt": 61
   },
   "yi-yi": {
    "imdbId": "tt0244316",
@@ -1063,15 +1057,6 @@
     "imdbId": "tt43350807"
    },
    "checked": "2026-12-27",
-   "search": 3
-  },
-  "36thchamberofshaolin|1978": {
-   "match": {
-    "imdbId": "tt0078243",
-    "imdb": 7.6,
-    "rt": 83
-   },
-   "checked": "2026-12-25",
    "search": 3
   },
   "3women|1977": {
@@ -1165,7 +1150,7 @@
   },
   "arewealone|2026": {
    "match": null,
-   "checked": "2026-12-26",
+   "checked": "2027-01-02",
    "search": 3
   },
   "astearsgoby|1988": {
@@ -1285,6 +1270,13 @@
    },
    "checked": "2026-12-20"
   },
+  "boomers|2026": {
+   "match": {
+    "imdbId": "tt31968919"
+   },
+   "checked": "2027-01-02",
+   "search": 3
+  },
   "bottlerocket|1996": {
    "match": {
     "imdbId": "tt0115734",
@@ -1314,6 +1306,16 @@
     "rt": 97
    },
    "checked": "2026-12-29",
+   "search": 3
+  },
+  "brokenflowers|2005": {
+   "match": {
+    "imdbId": "tt0412019",
+    "imdb": 7.1,
+    "metacritic": 79,
+    "rt": 87
+   },
+   "checked": "2027-01-02",
    "search": 3
   },
   "buddhaslostchildren|2006": {
@@ -1429,6 +1431,17 @@
    "checked": "2026-12-29",
    "search": 3
   },
+  "cleode5a7|1962": {
+   "match": {
+    "imdbId": "tt0055852",
+    "imdb": 7.8,
+    "metacritic": 87,
+    "rt": 93
+   },
+   "checked": "2027-01-02",
+   "search": 3,
+   "via": "tmdb"
+  },
   "clubkid|2026": {
    "match": {
     "imdbId": "tt38058097",
@@ -1485,15 +1498,6 @@
    },
    "checked": "2026-12-31",
    "search": 3
-  },
-  "coyotevsacme|2026": {
-   "match": {
-    "imdbId": "tt1756855",
-    "imdb": 7.3,
-    "metacritic": 77,
-    "rt": 96
-   },
-   "checked": "2026-12-20"
   },
   "cursusdegroteregisseurs|2026": {
    "match": null,
@@ -1700,6 +1704,11 @@
    "checked": "2026-12-27",
    "search": 3
   },
+  "fforfake|1973": {
+   "match": null,
+   "checked": "2027-01-02",
+   "search": 3
+  },
   "filmcollegeenniomorriconedaysofheaven|1978": {
    "match": null,
    "checked": "2026-12-30",
@@ -1772,6 +1781,11 @@
     "rt": 83
    },
    "checked": "2026-12-20"
+  },
+  "goodnews|1990": {
+   "match": null,
+   "checked": "2027-01-02",
+   "search": 3
   },
   "goodthebadandtheugly|1966": {
    "match": {
@@ -2012,7 +2026,7 @@
   },
   "iwantherdead|2025": {
    "match": null,
-   "checked": "2026-12-26",
+   "checked": "2027-01-02",
    "search": 3
   },
   "jeannedielman23quaiducommerce1080bruxelles|1975": {
@@ -2112,7 +2126,7 @@
   },
   "kusamainholland|2026": {
    "match": null,
-   "checked": "2026-12-26",
+   "checked": "2027-01-02",
    "search": 3
   },
   "laatbloeier|2026": {
@@ -2123,7 +2137,7 @@
   },
   "lahavshanibeinthemoment|2026": {
    "match": null,
-   "checked": "2026-12-26",
+   "checked": "2027-01-02",
    "search": 3
   },
   "laland|2016": {
@@ -2384,6 +2398,11 @@
    "checked": "2026-12-30",
    "search": 3
   },
+  "myfairlady1964|2027": {
+   "match": null,
+   "checked": "2027-01-02",
+   "search": 3
+  },
   "mygeneration|2018": {
    "match": {
     "imdbId": "tt6264954",
@@ -2433,16 +2452,6 @@
    },
    "checked": "2026-12-20"
   },
-  "nocountryforoldmen|2007": {
-   "match": {
-    "imdbId": "tt0477348",
-    "imdb": 8.2,
-    "metacritic": 92,
-    "rt": 93
-   },
-   "checked": "2026-12-29",
-   "search": 3
-  },
   "nomad|1982": {
    "match": {
     "imdbId": "tt0084248",
@@ -2469,6 +2478,17 @@
     "rt": 94
    },
    "checked": "2026-12-20"
+  },
+  "olympiades|2020": {
+   "match": {
+    "imdbId": "tt12708658",
+    "imdb": 7.0,
+    "metacritic": 76,
+    "rt": 82
+   },
+   "checked": "2027-01-02",
+   "search": 3,
+   "via": "tmdb"
   },
   "onlylivingpickpocketinnewyork|2026": {
    "match": {
@@ -2519,6 +2539,17 @@
     "rt": 87
    },
    "checked": "2026-12-20"
+  },
+  "paradiesliebe|2012": {
+   "match": {
+    "imdbId": "tt1403214",
+    "imdb": 7.0,
+    "metacritic": 65,
+    "rt": 76
+   },
+   "checked": "2027-01-02",
+   "search": 3,
+   "via": "tmdb"
   },
   "parasite|2019": {
    "match": {
@@ -2616,13 +2647,9 @@
    "checked": "2026-12-27",
    "search": 3
   },
-  "return|2003": {
-   "match": {
-    "imdbId": "tt0376968",
-    "imdb": 7.9,
-    "metacritic": 82
-   },
-   "checked": "2026-12-25",
+  "rondleidingtuschinskimetgids|2025": {
+   "match": null,
+   "checked": "2027-01-02",
    "search": 3
   },
   "rose|2026": {
@@ -2750,17 +2777,6 @@
    "checked": "2026-12-27",
    "search": 3
   },
-  "sjakieendechocoladefabriek|2005": {
-   "match": {
-    "imdbId": "tt0367594",
-    "imdb": 6.7,
-    "metacritic": 72,
-    "rt": 83
-   },
-   "checked": "2026-12-21",
-   "search": 3,
-   "via": "tmdb"
-  },
   "skeer|2026": {
    "match": null,
    "checked": "2026-12-28",
@@ -2807,16 +2823,6 @@
     "rt": 100
    },
    "checked": "2026-12-20"
-  },
-  "synecdochenewyork|2008": {
-   "match": {
-    "imdbId": "tt0383028",
-    "imdb": 7.5,
-    "metacritic": 67,
-    "rt": 69
-   },
-   "checked": "2026-12-24",
-   "search": 3
   },
   "taaliszegmaarechtmijnding|2017": {
    "match": {
@@ -2965,6 +2971,11 @@
    "search": 3,
    "via": "tmdb"
   },
+  "twochristmasesonelesya|2027": {
+   "match": null,
+   "checked": "2027-01-02",
+   "search": 3
+  },
   "uncleboonmeewhocanrecallhispastlives|2010": {
    "match": {
     "imdbId": "tt1588895",
@@ -2988,6 +2999,14 @@
    "checked": "2026-12-23",
    "search": 3,
    "via": "tmdb"
+  },
+  "valleyofthebees|1968": {
+   "match": {
+    "imdbId": "tt0122770",
+    "imdb": 7.8
+   },
+   "checked": "2027-01-02",
+   "search": 3
   },
   "vergeetonsnietterugnaardemolukken|2026": {
    "match": null,
@@ -3029,11 +3048,11 @@
    },
    "checked": "2026-12-20"
   },
-  "violettavillas|2027": {
+  "violettavillas|2026": {
    "match": {
     "imdbId": "tt21151342"
    },
-   "checked": "2026-12-25",
+   "checked": "2027-01-02",
    "search": 3,
    "via": "tmdb"
   },
@@ -3129,13 +3148,13 @@
    "checked": "2027-01-01",
    "search": 3
   },
-  "wolf|2013": {
+  "wolf|1994": {
    "match": {
-    "imdbId": "tt2504404",
-    "imdb": 7.3,
-    "metacritic": 52
+    "imdbId": "tt0111742",
+    "imdb": 6.3,
+    "rt": 61
    },
-   "checked": "2026-12-29",
+   "checked": "2027-01-02",
    "search": 3
   },
   "yearoftheghost|2026": {
