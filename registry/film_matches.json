@@ -145,6 +145,16 @@
    "judged": "2026-12-23",
    "seen": "2026-12-23"
   },
+  "mean-girls|the-girls": {
+   "verdict": "different",
+   "titles": [
+    "Mean Girls",
+    "The Girls"
+   ],
+   "reason": "Mean Girls and The Girls are different titles for different films, sharing only the word 'Girls'.",
+   "judged": "2027-01-02",
+   "seen": "2027-01-02"
+  },
   "monster|monster-mia": {
    "verdict": "different",
    "titles": [
@@ -249,7 +259,7 @@
    ],
    "reason": "Both titles refer to Bergman's 1957 film The Seventh Seal, with one listing being a digital restoration of the same work.",
    "judged": "2026-12-26",
-   "seen": "2026-12-26",
+   "seen": "2027-01-02",
    "merge": [
     "the-seventh-seal-digitale-restauratie",
     "the-seventh-seal"
@@ -315,6 +325,13 @@
    "in": 1324,
    "out": 197,
    "usd": 0.000231
+  },
+  {
+   "date": "2027-01-02",
+   "pairs": 1,
+   "in": 858,
+   "out": 63,
+   "usd": 0.000117
   }
  ]
 }
